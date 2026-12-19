@@ -1,0 +1,21 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,statSync} from 'node:fs'
+const html=readFileSync('dist/index.html','utf8')
+test('internal links and static assets resolve',()=>{
+  const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
+  assert.equal(new Set(ids).size,ids.length)
+  for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(url.startsWith('#')) assert.ok(ids.includes(url.slice(1)),url)
+    else if(url.startsWith('/'))assert.ok(statSync('dist'+url).size>0)
+    else assert.match(url,/^(https:\/\/|mailto:)/)
+  }
+})
+test('content and disclosures work without script rendering',()=>{
+  for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','AutoAgents','AutoSkills','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
+  assert.equal(html.match(/<details>/g).length,3)
+  assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
+})
+test('motion respects visitor preferences',()=>{
+  for(const file of ['style.css','harbor.svg'])assert.match(readFileSync('dist/'+file,'utf8'),/prefers-reduced-motion:no-preference/)
+})
