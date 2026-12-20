@@ -75,7 +75,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     add(cph,'P03 BG'+cphbg,'Engineering background',name,'airport-role','#role',
       'View this background with 12A. Use Engineering on the CPH Airport page to pair it with any layout.',{cphbg})
   })
-  project(18,'Swipe between app screens, use the arrows or open an original screenshot.')
+  project(18,'Hover or focus a screenshot to see it ease forward. Swipe or use the arrows to switch screens. Select the current screen to open the original.')
   project(19,'Choose a topic. Orbit, Dial, Radar and Pulse also cycle while in view.')
   project(20,'An illustrated boarding pass connects the stages of a journey.')
   add(cph,'P03 09A','Project story','Board','airport-board','#reading','Switch between flight events to update the split-flap time.')

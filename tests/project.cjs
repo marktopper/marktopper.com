@@ -83,6 +83,31 @@ async function run(browser){
     }
   }
   await page.emulateMedia({reducedMotion:'no-preference'})
+  // Hover should ease the whole frame in both directions, without a second tilt on the image.
+  await page.goto(project)
+  for(const tour of await tours.all()){
+    const shot=tour.locator('.capture[aria-current=true]')
+    await shot.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+    for(const enter of [true,false]){
+      if(enter)await shot.hover()
+      else await page.mouse.move(1,1)
+      const eased=await shot.evaluate(el=>{
+        const motion=el.getAnimations().find(a=>a.transitionProperty==='transform')
+        if(!motion||getComputedStyle(el.querySelector('img')).transform!=='none')return false
+        motion.currentTime=motion.effect.getTiming().duration/2
+        const scale=new DOMMatrix(getComputedStyle(el).transform).a
+        motion.finish()
+        return scale>1&&scale<1.06
+      })
+      assert.ok(eased,'Screenshot should ease '+(enter?'in':'out'))
+    }
+  }
+  await page.emulateMedia({reducedMotion:'reduce'})
+  const selectedShot=tours.first().locator('.capture[aria-current=true]')
+  await selectedShot.hover()
+  assert.equal(await selectedShot.evaluate(el=>getComputedStyle(el).transform),'none')
+  await page.mouse.move(1,1)
+  await page.emulateMedia({reducedMotion:'no-preference'})
   const imagePath='**/panoramas/copenhagen-airport.webp'
   let releaseImage
   const gate=new Promise(resolve=>releaseImage=resolve)

@@ -73,7 +73,8 @@
 .cph-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:22px}
 .cph-deck figure{margin:0;min-width:0}
 .capture{display:block;width:min(100%,300px);margin:auto;border-radius:14px}
-.capture img{display:block;width:100%;height:auto;border-radius:inherit}
+/* Override the article image tilt so the screenshot and its frame move together. */
+.cph-tour .capture img{display:block;width:100%;height:auto;border-radius:inherit;transform:none}
 .cph-deck figcaption{padding:22px 0}
 .cph-deck h3{margin:12px 0 18px;font-size:clamp(22px,2.4cqw,36px);line-height:1.1}
 .cph-deck p{color:var(--muted);font-size:clamp(16px,1.55cqw,22px);max-width:35ch;line-height:1.45}
@@ -93,7 +94,10 @@
 .enhanced .capture[aria-current=true]{cursor:zoom-in}
 .enhanced figure:has([aria-current=false]) figcaption{visibility:hidden;pointer-events:none}
 .enhanced .capture:after{content:'';position:absolute;inset:0;border-radius:inherit;background:#18276a;opacity:calc(var(--level)*.22)}
-.enhanced .capture:hover:after{opacity:0}
+.enhanced .capture:focus-visible:after{opacity:0}
+@media(hover:hover){
+  .enhanced .capture:hover:after{opacity:0}
+}
 .tour-controls,.tour-dots{display:flex;align-items:center}
 .tour-controls{grid-area:3/1;align-self:start;gap:6px;margin-top:2cqw}
 .tour-controls>button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;font-size:22px}
@@ -235,14 +239,19 @@ html:has(.cph-reel[open]){overflow:hidden}
   .cph-copy .cph-actions{--entry-ms:240}
   @keyframes land{from{transform:translate3d(20%,35%,22cqw) rotateY(-49deg) rotateZ(22deg);opacity:0}}
   @keyframes sunrise{from{translate:10% 27%;opacity:0}}
-  .capture{transition:translate .78s var(--change),rotate .78s var(--change),scale .78s var(--change)}
-  .capture:after{transition:opacity .55s var(--soft)}
+  .capture{transition:translate .78s var(--change),rotate .78s var(--change),scale .78s var(--change),transform .48s var(--soft)}
+  .enhanced .capture:focus-visible{transform:scale(1.06) rotate(-2deg)}
+  @media(hover:hover){
+    .enhanced .capture:hover{transform:scale(1.06) rotate(-2deg)}
+  }
+  .capture:after{transition:opacity .48s var(--soft)}
   .tour-dots button:before{transition:width .34s var(--ease)}
   .enhanced figure:has([aria-current=true]) figcaption.revealed{animation:lift .55s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){
   .shell>div:not(.glass){display:none}
   .shell,.enhanced .capture{rotate:0deg}
+  .capture:after{transition:opacity .16s ease-out}
   .film-fleet img{width:min(17cqw,28cqh)}
 }
 @media(forced-colors:active){
