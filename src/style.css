@@ -96,5 +96,5 @@ html{scroll-behavior:smooth}
 @keyframes appear{from{transform:translateY(12px);opacity:.4}}
 }
 @media(prefers-reduced-motion:reduce){
-*{transition:none!important;transform:none!important}
+*{transition:color .12s,background-color .12s!important;transform:none!important}
 }

@@ -11,9 +11,9 @@ test('internal links and static assets resolve',()=>{
     else assert.match(url,/^(https:\/\/|mailto:)/)
   }
 })
-test('content and disclosures work without script rendering',()=>{
+test('content and projects work without script rendering',()=>{
   for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','AutoAgents','AutoSkills','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
-  assert.equal(html.match(/<details><summary aria-label="Engineering note/g).length,3)
+  assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
 test('motion respects visitor preferences',()=>{
@@ -21,13 +21,27 @@ test('motion respects visitor preferences',()=>{
 })
 test('the mixer and both harbor palettes are in the build',()=>{
   assert.match(html,/id="mixer"/)
-  for(const id of ['intro','about','work','approach','experience','writing','contact']){
+  for(const id of ['intro','about','work','experience','writing','contact']){
     assert.ok(html.includes('id="'+id+'"'))
   }
-  for(const name of ['harbor','night']){
+  for(const name of ['harbor','night','bridge','bridge-night','mill','mill-night']){
     assert.doesNotMatch(readFileSync('dist/'+name+'-still.svg','utf8'),/animation|keyframes/)
   }
   assert.match(readFileSync('dist/night.svg','utf8'),/#ffda91/)
   assert.match(readFileSync('dist/harbor.svg','utf8'),/#ff6842/)
   assert.doesNotMatch(html,/@(moon|controls|portrait|sliders)/)
+})
+
+test('every page is selectable and has one shared mixer',()=>{
+  const directory=JSON.parse(readFileSync('dist/pages.json','utf8'))
+  assert.ok(directory.length>=304)
+  assert.equal(new Set(directory.map(([path])=>path)).size,directory.length)
+  for(const [path,title] of directory){
+    const page=readFileSync('dist'+path+'index.html','utf8')
+    assert.ok(title)
+    for(const id of ['mixer','sections','pages']){
+      assert.equal(page.split('id="'+id+'"').length,2,path+' '+id)
+    }
+    assert.ok(page.includes('src="/motion.js"'))
+  }
 })

@@ -15,9 +15,23 @@
     try { return localStorage.getItem('mt27.' + key) } catch { return null }
   }
   const systemTheme = matchMedia('(prefers-color-scheme: dark)')
-  const theme = preferences.get('theme') || saved('theme')
   const root = document.documentElement
-  root.dataset.theme = ['light','dark'].includes(theme) ? theme : systemTheme.matches ? 'dark' : 'light'
+  function themeChoice(params) {
+    return [params.get('theme'),saved('theme')].find(t=>t==='light'||t==='dark')
+  }
+  function applyTheme(params) {
+    root.dataset.theme = themeChoice(params) || (systemTheme.matches ? 'dark' : 'light')
+  }
+  // Propagate explicit previews only. Never copy archive searches to unrelated pages.
+  function previewQuery(target,source) {
+    for(const field of ['theme','mix']){
+      const value=source.get(field)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-e]{10})$/.test(value)
+      if(valid)target.set(field,value)
+      else target.delete(field)
+    }
+  }
+  applyTheme(preferences)
 </script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/layouts.css">
@@ -33,7 +47,8 @@
 </header>
 <main id="main">
 <div class="hero" id="intro" data-layout="a">
-<picture class="scene"><source class="still" srcset="/harbor-still.svg" media="(prefers-reduced-motion: reduce)"><source class="night" srcset="/night.svg" media="not all"><img src="/harbor.svg" alt="Copenhagen’s waterfront and a sailboat." width="880" height="560" fetchpriority="high"></picture>
+<picture class="scene"><source srcset="/night-still.svg" media="(prefers-color-scheme: dark)"><img src="/harbor-still.svg" alt="Copenhagen’s waterfront and a sailboat." width="880" height="560" fetchpriority="high"></picture>
+<button hidden class="play icon" aria-label="Pause scene" title="Pause scene"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg></button>
 <div class="intro">
 <div data-hero="b" hidden>@portrait</div>
 <div class="mono country"><i aria-hidden="true"></i>Software engineer &nbsp; / &nbsp; Denmark</div>
@@ -52,23 +67,14 @@
 <details open><summary><span aria-hidden="true"></span>Choose the boundaries first</summary><p>When I let an agent work on a project, I want to choose which files and network destinations it can reach before it starts.</p></details>
 <details><summary><span aria-hidden="true"></span>Start with the repository</summary><p>I look at the stack and the assistant a team uses before suggesting agents or instructions.</p></details>
 <details><summary><span aria-hidden="true"></span>Follow the data into production</summary><p>At Eupry, I work on the services behind temperature monitoring and the infrastructure that keeps them running.</p></details>
-</div></section>
+</div>
+<div class="dispatch" hidden><p>From flight times at Copenhagen Airport to temperature readings at Eupry, I’ve worked on the services behind the numbers people rely on.</p>
+<div><p>In my own projects, I build tools that let developers choose what their coding agents can access.</p><a class="external" href="/ride/">Read my career story @arrow</a></div></div>
+<div class="profile" hidden>@portrait<div><h3>Mark Topper Diderichsen</h3><p>Senior Software Developer at Eupry · Denmark</p><p>I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.</p><a class="external" href="/resume/">View résumé @arrow</a></div></div>
+</section>
 <section id="work" data-layout="a"><h2>Selected work</h2>
 <div class="work">@projects</div>
 <div class="more"><a class="pill" href="/projects/">All @projectCount projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>
-<section id="approach" data-layout="a" hidden><h2>How I build for agents</h2>
-<div class="workflow" hidden>
-<p>Here’s how I can give a coding agent a task in Outcall.</p>
-<ol><li><h3>Choose a folder</h3>Share the repository with the container.</li>
-<li><h3>Set network access</h3>Allow GitHub and block other outbound connections.</li>
-<li><h3>Review the work</h3>Inspect the requests the agent made and read the diff.</li></ol>
-</div>
-<div class="matrix" hidden>
-<table><thead><tr><th>Tool</th><th>What I choose</th><th>What the tool does</th></tr></thead>
-<tbody><tr><th>Outcall</th><td>Files and network access</td><td>Limits what an agent can reach</td></tr>
-<tr><th>AutoAgents</th><td>Stack and coding assistant</td><td>Recommends specialist agents</td></tr>
-<tr><th>AutoSkills</th><td>Project conventions and tasks</td><td>Finds reusable instructions and tools</td></tr></tbody></table>
-</div></section>
 <section id="experience" data-layout="a"><h2>Experience</h2>@controls<ol>@roles</ol>
 <div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a></div></section>
 <section id="writing" data-layout="a"><h2>Writing</h2>@controls
@@ -79,6 +85,8 @@
 </main>
 <footer id="contact" data-layout="a"><h2>Get in touch</h2>
 <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com @arrow</a>
+<div class="postmark" hidden><span>Denmark</span><svg width="118" height="64" viewBox="0 0 118 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="85" cy="32" r="30"/><circle cx="85" cy="32" r="25"/><path d="M71 30l29-10-10 25-6-10zM84 35l16-15M1 22q10-6 28 0t33 0M1 32q10-6 28 0t33 0M1 42q10-6 28 0t33 0"/></svg></div>
+<button class="copyEmail pill" hidden>Copy email @arrow</button>
 <form hidden>
 <label>Subject<input name="subject" required maxlength="120"></label>
 <label>Message<textarea name="message" rows="4" required maxlength="1200"></textarea></label>
@@ -91,9 +99,10 @@
 <aside aria-label="Layout mixer" hidden>
 <button class="launch pill dark" aria-expanded="false" aria-controls="mixer">@sliders Mix layouts</button>
 <div id="mixer" hidden>
+<div class="pagebar"><label for="pages">Page</label><select id="pages" aria-label="Choose page"></select></div>
 <div class="bar">
 <button class="icon" id="prev" aria-label="Previous section">←</button>
-<select aria-label="Choose section"></select>
+<select id="sections" aria-label="Choose section"></select>
 <button class="icon" id="next" aria-label="Next section">→</button>
 <div class="utilities">
 <button class="theme icon" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">@moon</button>

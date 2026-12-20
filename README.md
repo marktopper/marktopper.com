@@ -22,11 +22,24 @@ Import this repository into a dedicated Vercel project. Use main for production.
 
 ## Layout mixer
 
-Choose Mix layouts, select a section and compare A, B and C. Use the arrows to move between sections. Close with Escape or ×. The browser remembers selections on this device. Reset layouts restores all A choices and keeps the theme.
+Open **Mix layouts** on any page. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Escape or × closes the mixer. Settings are saved in this browser when you change a layout. Reset layouts restores all ten choices to A and keeps the theme.
 
-Copy mix link shares the seven choices and current light or dark theme. For example, /?mix=abcabca&theme=dark&edit=1 opens the controls. The letters correspond to Introduction, About, Projects, AI approach, Experience, Writing and Contact. A shared URL overrides saved settings for that view. No account or database is required.
+| Number | Applies to | A | B | C | D | E |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | Introduction | Harbor | Portrait | Type | Bridge | Mill |
+| 02 | About | Inline | Essay | Principles | Letter | Profile |
+| 03 | Projects | Gallery | Index | Cases | Prints | Feature |
+| 04 | Experience | Rows | Carousel | Timeline | Badges | Ledger |
+| 05 | Writing | List | Covers | Carousel | Sketch | Journal |
+| 06 | Contact | Email | Form | Dock | Postcard | Links |
+| 07 | Archive heading | Classic | Serif | Center | Inset | Compact |
+| 08 | Collection and résumé | Classic | Compact | Serif | Panels | Wide |
+| 09 | Detail page reading | Classic | Book | Narrow | Paper | Large |
+| 10 | Archive footer | Classic | Columns | Center | Panel | Index |
 
-About A lives inside the introduction. AI approach A puts notes underneath each project. Portrait layouts load Mark’s public GitHub avatar with a monogram fallback. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript.
+The last four choices are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all ten choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. A shared mix overrides saved settings for that view.
+
+About A puts the introduction in the hero. The portraits use Mark’s public GitHub avatar with a monogram fallback. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, bridge and mill illustrations have day, night and still versions generated in src/art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
 
 For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
 

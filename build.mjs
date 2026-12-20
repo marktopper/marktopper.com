@@ -26,10 +26,11 @@ for (const [i,svg] of art.entries()) await writeFile('dist/'+i+'.svg',svg.replac
 const icon = path => `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`
 const controls = '<div class="turn" hidden><button class="icon" aria-label="Previous slide">←</button><span class="mono" aria-live="polite"></span><button class="icon" aria-label="Next slide">→</button></div>'
 const portrait = '<span class="portrait"><img data-photo="https://avatars.githubusercontent.com/u/2232539?s=320" width="160" height="160" alt="" referrerpolicy="no-referrer"></span>'
-for(const palette of ['harbor','night']){
-  const svg=harbor(palette==='night')
+for(const scene of ['harbor','bridge','mill'])for(const night of [true,false]){
+  const palette=scene==='harbor'?(night?'night':'harbor'):scene+(night?'-night':'')
+  const svg=harbor(night,scene)
   await writeFile('dist/'+palette+'.svg',svg)
-  await writeFile('dist/'+palette+'-still.svg',svg.replace(/<style>.*?<\/style>/s,''))
+  await writeFile('dist/'+palette+'-still.svg',svg.replace(/<style>.*?<\/style>/s,'').replaceAll(/ style="animation-delay:[^"]*"/g,''))
 }
 const html=(await readFile('src/index.html','utf8'))
 .replaceAll('@arrow',arrow)
@@ -47,11 +48,11 @@ const html=(await readFile('src/index.html','utf8'))
 <h3>${name} ${arrow}</h3></a>
 <p>${summary}</p>
 <p class="case" hidden>${cases[i]}</p>
-<details><summary aria-label="Engineering note about ${name}"><span aria-hidden="true"></span>Engineering note</summary><p>${note}</p><a class="external" href="https://${domain}.dev/">Visit ${name} ${arrow}</a></details>
+${i===0?`<p class="context" hidden>${note}</p><a class="external" hidden href="https://${domain}.dev/">Visit ${name} ${arrow}</a>`:''}
 </article>`).join(''))
 .replace('@roles',jobs.map(([date,place,title,description],i)=>`
 <li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join(''))
 await writeFile('dist/index.html',html)
-for(const file of ['style.css','layouts.css','motion.js','mark.svg'])await copyFile('src/'+file,'dist/'+file)
+for(const file of ['style.css','layouts.css','motion.js','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 await buildArchive(html)

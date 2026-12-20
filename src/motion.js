@@ -1,67 +1,130 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
+const library = document.body.classList.contains('library')
+const reader = $('.reader')
 const sections = [
-  ['intro','Introduction','Harbor','Portrait','Type'],
-  ['about','About','Inline','Essay','Principles'],
-  ['work','Projects','Gallery','Index','Cases'],
-  ['approach','AI approach','Notes','Workflow','Matrix'],
-  ['experience','Experience','Rows','Carousel','Timeline'],
-  ['writing','Writing','List','Covers','Carousel'],
-  ['contact','Contact','Email','Form','Dock']
+  ['intro','Introduction','Harbor','Portrait','Type','Bridge','Mill'],
+  ['about','About','Inline','Essay','Principles','Letter','Profile'],
+  ['work','Projects','Gallery','Index','Cases','Prints','Feature'],
+  ['experience','Experience','Rows','Carousel','Timeline','Badges','Ledger'],
+  ['writing','Writing','List','Covers','Carousel','Sketch','Journal'],
+  ['contact','Contact','Email','Form','Dock','Postcard','Links'],
+  ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
+  ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
+  ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
+  ['directory','Footer','Classic','Columns','Center','Panel','Index']
 ]
-const defaults = 'aaaaaaa'
-const valid = value => /^[abc]{7}$/.test(value)
+const defaults = 'a'.repeat(sections.length)
+function normalizeMix(value){
+  if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaa'
+  if(/^[a-e]{10}$/.test(value))return value
+}
 function readMix(params){
-  const value=params.get('mix')
-  const local=saved('mix')
-  return valid(value) ? value : valid(local) ? local : defaults
+  return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
 }
 let mix=readMix(preferences)
 const mixer = $('#mixer')
 const launch = $('.launch')
-const select = $('select')
+const select = $('#sections')
+const pages = $('#pages')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const variants = 'abc'
+const variants = 'abcde'
 const choices = $('.choices')
+const active=library?[6,reader?8:7,9]:[0,1,2,3,4,5]
+const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
 }
-function mixURL(){
-  const url = new URL(location.pathname,location.origin)
+function mixURL(path=location.href){
+  const url = new URL(path,location.origin)
   url.searchParams.set('mix',mix)
   url.searchParams.set('theme',root.dataset.theme)
+  url.searchParams.delete('edit')
   return url
+}
+const internalLinks=all('a[href^="/"]').filter(link=>link.origin===location.origin && link.pathname.endsWith('/'))
+function syncLinks(params){
+  for(const link of internalLinks){
+    const query=new URLSearchParams(link.search)
+    previewQuery(query,params)
+    const search=query.toString()
+    if(search!==link.search.slice(1))link.search=search
+  }
 }
 function syncURL(clearHash=false,themePicked=false){
   const url=mixURL()
-  if(!themePicked && !saved('theme') && !new URLSearchParams(location.search).has('theme'))url.searchParams.delete('theme')
+  if(!themePicked && !themeChoice(new URLSearchParams(location.search)))url.searchParams.delete('theme')
   if(!mixer.hidden)url.searchParams.set('edit','1')
-  if(!clearHash)url.hash=location.hash
+  if(clearHash)url.hash=''
   history.replaceState(null,'',url)
+  syncLinks(url.searchParams)
   $('#link').hidden=true
+}
+let paused=saved('pause')==='yes'
+const scenes={
+  a:['harbor','night','Copenhagen’s waterfront and a sailboat.'],
+  d:['bridge','bridge-night','A train crosses the sound above a sailboat.'],
+  e:['mill','mill-night','A windmill on the Danish coast.']
+}
+function setScene(){
+  if(library)return
+  const scene=scenes[mix[0]]
+  $('.scene').hidden=!scene
+  const play=$('.play')
+  play.hidden=!scene||reduced.matches
+  if(!scene)return
+  const image=$('.scene img')
+  const stem=scene[Number(root.dataset.theme==='dark')]
+  const file='/'+stem+(paused||reduced.matches?'-still':'')+'.svg'
+  image.alt=scene[2]
+  if(image.getAttribute('src')!==file)image.src=file
+  $('.scene source')?.remove()
+  play.title=paused?'Play scene':'Pause scene'
+  play.setAttribute('aria-label',play.title)
+  all('.play path').forEach((path,i)=>path.toggleAttribute('hidden',i!==Number(paused)))
+}
+if(!library)$('.play').onclick=()=>{
+  paused=!paused
+  save('pause',paused?'yes':'no')
+  setScene()
 }
 function themeUI(){
   const dark=root.dataset.theme==='dark'
-  for(const button of all('.theme'))button.setAttribute('aria-pressed',String(dark))
-  $('.scene .still').srcset=dark?'/night-still.svg':'/harbor-still.svg'
-  $('.scene .night').media=dark?'all':'not all'
-}
-for (const button of all('.theme')) button.onclick=()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
-  themeUI()
-  save('theme',root.dataset.theme)
-  syncURL(false,true)
-}
-systemTheme.onchange=()=>{
-  if(!saved('theme') && !new URLSearchParams(location.search).has('theme')){
-    root.dataset.theme=systemTheme.matches?'dark':'light'
-    themeUI()
+  for(const button of all('.theme')){
+    button.setAttribute('aria-pressed',String(dark))
+    button.title=dark?'Switch to light mode':'Switch to dark mode'
   }
+  setScene()
+}
+for(const button of all('.theme'))button.onclick=()=>{
+  const change=()=>{
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
+    themeUI()
+    save('theme',root.dataset.theme)
+    syncURL(false,true)
+  }
+  if(reduced.matches||!document.startViewTransition)return change()
+  const box=button.getBoundingClientRect()
+  root.style.setProperty('--origin',(box.x+box.width/2)+'px '+(box.y+box.height/2)+'px')
+  document.startViewTransition(change)
+}
+function followPreference(){
+  applyTheme(new URLSearchParams(location.search))
+  themeUI()
+}
+systemTheme.onchange=followPreference
+window.addEventListener('pageshow',()=>{
+  pages.value=location.pathname
+  followPreference()
+})
+reduced.onchange=()=>{
+  setScene()
+  if(reduced.matches)document.getAnimations().forEach(a=>a.cancel())
 }
 function animate(el,carousel=false){
-  if(!reduced.matches && el.animate) el.animate(
-    [{opacity:.32,transform:carousel?'translateX(26px)':'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
-    {duration:420,easing:'cubic-bezier(.22,1,.36,1)'})
+  if(!el||reduced.matches||!el.animate)return
+  el.animate([{opacity:.42,transform:carousel?'translateX(26px)':'translateY(12px)'},{opacity:1,transform:'none'}],
+    {duration:380,easing:'cubic-bezier(.22,1,.36,1)'})
 }
 function carousel(section,slides,enabled){
   const turn=$(section+' .turn')
@@ -77,15 +140,20 @@ function carousel(section,slides,enabled){
   move(0)
 }
 function render(changed=-1){
-  sections.forEach(([id],i)=>$('#'+id).dataset.layout=mix[i])
-  const [hero,about,work,ai,jobs,writing,contact]=mix
-  $('.scene').hidden=hero!=='a'
+  if(library){
+    $('#main').dataset.heading=mix[6]
+    $('#main').dataset.layout=mix[reader?8:7]
+    $('#directory').dataset.layout=mix[9]
+    return
+  }
+  active.forEach(i=>$('#'+sections[i][0]).dataset.layout=mix[i])
+  const [hero,about,work,jobs,writing,contact]=mix
+  setScene()
   all('[data-hero]').forEach(el=>el.hidden=el.dataset.hero!==hero)
   $('#bio').hidden=about!=='a'
   $('#about').hidden=about==='a'
-  $('.essay').hidden=about!=='b'
-  $('.essay .portrait').hidden=hero==='b'
-  $('.principles').hidden=about!=='c'
+  for(const [j,name] of ['essay','principles','dispatch','profile'].entries())$('.'+name).hidden=about!==variants[j+1]
+  all('#about .portrait').forEach(el=>el.hidden=hero==='b')
   for(const portrait of all('[data-photo]')){
     if(!portrait.closest('[hidden]') && !portrait.src){
       portrait.onerror=()=>portrait.hidden=true
@@ -93,28 +161,39 @@ function render(changed=-1){
     }
   }
   all('.case').forEach(el=>el.hidden=work!=='c')
-  all('article details').forEach(el=>el.hidden=ai!=='a')
-  $('#approach').hidden=ai==='a'
-  $('.workflow').hidden=ai!=='b'
-  $('.matrix').hidden=ai!=='c'
-  if(changed===-1 || changed===4)carousel('#experience',all('#experience li'),jobs==='b')
-  if(changed===-1 || changed===5)carousel('#writing',all('.story'),writing==='c')
-  $('.email').hidden=contact!=='a'
-  $('form').hidden=contact!=='b'
-  $('.social').hidden=contact!=='c'
+  all('.work article:first-child :is(.context,.external)').forEach(el=>el.hidden=work!=='e')
+  if(changed===-1 || changed===3)carousel('#experience',all('#experience li'),jobs==='b')
+  if(changed===-1 || changed===4)carousel('#writing',all('.story'),writing==='c')
+  $('.email').hidden=!'ade'.includes(contact)
+  $('#contact form').hidden=contact!=='b'
+  $('.social').hidden=!'ce'.includes(contact)
+  $('.copyEmail').hidden=contact!=='e'
+  $('.postmark').hidden=contact!=='d'
 }
-$('form').onsubmit=event=>{
-  event.preventDefault()
-  const data = new FormData(event.currentTarget)
-  location.href='mailto:mark@diderichsen.com?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(data.get('message'))
+if(!library){
+  $('.copyEmail').onclick=async event=>{
+    const button=event.currentTarget
+    try{
+      await navigator.clipboard.writeText('mark@diderichsen.com')
+      button.textContent='Email copied'
+    }catch{button.textContent='Select the address above to copy'}
+    setTimeout(()=>button.textContent='Copy email',2200)
+  }
+  $('#contact form').onsubmit=event=>{
+    event.preventDefault()
+    const data=new FormData(event.currentTarget)
+    location.href='mailto:mark@diderichsen.com?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(data.get('message'))
+  }
 }
 function target(i){
   if(i===1 && mix[i]==='a')return $('#bio')
-  if(i===3 && mix[i]==='a')return $('article h3')
+  if(i===6)return $('.mast')||$('.reader h1')
+  if(i===7)return $('.cards,.posts,#main>.prose,#main>.line')
+  if(i===8)return $('.reader .prose')
   return $('#'+sections[i][0])
 }
 function showSection(i,scroll=true){
-  select.selectedIndex=i
+  select.selectedIndex=active.indexOf(i)
   const [,label,...names]=sections[i]
   choices.setAttribute('aria-label',label+' layout')
   Array.from(choices.children).forEach((b,j)=>{
@@ -123,28 +202,60 @@ function showSection(i,scroll=true){
   })
   if(scroll){
     const dest=target(i)
-    if(i===3 && mix[i]==='a') $('article details').open=true
     dest.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
     animate(dest)
   }
 }
-sections.forEach(([,label])=>select.add(new Option(label)))
+active.forEach(i=>select.add(new Option(String(i+1).padStart(2,'0')+' · '+sections[i][1],sections[i][1])))
 for(const key of variants){
   const button=document.createElement('button')
   button.innerHTML='<b>'+key.toUpperCase()+'</b><span></span>'
   button.onclick=()=>{
-    const i=select.selectedIndex
+    const i=selected()
     mix=mix.slice(0,i)+key+mix.slice(i+1)
     save('mix',mix)
     render(i)
     showSection(i)
     syncURL(true)
+    if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package').forEach((el,j)=>{
+      if(j<6&&!el.hidden)el.animate([{opacity:.3,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
+        {duration:440,delay:55*j,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})
+    })
   }
   choices.append(button)
 }
-select.onchange=()=>showSection(select.selectedIndex)
-$('#prev').onclick=()=>showSection((select.selectedIndex+sections.length-1)%sections.length)
-$('#next').onclick=()=>showSection((select.selectedIndex+1)%sections.length)
+select.onchange=()=>showSection(selected())
+$('#prev').onclick=()=>showSection(active[(select.selectedIndex+active.length-1)%active.length])
+$('#next').onclick=()=>showSection(active[(select.selectedIndex+1)%active.length])
+let loading=false
+async function loadPages(){
+  if(loading||pages.length>1)return
+  loading=true
+  try{
+    const directory=await (await fetch('/pages.json')).json()
+    const groups=new Map()
+    for(const [url,name] of directory){
+      const parts=url.split('/').filter(Boolean)
+      const group=parts.length<2?'Portfolio':parts[0]
+      if(!groups.has(group)){
+        const list=document.createElement('optgroup')
+        list.label=group[0].toUpperCase()+group.slice(1)
+        groups.set(group,list)
+      }
+      groups.get(group).append(new Option(name,url))
+    }
+    pages.replaceChildren(...groups.values())
+    pages.value=location.pathname
+  }catch{ $('#mixer [role=status]').textContent='Page list unavailable. Reopen to retry.' }
+  loading=false
+}
+pages.add(new Option(document.title,location.pathname))
+pages.onchange=()=>{
+  const url=mixURL(pages.value)
+  if(!themeChoice(new URLSearchParams(location.search)))url.searchParams.delete('theme')
+  url.searchParams.set('edit','1')
+  location.assign(url)
+}
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
   launch.hidden=open
@@ -152,14 +263,15 @@ function edit(open,focus=true){
   root.classList.toggle('editing',open)
   launch.setAttribute('aria-expanded',String(open))
   if(open){
-    const i=scrollY<30 ? 0 : atEnd ? sections.length-1 : sections.findLastIndex((_,index)=>target(index).getBoundingClientRect().top<=innerHeight*.32)
-    showSection(Math.max(0,i),false)
+    loadPages()
+    const i=scrollY<30 ? active[0] : atEnd ? active.at(-1) : active.findLast(index=>target(index).getBoundingClientRect().top<=innerHeight*.32)
+    showSection(i??active[0],false)
   }
   if(focus)(open?select:launch).focus({preventScroll:true})
 }
 launch.onclick=()=>{
-  const linked=sections.findIndex(([id])=>'#'+id===location.hash)
-  const top=linked>=0?target(linked).getBoundingClientRect().top:-1
+  const linked=active.find(i=>'#'+sections[i][0]===location.hash)
+  const top=linked!==undefined?target(linked).getBoundingClientRect().top:-1
   edit(true)
   if(top>=0 && top<innerHeight*.65)showSection(linked,false)
   syncURL()
@@ -172,17 +284,19 @@ $('#reset').onclick=()=>{
   mix=defaults
   save('mix',mix)
   render()
-  showSection(0)
+  showSection(active[0])
   syncURL(true)
-  $('[role=status]').textContent='All sections reset to A'
+  $('#mixer [role=status]').textContent='All sections reset to A'
 }
 let copiedTimer
 $('#copy').onclick=async()=>{
-  const text=mixURL().href
+  const url=mixURL()
+  url.hash=target(selected()).id
+  const text=url.href
   try{
     await navigator.clipboard.writeText(text)
     $('#copy').firstChild.textContent='Copied! '
-    $('[role=status]').textContent='Mix link copied'
+    $('#mixer [role=status]').textContent='Mix link copied'
     clearTimeout(copiedTimer)
     copiedTimer=setTimeout(()=>$('#copy').firstChild.textContent='Copy mix link ',1700)
   }catch{
@@ -194,38 +308,51 @@ $('#copy').onclick=async()=>{
 }
 themeUI()
 render()
+syncLinks(preferences)
 root.classList.add('ready')
 $('aside').hidden=false
-edit(preferences.get('edit')==='1',false)
+const startEditing=preferences.get('edit')==='1'
+edit(startEditing,startEditing)
 function alignToLink(){
   const id=location.hash.slice(1)
-  const index=id==='top'||id==='main'?0:sections.findIndex(([key])=>key===id)
-  if(!mixer.hidden && index>=0)showSection(index,false)
+  const index=id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id)
+  if(!mixer.hidden && index!==undefined)showSection(index,false)
 }
 alignToLink()
 window.addEventListener('hashchange',alignToLink)
-// A browser history entry can carry its own mix. Viewing it must not
-// overwrite the visitor's saved choices.
 window.addEventListener('popstate',()=>{
   const params=new URLSearchParams(location.search)
+  syncLinks(params)
   const next=readMix(params)
-  const color=params.get('theme') || saved('theme')
   if(next!==mix){
     mix=next
     render()
   }
-  root.dataset.theme=['dark','light'].includes(color) ? color : systemTheme.matches?'dark':'light'
-  themeUI()
+  followPreference()
   $('#link').hidden=true
   edit(params.get('edit')==='1',false)
+  alignToLink()
 })
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting)continue
       target.classList.add('arrive')
       observer.unobserve(target)
     }
   })
-  all('article, li, .story, footer, section h2, .essay, .matrix').forEach(el => observer.observe(el))
+  all('.work article,#experience li,.story,footer,section h2,.essay,.dispatch,.profile,.entry,.package,.prose h2,.gallery a,.next,#main>.line,.reader .panorama').forEach(el=>observer.observe(el))
+}
+// Keep the illustration attached to its card while the pointer moves.
+for(const plate of all('.plate')){
+  plate.onpointermove=event=>{
+    if(reduced.matches||event.pointerType!=='mouse')return
+    const box=plate.getBoundingClientRect()
+    plate.style.setProperty('--pitch',(0.5-(event.clientY-box.top)/box.height)*10+'deg')
+    plate.style.setProperty('--yaw',((event.clientX-box.left)/box.width-0.5)*12+'deg')
+  }
+  plate.onpointerleave=()=>{
+    plate.style.removeProperty('--pitch')
+    plate.style.removeProperty('--yaw')
+  }
 }

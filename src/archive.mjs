@@ -73,6 +73,7 @@ function backLink(section,label){
       for(const field of ['q','category','filter']){
         if(preferences.get(field))query.set(field,preferences.get(field))
       }
+      previewQuery(query,preferences)
       document.currentScript.previousElementSibling.search=query.toString()
     }
   </script>`
@@ -153,22 +154,24 @@ export function buildArchive(home){
   cpSync('src/archive.css','dist/archive.css')
   const archiveScript=readFileSync('src/archive.js','utf8')
   const paths=['/']
+  const directory=[['/','Home']]
   const shell=home.split('<main id="main">')[0]
-    .replace('<script defer src="/motion.js"></script>','')
     .replace('<body>','<body class="library">')
     .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
     .replace('href="#top"','href="/"')
     .replace('href="#work"','href="/projects/"')
     .replace('href="#experience">Experience','href="/resume/">Résumé')
     .replace('href="#writing"','href="/blog/"')
-  const footer=`<footer><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
+  const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
+  const footer=`<footer id="directory"><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
-    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer><script>${archiveScript}</script></body></html>`
+    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>${mixer}<script>${archiveScript}</script></body></html>`
   function page(path,title,body,description=title){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
+    directory.push([path,title])
     const head=shell.replace(/<title>.*?<\/title>/,()=>'<title>'+esc(title)+' — Mark Topper Diderichsen</title>')
       .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g,(_,name)=>'<meta '+name+' content="'+esc(description.slice(0,200))+'">')
       .replace(/<meta property="og:title".*?>/,()=>'<meta property="og:title" content="'+esc(title)+'">')
@@ -220,5 +223,6 @@ export function buildArchive(home){
   }).join('')
   writeFileSync('dist/feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Mark Topper Diderichsen</title><link>${origin}/blog/</link><description>Engineering notes and developer news</description>${rss}</channel></rss>`)
   writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>')
+  writeFileSync('dist/pages.json',JSON.stringify(directory))
   console.log('Generated',paths.length,'pages')
 }

@@ -1,27 +1,11 @@
-const button=document.querySelector('.theme')
-function updateTheme(color){
-  root.dataset.theme=color
-  button.setAttribute('aria-pressed',String(color==='dark'))
-}
-button.onclick=()=>{
-  updateTheme(root.dataset.theme==='dark'?'light':'dark')
-  try {localStorage.setItem('mt27.theme',root.dataset.theme)}catch{}
-  const url=new URL(location.href)
-  url.searchParams.set('theme',root.dataset.theme)
-  history.replaceState(null,'',url)
-}
-systemTheme.onchange=()=>{
-  if(!saved('theme') && !new URLSearchParams(location.search).has('theme'))updateTheme(systemTheme.matches?'dark':'light')
-}
-updateTheme(root.dataset.theme)
-root.classList.add('ready')
-// Carry only archive filters through a detail page and back.
+// Carry the archive filters and any shared preview to the detail page.
 function archiveQuery(url){
   const search=new URLSearchParams()
   for(const key of ['q','category','filter']){
     const value=url.searchParams.get(key)
     if(value)search.set(key,value)
   }
+  previewQuery(search,url.searchParams)
   return search.toString()
 }
 const form=document.querySelector('.filters')
@@ -49,8 +33,15 @@ if(form){
     const archiveSearch=archiveQuery(url)
     for(const entry of entries)entry.search=archiveSearch
     history.replaceState(null,'',url)
+    document.querySelector('#link').hidden=true
   }
-  for(const field of fields)field.value=preferences.get(field.name)||''
+  function restoreFilters(){
+    const params=new URLSearchParams(location.search)
+    for(const field of fields)field.value=params.get(field.name)||''
+    filter()
+  }
+  // Browser history can restore old control values just after popstate.
+  window.addEventListener('popstate',()=>setTimeout(restoreFilters,0))
   form.oninput=filter
   form.onsubmit=e=>e.preventDefault()
   form.onreset=event=>{
@@ -59,5 +50,5 @@ if(form){
     filter()
   }
   form.hidden=false
-  filter()
+  restoreFilters()
 }
