@@ -1,6 +1,6 @@
 // An example is a standalone renderer key, never a published route. Targets are
 // for focus and framing within the example. They do not supply its contents.
-function componentCatalog({sections,defaults,caseDefaults,routes,flyers,number,sectionNumber}){
+function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,number,sectionNumber}){
   const entries=[]
   const flight='flight'
   const key=i=>i<26?String.fromCharCode(97+i):'a'+key(i-26)
@@ -98,6 +98,13 @@ function componentCatalog({sections,defaults,caseDefaults,routes,flyers,number,s
     }
     if(id==='09')variants(6,'Archive layouts',code+' ',example,'Compare headings on a single article.','Article heading')
   }
+
+  projectStyles.forEach((style,index)=>{
+    const letter=key(index+5)
+    add('Project lists','P04 08'+letter.toUpperCase(),'Collection',style,'archive-projects','#catalog',
+      'Hover or focus a preview to expand it. Use ↑ and ↓ on tall screenshots, or scroll on touchscreens.',
+      {mix:replace(defaults,7,letter)})
+  })
 
   variants(15,'Navigation','','header','Try the navigation, theme switch and contact action at phone width.')
   sections[16].slice(2).forEach((style,i)=>{

@@ -216,6 +216,9 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 .hero[data-layout=f] .scene{width:58%;right:-2%;bottom:6%}
 .hero[data-layout=f] h1{font-size:clamp(62px,7.9vw,122px)}
 .hero[data-layout=f] .intro p{max-width:16em}
+.choices[data-count="15"]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.choices[data-count="15"] button{min-height:44px;padding:4px 0}
+.choices[data-count="15"] button span{font-size:clamp(10px,2.7vw,12px);letter-spacing:-.04em}
 .choices[data-count="8"]{display:grid;grid-template-columns:repeat(4,1fr)}
 .choices[data-count="8"] button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
 #about[data-layout=e] .profile p:first-of-type{margin-top:5px}

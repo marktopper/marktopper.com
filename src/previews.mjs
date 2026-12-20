@@ -40,15 +40,21 @@ const projects=[
   ['laravel-voyager','Laravel Voyager','Open source','I maintained this Laravel admin panel and added multilingual support and Composer plugins.',
     image('/showcase/voyager/database-manager.png',2224,1540)+image('/showcase/voyager/media_manager.png',2206,1148)]
 ]
-export function previews(arrow){
-  const cards=projects.map(([slug,name,category,summary,media,href='/projects/'+slug+'/'],i)=>{
-    const still=['dots-to','brawl-dots-to','getpatched'].includes(slug)
-    return `<a class="work-preview" data-project="${slug}" href="${href}">
-      <span class="preview-frame" aria-hidden="true">
-        <span class="preview-brand"><span class="preview-mark"><svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg></span><b>${name}</b></span>
-        <span class="preview-window"><span class="preview-scroll${still?' still':''}">${media}</span></span>
+// The project directory can also supply a panorama and initials for older work.
+export function previewFrame(slug,name,arrow,panorama='',initials=''){
+  const media=projects.find(project=>project[0]===slug)?.[4]
+  const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)
+  const mark=marks[slug]?`<svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg>`:initials
+  return `<span class="preview-frame" aria-hidden="true">
+        <span class="preview-brand"><span class="preview-mark">${mark}</span><b>${name}</b></span>
+        <span class="preview-window"><span class="preview-scroll${still?' still':''}">${media||panorama}</span></span>
         ${still?'':'<span class="preview-track"></span>'}<span class="preview-open">${arrow}</span>
-      </span>
+      </span>`
+}
+export function previews(arrow){
+  const cards=projects.map(([slug,name,category,summary,,href='/projects/'+slug+'/'],i)=>{
+    return `<a class="work-preview" data-project="${slug}" href="${href}">
+      ${previewFrame(slug,name,arrow)}
       <span class="preview-copy">
         <span class="preview-type mono"><span>${String(i+1).padStart(2,'0')}</span> ${category}</span>
         <strong role="heading" aria-level="3">${name} ${arrow}</strong>

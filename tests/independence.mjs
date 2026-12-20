@@ -19,8 +19,13 @@ test('removing public placements leaves every library example unchanged',t=>{
     export const flightStops=['grocery']
     export const omittedProjectBlocks={fuzetea:['video'],meal4u:['example']}
   `)
+  const archive=join(cwd,'src/archive.mjs')
+  const original=readFileSync(archive,'utf8')
+  writeFileSync(archive,original.replace('filters(false)+projectCards(sorted)',"filters(false)+cards(sorted,'projects')"))
   execFileSync(process.execPath,['build.mjs'],{cwd})
   const read=path=>readFileSync(join(cwd,'dist',path),'utf8')
+  assert.doesNotMatch(read('projects/index.html'),/data-project-list/)
+  assert.match(read('components/examples/archive-projects.html'),/data-project-list/)
   const home=read('index.html')
   const airport=read('projects/copenhagen-airport/index.html')
   const flight=read('flight/index.html')

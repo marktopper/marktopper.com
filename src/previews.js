@@ -1,12 +1,54 @@
-// Home only. The archive shares the layout code but never needs the previews.
+// Both lists use the same inspection, keyboard and touch behavior.
 ;(()=>{
-  const section=document.querySelector('#work')
-  const gallery=section.querySelector('.work-previews')
+  const list=document.querySelector('[data-project-list]')
+  if(!list){
+    bindPreviews(document.querySelector('#work .work-previews'))
+    return
+  }
+  let reset
+  list.showLayout=key=>{
+    if(list.dataset.style===key)return
+    list.dataset.style=key
+    const active=key>'e'
+    list.classList.toggle('showcase',active)
+    // Keep the 48 previews inert until the visitor chooses a showcase layout.
+    if(!active&&!reset)return
+    for(const card of list.children){
+      if(!reset){
+        const template=card.querySelector('template')
+        template.replaceWith(template.content)
+      }
+      card.classList.toggle('work-preview',active)
+    }
+    reset??=bindPreviews(list)
+    reset()
+  }
+})()
+
+function bindPreviews(gallery){
   const cards=[...gallery.children]
   const frames=cards.map(card=>card.querySelector('.preview-frame'))
   const touch=matchMedia('(hover: none), (pointer: coarse)')
   const still=matchMedia('(prefers-reduced-motion: reduce)')
-  const pannable=new Set(cards.filter(card=>card.querySelector('.preview-track')))
+  const pannable=new Set()
+  // Compare untransformed sizes. Some archive frames are taller than their media.
+  function measure(card){
+    const frame=card.querySelector('.preview-frame')
+    const scroll=frame.querySelector('.preview-scroll')
+    const moves=scroll.offsetHeight>frame.clientHeight+1
+    card.querySelector('.preview-track').hidden=!moves
+    if(moves)pannable.add(card)
+    else{
+      pannable.delete(card)
+      card.style.removeProperty('--page')
+    }
+    return moves
+  }
+  const sizes=new ResizeObserver(entries=>{
+    const changed=new Set(entries.map(({target})=>target.closest('a')))
+    for(const card of changed)measure(card)
+    schedule()
+  })
   let raf=0
 
   function pan(card,value){
@@ -39,16 +81,19 @@
     frame.onpointerleave=()=>{
       if(!card.matches(':focus-visible'))release(card)
     }
-    card.onfocus=()=>{if(card.matches(':focus-visible'))inspect(card)}
+    card.onfocus=()=>{if(card.matches('.work-preview:focus-visible'))inspect(card)}
     card.onblur=()=>release(card)
-    if(!pannable.has(card))return
+    if(!card.querySelector('.preview-track'))return
+    sizes.observe(frame)
+    sizes.observe(frame.querySelector('.preview-scroll'))
     card.onkeydown=event=>{
+      if(!card.classList.contains('work-preview'))return
       if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
       if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return
       const box=frame.getBoundingClientRect()
       const current=Number(card.style.getPropertyValue('--page'))
       const down=event.key==='ArrowDown'
-      if(box.bottom<=0||box.top>=innerHeight||(down?current>=1:current<=0))return
+      if(!measure(card)||box.bottom<=0||box.top>=innerHeight||(down?current>=1:current<=0))return
       event.preventDefault()
       inspect(card)
       pan(card,current+(down?.25:-.25))
@@ -58,7 +103,7 @@
   // The viewport replaces pointer hover on touch devices.
   function update(){
     raf=0
-    if(!touch.matches||still.matches)return
+    if(!touch.matches||still.matches||!cards[0]?.classList.contains('work-preview'))return
     const boxes=frames.map(frame=>frame.getBoundingClientRect())
     boxes.forEach((box,i)=>{
       const card=cards[i]
@@ -81,5 +126,9 @@
   still.addEventListener('change',reset)
   touch.addEventListener('change',reset)
   for(const event of ['scroll','resize'])window.addEventListener(event,schedule,{passive:true})
+  if(gallery.hasAttribute('data-project-list')){
+    new MutationObserver(schedule).observe(gallery,{subtree:true,attributes:true,attributeFilter:['hidden']})
+  }
   schedule()
-})()
+  return reset
+}

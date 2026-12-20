@@ -130,5 +130,8 @@ test('selected work cards use local media and link to project pages or the Brawl
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
   assert.equal(screenshots.length,20)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
-  assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/previews\.(css|js)/)
+  const directory=readFileSync('dist/projects/index.html','utf8')
+  assert.match(directory,/data-project-list/)
+  assert.match(directory,/src="\/previews.js"/)
+  assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/previews\.(css|js)/)
 })

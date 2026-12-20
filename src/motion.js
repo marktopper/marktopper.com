@@ -4,7 +4,10 @@ const library = document.body.classList.contains('library')
 const reader = $('.reader')
 // Preserve the original section numbers and letter positions in shared links.
 // Flight (16) uses a separate URL setting. The final mix letter controls header 17.
-const {sections,defaults,caseDefaults}=portfolioReview
+const {defaults,caseDefaults,projectStyles}=portfolioReview
+const projectList=$('[data-project-list]')
+const sections=portfolioReview.sections.slice()
+if(projectList)sections[7]=[...sections[7],...projectStyles]
 const mixPreference='mix.17b'
 const fixed=i=>sections[i].length===3
 function normalizeMix(value){
@@ -34,7 +37,11 @@ function readExtras(params){
   projectMix=value[0]+'a'+value[2]+'ba'
 }
 readExtras(preferences)
-const picked=i=>i===16?logo:i>=17?projectMix[i-17]:mix[i]
+function picked(i){
+  // Project-only styles travel in shared links but do not style other archives.
+  if(i===7&&!projectList&&mix[i]>'e')return defaults[i]
+  return i===16?logo:i>=17?projectMix[i-17]:mix[i]
+}
 const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
@@ -221,7 +228,8 @@ function render(){
   }
   if(library){
     $('#main').dataset.heading=projectPage?'a':mix[6]
-    $('#main').dataset.layout=projectPage?'a':mix[reader?8:7]
+    $('#main').dataset.layout=projectPage?'a':picked(reader?8:7)
+    if(projectList)projectList.showLayout?.(picked(7))
     if($('#directory'))$('#directory').dataset.layout=mix[9]
     return
   }
@@ -394,6 +402,7 @@ async function copySelection(button,includePicks){
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
       ])
+      if(i===7&&mix[i]>'e')return 'P04 08'+mix[i].toUpperCase()+' · Collection — '+projectStyles[variants.indexOf(mix[i])-5]
       if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]
       const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]

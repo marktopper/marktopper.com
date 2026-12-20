@@ -1,0 +1,162 @@
+/* P04 08F–O. One set of links, filters and captions in every layout. */
+[data-project-list]:not(.showcase) :is(.preview-frame,.project-number,.arrow),
+.showcase .crop{display:none}
+.showcase{
+  --columns:2;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  gap:clamp(34px,4vw,60px) 2.7%;scroll-margin-top:18px
+}
+.showcase .entry{
+  --frame-height:calc(100cqw * var(--ratio,.65));
+  align-items:start;gap:16px;min-width:0
+}
+.showcase :where(.entry:nth-child(4n+1)){--wash:#dae7ff;--deep:#203958}
+.showcase :where(.entry:nth-child(4n+2)){--wash:#f6ddd1;--deep:#502d2b}
+.showcase :where(.entry:nth-child(4n+3)){--wash:#d8ece6;--deep:#193c3a}
+.showcase :where(.entry:nth-child(4n)){--wash:#e6dff8;--deep:#352f54}
+.showcase .preview-frame{width:100%;aspect-ratio:1/var(--ratio,.65);border-radius:clamp(14px,1.8vw,24px)}
+.showcase .preview-mark{flex:none;color:#203559;font-size:clamp(16px,5cqw,38px);font-weight:650;letter-spacing:-.07em}
+.showcase .preview-brand{padding:0 7%;justify-content:flex-start;translate:0 -24%}
+.showcase .preview-brand b{display:block;overflow-wrap:anywhere;font-size:clamp(15px,4.6cqw,38px);text-wrap:balance}
+.showcase .preview-window{translate:0 47%}
+.showcase .preview-scroll:not(.still){display:grid;grid-template-columns:100%;align-content:center;min-height:100%}
+.showcase .preview-open svg{width:16px;height:16px}
+.showcase .project-copy{min-width:0;align-self:start}
+.showcase h2{margin:5px 0 7px;font-size:clamp(23px,2.1vw,34px);line-height:1.08;text-wrap:pretty}
+.showcase h2 .arrow{width:.65em;height:.65em;vertical-align:.06em}
+.showcase p{max-width:55ch;text-wrap:pretty;font-size:clamp(16px,1.18vw,19px)}
+.showcase .project-number::before{content:attr(data-number)}
+.showcase .project-number{color:var(--muted);margin-right:1em;font-variant-numeric:tabular-nums}
+.showcase .mono{font-size:clamp(11px,.88vw,13px)}
+/* F · Tilt mirrors the paired windows in Selected work. */
+[data-style=f] .preview-window{translate:5% 48%;scale:.92;rotate:-4deg}
+[data-style=f] .entry:nth-child(even of :not([hidden])) .preview-window{translate:-5% 48%;rotate:4deg}
+[data-style=f] .mono{display:none}
+/* G · Trio centers the mark above a straight, inset window. */
+[data-style=g]{--columns:3;--ratio:.8}
+[data-style=g] .preview-brand{justify-content:center;translate:0 -28%}
+[data-style=g] .preview-brand b,[data-style=n] .preview-brand b{display:none}
+[data-style=g] .preview-mark{width:19cqw}
+[data-style=g] .preview-window{translate:0 42%;scale:.83}
+[data-style=g] h2{font-size:clamp(21px,1.85vw,28px)}
+/* H · Zigzag pairs a large preview with a short introduction. */
+[data-style=h]{--columns:1;--ratio:.59}
+[data-style=h] .entry{grid-template-columns:55fr 39fr;gap:6%}
+[data-style=h] .project-copy,[data-style=i] .project-copy,[data-style=l] .project-copy,[data-style=m] .project-copy{align-self:center}
+[data-style=h] h2,[data-style=m] h2{font-size:clamp(32px,3.8vw,64px);letter-spacing:-.06em;margin-block:14px}
+[data-style=h] .preview-window{rotate:-3deg;translate:6% 46%}
+@media(min-width:761px){
+  [data-style=h] .entry:nth-child(even of :not([hidden])){grid-template-columns:39fr 55fr}
+  [data-style=h] .entry:nth-child(even of :not([hidden])) .preview-frame{order:1}
+  [data-style=h] .entry:nth-child(even of :not([hidden])) .preview-window{rotate:3deg;translate:-6% 46%}
+}
+/* I · Index, with a slim visual sample and aligned metadata. */
+[data-style=i]{--columns:1;--ratio:.6;gap:0}
+[data-style=i] .entry{grid-template-columns:clamp(112px,17%,202px) 1fr;align-items:center;gap:3%;border-top:1px solid var(--line);padding-block:20px}
+[data-style=i] .preview-brand,[data-style=l] .preview-brand{display:none}
+[data-style=i] .preview-window,[data-style=l] .preview-window{translate:0 0;scale:1}
+[data-style=i] .preview-frame{border-radius:10px}
+[data-style=i] h2{font-size:clamp(21px,2vw,30px);margin:0}
+@media(min-width:960px){
+  [data-style=i] .project-copy{display:grid;grid-template-columns:40fr 60fr;column-gap:5%;row-gap:6px;align-items:center}
+  [data-style=i] p{grid-area:1/2/3/3}
+}
+/* J · Mosaic starts each group with a full-width feature. */
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden])){
+  grid-column:1/-1;--ratio:.39;position:relative
+}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-brand b{font-size:3.5cqw}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-mark{width:8cqw}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-window{translate:0 44%}
+/* K · Posters puts type over a dark, fixed-contrast lower edge. */
+[data-style=k]{--ratio:.86;gap:clamp(15px,2vw,30px)}
+[data-style=k] .entry{position:relative;display:block;isolation:isolate}
+[data-style=k] .preview-brand{display:none}
+[data-style=k] .preview-window{translate:0 0;scale:1}
+[data-style=k] .project-copy{
+  position:absolute;inset:auto 0 0;padding:16% 6% 5%;border-radius:0 0 clamp(14px,1.8vw,24px) clamp(14px,1.8vw,24px);
+  color:white;background:linear-gradient(transparent,#071327ec 56%,#071327);pointer-events:none
+}
+[data-style=k] :is(.mono,.project-number){color:white}
+[data-style=k] h2{font-size:clamp(24px,3vw,46px);margin-bottom:0}
+[data-style=k] p,[data-style=n] p{display:none}
+/* L · Pairs fits two horizontal media cards per row on a wide screen. */
+[data-style=l]{--ratio:1.15;gap:16px}
+[data-style=l] .entry{
+  grid-template-columns:34fr 60fr;gap:6%;padding:clamp(12px,1.5vw,24px);
+  border-radius:20px;background:var(--surface);border:1px solid var(--line);align-items:center
+}
+[data-style=l] h2{font-size:clamp(21px,1.8vw,30px)}
+[data-style=l] .preview-frame{border-radius:12px}
+[data-style=l] p{font-size:15px}
+/* M · Journal splits the numbered title and opening lines around the image. */
+[data-style=m]{--columns:1;--ratio:.48;row-gap:clamp(48px,6vw,96px)}
+[data-style=m] .entry{grid-template-columns:1fr;gap:22px;border-top:1px solid var(--line);padding-top:22px}
+[data-style=m] .project-copy{order:-1;display:grid;grid-template-columns:55fr 40fr;gap:5px 5%;align-items:center}
+[data-style=m] h2{font-family:Georgia,serif;font-weight:400;margin:0}
+[data-style=m] .mono{grid-column:1}
+[data-style=m] p{grid-area:1/2/3/3}
+[data-style=m] .preview-brand{display:none}
+[data-style=m] .preview-window{translate:0 8%;scale:.9}
+/* N · Icons opens the project artwork from a compact gallery of marks. */
+[data-style=n]{--columns:4;--ratio:.8;text-align:center;gap:32px 2%}
+[data-style=n] .preview-brand{translate:0;justify-content:center}
+[data-style=n] .preview-mark{width:36cqw;font-size:13cqw;rotate:-6deg}
+[data-style=n] .entry:nth-child(even) .preview-mark{rotate:6deg}
+[data-style=n] .preview-window{translate:0 106%}
+[data-style=n] .entry{gap:10px}
+[data-style=n] .project-number{display:none}
+[data-style=n] h2{font-size:clamp(19px,1.6vw,26px)}
+/* O · Cinema uses wide previews with the title and copy in a tinted margin. */
+[data-style=o]{--columns:1;--ratio:.5;gap:28px}
+[data-style=o] .entry{grid-template-columns:37fr 63fr;align-items:center;gap:0;border-radius:22px;overflow:hidden;background:var(--wash);color:var(--deep)}
+[data-theme=dark] [data-style=o] .entry{background:var(--deep);color:white}
+[data-style=o] .project-copy{order:-1;align-self:center;padding:9%}
+[data-style=o] :is(.mono,.project-number,p){color:inherit}
+[data-style=o] h2{font-size:clamp(26px,3vw,50px);margin-block:14px}
+[data-style=o] .preview-window{translate:4% 12%;rotate:-5deg;scale:.96}
+[data-style=o] .preview-frame{border-radius:0}
+[data-style=o] .preview-brand{display:none}
+@media(max-width:1050px){
+  [data-style=g]{--columns:2}
+  [data-style=l]{--columns:1;--ratio:.68}
+  [data-style=n]{--columns:3}
+  [data-style=o]{--ratio:.75}
+}
+@media(max-width:760px){
+  .showcase{--columns:1;row-gap:32px}
+  .showcase .entry{gap:12px}
+  [data-style=h] .entry,[data-style=o] .entry{grid-template-columns:1fr}
+  [data-style=h] h2,[data-style=o] h2{margin:6px 0 10px}
+  [data-style=h] .preview-frame{width:94%}
+  [data-style=h] .entry:nth-child(even of :not([hidden])) .preview-frame{justify-self:end}
+  [data-style=i]{row-gap:0}
+  [data-style=i] .entry{grid-template-columns:28% 1fr}
+  [data-style=i] .preview-open,[data-style=l] .preview-open{display:none}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])){--ratio:.6}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-brand b{font-size:5cqw}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-mark{width:12cqw}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))){grid-template-columns:39fr 56fr;align-items:center}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))) .preview-brand b{display:none}
+  [data-style=j] .preview-brand{justify-content:center}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))) .preview-mark{width:26cqw}
+  [data-style=l]{--ratio:1.27;row-gap:12px}
+  [data-style=l] .entry{grid-template-columns:30fr 64fr}
+  [data-style=m] .project-copy{display:block}
+  [data-style=m] h2{margin-block:6px}
+  [data-style=m] .entry{gap:14px}
+  [data-style=n]{--columns:2;row-gap:20px}
+  [data-style=n] .entry{gap:6px}
+  [data-style=n] .preview-mark{font-size:15cqw}
+  [data-style=n] .mono{font-size:10px}
+  [data-style=o] .project-copy{padding:7% 7% 0}
+  [data-style=o] .entry{gap:0}
+}
+@media(prefers-reduced-motion:reduce),print{
+  #main .showcase .work-preview .preview-window{translate:0;rotate:0deg;scale:1}
+  .showcase .preview-brand{display:none}
+}
+@media print{
+  .showcase .entry{break-inside:avoid}
+  [data-style=k] .project-copy{position:static;padding:10px 0;background:none;color:var(--ink)}
+  [data-style=k] :is(.mono,.project-number){color:inherit}
+}

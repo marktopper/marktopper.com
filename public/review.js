@@ -119,6 +119,8 @@ const portfolioReview=(()=>{
     ['journey','Journey','Poster','Pass','Steps'],
     ['articles','Related articles','Sketch','Cards','Index']
   ]
+  // P04 extends the five shared collection layouts without renumbering them.
+  const projectStyles=['Tilt','Trio','Zigzag','Index','Mosaic','Posters','Pairs','Journal','Icons','Cinema']
   const defaults='fegaddaaaaaaaaab'
   const caseDefaults='aaaba'
   const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
@@ -138,5 +140,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
 })()

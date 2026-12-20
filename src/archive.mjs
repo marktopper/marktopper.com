@@ -1,3 +1,5 @@
+import {previewFrame} from './previews.mjs'
+import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
 import {airportSections,omittedProjectBlocks} from './placements.mjs'
 import {cphPage} from './cph.mjs'
@@ -57,13 +59,27 @@ function filters(isBlog){
 function picture(p,primary=false){
   return `<img class="panorama" src="/panoramas/${p.slug}.webp" width="1024" height="376" alt="" ${primary?'fetchpriority="high"':'loading="lazy"'}>`
 }
-function cards(records,section,href=p=>route(section,p)){
-  return '<div class="cards">'+records.map(p=>`<a class="entry" href="${href(p)}"
-    data-category="${esc(p.category||'')}" data-filter="${esc(p.tags?.join(' ')||'')}"
-    data-extra="${esc([p.role,p.tech?.join(' '),p.description].join(' '))}">
-    <div class="crop">${picture(p)}</div><span class="mono">${esc(p.category||p.date)}</span>
-    <h2>${esc(p.title)}</h2><p>${esc(captions[p.slug]||p.description)}</p></a>`).join('')+'</div>'
+function cards(records,section,href=p=>route(section,p),showcase=false){
+  return '<div class="cards"'+(showcase?' data-project-list':'')+'>'+records.map((p,i)=>{
+    const title=esc(p.title)
+    const category=esc(p.category||p.date)
+    const summary=esc(captions[p.slug]||p.description)
+    let content=`<span class="mono">${category}</span><h2>${title}</h2><p>${summary}</p>`
+    if(showcase){
+      const initials=esc(p.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())
+      content=`<template>${previewFrame(p.slug,title,arrow,picture(p),initials)}</template>
+        <div class="project-copy">
+          <span class="mono"><span class="project-number" aria-hidden="true" data-number="${String(i+1).padStart(2,'0')}"></span>${category}</span>
+          <h2>${title} ${arrow}</h2><p>${summary}</p>
+        </div>`
+    }
+    return `<a class="entry" href="${href(p)}"${showcase?' data-project="'+esc(p.slug)+'"':''}
+      data-category="${esc(p.category||'')}" data-filter="${esc(p.tags?.join(' ')||'')}"
+      data-extra="${esc([p.role,p.tech?.join(' '),p.description].join(' '))}">
+      <div class="crop">${picture(p)}</div>${content}</a>`
+  }).join('')+'</div>'
 }
+const projectCards=records=>cards(records,'projects',undefined,true)
 const writing = records=>records.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
   <time class="mono" datetime="${p.date}">${date(p)}</time><span>${esc(p.title)}</span><span aria-hidden="true">→</span></a>`).join('')
 // Restore the return URL as soon as the browser parses the link, even if
@@ -208,13 +224,16 @@ function archiveFrame(home){
   return (body,{airport=false,footer=true}={})=>{
     const pageHead=airport?
       shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
-    return pageHead+'<main id="main">'+body+'</main>'+(footer?directory:'')+scripts
+    const head=body.includes('data-project-list')?pageHead.replace('</head>',
+      '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
+    return head+'<main id="main">'+body+'</main>'+(footer?directory:'')+scripts
   }
 }
 
 export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
   cpSync('src/archive.css','dist/archive.css')
+  cpSync('src/project-list.css','dist/project-list.css')
   for(const name of ['cph.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
   const frame=archiveFrame(home)
   const paths=['/']
@@ -236,7 +255,7 @@ export function buildArchive(home){
     page(route(section,p),p.title,reader(section,p,meta,body+next,backLink(section,label)),p)
   }
   page('/projects/','Projects',heading('Projects',projectCount+' projects across developer tools, open source, security, platforms and apps.')+
-    filters(false)+cards(sorted,'projects')+
+    filters(false)+projectCards(sorted)+
     legacy)
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p),nextLink(sorted,i,'projects')))
@@ -287,6 +306,7 @@ export function archiveExamples(shell){
   }
   const samples={
     heading:heading('Projects','Selected software projects and development tools.'),
+    projects:projectCards(['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to','copenhagen-airport','rema-1000-med-vigo-online-shop','eupry-compliance-platform','laravel-voyager'].map(project)),
     catalog:cards(sorted.slice(0,6),'projects'),
     reading:reader('blog',post,date(post),articleText(post)),
     directory:'',
