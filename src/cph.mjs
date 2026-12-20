@@ -30,10 +30,8 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
   const store=`<a class="cph-store" href="${esc(item.links[0][0])}">${esc(item.links[0][1])} ↗</a>`
   const tour=layout=>blocks.tour({steps,item,symbol:plane,layout,primary:layout==='a'})
   const firstTour=ids.find(id=>id.startsWith('screens'))
-  const parts={
-    film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
-      <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.${firstTour?' All screens are also available in the walkthrough.':''}</p>
-      ${filmArt(plane)}
+  const inline=ids.includes('film')
+  const player=()=>`<p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.${firstTour?' All screens are also available in the walkthrough.':''}</p>
       <div class="reel-player" data-cut="a">
         <div class="film-set">
           ${glow}
@@ -45,7 +43,11 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
           <div class="film-outro" inert>${plane}<strong>CPH Airport</strong>${store}</div>
         </div>
         ${controls}
-      </div>
+      </div>`
+  const parts={
+    film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
+      ${filmArt(plane)}
+      ${player()}
     </section>`,
     hero:()=>`<div class="cph-hero">
       ${glow}
@@ -100,8 +102,9 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
     ${back}
     ${content.join('\n    ')}
     ${next?`<div class="prose">${next}</div>`:''}
-    ${ids.includes('film')?`<dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
+    ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
+      ${inline?'':player()}
     </dialog>`:''}
   </article>`
 }

@@ -109,6 +109,8 @@ test('the CPH film and walkthrough are confined to the Copenhagen Airport projec
     }
   }
   const html=read('dist/'+airport)
+  assert.doesNotMatch(html,/class="reel-hero"|id="film"/)
+  assert.match(html,/<dialog class="cph-reel"[^>]*>[\s\S]*class="reel-player"/)
   assert.equal(html.match(/class="capture"/g)?.length,15)
   for(const id of ['screens','screens-b','screens-c','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)

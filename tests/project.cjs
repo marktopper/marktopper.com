@@ -16,7 +16,7 @@ async function run(browser){
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('.cph-tour.enhanced')
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/b.webp')
-  const order=['Product film','Engineering','Systems','Footer']
+  const order=['Engineering','Systems','Footer']
   assert.deepEqual(await page.locator('#sections option').evaluateAll(opts=>opts.map(o=>o.value)),order)
   await page.click('#prev')
   assert.equal(await page.inputValue('#sections'),'Footer')

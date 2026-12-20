@@ -16,7 +16,7 @@ async function verify(browser){
   fresh.on('pageerror',error=>errors.push(error.message))
   for(const [path,variants] of [
     ['/',['App screens']],
-    ['/projects/copenhagen-airport/',['Product film','Engineering','Systems','Footer']],
+    ['/projects/copenhagen-airport/',['Engineering','Systems','Footer']],
     ['/projects/',['Heading','Collection','Footer']],
     ['/blog/smartcrop/',['Heading','Reading','Footer']]
   ]){

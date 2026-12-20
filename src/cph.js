@@ -13,10 +13,10 @@
   if(hero)hero.onpointerleave=()=>shell.style.transform=''
 
   const dialog=get('.cph-reel')
-  if(!dialog)return
   const watch=get('.watch')
   const inline=get('.reel-hero')
   const player=get('.reel-player')
+  if(!player)return
   const camera=get('.film-camera')
   const phone=get('.film-camera .shell')
   const splash=get('.film-camera .splash')
@@ -37,6 +37,7 @@
     return x*x*(3-2*x)
   }
   let now=0,start=0,frame=0,playing=false
+  let playbackReduced=reduced.matches
   let portrait=false,style='a'
   // Camera position, lens scale and three-axis rotation at the opening frame.
   const openings={
@@ -77,7 +78,7 @@
   function render(){
     const still=reduced.matches
     // Use the title shot as a poster while waiting for the first play.
-    const poster=!playing&&now===0&&!dialog.open
+    const poster=!playing&&now===0&&!dialog?.open
     const cut=now<3.8?3.1:now<6?5:now<10?8:now<15?13:18
     const t=poster?5:still?cut:now
     const reveal=ease(t,0,3.05)
@@ -90,7 +91,7 @@
     glow.style.rotate=(-30+t*2)+'deg'
     camera.style.opacity=1-mask+ease(t,9.84,10.48)-end
     let x=first?14*(1-reveal):portrait?0:24
-    let y=first?14*(1-reveal):portrait?(dialog.open?10:16):0
+    let y=first?14*(1-reveal):portrait?(dialog?.open?10:16):0
     const custom=style!=='a'
     if(custom){
       // These variables are driven by film time, so pause, seek and replay
@@ -146,6 +147,9 @@
     time.textContent='0:'+String(Math.floor(now)).padStart(2,'0')+' / 0:18'
   }
   function tick(stamp){
+    // A media change can arrive while a frame is already queued.
+    if(!playing)return
+    if(reduced.matches!==playbackReduced)return pause()
     now=Math.min(duration,Math.max(0,(stamp-start)/1000))
     render()
     if(now>=duration)setPlaying(false)
@@ -158,6 +162,7 @@
     play.setAttribute('aria-label',play.title)
     play.querySelectorAll('path').forEach((el,i)=>el.toggleAttribute('hidden',i===Number(active)))
     if(active){
+      playbackReduced=reduced.matches
       if(now>=duration)now=0
       start=performance.now()-now*1000
       frame=requestAnimationFrame(tick)
@@ -169,11 +174,11 @@
     render()
   }
   // Share one timeline between the inline hero and the original full-screen film.
-  if(watch&&dialog.showModal){
+  if(watch&&dialog?.showModal){
     watch.hidden=false
     watch.onclick=()=>{
       setPlaying(false)
-      dialog.append(player)
+      if(inline)dialog.append(player)
       dialog.showModal()
       now=0
       setPlaying(true)
@@ -182,8 +187,10 @@
     get('.reel-close').onclick=()=>dialog.close()
     dialog.onclose=()=>{
       setPlaying(false)
-      inline.append(player)
-      resize()
+      if(inline){
+        inline.append(player)
+        resize()
+      }
       watch.focus({preventScroll:true})
     }
   }
@@ -198,14 +205,17 @@
       setPlaying(!playing)
     }
   }
-  dialog.onkeydown=inline.onkeydown=shortcuts
+  if(dialog)dialog.onkeydown=shortcuts
   function pause(){
     setPlaying(false)
     render()
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-  reduced.addEventListener('change',()=>{if(shell)shell.style.transform='';pause()})
+  if(shell)reduced.addEventListener('change',()=>{shell.style.transform=''})
+  reduced.addEventListener('change',pause)
   new ResizeObserver(resize).observe(player)
+  if(!inline)return
+  inline.onkeydown=shortcuts
   inline.hidden=false
   resize()
   setPlaying(false)
@@ -215,7 +225,7 @@
   let visible=false
   let pending=(!location.hash||location.hash==='#film')&&allowsAutoplay()
   function startVisible(){
-    if(!pending||!visible||dialog.open)return
+    if(!pending||!visible||dialog?.open)return
     pending=false
     if(allowsAutoplay()){setPlaying(true);render()}
   }
@@ -235,7 +245,7 @@
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{
       visible=entry.isIntersecting
-      if(!visible&&!dialog.open)pause()
+      if(!visible&&!dialog?.open)pause()
       else startVisible()
     }).observe(inline)
   }

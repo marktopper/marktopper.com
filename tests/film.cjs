@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
-const url=base+'/projects/copenhagen-airport/'
+const url=base+'/components/examples/airport-film.html'
 async function verify(browser){
   const errors=[]
   for(const [width,height] of [[1280,860],[390,844],[320,568],[667,375],[480,350],[540,360]]){
@@ -10,17 +10,11 @@ async function verify(browser){
     page.on('pageerror',err=>errors.push(err.message))
     const play=page.locator('.reel-play')
     const range=page.locator('.reel-controls input')
-    const buttons=page.locator('.choices button:visible')
-    await page.goto(url+'?edit=1&case=daeba#film')
-    assert.equal(await page.inputValue('#sections'),'Product film')
-    assert.equal(await buttons.count(),11)
+    await page.goto(url+'?case=daeba')
     assert.equal(await page.getAttribute('#film','data-layout'),'a')
     const poses=new Set()
-    for(const [index,key] of [...'bcdefghijk'].entries()){
-      const button=buttons.nth(index+1)
-      if(touch)await button.tap()
-      else await button.click()
-      assert.equal(await button.getAttribute('aria-pressed'),'true')
+    for(const key of 'bcdefghijk'){
+      await page.goto(url+'?case=daeba'+key)
       assert.equal(await page.getAttribute('.reel-player','data-cut'),key)
       assert.equal(new URL(page.url()).searchParams.get('case'),'daeba'+key)
       assert.equal(await play.getAttribute('aria-label'),'Play film')
@@ -55,30 +49,12 @@ async function verify(browser){
       }),width+' '+key+' store')
     }
     assert.equal(poses.size,10)
-    if(width===1280){
-      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-      await page.click('#picks')
-      const text=await page.inputValue('#link')
-      assert.match(text,/P03 20K · Product film — Studio/)
-      const link=text.split('\n').at(-1)
-      await page.goto(url)
-      assert.equal(await page.getAttribute('#film','data-layout'),'k')
-      await page.goto(link)
-      assert.equal(await page.inputValue('#sections'),'Product film')
-      assert.equal(await page.getAttribute('.reel-player','data-cut'),'k')
-      await page.click('#close')
-      await page.click('.watch')
-      assert.equal(await page.getAttribute('dialog .reel-player','data-cut'),'k')
-      await page.keyboard.press('Escape')
-      await page.waitForSelector('#film .reel-player')
-    }
     await page.close()
   }
   const moving=await browser.newPage({reducedMotion:'no-preference'})
   moving.on('pageerror',err=>errors.push(err.message))
-  await moving.goto(url+'?edit=1&case=aaabab#film')
   for(const key of 'bcdefghijk'){
-    await moving.locator('.choices button').nth(key.charCodeAt(0)-97).click()
+    await moving.goto(url+'?case=aaaba'+key)
     await moving.waitForFunction(()=>Number(document.querySelector('.reel-controls input').value)>.1)
     await moving.click('.reel-play')
     assert.equal(await moving.getAttribute('.reel-play','aria-label'),'Play film')
@@ -96,7 +72,7 @@ async function verify(browser){
   }
   await moving.close()
   assert.deepEqual(errors,[])
-  console.log('P03 20A–K player, visible controls, motion, reduced motion, links and fullscreen passed')
+  console.log('P03 20A–K player, visible controls, motion, reduced motion and standalone links passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}
