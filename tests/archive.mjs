@@ -142,7 +142,7 @@ test('the CPH film and walkthrough are confined to the Copenhagen Airport projec
   for(const id of ['screens','screens-b','screens-c','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)
   }
-  assert.ok(html.includes('Backend Developer &amp; Infrastructure Owner'))
+  assert.ok(html.includes('Backend &amp; Infrastructure Engineer · Novasa Interactive'))
 })
 
 test('Experience and résumé link to role pages with the correct projects and return paths',()=>{

@@ -33,7 +33,7 @@
     "tags": [
       "professional"
     ],
-    "role": "Backend Developer & Infrastructure Owner",
+    "role": "Backend & Infrastructure Engineer",
     "description": "Owned the servers, API services, and administration backend supporting Copenhagen Airport's mobile application. Kept time-sensitive flight and security-waiting data flowing reliably, maintained scheduled data pipelines, and updated the platform without disrupting a widely used public service.",
     "detailsHeading": "When a flight time changes",
     "context": "A passenger checking a departure time on the way to the airport and someone standing in the security queue both need current information. An API can respond in milliseconds and still give either person an answer that’s several minutes out of date. I looked after the whole journey from scheduled data updates to the services the mobile app called.",
