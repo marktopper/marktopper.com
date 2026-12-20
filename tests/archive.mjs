@@ -19,6 +19,16 @@ test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
   }
 })
 
+test('the main menu links directly to the same three pages across the portfolio',()=>{
+  for(const path of pages){
+    if(path.startsWith('components/'))continue
+    const nav=read('dist/'+path).match(/<header[^>]*>[\s\S]*?<nav[^>]*>(.*?)<\/nav>/)?.[1]
+    assert.ok(nav,path)
+    const links=[...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([,href,label])=>[label,href])
+    assert.deepEqual(links,[['Work','/projects/'],['Experience','/resume/'],['Writing','/blog/']],path)
+  }
+})
+
 test('all pages opt into the shared navigation styles',()=>{
   for(const path of pages){
     assert.equal(read('dist/'+path).split('href="/transitions.css"').length,2,path)

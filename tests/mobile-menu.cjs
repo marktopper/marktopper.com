@@ -37,9 +37,13 @@ async function verify(browser){
     }),'No dead space between mobile links at '+width)
   }
   await page.setViewportSize({width:375,height:720})
-  await page.tap('header nav a[href="#writing"]')
-  await page.waitForSelector('a[href="#writing"][aria-current="location"]',{state:'attached'})
-  assert.equal(new URL(page.url()).hash,'#writing')
+  for(const [label,path] of [['Work','/projects/'],['Experience','/resume/'],['Writing','/blog/']]){
+    await page.goto(base+'/')
+    await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:label}).tap()
+    await page.waitForURL(u=>u.pathname===path&&!u.hash)
+    assert.equal(await page.textContent('header nav a[aria-current="page"]'),label)
+    await fits('header a,header button')
+  }
   await page.goto(base+'/projects/copenhagen-airport/')
   assert.equal(await page.textContent('header nav a[aria-current]'),'Work')
   await page.tap('header nav a[href^="/resume/"]')
@@ -88,7 +92,7 @@ async function verify(browser){
       })
     }
     await page.mouse.move(200,225)
-    await page.mouse.wheel(0,-10000)
+    await page.mouse.wheel(0,-await page.locator('nav').evaluate(nav=>nav.scrollHeight))
     await page.waitForFunction(()=>document.querySelector('nav').scrollTop===0)
     await page.setViewportSize({width:375,height:720})
     await page.waitForFunction(()=>document.querySelector('#picker').clientHeight===innerHeight)

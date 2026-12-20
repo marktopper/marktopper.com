@@ -20,10 +20,16 @@ function exampleDocument(key,html){
   const meta=`<meta name="robots" content="noindex"><title>${title}</title>`
   // Open the role and return to the timeline without loading a public page.
   html=html.replaceAll(/href="\/resume\/([a-z-]+)\/"/g,'href="/components/examples/role-$1.html"')
+  // Keep the interactive header inside the standalone library.
+  if(key==='header'){
+    html=html.replace('href="/projects/"','href="/components/examples/archive-projects.html"')
+      .replace('href="/resume/"','href="/components/examples/archive-employment.html"')
+      .replace('href="/blog/"','href="/components/examples/archive-posts.html"')
+  }
   // Footer-only examples hide the site header, so use the document's top.
   if(key==='archive-directory'||key==='home-contact')html=html.replaceAll('href="#top"','href="#"')
   // A standalone example has no neighboring home sections to jump to.
-  if(key.startsWith('home-')||key==='header'||key==='clearance'){
+  if(key.startsWith('home-')||key==='clearance'){
     for(const id of ['work','experience','writing']){
       if(!html.includes(`id="${id}"`))html=html.replaceAll(`href="#${id}"`,`href="/components/examples/home-${id}.html"`)
     }

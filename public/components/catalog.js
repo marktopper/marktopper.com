@@ -139,7 +139,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
       {mix:replace(defaults,7,letter)})
   })
 
-  variants(15,'Navigation','','header','Try the navigation, theme switch and Get in touch beam at phone width.')
+  variants(15,'Navigation','','header','Open the project list, résumé or writing samples from the menu. Try the theme switch and Get in touch at phone width.')
   sections[16].slice(2).forEach((style,i)=>{
     const logo=key(i)
     add('Logos','18'+logo.toUpperCase(),'Logo',style,'header','#top','View the mark at its actual size in the Capsule header.',{logo})

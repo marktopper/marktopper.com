@@ -226,9 +226,6 @@ function archiveFrame(home){
     .replace('<body>','<body class="library">')
     .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
     .replace('href="#top"','href="/"')
-    .replace('href="#work"','href="/projects/"')
-    .replace('href="#experience">Experience','href="/resume/">Résumé')
-    .replace('href="#writing"','href="/blog/"')
   const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
   const directory=`<footer id="directory"><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>

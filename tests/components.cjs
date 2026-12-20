@@ -180,6 +180,14 @@ async function check(browser){
     await mixer.locator('.back').click()
     await row.waitFor()
   }
+  await page.locator('nav a[href="#17B"]').click()
+  await ready('17B')
+  for(const [label,sample] of [['Work','projects'],['Experience','employment'],['Writing','posts']]){
+    await mixer.getByRole('link',{name:label,exact:true}).click()
+    await mixer.locator('html[data-example="archive-'+sample+'"]').waitFor()
+    await page.click('#replay')
+    await ready('17B')
+  }
   await page.locator('nav a[href="#M03"]').click()
   await ready('M03')
   const preview=page.frameLocator('iframe')
