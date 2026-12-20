@@ -22,7 +22,8 @@ const sections = [
   ['explore','Explorer','Orbit'],
   ['top','Header','Classic','Capsule','Index','Ribbon','Masthead'],
   ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original',
-    'Swiss','Editorial','Autograph','Terminal','Groove','Sprint','Pen','Pixel','Contrast','Poster'],
+    'Swiss','Editorial','Autograph','Terminal','Groove','Sprint','Pen','Pixel','Contrast','Poster',
+    'Rook','Kiln','Beacon','Hare','Keys','Sprout','Spool','Scout','Dock','Tide'],
   ['role','Engineering','Badges','Board','Notes'],
   ['screens','App tour','Fan','Stage','Strip'],
   ['systems','Systems','Orbit','Grid','Rail'],
@@ -45,7 +46,7 @@ let mix=readMix(preferences)
 const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
-const isWordmark=key=>key>='l'
+const logoGroup=key=>Object.keys(logoGroups).find(group=>logoGroups[group].includes(key))
 let logo,projectMix
 function readExtras(params){
   logo=[params.get('logo'),saved('logo')].find(validLogo)||'k'
@@ -69,11 +70,11 @@ function choiceCode(i){
   return number+picked(i).toUpperCase()+' · '+sections[i][1]
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const variants = 'abcdefghijklmnopqrstu'
+const variants = logoKeys
 const logoTypes = $('#logo-types')
-const [symbols,wordmarks] = logoTypes.children
-symbols.onclick=()=>showSection(16,false,false)
-wordmarks.onclick=()=>showSection(16,false,true)
+for(const button of logoTypes.children){
+  button.onclick=()=>showSection(16,false,button.dataset.group)
+}
 const choices = $('.choices')
 const active=projectPage
   ?[16,6,17,18,19,20,8,21,9].filter(i=>i<17||projectIndices.includes(i))
@@ -187,7 +188,7 @@ function render(){
   const brand=$('#logo img')
   brand.setAttribute('src',logoPath(logo))
   brand.toggleAttribute('data-logo',logo!=='k')
-  brand.toggleAttribute('data-wordmark',isWordmark(logo))
+  brand.toggleAttribute('data-wordmark',logoGroup(logo)==='names')
   for(const i of projectIndices)target(i).dataset.layout=picked(i)
   if(library){
     $('#main').dataset.heading=mix[6]
@@ -204,7 +205,7 @@ function target(i){
   if(i===8)return $('.reader .prose')
   return $('#'+sections[i][0])
 }
-function showSection(i,scroll=true,fullName=isWordmark(logo)){
+function showSection(i,scroll=true,group=logoGroup(logo)){
   active.forEach((index,j)=>select.options[j].textContent=choiceCode(index))
   select.selectedIndex=active.indexOf(i)
   $('#link').hidden=true
@@ -214,11 +215,13 @@ function showSection(i,scroll=true,fullName=isWordmark(logo)){
   $('#choice-name').textContent=names[0]+' · Selected'
   choices.hidden=fixed(i)
   logoTypes.hidden=i!==16
-  symbols.setAttribute('aria-pressed',String(!fullName))
-  wordmarks.setAttribute('aria-pressed',String(fullName))
-  choices.dataset.count=i===16?(fullName?10:11):names.length
+  for(const button of logoTypes.children){
+    button.setAttribute('aria-pressed',String(button.dataset.group===group))
+  }
+  choices.dataset.logos=i===16?group:''
+  choices.dataset.count=i===16?logoGroups[group].length:names.length
   Array.from(choices.children).forEach((b,j)=>{
-    b.hidden=fixed(i)||j>=names.length||(i===16&&isWordmark(variants[j])!==fullName)
+    b.hidden=fixed(i)||j>=names.length||(i===16&&!logoGroups[group].includes(variants[j]))
     b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===picked(i)))
     if(i===16)b.setAttribute('aria-label',variants[j].toUpperCase()+' '+names[j])

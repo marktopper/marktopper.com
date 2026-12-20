@@ -26,8 +26,14 @@
   function validMix(value) {
     return /^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,9}|[a-h][a-e][a-h][a-e]{9}[a-h][a-e]{0,3})$/.test(value)
   }
+  const logoGroups = {
+    symbols: [...'abcdefghijk'],
+    names: [...'lmnopqrstu'],
+    new: ['v','w','x','y','z','aa','ab','ac','ad','ae']
+  }
+  const logoKeys = Object.values(logoGroups).flat()
   function validLogo(value) {
-    return /^[a-u]$/.test(value)
+    return logoKeys.includes(value)
   }
   function previewQuery(target,source) {
     for(const field of ['theme','mix','fly','edit','logo','case']){
@@ -118,8 +124,9 @@
 </div>
 <div id="choice-name" hidden></div>
 <div id="logo-types" role="group" aria-label="Logo style" hidden>
-<button type="button" aria-pressed="true">Symbols · A–K</button>
-<button type="button" aria-pressed="false">Full name · L–U</button>
+<button type="button" data-group="symbols" aria-pressed="true">Symbols · A–K</button>
+<button type="button" data-group="names" aria-pressed="false">Full name · L–U</button>
+<button type="button" data-group="new" aria-pressed="false">New · V–AE</button>
 </div>
 <div class="choices" role="group" aria-label="Layout"></div>
 <div class="flightbar">

@@ -415,7 +415,7 @@ header[data-layout=d] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180d
 
 /* 18L–U · Full-name wordmarks, sized independently of the square symbols. */
 #logo-types{display:flex;padding:3px;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:0 0 8px}
-#logo-types button{flex:1;min-height:38px;border-radius:10px;font-size:13px}
+#logo-types button{flex:1;min-width:0;padding:4px 2px;min-height:40px;border-radius:10px;font-size:clamp(11px,3vw,13px);line-height:1.16;text-wrap:balance}
 #logo-types [aria-pressed=true]{color:var(--paper);background:var(--ink)}
 #logo-types button:focus-visible{outline-offset:1px}
 .choices[data-count="10"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -423,6 +423,14 @@ header[data-layout=d] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180d
 .choices[data-count="10"] img{display:block;grid-area:1/2;width:100%;height:44px;background:#faf9f4;object-fit:contain;padding:5px;border-radius:7px}
 .choices[data-count="10"] b{grid-area:1/1;font-size:14px;width:1em}
 .choices[data-count="10"] span,.mail-icon{display:none}
+/* The second symbol set has two-letter codes. Keep both the code and name visible. */
+.choices[data-logos="new"] button{grid-template-columns:52px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 10px;padding:5px 8px;justify-items:start}
+.choices[data-logos="new"] img{grid-area:1/1/3/2;height:46px;padding:6px}
+.choices[data-logos="new"] b{grid-area:1/2;width:auto;align-self:end}
+.choices[data-logos="new"] span{display:block;grid-area:2/2;align-self:start;font-size:13px}
+@media(max-width:375px){
+  .choices[data-logos="new"] button{padding-inline:5px;column-gap:7px;grid-template-columns:46px minmax(0,1fr)}
+}
 @media(orientation:portrait){
   #mixer:has(#logo-types:not([hidden])){max-height:min(78dvh,590px)}
 }
