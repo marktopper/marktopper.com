@@ -12,9 +12,9 @@ async function verify(browser){
     page.on('pageerror',error=>errors.push(error.message))
     const result=await page.goto(url)
     assert.equal(result.status(),200)
-    await page.waitForSelector('.portrait-hero.entered .orbit-control')
-    await page.locator('.constellation img').evaluate(img=>img.decode())
-    assert.equal(await page.locator('#journey,.scene').count(),0)
+    await page.waitForSelector('.motion-hero .coast.entered .orbit-control')
+    assert.equal(await page.locator('#intro .orbit svg').count(),18)
+    assert.equal(await page.locator('#journey,.scene,.portrait-hero').count(),0)
     assert.equal(await page.getByRole('heading',{level:1,name:'Mark Topper Diderichsen'}).count(),1)
     const word=page.locator('.kinetic-word')
     const pause=page.locator('.orbit-control')
@@ -37,23 +37,23 @@ async function verify(browser){
     assert.ok(await word.evaluate(el=>el.getAnimations({subtree:true}).some(a=>a.id==='ink')))
     await page.emulateMedia({reducedMotion:'reduce'})
     await pause.waitFor({state:'hidden'})
-    assert.equal(await page.locator('.constellation').evaluate(el=>el.getAnimations({subtree:true}).length),0)
+    assert.equal(await page.locator('.orbit').evaluate(el=>el.getAnimations({subtree:true}).length),0)
     await page.emulateMedia({reducedMotion:'no-preference'})
     await pause.waitFor()
-    await page.locator('.identity-copy a[href="#work"]').click()
-    await page.waitForSelector('.portrait-hero.still')
+    await page.locator('.ride-actions a[href="#work"]').click()
+    await page.waitForSelector('.motion-hero .coast.still')
     assert.equal(await state(),'paused')
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-    await page.waitForSelector('.portrait-hero:not(.still)')
+    await page.waitForSelector('.motion-hero .coast:not(.still)')
     await page.emulateMedia({reducedMotion:'reduce'})
     for(const width of mobile?[320,360,390,430,568]:[710,755,780,800,820,1024,1440,1920]){
       await page.setViewportSize({width,height:844})
       const fits=await page.evaluate(()=>{
         const bounds=selector=>document.querySelector(selector).getBoundingClientRect()
-        const frame=bounds('#intro'),text=bounds('#intro h1'),art=bounds('.constellation img')
-        return document.documentElement.scrollWidth<=innerWidth&&
-          [text,art,bounds('.identity-copy .actions')].every(box=>box.left>=frame.left&&box.right<=frame.right)&&
-          (text.right<=art.left||art.bottom<=text.top)
+        const frame=bounds('#intro .kinetic'),arc=bounds('#intro .orbit')
+        const boxes=['h1','.ride-label','.ride-actions'].map(selector=>bounds('#intro '+selector))
+        return document.documentElement.scrollWidth<=innerWidth&&arc.left<frame.right&&
+          boxes.every(box=>box.left>=frame.left&&box.right<=arc.left&&box.top>=frame.top&&box.bottom<=frame.bottom)
       })
       assert.ok(fits,'hero at '+width)
     }
@@ -69,15 +69,15 @@ async function verify(browser){
       await route.continue()
     })
     await slow.goto(url,{waitUntil:'commit'})
-    const targets='.portrait-hero :is(#bio,.actions,.constellation)'
+    const targets='.motion-hero :is(.ride-label,.ride-actions)'
     try{
-      await slow.waitForSelector('html.preparing #bio',{state:'attached'})
-      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['0','0','0'])
-      await slow.waitForSelector('html:not(.preparing) #bio')
-      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['1','1','1'])
+      await slow.waitForSelector('html.preparing .motion-hero .ride-label',{state:'attached'})
+      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['0','0'])
+      await slow.waitForSelector('html:not(.preparing) .motion-hero .ride-label')
+      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['1','1'])
     }finally{release()}
     await slow.waitForSelector('html.ready')
-    await slow.waitForSelector('.portrait-hero.entered')
+    await slow.waitForSelector('.motion-hero .coast.entered')
     assert.equal(await slow.locator('.kinetic-word span').count(),12)
     assert.ok(await slow.locator('.kinetic-word span').evaluateAll(letters=>letters.every(el=>
       getComputedStyle(el).opacity==='1'&&!el.getAnimations().some(a=>a.id==='ink'))))
@@ -87,7 +87,7 @@ async function verify(browser){
   const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:740}})
   await staticPage.goto(url)
   assert.ok(await staticPage.isVisible('#intro h1'))
-  assert.ok(await staticPage.locator('.constellation img').evaluate(el=>el.naturalWidth>0))
+  assert.equal(await staticPage.locator('#intro .orbit svg').count(),18)
   assert.ok(await staticPage.isHidden('.orbit-control'))
   await staticPage.close()
   const page=await browser.newPage({reducedMotion:'reduce'})
@@ -96,8 +96,14 @@ async function verify(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const picks=await page.inputValue('#link')
-  assert.match(picks,/P01 01G · Introduction/)
+  assert.match(picks,/P01 01H · Introduction/)
   assert.doesNotMatch(picks,/P01 01F|P01 11A/)
+  await page.goto(base+'/components/#P01-01H')
+  const nameCard=()=>page.waitForSelector('iframe[data-ready="P01 01H"]')
+  await nameCard()
+  await page.click('#replay')
+  await nameCard()
+  assert.equal(await page.frameLocator('iframe').locator('#intro .kinetic-word').textContent(),'Diderichsen.')
   await page.goto(base+'/components/#P01-01G')
   const ready=()=>page.waitForSelector('iframe[data-ready="P01 01G"]')
   await ready()
@@ -107,7 +113,7 @@ async function verify(browser){
   await page.goto(base+'/')
   assert.equal(await page.locator('#intro[data-layout=f],#journey[data-layout=a]').count(),2)
   assert.deepEqual(errors,[])
-  console.log('Portrait orbit, lettering, touch, keyboard, fallbacks, responsive layouts, review links and original homepage passed')
+  console.log('Name in motion, portrait example, lettering, touch, keyboard, fallbacks, responsive layouts, review links and original homepage passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

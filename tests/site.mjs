@@ -16,21 +16,29 @@ test('content and projects work without script rendering',()=>{
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
-test('the portrait preview merges only the introduction and journey and stays out of discovery',()=>{
+test('the name in motion preview merges only the introduction and journey and stays out of discovery',()=>{
   const read=file=>readFileSync('dist/'+file,'utf8')
   const preview=read('hero-test/index.html')
   const sample=read('components/examples/home-portrait-hero.html')
   const intro=page=>page.split('<div id="intro"')[1].split('</main>')[0].split('<section id="about"')[0]
-  assert.match(preview,/id="intro" data-layout="g"/)
+  const card=read('components/examples/home-motion-hero.html')
+  for(const page of [preview,card]){
+    assert.match(page,/id="intro" data-layout="h" class="motion-hero"/)
+    assert.match(page,/Software engineer <span>\/ Denmark<\/span>/)
+    assert.match(page,/aria-label="Mark Topper Diderichsen">Mark Topper/)
+    assert.equal(page.match(/<svg viewBox="0 0 100 100" style="left:/g)?.length,18)
+    assert.doesNotMatch(page,/portrait-hero|mark-at-work|Copenhagen by bike|Take the ride/)
+  }
+  assert.doesNotMatch(card,/id="about"|id="journey"/)
   assert.match(preview,/name="robots" content="noindex"/)
   assert.equal(preview.match(/<h1/g)?.length,1)
   assert.doesNotMatch(preview,/id="journey"|Take the ride|Copenhagen by bike|class="scene"/)
   assert.match(html,/id="journey"/)
-  assert.doesNotMatch(html,/portrait-hero|mark-at-work/)
+  assert.doesNotMatch(html,/motion-hero|portrait-hero|mark-at-work/)
   assert.match(intro(sample),/mark-at-work.webp/)
   assert.doesNotMatch(sample,/id="about"|id="journey"/)
   const sections=page=>[...page.matchAll(/<section id="([^"]+)"/g)].map(match=>match[1])
-  assert.deepEqual(sections(preview),sections(html).filter(id=>id!=='journey'))
+  assert.deepEqual(sections(preview),['intro',...sections(html).filter(id=>id!=='journey')])
   for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read(file),/hero-test/)
 })
 

@@ -17,15 +17,28 @@ function emblem(index){
     case 5: return '<path d="M15 5H85Q95 5 95 15V37Q95 47 84 47H62V67H85Q95 67 95 77V85Q95 95 85 95H15Q5 95 5 85V63Q5 53 15 53H38V33H15Q5 33 5 23V15Q5 5 15 5Z"/>'
   }
 }
-export function journey(){
+export function journey({intro=false}={}){
   const marks=Array.from({length:18},(_,i)=>{
     const a=Math.PI+(i-3)*Math.PI/9
     const x=(50+45*Math.cos(a)).toFixed(2)
     const y=(50+45*Math.sin(a)).toFixed(2)
     return `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;color:var(--tone${i%6})">${emblem(i)}</svg>`
   }).join('')
-  const letters=[...'motion.'].map((char,i)=>`<span aria-hidden="true" style="--n:${i};--color:var(--tone${[1,5,0,3,2,4,1][i]});--turn:${[-12,8,-9,12,-7,8,-10][i]}deg;--jump:${[-.02,-.16,-.04,-.2,-.08,-.02,-.13][i]}em">${char}</span>`).join('')
-  return `<section id="journey" data-layout="a" aria-labelledby="journey-heading">
+  const word=intro?'Diderichsen.':'motion.'
+  const letters=[...word].map((char,i)=>`<span aria-hidden="true" style="--n:${i};--color:var(--tone${[1,5,0,3,2,4][i%6]});--turn:${[-12,8,-9,12,-7,8,-10][i%7]}deg;--jump:${[-.02,-.16,-.04,-.2,-.08,-.02,-.13][i%7]}em">${char}</span>`).join('')
+  const copy=intro?`<div class="ride-label">Software engineer <span>/ Denmark</span></div>
+          <h1 id="journey-heading" aria-label="Mark Topper Diderichsen">Mark Topper <button type="button" class="kinetic-word" disabled aria-label="Diderichsen. Replay the lettering">${letters}</button></h1>
+          <div class="ride-actions">
+            <a href="#work">Explore work <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/marktopper">GitHub @arrow</a>
+          </div>`:`<div class="ride-label"><svg width="35" height="23" viewBox="0 0 42 27" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="18" r="7.5"/><circle cx="33" cy="18" r="7.5"/><path d="M9 18L15 7H29L20 18H9M20 18L14 4M10 4H17M33 18L27 2H33"/></svg>Copenhagen by bike</div>
+          <h2 id="journey-heading" aria-label="Code in motion.">Code in <button type="button" class="kinetic-word" disabled aria-label="Motion. Replay the lettering">${letters}</button></h2>
+          <div class="ride-actions">
+            <a href="https://journey-marktopper-com.vercel.app/">Take the ride @arrow</a>
+            <a href="/career/">Career chapters <span aria-hidden="true">→</span></a>
+          </div>`
+  const section=intro?'id="intro" data-layout="h" class="motion-hero"':'id="journey" data-layout="a"'
+  return `<section ${section} aria-labelledby="journey-heading">
     <div class="coast">
       <svg class="shore" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
         <path fill="var(--sea)" d="M0 55Q240 79 560 45T1200 10V230H0Z"/>
@@ -37,12 +50,7 @@ export function journey(){
       <div class="kinetic">
         <div class="orbit" aria-hidden="true">${marks}</div>
         <div class="ride-copy">
-          <div class="ride-label"><svg width="35" height="23" viewBox="0 0 42 27" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="18" r="7.5"/><circle cx="33" cy="18" r="7.5"/><path d="M9 18L15 7H29L20 18H9M20 18L14 4M10 4H17M33 18L27 2H33"/></svg>Copenhagen by bike</div>
-          <h2 id="journey-heading" aria-label="Code in motion.">Code in <button type="button" class="kinetic-word" disabled aria-label="Motion. Replay the lettering">${letters}</button></h2>
-          <div class="ride-actions">
-            <a href="https://journey-marktopper-com.vercel.app/">Take the ride @arrow</a>
-            <a href="/career/">Career chapters <span aria-hidden="true">→</span></a>
-          </div>
+          ${copy}
         </div>
         <button class="orbit-control" type="button" hidden aria-label="Pause shapes">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg>

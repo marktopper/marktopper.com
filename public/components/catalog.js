@@ -35,6 +35,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
 
   add('Home','P01 01G','Introduction','Portrait orbit','home-portrait-hero','#intro',
     'Hover over Diderichsen to lift the letters. Click, tap or press Enter to replay the wave. Pause the shapes beside the portrait.')
+  add('Home','P01 01H','Introduction','Name in motion','home-motion-hero','#intro',
+    'Hover over Diderichsen to tilt the card. Click, tap or press Enter to replay the lettering. Pause the rotating shapes in the corner.')
 
   orbitEffects.forEach(([style,hint],i)=>add('Home','P01 13A'+(i+1),'Orbit',style,
     'home-apps','#apps',hint+' Use the gallery pause button to hold the scene.',{fall:String(i+1)}))

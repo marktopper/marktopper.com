@@ -3,7 +3,7 @@
   const card=coast.querySelector('.kinetic')
   const word=card.querySelector('.kinetic-word')
   const control=card.querySelector('.orbit-control')
-  const portrait=coast.matches('.portrait-hero')
+  const intro=!!card.querySelector('h1')
   const staged=document.documentElement.classList.contains('preparing')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   let seen=false, paused=false, hovering=false, timer
@@ -30,7 +30,7 @@
     light(true,!entrance)
     if(!reduce.matches && word.animate){
       // A name that is already readable should keep its full opacity during the wave.
-      const rise=entrance&&!portrait
+      const rise=entrance&&!intro
       for(const [index,letter] of Array.from(word.children).entries()){
         letter.getAnimations().filter(a=>a.id==='ink').forEach(a=>a.cancel())
         letter.animate([
@@ -38,7 +38,7 @@
           {opacity:1,translate:'0 -.095em',scale:'1.1',offset:.48},
           {opacity:1,translate:'0 .016em',scale:'.98',offset:.76},
           {opacity:1,translate:'0 0',scale:'1'}
-        ],{id:'ink',duration:590,delay:index*(portrait?40:entrance?72:45),fill:'backwards',easing:'cubic-bezier(.27,.65,.36,1)'})
+        ],{id:'ink',duration:590,delay:index*(intro?40:entrance?72:45),fill:'backwards',easing:'cubic-bezier(.27,.65,.36,1)'})
       }
     }
     timer=setTimeout(()=>light(hovering),entrance?1080:1250)
@@ -71,7 +71,7 @@
   }
   function enter(){
     coast.classList.add('entered')
-    if(!reduce.matches&&(!portrait||staged))replay(true)
+    if(!reduce.matches&&(!intro||staged))replay(true)
   }
   document.addEventListener('visibilitychange',playback)
   reduce.addEventListener('change',()=>{

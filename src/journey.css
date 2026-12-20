@@ -1,12 +1,12 @@
 /* A little stage for the ride, sized to the column rather than the viewport. */
-#journey{
+:is(#journey,.motion-hero){
   container-type:inline-size;
   border:0;padding:0;margin:0 0 clamp(40px,6vw,86px);
   --sky:#347ac4;--horizon:#afe4f3;--sea:#79bddb;--bank:#cedfe7;--sand:#f5f6ef;
   --card:#14151b;--type:#fffdf6;--sub:#b0b2bd;
   --tone0:#54baff;--tone1:#ffae33;--tone2:#74ee91;--tone3:#ff637f;--tone4:#feda4d;--tone5:#a896ff
 }
-[data-theme=dark] #journey{
+[data-theme=dark] :is(#journey,.motion-hero){
   --sky:#182953;--horizon:#7d83bd;--sea:#4c669c;--bank:#364575;--sand:#202e56;
   --card:#090d19;--type:#fcfbff;--sub:#b2b9d1
 }
@@ -32,7 +32,12 @@
   color:var(--sub);letter-spacing:-.03em
 }
 .ride-label svg{color:var(--type)}
-.kinetic h2{color:var(--sub);font:400 10.1cqw/.96 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.066em;margin:0 0 0 -.046em}
+.kinetic h2,.motion-hero h1{color:var(--sub);font:400 10.1cqw/.96 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.066em;margin:0 0 0 -.046em}
+#intro.motion-hero{margin-top:20px}
+.motion-hero h1{font-size:8.2cqw;line-height:1.04}
+.motion-hero .kinetic-word{letter-spacing:-.036em}
+.motion-hero .kinetic-word span{color:inherit}
+.motion-hero .kinetic-word.is-color span{color:var(--color)}
 .kinetic-word{
   display:flex;align-items:baseline;color:var(--type);font-weight:700;font-size:1.04em;
   letter-spacing:-.063em;line-height:.96;white-space:nowrap;margin-left:.012em;
@@ -68,6 +73,7 @@
   .coast{padding:8cqw 4%}
   .kinetic{min-height:64cqw;padding:8cqw 0 8cqw 8cqw}
   .kinetic h2{font-size:13.6cqw}
+  .motion-hero h1{font-size:8.8cqw}
   .ride-actions{margin-top:4cqw;gap:16px}
   .ride-actions a{font-size:14px;gap:7px}
   .ride-actions a:first-child{padding-inline:16px}
@@ -79,6 +85,9 @@
   .coast{padding:9cqw 3.5%}
   .kinetic{padding:9cqw 0 6cqw 6cqw}
   .kinetic h2{font-size:17cqw}
+  .motion-hero h1{font-size:10cqw}
+  .motion-hero .ride-label{gap:6px}
+  .motion-hero .orbit{left:73%}
   .ride-label{font-size:clamp(11px,3.3cqw,14px);gap:7px;margin-bottom:9cqw}
   .ride-actions{flex-direction:column;align-items:start;gap:2px;margin-top:8cqw}
   .ride-actions a{font-size:15px}
