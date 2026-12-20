@@ -99,7 +99,7 @@ function componentCatalog({sections,defaults,caseDefaults,routes,flyers,number,s
     if(id==='09')variants(6,'Archive layouts',code+' ',example,'Compare headings on a single article.','Article heading')
   }
 
-  variants(15,'Navigation','','header','Compare the navigation, theme switch and contact action.')
+  variants(15,'Navigation','','header','Try the navigation, theme switch and contact action at phone width.')
   sections[16].slice(2).forEach((style,i)=>{
     const logo=key(i)
     add('Logos','18'+logo.toUpperCase(),'Logo',style,'header','#top','View the mark at its actual size in the Capsule header.',{logo})
@@ -114,7 +114,7 @@ function componentCatalog({sections,defaults,caseDefaults,routes,flyers,number,s
     ['07','Flight','Device clearance','clearance','#apps','Scroll through the gallery to move the devices around the plane.',{fly:'glide'}],
     ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or flying object. Changes here stay in this preview.',{edit:'1'}],
     ['09','Buttons','Calls to action','home-intro','.actions','Hover or focus the primary and secondary actions.'],
-    ['10','Navigation','Capsule hover','header','#top','Move between the menu links or use the Tab key.']
+    ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.']
   ])add('Motion & controls','M'+id,name,style,example,target,hint,params)
   return entries
 }

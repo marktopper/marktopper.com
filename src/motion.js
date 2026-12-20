@@ -432,6 +432,12 @@ edit(startEditing,startEditing&&!compactFlight&&!portfolioReview.inLibrary)
 if(compactFlight)edit(false,false)
 function alignToLink(){
   const id=location.hash.slice(1)
+  for(const link of all('#top nav a')){
+    const section=link.pathname===location.pathname&&link.hash&&link.hash===location.hash
+    const archive=!link.hash&&location.pathname.startsWith(link.pathname)
+    if(section||archive)link.setAttribute('aria-current',!section&&link.pathname===location.pathname?'page':'location')
+    else link.removeAttribute('aria-current')
+  }
   const index=id==='top'||id==='main'?initial:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
   if(!mixer.hidden && index!==undefined)showSection(index,false)
 }

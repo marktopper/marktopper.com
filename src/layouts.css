@@ -344,7 +344,10 @@ header[data-layout=b]{border:0}
 header[data-layout=b] nav{padding:2px 6px;gap:0;border-radius:32px;background:var(--surface);box-shadow:0 6px 26px #162d570d,0 0 0 1px var(--line)}
 header[data-layout=b] nav a{padding:12px clamp(11px,1.65vw,26px);border-radius:24px}
 header[data-layout=b] nav a::after{content:none}
-header[data-layout=b] nav a:is(:hover,:focus-visible){background:var(--tint);color:var(--blue)}
+header[data-layout=b] nav a:is(:active,:focus-visible){background:var(--tint);color:var(--blue)}
+@media(hover:hover){
+  header[data-layout=b] nav a:hover{background:var(--tint);color:var(--blue)}
+}
 header[data-layout=b] .pill{background:var(--ink);color:var(--paper)}
 /* 17C — compact, left-aligned index. */
 header[data-layout=c]{height:84px;border-bottom:2px solid var(--ink)}
@@ -370,11 +373,35 @@ header[data-layout=e] .pill{border-radius:6px}
   header:is([data-layout=b],[data-layout=c],[data-layout=d]) nav{margin-left:0;gap:8px;font-size:14px}
   header:is([data-layout=b],[data-layout=c],[data-layout=d]) .pill{padding-inline:10px;gap:6px}
 }
+@media(max-width:710px) and (hover:hover){
+  #top[data-layout=b] nav a:hover::before{background:var(--tint)}
+}
+@media(max-width:710px),(pointer:coarse){
+  #top :is(.top-brand,.theme,.pill){min-height:44px;min-width:44px}
+  #top[data-layout=b] nav{gap:0;padding:3px}
+  #top[data-layout=b] nav a{
+    display:flex;align-items:center;justify-content:center;min-height:44px;
+    padding-block:8px;line-height:1.25;outline-offset:-2px;touch-action:manipulation
+  }
+  /* Square hit areas meet at each seam. Round only the painted highlight. */
+  #top[data-layout=b] nav a{position:relative;border-radius:0;isolation:isolate;background:none}
+  #top[data-layout=b] nav a::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:24px}
+  #top[data-layout=b] nav a:is([aria-current],:focus-visible){color:var(--blue)}
+  #top[data-layout=b] nav a:is([aria-current],:focus-visible)::before{background:var(--tint)}
+  #top[data-layout=b] nav a:active{transition-duration:60ms;color:var(--paper)}
+  #top[data-layout=b] nav a:active::before{background:var(--blue)}
+}
 @media(max-width:710px){
   header[data-layout]{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:12px}
   header[data-layout] nav{grid-area:2/1/3/3;justify-content:space-between}
-  header[data-layout=b] nav{margin-top:14px}
-  header[data-layout=b] nav a{padding:11px 6px}
+  #top[data-layout=b] .tools{gap:10px}
+  #top[data-layout=b] .pill{padding-inline:15px;gap:8px}
+  /* The entire capsule is tappable, including the space between labels. */
+  #top[data-layout=b] nav{
+    display:grid;grid-template-columns:1fr minmax(max-content,1.3fr) 1fr;
+    margin:9px 0 0;font-size:clamp(14px,4vw,16px)
+  }
+  #top[data-layout=b] nav a{padding-inline:4px}
   header[data-layout=c] nav{margin:0;gap:4px}
   header[data-layout=c] nav a:before{font-size:9px;margin-right:3px}
   header[data-layout=d]{padding:10px 16px 3px;margin-top:12px}

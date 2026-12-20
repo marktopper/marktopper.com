@@ -7,6 +7,9 @@ if(!portfolioReview.showLibrary){
   const entries=componentCatalog(portfolioReview)
   const slug=item=>item.code.replaceAll(' ','-')
   const browser=$('#browse')
+  const picker=$('#picker')
+  const panel=$('#browser')
+  const mobileMenu=matchMedia('(max-width:930px)')
   const search=$('#search')
   const group=$('#group')
   const nav=$('nav')
@@ -41,9 +44,12 @@ if(!portfolioReview.showLibrary){
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
         event.preventDefault()
         select(entry)
-        const mobile=browser.getAttribute('aria-expanded')==='true'
-        if(mobile)expand(false)
-        if(mobile||event.detail===0)$('h2').focus({preventScroll:true})
+        const mobile=picker.open
+        if(mobile){
+          closePicker()
+          window.scrollTo({top:0,behavior:'instant'})
+        }
+        if(mobile||event.detail===0)$('main h2').focus({preventScroll:true})
       }
       rows.set(entry,link)
       block.append(link)
@@ -51,17 +57,70 @@ if(!portfolioReview.showLibrary){
     nav.append(block)
   }
 
-  function expand(open){
-    browser.setAttribute('aria-expanded',open)
-    if(open){search.focus();revealRow()}
+  // Share one search field and results list across the sidebar and native modal.
+  // Leave search unfocused on touch so the keyboard doesn't cover the choices.
+  browser.hidden=!mobileMenu.matches
+  panel.hidden=mobileMenu.matches
+
+  // Scroll anchoring can move the list during rotation without any user input.
+  // Stop following the selected item only when the visitor browses the list.
+  let followSelection=false
+  for(const type of ['pointerdown','wheel','focusin']){
+    nav.addEventListener(type,()=>{followSelection=false},{passive:true})
   }
-  browser.onclick=()=>expand(browser.getAttribute('aria-expanded')!=='true')
-  $('#browser').onkeydown=event=>{
-    if(event.key==='Escape'&&browser.offsetWidth){
-      expand(false)
-      browser.focus()
+  const pickerResize=new ResizeObserver(()=>{
+    if(!picker.open)return
+    if(nav.contains(document.activeElement))revealRow(document.activeElement)
+    else if(followSelection)revealRow()
+  })
+  function sizePicker(){
+    const view=window.visualViewport
+    if(!view||view.scale!==1)return
+    picker.style.setProperty('--visible-height',view.height+'px')
+    picker.style.setProperty('--visible-top',view.offsetTop+'px')
+  }
+  function closePicker(){
+    pickerResize.disconnect()
+    picker.close()
+    picker.before(panel)
+    panel.hidden=mobileMenu.matches
+    browser.setAttribute('aria-expanded','false')
+    window.visualViewport?.removeEventListener('resize',sizePicker)
+    window.visualViewport?.removeEventListener('scroll',sizePicker)
+    if(mobileMenu.matches)browser.focus({preventScroll:true})
+  }
+  browser.onclick=event=>{
+    picker.append(panel)
+    panel.hidden=false
+    sizePicker()
+    picker.showModal()
+    browser.setAttribute('aria-expanded','true')
+    window.visualViewport?.addEventListener('resize',sizePicker)
+    window.visualViewport?.addEventListener('scroll',sizePicker)
+    if(event.detail===0)search.focus()
+    revealRow()
+    followSelection=true
+    pickerResize.observe(nav)
+  }
+  $('#dismiss').onclick=closePicker
+  picker.oncancel=event=>{event.preventDefault();closePicker()}
+  mobileMenu.onchange=()=>{
+    // Move focus before hiding its old container on a breakpoint change.
+    if(mobileMenu.matches){
+      browser.hidden=false
+      if(panel.contains(document.activeElement))browser.focus({preventScroll:true})
+      panel.hidden=true
+    }else{
+      const movingFocus=picker.open||document.activeElement===browser
+      if(picker.open)closePicker()
+      panel.hidden=false
+      if(movingFocus)search.focus({preventScroll:true})
+      browser.hidden=true
+      revealRow()
     }
-    if(event.key==='Enter'&&event.target===search&&visible.length)rows.get(visible[0]).click()
+  }
+  search.onkeydown=event=>{
+    if(event.key==='Enter'&&!event.isComposing&&visible.length)rows.get(visible[0]).click()
   }
   const normalized=s=>s.toLowerCase().replace(/[\s-]/g,'')
   const reference=item=>item.code+' · '+item.name+' — '+item.style
@@ -95,11 +154,11 @@ if(!portfolioReview.showLibrary){
   }
   $('#prev').onclick=()=>step(-1)
   $('#next').onclick=()=>step(1)
-  function revealRow(){
-    const row=rows.get(current)
+  function revealRow(row=rows.get(current)){
+    if(row.hidden)return
     const box=row.getBoundingClientRect()
     const bounds=nav.getBoundingClientRect()
-    if(box.top<bounds.top||box.bottom>bounds.bottom)nav.scrollTop+=box.top-bounds.top-nav.clientHeight/2
+    if(box.top<bounds.top||box.bottom>bounds.bottom)nav.scrollTop+=box.top-bounds.top+(box.height-nav.clientHeight)/2
   }
   function preview(){
     const {example,target,params,code,name,style}=current
@@ -154,7 +213,8 @@ if(!portfolioReview.showLibrary){
     document.title=code+' · '+name+' · '+style+' — Component library'
     $('#code').textContent=code
     $('#section').textContent=label+' / '+name
-    $('h2').textContent=style
+    $('#selection').textContent=code
+    $('main h2').textContent=style
     $('#hint').textContent=hint
     $('#manual').hidden=true
     rows.get(entry).setAttribute('aria-current','true')
@@ -166,7 +226,10 @@ if(!portfolioReview.showLibrary){
     const entry=entries.find(item=>slug(item)===location.hash.slice(1).toUpperCase())||entries[0]
     if(entry!==current)select(entry,false)
   }
-  window.addEventListener('hashchange',restore)
+  window.addEventListener('hashchange',()=>{
+    if(picker.open)closePicker()
+    restore()
+  })
   $('#replay').onclick=preview
   $('#phone').onclick=()=>{
     $('#phone').setAttribute('aria-pressed',stage.classList.toggle('phone'))

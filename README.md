@@ -38,6 +38,8 @@ To hide an archive block, set `omittedProjectBlocks` in `src/placements.mjs`. Fo
 
 `src/examples.mjs` and `archiveExamples` in `src/archive.mjs` generate `/components/examples/*.html`. The catalog maps stable IDs to those examples. The build test omits public placements in a temporary project and compares the resulting examples byte for byte.
 
+On phones, tap **Browse components** to open the full-screen list. The current reference stays on the button as you scroll. Tap a result to return to the preview, or close the menu to keep your place. Search and group filters carry over when you rotate the screen. Run `node tests/mobile-menu.cjs` against the local preview to check the picker and portfolio header.
+
 Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
 
 ## Layout mixer
