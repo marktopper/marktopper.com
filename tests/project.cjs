@@ -10,20 +10,20 @@ async function run(browser){
   page.setDefaultTimeout(7500)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(base+'/?edit=1#logo')
-  assert.equal(await page.inputValue('#sections'),'Logo')
+  await page.goto(base+'/?edit=1&logo=b#logo')
+  assert.equal(await page.inputValue('#sections'),'App screens')
   const buttons=page.locator('.choices button:visible')
-  await page.getByRole('button',{name:/Symbols · A/}).click()
-  assert.equal(await buttons.count(),11)
-  for(const [index,k] of [...'abcdefghijk'].entries()){
-    await buttons.nth(index).click()
-    await page.locator('#logo img').evaluate(image=>image.decode())
-    assert.equal(await page.getAttribute('#logo img','src'),k==='k'?'/mark.svg':'/logos/'+k+'.webp')
-  }
-  await buttons.nth(1).click()
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('.cph-tour.enhanced')
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/b.webp')
+  const order=['Heading','Engineering','App tour','Systems','Journey','Reading','Related articles','Footer']
+  assert.deepEqual(await page.locator('#sections option').evaluateAll(opts=>opts.map(o=>o.value)),order)
+  await page.click('#prev')
+  assert.equal(await page.inputValue('#sections'),'Footer')
+  for(const name of order){
+    await page.click('#next')
+    assert.equal(await page.inputValue('#sections'),name)
+  }
   await page.selectOption('#sections','App tour')
   await page.locator('.tour-dots button').nth(2).press('Enter')
   for(const [i,name] of sections.entries()){
@@ -114,7 +114,7 @@ async function run(browser){
   assert.equal(await fallback.locator('.case-tiles p:visible').count(),6)
   assert.equal(await fallback.locator('#articles a:visible').count(),3)
   assert.ok(await fallback.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-  console.log('Logo selection, project codes, shared state, layouts, orbit controls and static content passed')
+  console.log('Legacy logo links, project codes, shared state, layouts, orbit controls and static content passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await run(browser)}finally{await browser.close()}

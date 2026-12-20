@@ -293,7 +293,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   .actions .pill{padding-inline:14px}
 }
 @media(max-height:520px) and (orientation:landscape){
-  #mixer{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 26px)}
+  #mixer{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 88px - max(15px,env(safe-area-inset-bottom)))}
   .editing body{padding-bottom:90px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -333,7 +333,8 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   .bottom{font-size:13px}
 }
 
-#choice-name{padding:9px 10px;background:var(--tint);color:var(--blue);border-radius:10px;text-align:center}
+#jump-section{min-height:44px;padding:0 6px;font-size:16px;font-weight:600;color:var(--blue)}
+#jump-section:hover{text-decoration:underline;text-underline-offset:4px}
 .top-brand{display:flex;align-items:center;gap:12px}
 .top-brand span{display:none;font-size:15px;line-height:1.04;font-weight:650;letter-spacing:-.04em}
 .hero[data-layout=f] h1{font-size:min(7.7vw,118px);line-height:.96;letter-spacing:-.073em}
@@ -392,51 +393,16 @@ header[data-layout=e] .pill{border-radius:6px}
   header[data-layout] nav a:hover{translate:0 -2px}
 }
 
-/* Logo picker. Keep each mark on light stock for comparison in either theme. */
-.choices img{display:none}
-.choices[data-count="11"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.choices[data-count="11"] button{padding:5px 2px;gap:4px 2px;grid-template-columns:auto auto;align-items:center;justify-content:center}
-.choices[data-count="11"] img{grid-column:span 2;display:block;width:60px;height:40px;padding:4px;object-fit:contain;background:#faf9f4;border-radius:6px}
-.choices[data-count="11"] b{font-size:12px}
-.choices[data-count="11"] span{font-size:11px}
 .top-brand img[data-logo]{height:40px;object-fit:contain}
 [data-theme=dark] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180deg) brightness(1.3)}
 header[data-layout=d] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180deg) brightness(1.3)}
-@media(max-width:620px) and (orientation:portrait){
-  #mixer:has(.choices[data-count="11"]){max-height:min(80dvh,490px)}
-}
 @media(max-width:375px){
   header[data-layout=e] .top-brand img[data-logo]{display:block}
-  header[data-layout=e] .top-brand img[data-logo]+span,.choices[data-count="11"] span{display:none}
-  .choices[data-count="11"] img{width:50px}
-  .choices[data-count="11"] button{grid-template-columns:1fr}
-  .choices[data-count="11"] img{grid-column:auto}
+  header[data-layout=e] .top-brand img[data-logo]+span{display:none}
 }
+.mail-icon{display:none}
 
-/* 18L–U · Full-name wordmarks, sized independently of the square symbols. */
-#logo-types{display:flex;padding:3px;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:0 0 8px}
-#logo-types button{flex:1;min-width:0;padding:4px 2px;min-height:40px;border-radius:10px;font-size:clamp(11px,3vw,13px);line-height:1.16;text-wrap:balance}
-#logo-types [aria-pressed=true]{color:var(--paper);background:var(--ink)}
-#logo-types button:focus-visible{outline-offset:1px}
-.choices[data-count="10"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.choices[data-count="10"] button{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:4px 5px;gap:6px;min-height:55px}
-.choices[data-count="10"] img{display:block;grid-area:1/2;width:100%;height:44px;background:#faf9f4;object-fit:contain;padding:5px;border-radius:7px}
-.choices[data-count="10"] b{grid-area:1/1;font-size:14px;width:1em}
-.choices[data-count="10"] span,.mail-icon{display:none}
-/* The second symbol set has two-letter codes. Keep both the code and name visible. */
-.choices[data-logos="new"] button{grid-template-columns:52px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 10px;padding:5px 8px;justify-items:start}
-.choices[data-logos="new"] img{grid-area:1/1/3/2;height:46px;padding:6px}
-.choices[data-logos="new"] b{grid-area:1/2;width:auto;align-self:end}
-.choices[data-logos="new"] span{display:block;grid-area:2/2;align-self:start;font-size:13px}
-@media(max-width:375px){
-  .choices[data-logos="new"] button{padding-inline:5px;column-gap:7px;grid-template-columns:46px minmax(0,1fr)}
-}
-@media(orientation:portrait){
-  #mixer:has(#logo-types:not([hidden])){max-height:min(78dvh,590px)}
-}
-@media(max-width:710px) and (orientation:landscape){
-  #mixer:has(#logo-types:not([hidden])){max-height:calc(100dvh - 88px - max(15px,env(safe-area-inset-bottom)))}
-}
+/* Keep older shared wordmark previews responsive. */
 header .top-brand:has([data-wordmark]){min-width:0;margin-right:8px}
 header .top-brand img[data-wordmark]{display:block;width:clamp(212px,21vw,290px);min-width:0;max-width:100%;height:55px;object-position:left center}
 header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}

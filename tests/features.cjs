@@ -56,12 +56,11 @@ async function verify(browser){
     assert.equal(await stage.getAttribute('data-playback'),'finished')
   }
   await page.goto(base+'/?edit=1&mix=heaaaedddaded#explore')
-  assert.equal(await page.locator('#sections').inputValue(),'Explorer')
+  assert.equal(await page.locator('#sections').inputValue(),'App screens')
   assert.equal(await page.locator('#apps').getAttribute('data-layout'),'d')
   await page.emulateMedia({reducedMotion:'reduce'})
-  assert.equal(await page.locator('.choices button:visible').count(),0)
-  await page.selectOption('#sections','Lettering')
-  assert.equal(await page.locator('.choices button:visible').count(),0)
+  assert.equal(await page.locator('.choices button:visible').count(),8)
+  assert.equal(await page.locator('#sections option[value=Lettering]').count(),0)
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
   phone.on('pageerror',e=>errors.push(e.message))
   await phone.goto(base+'/#explore')
@@ -74,11 +73,12 @@ async function verify(browser){
   for(const id of ['type','explore']){
     await phone.goto(base+'/?edit=1#'+id)
     assert.equal(await phone.locator('#'+id+' .film-tools:visible').count(),0)
-    assert.equal(await phone.locator('.choices button:visible').count(),0)
+    assert.equal(await phone.inputValue('#sections'),'App screens')
+    await phone.click('#close')
     for(const width of [320,390,540,768,1024,1440]){
       await phone.setViewportSize({width,height:960})
       {
-        await phone.locator('#sections').dispatchEvent('change')
+        await phone.locator('#'+id).evaluate(el=>el.scrollIntoView())
         const bad=await phone.locator('#'+id).evaluate(el=>{
           const frame=el.querySelector('[data-playback]').getBoundingClientRect()
           const fail=[]

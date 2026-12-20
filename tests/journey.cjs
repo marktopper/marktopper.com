@@ -43,12 +43,9 @@ async function verify(browser){
   // Ten-letter links published before this section still resolve to their original choices.
   await page.goto(base+'/?edit=1&mix=heaaaeddda#journey',{waitUntil:'domcontentloaded'})
   await page.waitForSelector('#intro[data-layout=f]')
-  assert.equal(await page.locator('#sections').inputValue(),'Journey')
+  assert.equal(await page.locator('#sections').inputValue(),'App screens')
   assert.equal(await page.locator('#journey').getAttribute('data-layout'),'a')
-  await page.locator('#next').click()
-  assert.equal(await page.locator('#sections').inputValue(),'Writing')
-  await page.locator('#prev').click()
-  assert.equal(await page.locator('.choices button:visible').count(),0)
+  assert.equal(await page.locator('.choices button:visible').count(),8)
   assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaeddda')
   assert.ok((await page.locator('.ride-actions a').last().getAttribute('href')).includes('mix=heaaaeddda'))
   assert.equal(await page.locator('.ride-actions a').first().getAttribute('href'),'https://journey-marktopper-com.vercel.app/')
@@ -69,7 +66,7 @@ async function verify(browser){
   for(const width of [320,390,540,768,1024,1440]){
     await phone.setViewportSize({width,height:844})
     {
-      await phone.locator('#sections').dispatchEvent('change')
+      await phone.locator('#journey').evaluate(el=>el.scrollIntoView())
       const valid=await phone.evaluate(()=>{
         const card=document.querySelector('.kinetic').getBoundingClientRect()
         return document.documentElement.scrollWidth<=innerWidth &&

@@ -28,9 +28,9 @@ Page content animates once per visit as each element comes into view. The shared
 
 [Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
 
-Open `?edit=1` for the page and section selectors. The section arrows follow the page order. Pick a letter to preview a variation and use × or Escape to collapse the mixer. Regular visits hide the controls.
+Open `?edit=1` for the page and section selectors. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. Regular visits hide the controls.
 
-P01 keeps Mark's selections in both static HTML and shared previews. The selected sections are still navigable.
+P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. Only **13 · App screens** is still in the home section selector. **16 · Paper flight** has its own control.
 
 | Code | Section | Selection |
 | --- | --- | --- |
@@ -45,9 +45,9 @@ P01 keeps Mark's selections in both static HTML and shared previews. The selecte
 | 14A | Lettering | Alpine |
 | 06D | Contact | Postcard |
 
-Compare [17 · Header](https://marktopper-com-2027.vercel.app/?edit=1#top) using A Classic, **B Capsule (default)**, C Index, D Ribbon or E Masthead. The portfolio pages share the chosen header. The standalone Paper Flight keeps its own controls. [13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) retains A Orbit, B Dawn, C Stack, D Stage and E Split. F Laptop, G Studio and H Layers pair desktop and phone screenshots. App screens default to **13A · Orbit**.
+**17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln.
 
-[18 · Logo](https://marktopper-com-2027.vercel.app/?edit=1#logo) defaults to **18W · Kiln**. The picker retains ten transparent ImageGen symbols A–J, the original K and [ten full-name wordmarks L–U](https://marktopper-com-2027.vercel.app/?edit=1&logo=l#logo). Compare [ten additional symbols V–AE](https://marktopper-com-2027.vercel.app/?edit=1&logo=v#logo) in the New tab. Choosing a group leaves the current logo in place until you select a letter. The header uses the compact WebP assets in public/logos. The logo choice travels separately in the `logo` parameter.
+[13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
 
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
