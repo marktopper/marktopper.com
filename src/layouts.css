@@ -164,7 +164,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  header .tools.revealed .theme svg,aside .theme svg{animation:turn-in .42s var(--ease)}
  .theme:is(:hover,:focus-visible) svg{transform:rotate(32deg) scale(1.13)}
  @keyframes turn-in{from{transform:rotate(-60deg) scale(.5)}}
- header img.revealed{animation:fold-in .7s var(--ease)}
+ header img.revealed:not([src="/logos/w.webp"]){animation:fold-in .7s var(--ease)}
  @keyframes fold-in{from{opacity:.4;transform:perspective(120px) rotateY(-78deg)}}
  header nav a:where(.revealed),.tools.revealed{animation:lift .46s var(--ease) backwards}
  header nav a:nth-child(2){--entry-ms:60}

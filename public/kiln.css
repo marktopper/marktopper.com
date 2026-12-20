@@ -1,0 +1,72 @@
+/* Keep the link's hit area fixed while the original Kiln artwork moves. */
+header a:where(:has(> img[src="/logos/w.webp"])){
+  position:relative;
+  --kiln-accent:0;
+}
+header .top-brand:has(> img[src="/logos/w.webp"]){
+  justify-self:start;
+  min-width:44px;
+  border-radius:5px;
+}
+header .top-brand:has(> img[src="/logos/w.webp"]):focus-visible{
+  outline-width:2px;
+  outline-offset:9px;
+}
+header a:has(> img[src="/logos/w.webp"])::after{
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  top:calc(50% - 25px);
+  left:var(--kiln-offset,36px);
+  width:16px;
+  height:16px;
+  background:var(--kiln-color,var(--blue,var(--ink)));
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8Q1 3 3 0L5 1Z M5 10Q8 5 12 3L13 5Z M7 14Q12 11 16 12L16 14Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:var(--kiln-accent);
+  transition:opacity .15s ease;
+}
+header[data-layout=d] .top-brand{--kiln-color:#ffdca1}
+header .brand{--kiln-offset:calc(50% + 17px)}
+header .brand:focus-visible::after{opacity:0}
+@media(max-width:710px){
+  header .top-brand{--kiln-offset:33px}
+  header[data-layout=e] .top-brand::after{width:11px;height:11px;top:calc(50% - 26px)}
+}
+header a:focus-visible,header a:active{--kiln-accent:1}
+@media (hover:hover) and (pointer:fine){
+  header a:hover{--kiln-accent:1}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  header img[src="/logos/w.webp"]{
+    pointer-events:none;
+    transform-origin:50% 80%;
+    transform:translateY(calc(-2px * var(--kiln-accent))) rotate(calc(-8deg * var(--kiln-accent))) scale(calc(1 + .08 * var(--kiln-accent)));
+    transition:transform .42s cubic-bezier(.22,1.56,.36,1);
+  }
+  header a:active > img[src="/logos/w.webp"]{
+    transform:translateY(1px) scale(.93,.88);
+    transition:transform .1s ease-out;
+  }
+  header a:has(> img[src="/logos/w.webp"])::after{
+    transform-origin:bottom left;
+    transform:scale(var(--kiln-accent));
+    transition:opacity .15s ease,transform .38s cubic-bezier(.22,1.56,.36,1) .04s;
+  }
+  /* Follow the nib across the serif, down each stem and out through the tail. */
+  header img[src="/logos/w.webp"].revealed{
+    animation:kiln-write .86s cubic-bezier(.36,.06,.47,1) backwards;
+  }
+  @keyframes kiln-write{
+    0%  {animation-timing-function:ease-in;clip-path:polygon(0 0, 0 0, 0 30%, 0 30%, 0 30%, 0 30%, 0 30%, 0 30%)}
+    12% {clip-path:polygon(0 0, 36% 0, 31% 26%, 29% 34%, 28% 39%, 24% 40%, 14% 40%, 0 40%)}
+    29% {clip-path:polygon(0 0, 36% 0, 29% 27%, 28% 36%, 24% 51%, 21% 73%, 26% 100%, 0 100%)}
+    44% {clip-path:polygon(0 0, 65% 0, 63% 31%, 60% 41%, 42% 42%, 32% 42%, 26% 100%, 0 100%)}
+    54% {clip-path:polygon(0 0, 65% 0, 63% 30%, 57% 57%, 55% 78%, 34% 78%, 26% 100%, 0 100%);animation-timing-function:linear}
+    60% {clip-path:polygon(0 0, 65% 0, 63% 30%, 57% 57%, 55% 80%, 60% 100%, 26% 100%, 0 100%)}
+    62% {clip-path:polygon(0 0, 65% 0, 63% 30%, 57% 57%, 55% 80%, 60% 100%, 60% 100%, 0 100%)}
+    74% {clip-path:polygon(0 0, 100% 0, 100% 35%, 94% 44%, 74% 45%, 61% 45%, 60% 100%, 0 100%)}
+    84% {clip-path:polygon(0 0, 100% 0, 100% 38%, 95% 56%, 93% 74%, 67% 74%, 61% 100%, 0 100%);animation-timing-function:linear}
+    91% {clip-path:polygon(0 0, 100% 0, 100% 38%, 95% 56%, 91% 74%, 85% 92%, 83% 100%, 0 100%)}
+    100%{clip-path:polygon(0 0, 100% 0, 100% 38%, 100% 56%, 100% 74%, 100% 92%, 100% 100%, 0 100%)}
+  }
+}

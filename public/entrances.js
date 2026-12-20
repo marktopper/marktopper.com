@@ -161,12 +161,13 @@
       waitingForAnchor=false
       resume()
     }))
+    watch('header img',reveal)
     if(document.querySelector('.departure')){
       watch('.identity h1,.identity p,.go',reveal)
       return
     }
     watch(`
-      header img,header nav a,header .tools,.choices button,.intro>*,.intro h1 span,.scene img,
+      header nav a,header .tools,.choices button,.intro>*,.intro h1 span,.scene img,
       .profile .portrait,.profile h3,.profile p,.profile .external,
       .preview-frame,.preview-window,.preview-copy,.computer,
       #experience li :is(.mono,div,p),.ride-label,.ride-actions,.story .arrow,

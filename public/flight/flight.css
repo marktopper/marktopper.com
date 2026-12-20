@@ -1,5 +1,6 @@
 @media screen and (prefers-reduced-motion:no-preference){
   .passing{--entry-opacity:.8}
+  .preparing header img,header img.before-entry,
   .preparing .departure :is(.identity h1,.identity p,.go),
   .departure .before-entry:not(:focus-within),
   .entry-wait:not(:focus-within,:target){opacity:var(--entry-opacity,0)}

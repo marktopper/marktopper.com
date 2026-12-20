@@ -24,6 +24,7 @@ async function verify(browser){
   }
   await page.goto(base+'/')
   await started('.intro h1','lift')
+  await started('#logo img','kiln-write')
   await untouched('.portrait,.preview-window,.preview-copy,.app-fan,footer .social a')
   await scroll('.portrait',490)
   await started('.portrait','lift')
@@ -119,6 +120,7 @@ async function verify(browser){
   await page.goto(base+'/flight/#work')
   await page.waitForFunction(()=>scrollY>0)
   await untouched('.identity h1')
+  await started('header img','kiln-write')
   await page.emulateMedia({media:'print'})
   assert.equal(await page.locator('.identity h1').evaluate(el=>getComputedStyle(el).opacity),'1')
   await page.emulateMedia({media:'screen'})
@@ -126,6 +128,7 @@ async function verify(browser){
   await started('.identity h1','appear')
   await page.goto(base+'/blog/')
   await started('.mast h1','lift')
+  await started('#logo img','kiln-write')
   const blankFrames=await page.evaluate(async()=>{
     const entries=[...document.querySelectorAll('.posts .entry')]
     let blanks=0
@@ -178,7 +181,7 @@ async function verify(browser){
   await page.setViewportSize({width:390,height:540})
   await page.goto(base+'/#contact',{waitUntil:'domcontentloaded'})
   await started('footer .social a','lift')
-  await untouched('.intro h1,.preview-copy,.profile h3')
+  await untouched('#logo img,.intro h1,.preview-copy,.profile h3')
   await page.locator('.folio').evaluate(el=>scrollBy({top:el.getBoundingClientRect().bottom-150,behavior:'instant'}))
   await page.waitForTimeout(140)
   assert.equal(await page.locator('.floret').evaluate(el=>el.getAnimations().length),0)
