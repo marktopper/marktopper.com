@@ -20,7 +20,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     intro:'Animated desktop illustration with a still version and a pause button.',
     about:'Portrait, short biography and external profile links.',
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
-    work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews.',
+    work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews. Vulns.cc, TestParity, MathPHP and Voyager show sample data.',
     apps:'Swipe or use the arrows to slide the screens in either direction. Choose a device to see the full screenshot.',
     experience:'Hover or focus a row, then open the full role and use Experience to return.',
     explore:'Watch the tiles form a ring. Hover to pause or use the playback controls.',

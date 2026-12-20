@@ -1,4 +1,4 @@
-// Decorative marks drawn here. Only the product screenshots show actual UI.
+// Decorative marks for the collapsed cards.
 const marks={
   'rema-1000-med-vigo-online-shop':'<path fill="#165699" d="M7 10h10l4 7h38l-8 22H23l-8-24H7z"/><path fill="#fff" d="M26 23h23l-1 4H27zm3 8h17l-2 4H30z"/><g fill="#e23b45"><circle cx="28" cy="50" r="6"/><circle cx="48" cy="50" r="6"/></g>',
   shipper:'<path fill="#193d82" d="m12 26 20 9v23l-20-9z"/><path fill="#3378ea" d="m52 26-20 9v23l20-9z"/><path fill="#6ba6ff" d="m12 26-10-9 20-9 10 9zM32 17l10-9 20 9-10 9z"/><path fill="#a5ceff" d="m12 26 20 9-9 10-20-9zm40 0-20 9 9 10 20-9z"/>',
@@ -18,6 +18,7 @@ const marks={
 }
 const image=(src,width,height)=>`<img loading="lazy" src="${src}" width="${width}" height="${height}" alt="">`
 const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
+const sample=slug=>image('/previews/'+slug+'.webp',1536,1024)
 const directoryMedia=new Map([
   ['autoagents',screen('autoagents',2476)],
   ['autoskills',screen('autoskills',2356)]
@@ -29,23 +30,23 @@ const selectedWork=[
   ['rema-1000-med-vigo-online-shop','REMA 1000 with Vigo','Grocery delivery','APIs for grocery orders, local deliveries and customer support.',
     image('/showcase/rema-home.webp',990,688)+image('/showcase/rema-web.webp',1076,786)],
   ['shipper','Shipper CLI','Developer tools','Preview a Laravel deployment from a YAML file before making changes.',screen('shipper',2803)],
-  ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir',2617)],
+  ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir',832)],
   ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched',845)],
-  ['hackeros','HackerOS','Browser game','Investigate cybersecurity cases on a simulated desktop.',
-    image('/showcase/hackeros/canal.webp',816,459)+image('/showcase/hackeros/lift.webp',1440,810)],
-  ['testparity','TestParity','Developer tools','See which lines a file’s own tests cover and which other tests reach by accident.',screen('testparity',3000)],
-  ['vulns-cc','Vulns.cc','Security','Compare what different sources say about the same vulnerability.',screen('vulns-cc',3000)],
+  ['hackeros','HackerOS','Browser game','Investigate cybersecurity cases on a simulated desktop.',screen('hackeros',832)],
+  ['testparity','TestParity','Developer tools','See which lines a file’s own tests cover and which other tests reach by accident.',sample('testparity')],
+  ['vulns-cc','Vulns.cc','Security','Compare what different sources say about the same vulnerability.',sample('vulns-cc')],
   ['dots-to','Dots.to','Subdomains','Free subdomains for personal projects, set up by email.',image('/panoramas/dots-to.webp',1536,564)],
   ['brawl-dots-to','brawl.dots.to','Browser game','Wildwood Arena, a WebGL duel in a woodland ring.',
     image('/previews/brawl.svg',1280,832)],
-  ['mathphp','MathPHP','PHP library','Evaluate formulas written as text and limit how much work a calculation can take.',screen('mathphp',3000)],
-  ['laravel-voyager','Laravel Voyager','Open source','I maintained this Laravel admin panel and added multilingual support and Composer plugins.',
-    image('/showcase/voyager/database-manager.png',2224,1540)+image('/showcase/voyager/media_manager.png',2206,1148)]
+  ['mathphp','MathPHP','PHP library','Evaluate formulas written as text and limit how much work a calculation can take.',sample('mathphp')],
+  ['laravel-voyager','Laravel Voyager','Open source','I maintained this Laravel admin panel and added multilingual support and Composer plugins.',sample('voyager')]
 ]
 // The project directory can also supply a panorama and initials for older work.
 export function previewFrame(slug,name,arrow,panorama='',initials=''){
   const media=directoryMedia.get(slug)??selectedWork.find(project=>project[0]===slug)?.[4]
-  const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)
+  // Directory layouts vary in height and can still need panning for a single screen.
+  const compact=!panorama&&['sir','hackeros','testparity','vulns-cc','mathphp','laravel-voyager'].includes(slug)
+  const still=compact||!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)
   const mark=marks[slug]?`<svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg>`:initials
   return `<span class="preview-frame" aria-hidden="true">
         <span class="preview-brand"><span class="preview-mark">${mark}</span><b>${name}</b></span>
