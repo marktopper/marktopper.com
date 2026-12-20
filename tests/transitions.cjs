@@ -11,15 +11,30 @@ async function verify(browser){
     addEventListener('pagereveal',()=>{window.effects=[]})
     addEventListener('animationstart',event=>{
       if(!event.pseudoElement.startsWith('::view-transition-'))return
-      const direction=getComputedStyle(document.documentElement).getPropertyValue('--page-direction')
-      window.effects.push([event.animationName,Number(direction||1)])
+      const name=event.animationName
+      const animation=document.getAnimations().find(a=>a.animationName===name&&a.effect.pseudoElement===event.pseudoElement)
+      const offsets=[0,0]
+      if(name==='page-in'||name==='page-out'){
+        for(const frame of animation.effect.getKeyframes()){
+          if(frame.computedOffset===0||frame.computedOffset===1){
+            offsets[frame.computedOffset]=frame.transform&&frame.transform!=='none'
+              ?Math.sign(new DOMMatrix(frame.transform).m42):0
+          }
+        }
+        if(animation.effect.getTiming().direction==='reverse')offsets.reverse()
+      }
+      window.effects.push([name,event.pseudoElement,...offsets])
     })
   })
 
   async function check(direction=1){
-    await page.waitForFunction(()=>effects.some(([name])=>name==='page-in'),null,{timeout:5000})
+    // A cached page can deliver both animationstart events in the same frame.
+    await page.waitForFunction(()=>effects.filter(([name])=>name.startsWith('page-')).length>=2,null,{timeout:5000})
     const frames=await page.evaluate(()=>effects.filter(([name])=>name.startsWith('page-')))
-    assert.deepEqual(frames,[['page-out',direction],['page-in',direction]])
+    assert.deepEqual(frames.sort(),[
+      ['page-in','::view-transition-new(root)',direction,0],
+      ['page-out','::view-transition-old(root)',0,-direction]
+    ])
     await page.waitForFunction(()=>!document.documentElement.matches(':active-view-transition'))
   }
   await page.goto(base+'/projects/?q=airport')
