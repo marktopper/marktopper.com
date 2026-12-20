@@ -54,3 +54,14 @@ test('About defaults to the local profile and contact lists all original profile
     assert.ok(contact.includes('href="https://'+path+'"'),path)
   }
 })
+
+test('the homepage offers both the animated journey and text chapters without scripts',()=>{
+  const journey=html.split('<section id="journey"')[1].split('</section>')[0]
+  assert.match(journey,/aria-label="Code in motion\."/)
+  assert.match(journey,/href="https:\/\/journey-marktopper-com\.vercel\.app\/"/)
+  assert.match(journey,/href="\/ride\/"/)
+  assert.equal((journey.match(/class="kinetic-word"/g)||[]).length,1)
+  assert.ok(html.indexOf('id="experience"')<html.indexOf('id="journey"'))
+  assert.ok(html.indexOf('id="journey"')<html.indexOf('id="writing"'))
+  assert.doesNotMatch(readFileSync('dist/ride/index.html','utf8'),/journey\.(css|js)/)
+})

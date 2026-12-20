@@ -12,12 +12,14 @@ const sections = [
   ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
   ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
   ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
-  ['directory','Footer','Classic','Columns','Center','Panel','Index']
+  ['directory','Footer','Classic','Columns','Center','Panel','Index'],
+  ['journey','Journey','Orbit','Paper','Parade','Serif','Wide']
 ]
-const defaults = 'aeaaaaaaaa'
+const defaults = 'aeaaaaaaaaa'
 function normalizeMix(value){
-  if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaa'
-  if(/^[a-h][a-e]{9}$/.test(value))return value
+  if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaaa'
+  if(/^[a-h][a-e]{9}$/.test(value))return value+'a'
+  if(/^[a-h][a-e]{10}$/.test(value))return value
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -30,7 +32,7 @@ const pages = $('#pages')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = 'abcdefgh'
 const choices = $('.choices')
-const active=library?[6,reader?8:7,9]:[0,1,2,3,4,5]
+const active=library?[6,reader?8:7,9]:[0,1,2,3,10,4,5]
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
@@ -358,7 +360,7 @@ if('IntersectionObserver' in window){
       observer.unobserve(target)
     }
   })
-  all('.work article,#experience li,.story,footer,section h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
+  all('.work article,#experience li,.story,footer,section:not(#journey) h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
 }
 // Keep the illustration attached to its card while the pointer moves.
 for(const plate of all('.plate')){

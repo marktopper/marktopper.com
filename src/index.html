@@ -26,7 +26,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9})$/.test(value)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,10})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -35,6 +35,7 @@
 </script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/layouts.css">
+<link rel="stylesheet" href="/journey.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,6 +82,7 @@
 <div class="more"><a class="pill" href="/projects/">All @projectCount projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>
 <section id="experience" data-layout="a"><h2>Experience</h2>@controls<ol>@roles</ol>
 <div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a></div></section>
+@journey
 <section id="writing" data-layout="a"><h2>Writing</h2>@controls
 <div class="stories">
 <a class="story" href="/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time><span class="cover" aria-hidden="true">@bike</span>Turning My Portfolio Into an Interactive Bicycle Ride @arrow</a>
@@ -127,4 +129,5 @@
   }
 </script>
 <script defer src="/motion.js" onerror="stillScene()"></script>
+<script defer src="/journey.js"></script>
 </body></html>
