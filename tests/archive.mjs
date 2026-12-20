@@ -62,3 +62,17 @@ test('project galleries, samples and credits are present on their project pages'
     }
   }
 })
+
+test('the CPH film and walkthrough are confined to the Copenhagen Airport project',()=>{
+  const airport='projects/copenhagen-airport/index.html'
+  assert.ok(pages.includes(airport))
+  for(const path of pages){
+    const html=read('dist/'+path)
+    for(const token of ['href="/cph.css"','src="/cph.js"','class="cph-reel"','class="cph-tour"']){
+      assert.equal(html.includes(token),path===airport,path+' '+token)
+    }
+  }
+  const html=read('dist/'+airport)
+  assert.equal(html.match(/class="capture"/g)?.length,5)
+  assert.ok(html.includes('Backend Developer &amp; Infrastructure Owner'))
+})

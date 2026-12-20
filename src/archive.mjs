@@ -1,3 +1,4 @@
+import {cphPage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
 
@@ -105,18 +106,20 @@ function projectBody(p){
     p.video && link(p.video.url,p.video.title+' · '+p.video.duration+' ↗')
   ].filter(Boolean)
   const intro=p.description.replace('Pick a task below to explore examples from the registry.','Explore tasks in the AutoSkills registry.')
-  return `<p class="lead">${inline(intro)}</p>${picture(p)}
-    <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>
-    ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
-    ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
-    ${example(p.slug)}
-    ${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
+  const details=`${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
     ${para(p.context)}${list(p.details.map(x=>x.replace('For the checkout example above','For a checkout issue')))}
     ${(p.sections||[]).map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(para).join('')+(s.href?link(s.href,s.action):'')).join('')}
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
     ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
     <p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`
+  if(p.slug==='copenhagen-airport')return details
+  return `<p class="lead">${inline(intro)}</p>${picture(p)}
+    <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>
+    ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
+    ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
+    ${example(p.slug)}
+    ${details}`
 }
 function achievementBody(m){
   const c=m.certificate
@@ -152,6 +155,7 @@ function resume(){
 export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
   cpSync('src/archive.css','dist/archive.css')
+  for(const name of ['cph.css','cph.js'])cpSync('src/'+name,'dist/'+name)
   const archiveScript=readFileSync('src/archive.js','utf8')
   const paths=['/']
   const directory=[['/','Home']]
@@ -180,9 +184,15 @@ export function buildArchive(home){
       .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g,(_,name)=>'<meta '+name+' content="'+esc(description.slice(0,200))+'">')
       .replace(/<meta property="og:title".*?>/,()=>'<meta property="og:title" content="'+esc(title)+'">')
     mkdirSync('dist'+path,{recursive:true})
-    writeFileSync('dist'+path+'index.html',head+'<main id="main">'+body+'</main>'+footer)
+    const pageHead=path==='/projects/copenhagen-airport/'?
+      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><script defer src="/cph.js"></script></head>'):head
+    writeFileSync('dist'+path+'index.html',pageHead+'<main id="main">'+body+'</main>'+footer)
   }
   function detail(section,label,p,meta,body){
+    if(section==='projects'&&p.slug==='copenhagen-airport'){
+      const airport=cphPage({p,item:examples[p.slug],esc,back:backLink(section,label),details:body})
+      return page(route(section,p),p.title,airport,p.description)
+    }
     page(route(section,p),p.title,`<article class="reader">
       ${backLink(section,label)}
       <div class="mono">${esc(meta)}</div><h1>${esc(p.title)}</h1>
