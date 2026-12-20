@@ -26,12 +26,15 @@
   function validMix(value) {
     return /^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,9}|[a-h][a-e][a-h][a-e]{9}[a-h][a-e]{0,3})$/.test(value)
   }
+  function validLogo(value) {
+    return /^[a-u]$/.test(value)
+  }
   function previewQuery(target,source) {
     for(const field of ['theme','mix','fly','edit','logo','case']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1':
         field==='fly'?['glide','weave','loop'].includes(value):
-        field==='logo'?/^[a-k]$/.test(value):
+        field==='logo'?validLogo(value):
         field==='case'?/^[abc]{5}$/.test(value):
         field==='theme'?['dark','light'].includes(value):validMix(value)
       if(valid)target.set(field,value)
@@ -55,7 +58,7 @@
 <a href="#top" class="top-brand" id="logo" aria-label="Mark Topper Diderichsen home"><img width="46" height="32" src="/mark.svg" alt=""><span>Mark Topper<br>Diderichsen</span></a>
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a></nav>
 <div class="tools"><button class="icon theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">@moon</button>
-<a href="mailto:mark@diderichsen.com" class="pill">Get in touch @arrow</a></div>
+<a href="mailto:mark@diderichsen.com" class="pill" aria-label="Get in touch"><span>Get in touch</span> @arrow<svg class="mail-icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a></div>
 </header>
 <main id="main">
 <div class="hero" id="intro" data-layout="f">
@@ -106,6 +109,10 @@
 <button id="close" class="icon" aria-label="Close mixer">×</button></div>
 </div>
 <div id="choice-name" hidden></div>
+<div id="logo-types" role="group" aria-label="Logo style" hidden>
+<button type="button" aria-pressed="true">Symbols · A–K</button>
+<button type="button" aria-pressed="false">Full name · L–U</button>
+</div>
 <div class="choices" role="group" aria-label="Layout"></div>
 <div class="flightbar">
 <label for="fly">16 · Paper flight</label>

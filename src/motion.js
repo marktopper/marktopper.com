@@ -21,7 +21,8 @@ const sections = [
   ['type','Lettering','Alpine'],
   ['explore','Explorer','Orbit'],
   ['top','Header','Classic','Capsule','Index','Ribbon','Masthead'],
-  ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original'],
+  ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original',
+    'Swiss','Editorial','Autograph','Terminal','Groove','Sprint','Pen','Pixel','Contrast','Poster'],
   ['role','Engineering','Badges','Board','Notes'],
   ['screens','App tour','Fan','Stage','Strip'],
   ['systems','Systems','Orbit','Grid','Rail'],
@@ -44,11 +45,11 @@ let mix=readMix(preferences)
 const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
-const preference=(params,key,pattern,fallback)=>[params.get(key),saved(key)].find(value=>pattern.test(value))||fallback
+const isWordmark=key=>key>='l'
 let logo,projectMix
 function readExtras(params){
-  logo=preference(params,'logo',/^[a-k]$/,'k')
-  projectMix=preference(params,'case',/^[abc]{5}$/,'aaaaa')
+  logo=[params.get('logo'),saved('logo')].find(validLogo)||'k'
+  projectMix=[params.get('case'),saved('case')].find(value=>/^[abc]{5}$/.test(value))||'aaaaa'
 }
 readExtras(preferences)
 const picked=i=>i===16?logo:i>=17?projectMix[i-17]:mix[i]
@@ -68,7 +69,11 @@ function choiceCode(i){
   return number+picked(i).toUpperCase()+' · '+sections[i][1]
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const variants = 'abcdefghijk'
+const variants = 'abcdefghijklmnopqrstu'
+const logoTypes = $('#logo-types')
+const [symbols,wordmarks] = logoTypes.children
+symbols.onclick=()=>showSection(16,false,false)
+wordmarks.onclick=()=>showSection(16,false,true)
 const choices = $('.choices')
 const active=projectPage
   ?[16,6,17,18,19,20,8,21,9].filter(i=>i<17||projectIndices.includes(i))
@@ -177,6 +182,7 @@ function render(){
   const brand=$('#logo img')
   brand.setAttribute('src',logoPath(logo))
   brand.toggleAttribute('data-logo',logo!=='k')
+  brand.toggleAttribute('data-wordmark',isWordmark(logo))
   for(const i of projectIndices)target(i).dataset.layout=picked(i)
   if(library){
     $('#main').dataset.heading=mix[6]
@@ -193,7 +199,7 @@ function target(i){
   if(i===8)return $('.reader .prose')
   return $('#'+sections[i][0])
 }
-function showSection(i,scroll=true){
+function showSection(i,scroll=true,fullName=isWordmark(logo)){
   active.forEach((index,j)=>select.options[j].textContent=choiceCode(index))
   select.selectedIndex=active.indexOf(i)
   $('#link').hidden=true
@@ -202,14 +208,17 @@ function showSection(i,scroll=true){
   $('#choice-name').hidden=!fixed(i)
   $('#choice-name').textContent=names[0]+' · Selected'
   choices.hidden=fixed(i)
-  choices.dataset.count=names.length
+  logoTypes.hidden=i!==16
+  symbols.setAttribute('aria-pressed',String(!fullName))
+  wordmarks.setAttribute('aria-pressed',String(fullName))
+  choices.dataset.count=i===16?(fullName?10:11):names.length
   Array.from(choices.children).forEach((b,j)=>{
-    b.hidden=fixed(i)||j>=names.length
+    b.hidden=fixed(i)||j>=names.length||(i===16&&isWordmark(variants[j])!==fullName)
     b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===picked(i)))
     if(i===16)b.setAttribute('aria-label',variants[j].toUpperCase()+' '+names[j])
     else b.removeAttribute('aria-label')
-    if(i===16&&!b.querySelector('img')){
+    if(i===16&&!b.hidden&&!b.querySelector('img')){
       const thumb=new Image()
       thumb.alt=''
       thumb.src=logoPath(variants[j])

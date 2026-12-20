@@ -406,3 +406,38 @@ header[data-layout=d] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180d
   .choices[data-count="11"] button{grid-template-columns:1fr}
   .choices[data-count="11"] img{grid-column:auto}
 }
+
+/* 18L–U · Full-name wordmarks, sized independently of the square symbols. */
+#logo-types{display:flex;padding:3px;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:0 0 8px}
+#logo-types button{flex:1;min-height:38px;border-radius:10px;font-size:13px}
+#logo-types [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#logo-types button:focus-visible{outline-offset:1px}
+.choices[data-count="10"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices[data-count="10"] button{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:4px 5px;gap:6px;min-height:55px}
+.choices[data-count="10"] img{display:block;grid-area:1/2;width:100%;height:44px;background:#faf9f4;object-fit:contain;padding:5px;border-radius:7px}
+.choices[data-count="10"] b{grid-area:1/1;font-size:14px;width:1em}
+.choices[data-count="10"] span,.mail-icon{display:none}
+@media(orientation:portrait){
+  #mixer:has(#logo-types:not([hidden])){max-height:min(78dvh,590px)}
+}
+@media(max-width:710px) and (orientation:landscape){
+  #mixer:has(#logo-types:not([hidden])){max-height:calc(100dvh - 88px - max(15px,env(safe-area-inset-bottom)))}
+}
+header .top-brand:has([data-wordmark]){min-width:0;margin-right:8px}
+header .top-brand img[data-wordmark]{display:block;width:clamp(212px,21vw,290px);min-width:0;max-width:100%;height:55px;object-position:left center}
+header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
+@media(min-width:711px) and (max-width:1050px){
+  header[data-layout]:has([data-wordmark]) nav{margin-left:0;gap:12px}
+  header[data-layout]:has([data-wordmark]) .tools,header[data-layout]:has([data-wordmark]) .pill{flex-shrink:0;white-space:nowrap;gap:6px}
+  header[data-layout]:has([data-wordmark]) .pill{padding-inline:10px}
+  header[data-layout]:has([data-wordmark]) .top-brand{margin-right:16px}
+}
+@media(max-width:710px){
+  header[data-layout]:has([data-wordmark]){grid-template-columns:minmax(0,1fr) auto}
+  header .top-brand img[data-wordmark]{width:min(100%,246px);height:48px}
+}
+@media(max-width:459px){
+  #top:has([data-wordmark]) .pill{width:44px;height:44px;padding:0;justify-content:center}
+  #top:has([data-wordmark]) .pill :is(span,.arrow){display:none}
+  #top:has([data-wordmark]) .mail-icon{display:block}
+}
