@@ -182,6 +182,7 @@ function themeUI(){
   }
   setScene()
 }
+let themeTransition
 for(const button of all('.theme'))button.onclick=()=>{
   const change=()=>{
     root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'
@@ -192,7 +193,16 @@ for(const button of all('.theme'))button.onclick=()=>{
   if(reduced.matches||!document.startViewTransition)return change()
   const box=button.getBoundingClientRect()
   root.style.setProperty('--origin',(box.x+box.width/2)+'px '+(box.y+box.height/2)+'px')
-  document.startViewTransition(change)
+  // A class also works in engines that support transitions without named types.
+  root.classList.add('changing-theme')
+  const transition=document.startViewTransition(change)
+  themeTransition=transition
+  const clear=()=>{
+    if(transition!==themeTransition)return
+    root.classList.remove('changing-theme')
+    themeTransition=null
+  }
+  transition.finished.then(clear,clear)
 }
 function followPreference(){
   applyTheme(new URLSearchParams(location.search))

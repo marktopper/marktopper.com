@@ -1,0 +1,34 @@
+/* Let the browser own navigation, scroll restoration and the outgoing snapshot. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+
+  ::view-transition{pointer-events:none;background:var(--paper,var(--air))}
+  ::view-transition-group(root){animation-duration:360ms}
+  ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+  ::view-transition-old(root){animation:page-out 210ms cubic-bezier(.33,0,.2,1) both}
+  ::view-transition-new(root){animation:page-in 330ms cubic-bezier(.22,1,.36,1) 30ms both}
+  @keyframes page-out{
+    to{opacity:0;transform:translateY(calc(-7px * var(--page-direction,1)))}
+  }
+  @keyframes page-in{
+    from{opacity:0;transform:translateY(calc(16px * var(--page-direction,1)))}
+  }
+  :root:active-view-transition-type(back){--page-direction:-1}
+
+  /* Keep the selector anchored while changing the page beneath it. */
+  body>aside:not([hidden]){view-transition-name:review-controls}
+  ::view-transition-group(review-controls){
+    animation-duration:300ms;animation-timing-function:cubic-bezier(.22,1,.36,1)
+  }
+
+  /* Same-document theme changes keep the reveal centered on the button. */
+  :root.changing-theme::view-transition-old(root){animation:none}
+  :root.changing-theme::view-transition-new(root){animation:open-sky .55s var(--ease)}
+  @keyframes open-sky{
+    from{clip-path:circle(0 at var(--origin,90% 4%))}
+    to{clip-path:circle(145vmax at var(--origin,90% 4%))}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}

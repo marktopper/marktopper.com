@@ -158,9 +158,6 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 :root .pill:hover{color:var(--paper)}
 :root .pill.dark:hover{background:var(--blue)}
 @media(prefers-reduced-motion:no-preference){
- ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
- ::view-transition-new(root){animation:open-sky .55s var(--ease)}
- @keyframes open-sky{from{clip-path:circle(0 at var(--origin,90% 4%))}to{clip-path:circle(145vmax at var(--origin,90% 4%))}}
  header .tools.revealed .theme svg,aside .theme svg{animation:turn-in .42s var(--ease)}
  .theme:is(:hover,:focus-visible) svg{transform:rotate(32deg) scale(1.13)}
  @keyframes turn-in{from{transform:rotate(-60deg) scale(.5)}}

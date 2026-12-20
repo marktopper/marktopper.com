@@ -1,5 +1,20 @@
 // Observe the piece that moves. Its parent can be several screens tall.
 ;(() => {
+  // A history traversal can go either way. Only reverse on Back.
+  window.addEventListener('pagereveal',event=>{
+    const activation=window.navigation?.activation
+    if(activation?.navigationType==='traverse'&&activation.from?.index>window.navigation.currentEntry?.index){
+      event.viewTransition?.types?.add('back')
+    }
+  })
+  // Browsers without cross-document transitions still get a short arrival.
+  if(!('onpagereveal' in window)&&document.referrer.startsWith(location.origin+'/')&&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches&&
+      performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+    document.querySelector('main')?.animate?.([{opacity:.55},{opacity:1}],
+      {duration:240,easing:'cubic-bezier(.22,1,.36,1)'})
+  }
+
   // Start directly at deep links instead of spending every entrance on the way down.
   let waitingForAnchor=!!location.hash
   window.addEventListener('load',()=>requestAnimationFrame(()=>{

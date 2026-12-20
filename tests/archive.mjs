@@ -16,6 +16,14 @@ test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
   }
 })
 
+test('all pages opt into the shared navigation styles, including Paper Flight',()=>{
+  assert.ok(pages.includes('flight/index.html'))
+  for(const path of pages){
+    assert.equal(read('dist/'+path).split('href="/transitions.css"').length,2,path)
+  }
+  assert.match(read('dist/transitions.css'),/prefers-reduced-motion:no-preference/)
+})
+
 test('source collections each have an index and unique local detail pages',()=>{
   for(const [section,file,count] of [['projects','projects',48],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
     const records=json(file)
