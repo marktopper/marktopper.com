@@ -94,6 +94,8 @@ The intros play once when visible. The final project ring orbits continuously wh
 
 Open `/?edit=1#apps` to compare eight layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a device to open its image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
 
+[P01 13A1 · Snow](https://marktopper-com-2027.vercel.app/?edit=1&mix=fegaddaaaaaaaaab&fall=1#apps) is the default Orbit background. Choose **A Orbit** in Mix layouts, then select **13A1 Snow**, **13A2 Confetti**, **13A3 Icons**, **13A4 Stars** or **13A5 Meteors**. Copy mix link preserves the effect with `fall=1` through `fall=5`. The gallery pause button also stops the falling effect. Reduced motion keeps a static arrangement. Each choice has a standalone component example. [13A0 Original cards](https://marktopper-com-2027.vercel.app/components/#P01-13A0) is archived in the library only.
+
 The gallery uses the existing public images, captions and project links. Orbit and layouts F–H extend the viewer from 12 to 15 screenshots with Outcall, AutoAgents and AutoSkills. In src/apps.mjs, features selects each project's image indexes from content/examples.json and supplies the work context. The devices list interleaves three desktop previews with six phones for Orbit. The other layouts use the same six phones and F–H keep a separate desktop display. Keep the original frames intact in the viewer, distinguish backend work from screen design and run the gallery checks after changing the selection.
 
 ## Open source

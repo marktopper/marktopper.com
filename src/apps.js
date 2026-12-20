@@ -12,6 +12,38 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   if(!dialog.showModal)return
 
+  // One field, clipped to the stage. Stagger travel independently of lane and
+  // depth so every preview starts mid-fall, including the static motion setting.
+  const field=stage.querySelector('.orbit-sky')
+  const glyphs=[
+    'M5 6l5 5-5 5m7 1h7',
+    'M3 11l18-8-7 18-3-7-8-3zm8 3L21 3',
+    'M4 13v-2a8 8 0 0116 0v2M4 12h4v7H6a2 2 0 01-2-2zm16 0h-4v7h2a2 2 0 002-2z',
+    'M4 8l8-5 8 5-8 5zM4 12l8 5 8-5M4 16l8 5 8-5',
+    'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
+    'M3 12h4l3-8 4 16 3-8h4'
+  ]
+  function updateField(){
+    const mode=section.dataset.layout==='a'?section.dataset.fall:''
+    if(field.dataset.mode===mode)return
+    field.dataset.mode=mode
+    const count=({1:64,2:52,3:24,4:44,5:30})[mode]||0
+    const particles=document.createDocumentFragment()
+    for(let i=0;i<count;i++){
+      const dot=document.createElement('span')
+      // Evenly distributed prefixes keep the composition balanced on small screens.
+      const x=2+((i*37+9)%97)
+      const depth=((i*43+17)%71)/70
+      const phase=((i*17+i*i*23+37)%101)/101
+      dot.style.cssText=`left:${x}%;--depth:${depth.toFixed(2)};--phase:${phase.toFixed(3)};--wind:${i%2?1:-1}`
+      if(mode==='3')dot.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[i%glyphs.length]}"/></svg>`
+      particles.append(dot)
+    }
+    field.replaceChildren(particles)
+  }
+  updateField()
+  new MutationObserver(updateField).observe(section,{attributeFilter:['data-layout','data-fall']})
+
   let screenIndex=0, current=0, timer, visible=false, paused=false, pointing=false
   const wrap=(i,n)=>(i+n)%n
   function screenCount(){

@@ -1,6 +1,6 @@
 // An example is a standalone renderer key, never a published route. Targets are
 // for focus and framing within the example. They do not supply its contents.
-function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,number,sectionNumber}){
+function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,number,sectionNumber}){
   const entries=[]
   const flight='flight'
   const key=i=>i<26?String.fromCharCode(97+i):'a'+key(i-26)
@@ -32,6 +32,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [id,hint] of Object.entries(homeHints)){
     variants(sections.findIndex(s=>s[0]===id),'Home','P01 ','home-'+id,hint)
   }
+
+  orbitEffects.forEach(([style,hint],i)=>add('Home','P01 13A'+(i+1),'Orbit',style,
+    'home-apps','#apps',hint+' Use the gallery pause button to hold the scene.',{fall:String(i+1)}))
+  add('Home','P01 13A0','Orbit','Original cards','home-apps','#apps',
+    'Archived version. Watch the floating screenshot cards on a wide screen.',{fall:'0'})
 
   const cph='Copenhagen Airport'
   const filmHints=[

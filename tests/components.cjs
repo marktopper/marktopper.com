@@ -34,7 +34,7 @@ async function check(browser){
   assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
   for(const entry of entries){
     const {code,target,params}=entry
-    if(process.argv[2]&&!['AR06','P01 13G','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
+    if(process.argv[2]&&!code.startsWith('P01 13A')&&!['AR06','P01 13G','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
@@ -69,6 +69,13 @@ async function check(browser){
     },target)
     assert.equal(result.example,entry.example,code)
     if(!result.visible)errors.push(code+' target out of view at '+result.top)
+    if(params.fall){
+      const orbit=page.frameLocator('iframe').locator('#apps')
+      assert.equal(await orbit.getAttribute('data-layout'),'a',code)
+      assert.equal(await orbit.getAttribute('data-fall'),params.fall,code)
+      assert.equal(await orbit.locator('.app-cards').isVisible(),params.fall==='0',code)
+      assert.equal(await orbit.locator('.orbit-sky').isVisible(),params.fall!=='0',code)
+    }
     if(params.logo)assert.equal(result.logo,params.logo==='k'?'/mark.svg':'/logos/'+params.logo+'.webp',code)
     if(params.flyer)assert.equal(result.flyer,params.flyer,code)
     if(params.route)assert.equal(result.route,params.route,code)
@@ -125,6 +132,9 @@ async function check(browser){
   await mixer.locator('.launch').click()
   assert.equal(await mixer.locator('#pages').isVisible(),false)
   assert.equal(await mixer.locator('#flight-page').isVisible(),false)
+  await mixer.locator('.orbit-effects button').nth(3).click()
+  assert.equal(await mixer.locator('.orbit-sky').getAttribute('data-mode'),'4')
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mt27.fall')),null)
   await mixer.locator('.choices button').nth(3).click()
   assert.equal(await mixer.locator('#apps').getAttribute('data-layout'),'d')
   await mixer.locator('[data-flyer="bird"]').click()

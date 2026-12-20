@@ -43,6 +43,7 @@ export function apps(){
     </figcaption></figure>`).join('')
   return `<section id="apps" data-layout="a" aria-labelledby="apps-title">
   <div class="app-stage">
+    <div class="orbit-sky" aria-hidden="true"></div>
     <div class="app-intro">
       <h2 id="apps-title">Behind the <span>screens.</span></h2>
       <div class="app-controls" hidden>

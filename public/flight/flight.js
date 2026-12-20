@@ -218,7 +218,7 @@
     flyer.write(url)
     if(reviewing)url.searchParams.set('edit','1')
     else if(params.get('edit')==='0')url.searchParams.set('edit','0')
-    for(const field of ['mix','fly','logo','case','brief']){
+    for(const field of ['mix','fly','logo','case','brief','fall']){
       if(params.has(field))url.searchParams.set(field,params.get(field))
     }
     if(night!==undefined)url.searchParams.set('theme',night?'dark':'light')

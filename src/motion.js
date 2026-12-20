@@ -29,8 +29,11 @@ const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21,22].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
-let logo,projectMix
+let logo,projectMix,fall
 function readExtras(params){
+  const requested=params.get('fall')
+  fall=portfolioReview.inLibrary ? (requested==='0'||validFall(requested)?requested:'1')
+    : [requested,saved('fall')].find(validFall)||'1'
   logo=validLogo(params.get('logo'))?params.get('logo'):defaultLogo
   // The optional sixth letter is the film. Five-letter links retain the original cut.
   const value=[params.get('case'),saved('case')].find(validCase)||caseDefaults
@@ -83,6 +86,35 @@ function choiceCode(i){
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = logoKeys
 const choices = $('.choices')
+const orbit=$('#apps')
+const effects=document.createElement('div')
+if(orbit){
+  effects.className='orbit-effects'
+  effects.setAttribute('role','group')
+  effects.setAttribute('aria-label','13A · Falling effects')
+  portfolioReview.orbitEffects.forEach(([name,hint],i)=>{
+    const button=document.createElement('button')
+    const key=String(i+1)
+    button.innerHTML='<b>13A'+key+'</b><span>'+name+'</span>'
+    button.title=hint
+    button.onclick=()=>{
+      fall=key
+      save('fall',fall)
+      renderOrbit()
+      syncURL()
+      history.replaceState(null,'','#apps')
+      orbit.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+    }
+    effects.append(button)
+  })
+  choices.after(effects)
+}
+function renderOrbit(){
+  if(orbit.dataset.layout!==mix[12])orbit.dataset.layout=mix[12]
+  if(orbit.dataset.fall!==fall)orbit.dataset.fall=fall
+  effects.hidden=mix[12]!=='a'
+  Array.from(effects.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(fall===String(i+1))))
+}
 // Only undecided sections appear in the mixer. Project sections have their own
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
@@ -110,6 +142,8 @@ function mixURL(path=location.href){
   url.searchParams.set('mix',mix)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
+  if(validFall(fall))url.searchParams.set('fall',fall)
+  else url.searchParams.delete('fall')
   url.searchParams.delete('brief')
   url.searchParams.set('theme',root.dataset.theme)
   if(url.searchParams.get('edit')!=='0')url.searchParams.delete('edit')
@@ -235,7 +269,7 @@ function render(replayFilm=false){
     if($('#directory'))$('#directory').dataset.layout=mix[9]
     return
   }
-  if($('#apps'))$('#apps').dataset.layout=mix[12]
+  if(orbit)renderOrbit()
   setScene()
 }
 function target(i){
@@ -380,6 +414,8 @@ $('#reset').onclick=()=>{
   mix=defaults
   logo=defaultLogo
   projectMix=caseDefaults
+  fall='1'
+  save('fall',fall)
   save('case',projectMix)
   save(mixPreference,mix)
   render()
@@ -402,6 +438,7 @@ async function copySelection(button,includePicks){
   let text=url.href
   if(includePicks){
     const codes=sections.map((entry,i)=>{
+      if(i===12&&picked(i)==='a'&&validFall(fall))return 'P01 13A'+fall+' · Orbit — '+portfolioReview.orbitEffects[Number(fall)-1][0]
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
       ])

@@ -35,12 +35,16 @@
   function validCase(value) {
     return /^[a-f][abc][a-f][abc]{2}[a-k]?$/.test(value)
   }
+  function validFall(value) {
+    return /^[1-5]$/.test(value)
+  }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','flyer','edit','logo','case']){
+    for(const field of ['theme','mix','fly','flyer','edit','logo','case','fall']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1'||value==='0':
         field==='fly'?['glide','weave','loop'].includes(value):
         field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
+        field==='fall'?validFall(value):
         field==='logo'?validLogo(value):
         field==='case'?validCase(value):
         field==='theme'?['dark','light'].includes(value):validMix(value)

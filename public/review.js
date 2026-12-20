@@ -122,6 +122,13 @@ const portfolioReview=(()=>{
   ]
   // P04 extends the five shared collection layouts without renumbering them.
   const projectStyles=['Tilt','Trio','Zigzag','Index','Mosaic','Posters','Pairs','Journal','Icons','Cinema']
+  const orbitEffects=[
+    ['Snow','Watch soft flakes drift past the phones at different depths.'],
+    ['Confetti','Watch the little paper strips tumble as they descend.'],
+    ['Icons','Look for the tiny app icons rocking from side to side.'],
+    ['Stars','Watch four-point stars brighten and fade on the way down.'],
+    ['Meteors','Follow the diagonal trails of light toward the globe.']
+  ]
   const defaults='fegaddaaaaaaaaab'
   const caseDefaults='aaaba'
   const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
@@ -141,5 +148,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,orbitEffects,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
 })()
