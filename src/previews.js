@@ -6,9 +6,11 @@
   const frames=cards.map(card=>card.querySelector('.preview-frame'))
   const touch=matchMedia('(hover: none), (pointer: coarse)')
   const still=matchMedia('(prefers-reduced-motion: reduce)')
+  const pannable=new Set(cards.filter(card=>card.querySelector('.preview-track')))
   let raf=0
 
   function pan(card,value){
+    if(!pannable.has(card))return
     const progress=Math.min(1,Math.max(0,value))
     const next=progress.toFixed(3)
     if(card.style.getPropertyValue('--page')!==next)card.style.setProperty('--page',next)
@@ -39,6 +41,7 @@
     }
     card.onfocus=()=>{if(card.matches(':focus-visible'))inspect(card)}
     card.onblur=()=>release(card)
+    if(!pannable.has(card))return
     card.onkeydown=event=>{
       if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
       if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return

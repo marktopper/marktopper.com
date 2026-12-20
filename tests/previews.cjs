@@ -12,13 +12,13 @@ async function verify(browser){
   assert.equal(await page.locator('.choices button:visible').count(),8)
   const frame=page.locator('.preview-frame').first()
   const card=page.locator('.work-preview').first()
-  assert.equal(await page.locator('.work-previews img[src]').count(),6)
-  assert.equal(await page.locator('.work-preview:visible').count(),4)
+  assert.equal(await page.locator('.work-previews img[src]').count(),20)
+  assert.equal(await page.locator('.work-preview:visible').count(),15)
   assert.equal(await page.getAttribute('#work','data-layout'),'g')
   await page.click('#close')
   await page.mouse.move(5,5)
   await page.waitForTimeout(1250)
-  await page.locator('.work-previews img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
+  await frame.locator('img').evaluate(img=>img.decode())
   const box=await frame.boundingBox()
   const windowBox=()=>page.locator('.preview-window').first().boundingBox()
   assert.ok((await windowBox()).y>box.y+.26*box.height)
@@ -34,6 +34,21 @@ async function verify(browser){
   await page.waitForTimeout(720)
   assert.ok((await windowBox()).y>box.y+.26*box.height)
   await page.emulateMedia({reducedMotion:'reduce'})
+  for(const item of await page.locator('.work-preview').all()){
+    await item.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+    await item.focus()
+    // The full grid extends well past the browser's lazy loading threshold.
+    await item.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
+    const moves=await item.locator('.preview-track').count()>0
+    const consumed=await item.evaluate(el=>!el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',cancelable:true})))
+    assert.equal(consumed,moves,await item.getAttribute('data-project'))
+    if(moves)await item.press('ArrowUp')
+    assert.ok(await item.evaluate(el=>{
+      const frame=el.querySelector('.preview-frame').getBoundingClientRect()
+      const media=el.querySelector('.preview-scroll').getBoundingClientRect()
+      return media.height>=frame.height-1&&Math.abs(media.width-frame.width)<1
+    }),await item.getAttribute('data-project'))
+  }
 
   const airport=page.locator('.work-preview[data-project="copenhagen-airport"]')
   await airport.scrollIntoViewIfNeeded()
@@ -82,6 +97,12 @@ async function verify(browser){
     await second.tap()
     await phone.waitForURL(u=>u.pathname==='/projects/autoagents/'&&u.searchParams.get('mix')?.[2]===key)
   }
+  await phone.goto(base+'/#work')
+  const last=phone.locator('[data-project="laravel-voyager"].work-preview')
+  await last.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await phone.waitForSelector('[data-project="laravel-voyager"].in-view')
+  await last.tap()
+  await phone.waitForURL(u=>u.pathname==='/projects/laravel-voyager/')
   assert.deepEqual(errors,[])
   console.log('Grid, expansion, pointer scrubbing, keyboard, touch, theme, reduced motion and saved project links passed')
 }

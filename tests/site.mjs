@@ -115,13 +115,20 @@ test('Lettering and Explorer provide real links before scripts run',()=>{
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
 })
 
-test('interactive grid projects use local screenshots and published detail pages',()=>{
+test('selected work cards use local media and link to project pages or the Brawl source',()=>{
   const gallery=html.split('<div class="work-previews">')[1].split('</div>')[0]
   const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
-  assert.deepEqual(slugs,['outcall','autoagents','copenhagen-airport','autoskills'])
+  const expected=[
+    'outcall','autoagents','copenhagen-airport','autoskills','rema-1000-med-vigo-online-shop',
+    'shipper','sir','getpatched','hackeros','testparity','vulns-cc','dots-to','brawl-dots-to','mathphp','laravel-voyager'
+  ]
+  assert.deepEqual([...gallery.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]),expected)
+  assert.deepEqual(slugs,expected.filter(slug=>slug!=='brawl-dots-to'))
+  assert.match(gallery,/data-project="brawl-dots-to" href="https:\/\/github\.com\/marktopper\/brawl\.dots\.to"/)
+  assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
-  assert.equal(screenshots.length,6)
+  assert.equal(screenshots.length,20)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/previews\.(css|js)/)
 })
