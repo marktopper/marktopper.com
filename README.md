@@ -126,7 +126,7 @@ The board and magnifier refer to `public/showcase/cph/2.webp`. The times are an 
 
 Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
 
-Use the film slider or arrow keys to seek, and Escape to close. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
+The inline film plays once on a normal page load. Reduced motion, data saving, a reported autoplay block or a direct section link leaves the Play button ready. Scrolling past the film pauses it. The original hero’s Play film button starts the same player full-screen. Use the slider or arrow keys to seek and Escape to close the full-screen view. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
 
 ## Paper flight
 

@@ -14,7 +14,8 @@
 
   const dialog=get('.cph-reel')
   const watch=get('.watch')
-  if(!dialog.showModal)return
+  const inline=get('.reel-hero')
+  const player=get('.reel-player')
   const camera=get('.film-camera')
   const phone=get('.film-camera .shell')
   const splash=get('.film-camera .splash')
@@ -33,11 +34,18 @@
     return x*x*(3-2*x)
   }
   let now=0,start=0,frame=0,playing=false
+  let portrait=false
+  function resize(){
+    portrait=player.clientWidth<=player.clientHeight*.8
+    render()
+  }
   // The range and keyboard both seek the same five-shot timeline.
   function render(){
-    const portrait=matchMedia('(max-aspect-ratio:4/5)').matches
     const still=reduced.matches
-    const t=still?(now<3.8?3.1:now<6?5:now<10?8:now<15?13:18):now
+    // Use the title shot as a poster while waiting for the first play.
+    const poster=!playing&&now===0&&!dialog.open
+    const cut=now<3.8?3.1:now<6?5:now<10?8:now<15?13:18
+    const t=poster?5:still?cut:now
     const reveal=ease(t,0,3.05)
     const rotate=ease(t,9.82,11.86)
     const end=ease(t,14.4,15.25)
@@ -48,7 +56,7 @@
     glow.style.rotate=(-30+t*2)+'deg'
     camera.style.opacity=1-mask+ease(t,9.84,10.48)-end
     const x=first?14*(1-reveal):portrait?0:24
-    const y=first?14*(1-reveal):portrait?10:0
+    const y=first?14*(1-reveal):portrait?(dialog.open?10:16):0
     camera.style.translate=x+'% '+y+'%'
     camera.style.scale=first?1.06+3.45*(1-reveal)+mask*.48:1+.16*(1-rotate)+end*.6
     phone.style.transform=first?
@@ -97,19 +105,31 @@
   }
   function seek(t){
     now=Math.max(0,Math.min(duration,t))
-    render()
     setPlaying(playing&&now<duration)
-  }
-  watch.hidden=false
-  watch.onclick=()=>{
-    dialog.showModal()
-    now=0
     render()
-    setPlaying(true)
+  }
+  // Share one timeline between the inline hero and the original full-screen film.
+  if(dialog.showModal){
+    watch.hidden=false
+    watch.onclick=()=>{
+      setPlaying(false)
+      dialog.append(player)
+      dialog.showModal()
+      now=0
+      setPlaying(true)
+      resize()
+    }
+    get('.reel-close').onclick=()=>dialog.close()
+    dialog.onclose=()=>{
+      setPlaying(false)
+      inline.append(player)
+      resize()
+      watch.focus({preventScroll:true})
+    }
   }
   play.onclick=()=>setPlaying(!playing)
   range.oninput=()=>seek(Number(range.value))
-  dialog.onkeydown=e=>{
+  function shortcuts(e){
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault()
       seek(now+(e.key==='ArrowLeft'?-1:1))
@@ -118,9 +138,29 @@
       setPlaying(!playing)
     }
   }
-  get('.reel-close').onclick=()=>dialog.close()
-  dialog.onclose=()=>{setPlaying(false);watch.focus({preventScroll:true})}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false)})
-  window.addEventListener('resize',()=>{if(dialog.open)render()})
-  reduced.addEventListener('change',()=>{shell.style.transform='';if(dialog.open)render()})
+  dialog.onkeydown=inline.onkeydown=shortcuts
+  function pause(){
+    setPlaying(false)
+    render()
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+  reduced.addEventListener('change',()=>{shell.style.transform='';pause()})
+  window.addEventListener('resize',resize)
+  inline.hidden=false
+  resize()
+  setPlaying(false)
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting&&!dialog.open)pause()
+    }).observe(inline)
+  }
+  // This is a silent DOM animation, so media autoplay restrictions aren't
+  // automatically applied. Leave the play control available on opt-out.
+  if(!document.hidden&&!location.hash&&!navigator.connection?.saveData&&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches&&
+      navigator.getAutoplayPolicy?.('mediaelement')!=='disallowed'){
+    frame=requestAnimationFrame(()=>{
+      if(!document.hidden){setPlaying(true);render()}
+    })
+  }
 })()

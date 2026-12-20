@@ -14,7 +14,7 @@ const phone=`<div class="handset" aria-hidden="true">
 </div>`
 const glow='<div class="runway" aria-hidden="true"><div></div></div>'
 const controls=`<div class="reel-controls">
-  <button type="button" class="reel-play" aria-label="Pause film"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3h3.5v14H5zM12 3h3.5v14H12z"/><path hidden d="M5 3l12 7-12 7z"/></svg></button>
+  <button type="button" class="reel-play" aria-label="Play film"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path hidden d="M5 3h3.5v14H5zM12 3h3.5v14H12z"/><path d="M5 3l12 7-12 7z"/></svg></button>
   <input type="range" min="0" max="18" step="0.05" value="0" aria-label="Film position in seconds">
   <output aria-live="off">0:00 / 0:18</output></div>`
 const steps=[
@@ -29,6 +29,20 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
   const store=`<a class="cph-store" href="${esc(item.links[0][0])}">${esc(item.links[0][1])} ↗</a>`
   return `<article class="reader cph-reader" data-project-sections>
     ${back}
+    <section class="reel-hero" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
+      <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times. All screens are also available in the walkthrough.</p>
+      <div class="reel-player">
+        <div class="film-set">
+          ${glow}
+          <div class="film-camera">${phone}</div>
+          <div class="film-word" aria-hidden="true">Copenhagen<br>Airport</div>
+          <div class="film-fleet" aria-hidden="true">${steps.map(([i])=>`<img width="460" height="1000" alt="" src="${esc(item.images[i][0])}">`).join('')}</div>
+          <div class="film-info" aria-hidden="true"><span>Example &nbsp; / &nbsp; SK1585 &nbsp; / &nbsp; Gate A20</span><strong>CPH ${plane} BCN</strong><span>Security &nbsp; 3–5 min</span></div>
+          <div class="film-outro" inert>${plane}<strong>CPH Airport</strong>${store}</div>
+        </div>
+        ${controls}
+      </div>
+    </section>
     <div class="cph-hero">
       ${glow}
       <div class="cph-copy">
@@ -73,17 +87,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
     ])}
     <div class="prose">${next}</div>
     <dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
-      <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times. All screens are also available in the walkthrough.</p>
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
-      <div class="film-set">
-        ${glow}
-        <div class="film-camera">${phone}</div>
-        <div class="film-word" aria-hidden="true">Copenhagen<br>Airport</div>
-        <div class="film-fleet" aria-hidden="true">${steps.map(([i])=>`<img width="460" height="1000" alt="" src="${esc(item.images[i][0])}">`).join('')}</div>
-        <div class="film-info" aria-hidden="true"><span>Example &nbsp; / &nbsp; SK1585 &nbsp; / &nbsp; Gate A20</span><strong>CPH ${plane} BCN</strong><span>Security &nbsp; 3–5 min</span></div>
-        <div class="film-outro">${plane}<strong>CPH Airport</strong>${store}</div>
-      </div>
-      ${controls}
     </dialog>
   </article>`
 }
