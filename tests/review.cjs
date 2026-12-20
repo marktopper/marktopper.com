@@ -16,7 +16,7 @@ async function verify(browser){
   fresh.on('pageerror',error=>errors.push(error.message))
   for(const [path,variants] of [
     ['/',[]],
-    ['/projects/copenhagen-airport/',['Engineering','Systems','Footer']],
+    ['/projects/copenhagen-airport/',['Footer']],
     ['/projects/',['Heading','Collection','Footer']],
     ['/blog/smartcrop/',['Heading','Reading','Footer']]
   ]){
@@ -49,56 +49,31 @@ async function verify(browser){
     page.setDefaultTimeout(10000)
     page.on('pageerror',error=>errors.push(error.message))
     const mix='aefaaaaaaaaaaaa'
-    await page.goto(base+'/components/examples/clearance.html?edit=1&fly=glide#apps')
-    const waitForPassage=()=>page.waitForFunction(()=>{
-      const plane=document.querySelector('#paper-plane .plane').getBoundingClientRect()
-      const fan=document.querySelector('.app-fan')
-      const row=fan.getBoundingClientRect()
-      return !fan.getAnimations().length && Math.abs(plane.left+plane.width/2-row.left-row.width/2)<row.width*.09 &&
-        plane.top+plane.height/2>row.top && Number(fan.style.getPropertyValue('--clearance'))>.65
-    })
-    await waitForPassage()
-    await page.selectOption('#fly','weave')
-    await page.click('.choices button:nth-child(5)')
-    await waitForPassage()
-    await page.emulateMedia({reducedMotion:'reduce'})
-    await page.waitForSelector('#paper-plane[hidden]',{state:'attached'})
-    assert.equal(await page.locator('.app-fan').evaluate(el=>el.style.getPropertyValue('--clearance')),'')
-    await page.emulateMedia({reducedMotion:'no-preference'})
-    await page.goto(base+'/?edit=1&fly=glide&mix='+mix+'&theme=dark#work')
+    await page.goto(base+'/?edit=1&fly=glide&flyer=bird&mix='+mix+'&theme=dark#work')
     await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.equal(await page.locator('#apps').count(),0)
     assert.equal(await page.locator('#pages option:checked').innerText(),'P01 · Home')
     assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollWidth<=el.clientWidth))
-    await page.locator('.preview-frame').first().evaluate(frame=>{
-      const r=frame.getBoundingClientRect()
-      scrollBy({top:r.top+r.height/2-innerHeight*.32,behavior:'instant'})
-    })
-    await page.waitForSelector('.work-preview.flyover')
-    await page.selectOption('#fly','weave')
+    assert.equal(await page.locator('#paper-plane,#fly,#flyers,[data-fly]').count(),0)
+    assert.equal(await page.locator('script[src="/fly.js"],link[href="/flyers.css"]').count(),0)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await page.click('#picks')
     const list=await page.locator('#link').inputValue()
-    for(const entry of ['P01 · Home','02E · About','03G · Projects','16B · Paper flight'])assert.ok(list.includes(entry),entry)
-    assert.doesNotMatch(list,/App screens/)
+    for(const entry of ['P01 · Home','02E · About','03G · Projects'])assert.ok(list.includes(entry),entry)
+    assert.doesNotMatch(list,/App screens|Paper flight|Flying object/)
     const shared=new URL(list.split('\n').at(-1))
     assert.equal(shared.searchParams.get('edit'),'1')
     assert.equal(shared.hash,'#work')
-    assert.equal(shared.searchParams.get('fly'),'weave')
-    await page.selectOption('#fly','loop')
-    assert.equal(await page.inputValue('#fly'),'loop')
-    await page.emulateMedia({reducedMotion:'reduce'})
-    await page.waitForSelector('#paper-plane[hidden]',{state:'attached'})
-    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
+    assert.equal(shared.searchParams.has('fly'),false)
+    assert.equal(shared.searchParams.has('flyer'),false)
     await page.selectOption('#pages','/projects/copenhagen-airport/')
     await page.waitForSelector('#screens')
     await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.match(await page.locator('#pages option:checked').innerText(),/^P03/)
     await page.selectOption('#pages','/')
     await page.waitForSelector('#mixer')
-    assert.equal(await page.inputValue('#fly'),'loop')
+    assert.equal(await page.locator('#fly,#flyers').count(),0)
     await page.click('#reset')
-    assert.equal(await page.inputValue('#fly'),'')
     await page.emulateMedia({reducedMotion:'no-preference'})
     assert.equal(await page.isVisible('#paper-plane'),false)
     await page.close()
@@ -106,31 +81,26 @@ async function verify(browser){
   for(const [width,height] of [[568,320],[320,568]]){
     const small=await browser.newPage({viewport:{width,height}})
     await small.goto(base+'/?edit=1&fly=glide#work')
-    await small.waitForSelector('.launch')
-    await small.waitForFunction(()=>{
-      const plane=document.querySelector('#paper-plane .plane').getBoundingClientRect()
-      const button=document.querySelector('.launch').getBoundingClientRect()
-      return plane.top>0&&plane.bottom<innerHeight&&
-        (plane.bottom<button.top||plane.right<button.left)
-    },null,{timeout:6000})
-    await small.click('.launch')
+    await small.waitForSelector('#mixer')
+    assert.equal(await small.locator('#paper-plane').count(),0)
     assert.ok(await small.isVisible('#header-position'))
     await small.close()
   }
   const review=await browser.newPage({reducedMotion:'reduce'})
   review.setDefaultTimeout(12000)
   review.on('pageerror',error=>errors.push(error.message))
-  for(const [path,name] of [['/projects/','Collection'],['/projects/copenhagen-airport/','Systems']]){
+  for(const [path,name] of [['/projects/','Collection'],['/projects/copenhagen-airport/','Footer']]){
     await review.goto(base+path+'?edit=1')
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-    await review.selectOption('#sections',name)
+    if(name==='Footer')await review.click('#jump-section')
+    else await review.selectOption('#sections',name)
     await review.click('#picks')
     const copied=(await review.inputValue('#link')).split('\n').at(-1)
     assert.ok(new URL(copied).hash)
     await review.goto(base+'/')
     await review.goto(copied)
     assert.equal(await review.inputValue('#sections'),name)
-    await review.waitForFunction(()=>Math.abs(document.querySelector(location.hash).getBoundingClientRect().top)<80)
+    await review.waitForFunction(()=>document.querySelector(location.hash).getBoundingClientRect().top<innerHeight)
   }
   for(const [path,canonical] of [['/index.html','/'],['/projects/index.html','/projects/']]){
     await review.goto(base+path+'?edit=1')
@@ -142,7 +112,7 @@ async function verify(browser){
   }
   await review.close()
   assert.deepEqual(errors,[])
-  console.log('Page codes, pick export, flight controls, phone clearance, reduced motion and return navigation passed')
+  console.log('Page codes, pick export, retired flight controls, reduced motion and return navigation passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

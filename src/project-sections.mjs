@@ -38,8 +38,8 @@ export function projectSections({esc,articles,date,route}){
           <span class="sr" role="status"></span>
         </section>`
     },
-    role:({art,title,summary,badges,airportArt=false})=>`
-      <section id="role" class="case-role" data-layout="a"${airportArt?' data-cph-bg="00"':''} aria-labelledby="role-title">
+    role:({art,title,summary,badges,layout="a",background})=>`
+      <section id="role" class="case-role" data-layout="${layout}"${background?' data-cph-bg="'+background+'"':''} aria-labelledby="role-title">
         <img src="${esc(art)}" width="1024" height="376" alt="" loading="lazy">
         <div><h2 id="role-title">${esc(title)}</h2><p>${esc(summary)}</p></div>
         <div class="case-badges">${badges.map(([symbol,text],i)=>`<span style="--entry-ms:${75*i}">${icon(symbol)}${esc(text)}</span>`).join('')}</div>
@@ -56,7 +56,7 @@ export function projectSections({esc,articles,date,route}){
               <p>${esc(text)}</p>
             </div>`).join('')}
           </div></div>
-          <div class="case-caption" aria-live="off" aria-atomic="true" hidden><strong></strong><p></p></div>
+          <div class="case-notes" aria-live="off" aria-atomic="true" hidden></div>
         </div>
       </section>`,
     journey:({eyebrow,start,end,transport,stages})=>`

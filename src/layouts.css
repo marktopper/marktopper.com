@@ -321,18 +321,18 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 }
 
 /* The review controls stay outside the portfolio's regular navigation. */
-.flightbar{
-  display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;
-  column-gap:16px;margin-top:8px;padding:6px 5px 0;border-block:1px solid var(--line)
+.position-bar{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  column-gap:16px;margin-top:8px;padding:3px 5px;border-block:1px solid var(--line)
 }
-.flightbar label{font-size:12px;color:var(--muted)}
-.flightbar select{min-height:40px;background:var(--surface);min-width:0;font-weight:600}
+.position-bar label{font-size:14px;color:var(--muted)}
+.position-bar select{min-height:40px;background:var(--surface);min-width:0;font-weight:600}
 #link{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px}
 .editing body{padding-bottom:calc(394px + env(safe-area-inset-bottom,0px))}
 .editing{scroll-padding-bottom:min(370px,45dvh)}
 @media(max-width:440px){
-  .flightbar{column-gap:8px;padding-inline:0}
-  .flightbar select{font-size:16px;min-height:44px}
+  .position-bar{column-gap:8px;padding-inline:0}
+  .position-bar select{font-size:16px;min-height:44px}
   .bottom{font-size:13px}
 }
 
@@ -370,28 +370,70 @@ header[data-layout=b] nav a:is(:active,:focus-visible){background:var(--tint);co
     background:var(--paper);border-radius:0 0 20px 20px;
     box-shadow:0 1px var(--line),0 8px 25px #0e1a3010;opacity:0
   }
-  #top.pinned.scrolled:not(.compact,[data-layout=d])::before,
-  #top.pinned:not([data-layout=d]):has(:focus-visible)::before{opacity:1}
+  #top.pinned.scrolled:not([data-layout=d])::before,
+  #top.pinned:not([data-layout=d]):has(:focus-visible)::before{opacity:1;pointer-events:auto}
   #top.retracted:not(:has(:focus-visible)){translate:0 calc(-100% - 40px)}
-  #top.compact:not(:has(:focus-visible)){
-    background:transparent;border-color:transparent;pointer-events:none
+
+  /* HP2 keeps its footprint in flow. Only the painted bar and controls move. */
+  :root[data-header=fixed] #top[data-layout=b]::before{
+    inset:0 calc((100% - var(--bar-width,100%)) / 2) var(--trim,0px);border-radius:0;
+    background:color-mix(in srgb,var(--paper) 94%,transparent);
+    backdrop-filter:blur(16px);box-shadow:0 1px var(--line),0 6px 22px #0411280a
   }
-  #top.compact:not(:has(:focus-visible)) :is(.top-brand,.tools){
-    opacity:0;pointer-events:none
+  #top.pinned[data-layout=b]{pointer-events:none}
+  #top.pinned[data-layout=b]>:is(.top-brand,nav,.tools){pointer-events:auto}
+  #top.condensed[data-layout=b]:not(:has(:focus-visible)){
+    --trim:max(0px,var(--header-height) - 66px)
   }
-  #top.compact:not(:has(:focus-visible)) nav{
-    translate:var(--nav-x) var(--nav-y);pointer-events:auto;
-    color:var(--ink);background:var(--surface);border-radius:32px;
-    box-shadow:0 0 0 1px var(--line),0 8px 24px #0e1a301a
+  #top.condensed[data-layout=b]:not(:has(:focus-visible))>:is(.top-brand,nav,.tools){
+    translate:0 calc(var(--trim) * -.5)
+  }
+  #top.condensed[data-layout=b] .top-brand img{scale:.86}
+  /* HP4 wraps every control in a single floating surface. */
+  @media(min-width:711px){
+    #top.pinned[data-layout=b]:not(:has([data-wordmark])){
+      display:grid;grid-template-columns:1fr auto 1fr
+    }
+    #top.pinned[data-layout=b]:not(:has([data-wordmark])) nav{margin-left:0}
+    #top.pinned[data-layout=b] .tools{justify-self:end}
+    #top.pinned[data-layout=b] .top-brand{justify-self:start}
+  }
+  #top.compact[data-layout=b]{padding-inline:max(0px,50% - 390px)}
+  #top.compact[data-layout=b]::before{
+    inset:10px max(-12px,50% - 412px) calc(100% - 78px);border-radius:40px;
+    background:var(--surface);box-shadow:0 0 0 1px var(--line),0 10px 32px #07143122
+  }
+  #top.compact[data-layout=b]>:is(.top-brand,nav,.tools){
+    translate:0 calc(44px - var(--header-height) / 2)
+  }
+  #top.compact[data-layout=b] nav{
+    margin-left:0;background:var(--paper);box-shadow:none
+  }
+  #top:is(.condensed,.compact)[data-layout=b] nav a{padding-block:8px}
+  @media(max-width:710px){
+    :root[data-header=fixed] #top[data-layout=b]::before{bottom:-7px}
+    #top.condensed[data-layout=b]:not(:has(:focus-visible)){
+      translate:0 calc(-1 * var(--row-offset));--trim:0px
+    }
+    #top.compact[data-layout=b]>:is(.top-brand,nav,.tools){translate:none}
+    #top.compact[data-layout=b]{translate:0 2px;padding-inline:8px}
+    #top.compact[data-layout=b]::before{inset:6px -4px -7px;border-radius:26px}
+    #top.compact[data-layout=b] nav{margin-top:5px}
+    #top.compact[data-layout=b] .top-brand{margin-left:6px}
   }
 }
 @media screen and (prefers-reduced-motion:no-preference){
-  :root[data-header=reveal] #top:not(:has(:focus-visible)),
-  :root[data-header=floating] #top:not(:has(:focus-visible)) nav{
-    transition:translate .32s var(--soft)
+  #top.pinned{transition:translate .34s var(--soft),padding-inline .46s var(--ease)}
+  #top.pinned[data-layout=b]>:is(.top-brand,nav,.tools){
+    transition:translate .36s var(--soft),margin .4s var(--ease),background-color .3s var(--soft),box-shadow .3s var(--soft)
   }
-  :root[data-header=floating] #top:not(:has(:focus-visible)) :is(.top-brand,.tools),
-  #top.pinned::before{transition:opacity .2s var(--soft)}
+  #top.pinned[data-layout=b] .top-brand img{
+    transition:scale .32s var(--soft),transform .42s cubic-bezier(.22,1.56,.36,1)
+  }
+  #top.pinned::before{
+    transition:opacity .2s var(--soft),inset .36s var(--soft),border-radius .4s var(--soft),box-shadow .36s var(--soft)
+  }
+  #top.pinned:has(:focus-visible),#top.pinned:has(:focus-visible)>*{transition:none}
 }
 
 /* Shared by the header contact link and the airport film control. */
@@ -444,7 +486,6 @@ header[data-layout=d]{margin-top:22px;padding:0 2.2%;height:78px;border:0;border
 header[data-layout=d] img{filter:brightness(0) invert(1)}
 header[data-layout=d] :is(.theme,nav a):hover{background:none;color:#ffdca1}
 header[data-layout=d] :focus-visible{outline-color:#fff}
-#top.compact[data-layout=d]:not(:has(:focus-visible)) nav a:hover{color:var(--blue)}
 /* 17E — signed masthead with a secondary row. */
 header[data-layout=e]{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:24px;border:0;gap:16px}
 header[data-layout=e] .top-brand span{display:block}
@@ -496,7 +537,7 @@ header[data-layout=e] .pill{--beam-radius:6px}
   header[data-layout=e] .top-brand img{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  header[data-layout] nav a{transition:color .22s,background .32s var(--soft),translate .34s var(--ease)}
+  header[data-layout] nav a{transition:color .22s,background .32s var(--soft),translate .34s var(--ease),padding-block .32s var(--soft)}
   header[data-layout]:not([data-layout=b]) nav a:hover{translate:0 -2px}
 }
 
@@ -534,10 +575,6 @@ header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
 /* Keep the gallery's lower devices clear of the picker on wide displays. */
 @media(min-width:1200px) and (min-height:720px){
   #mixer:has(.choices[data-count="8"]){width:640px;padding-block:6px}
-  #mixer:has(.choices[data-count="8"]) .flightbar{
-    grid-template-columns:auto 1fr auto 1fr;grid-template-rows:auto;
-    align-items:center;column-gap:12px;padding-block:0
-  }
   .choices[data-count="8"]{grid-template-columns:repeat(8,1fr)}
   .choices[data-count="8"] button{gap:4px}
 }

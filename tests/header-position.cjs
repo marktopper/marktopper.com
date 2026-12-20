@@ -19,8 +19,16 @@ async function verify(browser,width){
   await scroll(640)
   await offscreen()
   await choice.selectOption('fixed')
-  await atTop()
+  await page.waitForSelector('#top.condensed')
+  await page.waitForFunction(()=>document.querySelector('#top nav').getBoundingClientRect().bottom<64)
   assert.equal(await page.evaluate(()=>scrollY),640)
+  await scroll(633)
+  await page.waitForTimeout(70)
+  assert.ok(await page.locator('#top.condensed').count())
+  await scroll(605)
+  await page.waitForSelector('#top.condensed',{state:'detached'})
+  await atTop()
+  await page.waitForFunction(()=>document.querySelector('#logo').getBoundingClientRect().top>=0)
   assert.equal(await page.getAttribute('#top','data-layout'),'b')
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
@@ -54,9 +62,12 @@ async function verify(browser,width){
   await choice.selectOption('floating')
   await scroll(800)
   await page.waitForFunction(()=>{
-    const nav=document.querySelector('#top nav').getBoundingClientRect()
-    return Math.abs(nav.top-12)<1&&Math.abs(nav.left+nav.width/2-innerWidth/2)<1&&
-      getComputedStyle(document.querySelector('#top .tools')).opacity==='0'
+    const controls=[...document.querySelectorAll('#top a,#top button')]
+    return document.querySelector('#top.compact')&&controls.every(el=>{
+      const r=el.getBoundingClientRect()
+      return r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<140&&
+        getComputedStyle(el.parentNode).opacity==='1'&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+    })
   })
   await page.click('#close')
   const work=page.locator('#top nav a').first()
@@ -86,8 +97,18 @@ async function verify(browser,width){
   console.log('Header positions, navigation, sharing, reset and replay passed at',width)
 }
 ;(async()=>{
-  const browser=await chromium.launch({channel:'chrome'})
+  const browser=await chromium.launch({channel:'chrome',ignoreDefaultArgs:['--hide-scrollbars']})
   try{
+    const desktop=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'})
+    for(const mode of ['fixed','floating']){
+      await desktop.goto(base+'/?header='+mode)
+      await desktop.evaluate(()=>scrollBy(0,document.querySelector('#work a').getBoundingClientRect().top+42))
+      await desktop.waitForSelector('#top.scrolled')
+      assert.ok(await desktop.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),mode+' overflow')
+      assert.equal(await desktop.evaluate(()=>document.elementFromPoint(375,35).closest('#top')?.id),'top',mode+' surface')
+      if(mode==='floating')assert.ok(await desktop.evaluate(()=>!document.elementFromPoint(30,35).closest('#top')))
+    }
+    await desktop.close()
     for(const width of [1280,375,320])await verify(browser,width)
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})

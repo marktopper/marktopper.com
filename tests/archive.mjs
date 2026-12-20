@@ -189,7 +189,9 @@ test('every project and achievement has distinct cover art in the archive, libra
       const data=readFileSync('dist'+url).toString('base64')
       assert.ok(!images.has(data),slug)
       images.add(data)
-      for(const doc of [index,gallery,detail])assert.ok(doc.includes('src="'+url+'"'),slug)
+      for(const doc of [index,gallery])assert.ok(doc.includes('src="'+url+'"'),slug)
+      const artwork=slug==='copenhagen-airport'?'/showcase/cph/backgrounds/08.webp':url
+      assert.ok(detail.includes('src="'+artwork+'"'),slug)
       assert.ok(detail.includes('property="og:image" content="'+origin+url+'"'),slug)
     }
   }

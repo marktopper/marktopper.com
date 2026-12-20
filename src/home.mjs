@@ -60,14 +60,13 @@ export function homeComponents({projectCount,articleCount}){
   return parts
 }
 
-export function homePage(shell,parts,ids,{flight=false}={}){
+export function homePage(shell,parts,ids){
   const main=ids.filter(id=>id!=='contact').map(id=>{
     if(!Object.hasOwn(parts,id))throw Error('Unknown home section '+id)
     return parts[id]
   })
   const scripts={work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
   const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
-  if(flight||ids.includes('apps'))files.add('fly')
   return shell.replace('@sections',()=>main.join('\n'))
     .replace('@contact',()=>ids.includes('contact')?parts.contact:'')
     .replace('@scripts',()=>Array.from(files,file=>`<script defer src="/${file}.js"></script>`).join('\n'))

@@ -1,4 +1,4 @@
-export const plane=`<div class="plane">
+const plane=`<div class="plane">
     <svg viewBox="0 0 150 88" width="150" height="88">
       <defs>
         <linearGradient id="topWing" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
@@ -68,7 +68,7 @@ export function flightPage(ids){
 <link rel="stylesheet" href="/components/flight/flight.css">
 <link rel="stylesheet" href="/kiln.css">
 <link rel="stylesheet" href="/transitions.css">
-<link rel="stylesheet" href="/flyers.css">
+<link rel="stylesheet" href="/components/flight/flyers.css">
 <script>
   // Stage the first frame only briefly if scripts or styles are slow to load.
   if(window.IntersectionObserver){
@@ -78,6 +78,7 @@ export function flightPage(ids){
 </script>
 <script defer src="/entrances.js"></script>
 <script defer src="/review.js"></script>
+<script defer src="/components/flight/picker.js"></script>
 <script defer src="/components/flight/flight.js"></script>
 </head>
 <body>

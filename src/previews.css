@@ -89,12 +89,12 @@
   .preview-open,.preview-track{transition:opacity .2s var(--soft),scale .42s var(--ease)}
   .preview-scroll,.preview-track:before{transition:translate .42s cubic-bezier(.16,.76,.22,1)}
   .work-preview:is(:hover,:focus-visible) .preview-open{opacity:1;scale:1}
-  :is(#work,.showcase) .work-preview:is(.inspecting,.in-view,.flyover) .preview-brand{translate:0 -55%;opacity:0;scale:.85}
-  :is(#work .work-previews,.showcase) .work-preview:is(.inspecting,.in-view,.flyover) .preview-window{
+  :is(#work,.showcase) .work-preview:is(.inspecting,.in-view) .preview-brand{translate:0 -55%;opacity:0;scale:.85}
+  :is(#work .work-previews,.showcase) .work-preview:is(.inspecting,.in-view) .preview-window{
     translate:0 0;scale:1;rotate:0deg;border-radius:0;
     transition-duration:.74s,.74s,.74s,.48s;transition-timing-function:cubic-bezier(.33,.02,.16,1)
   }
-  .work-preview:is(.inspecting,.in-view,.flyover) .preview-track{opacity:1}
+  .work-preview:is(.inspecting,.in-view) .preview-track{opacity:1}
   .work-preview.in-view .preview-open{opacity:1;scale:1}
   @media(hover:hover) and (pointer:fine){
     .work-preview:not(.inspecting) .preview-frame:hover .preview-brand{transform:translateY(-3%)}

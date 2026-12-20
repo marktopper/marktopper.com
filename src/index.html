@@ -45,11 +45,9 @@
     return ['current','fixed','reveal','floating'].includes(value)
   }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','flyer','edit','logo','case','fall','cphbg','header']){
+    for(const field of ['theme','mix','edit','logo','case','fall','cphbg','header']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1'||value==='0':
-        field==='fly'?['glide','weave','loop'].includes(value):
-        field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
         field==='header'?validHeader(value):
         field==='cphbg'?validCphBg(value):
         field==='fall'?validFall(value):
@@ -66,7 +64,6 @@
 <link rel="stylesheet" href="/layouts.css">
 <link rel="stylesheet" href="/kiln.css">
 <link rel="stylesheet" href="/transitions.css">
-<link rel="stylesheet" href="/flyers.css">
 <link rel="stylesheet" href="/journey.css">
 <link rel="stylesheet" href="/source.css">
 <link rel="stylesheet" href="/apps.css">
@@ -108,13 +105,10 @@
 <button id="close" class="icon" aria-label="Close mixer">×</button></div>
 </div>
 <div class="choices" role="group" aria-label="Layout"></div>
-<div class="flightbar">
+<div class="position-bar">
 <label for="header-position">Header position</label>
 <select id="header-position"></select>
-<label for="fly">16 · Paper flight</label>
-<select id="fly"><option value="">Off</option><option value="glide">A · Glide</option><option value="weave">B · Weave</option><option value="loop">C · Loop</option></select>
 </div>
-<div id="flyers" role="group" aria-label="19 · Flying object"></div>
 <div class="bottom"><button id="reset">Reset</button><button id="picks">Copy picks</button><button id="copy">Copy mix link @arrow</button></div>
 <textarea aria-label="Copy selection" id="link" readonly hidden></textarea>
 <span class="sr" role="status"></span>
@@ -129,6 +123,5 @@
   }
 </script>
 <script defer src="/motion.js" onerror="stillScene()"></script>
-@paperPlane
 @scripts
 </body></html>

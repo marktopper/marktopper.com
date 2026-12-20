@@ -45,31 +45,6 @@ async function verify(browser){
   await page.waitForSelector('.plane[data-moving] .part-wing',{state:'attached'})
   await page.keyboard.press('Escape')
   assert.equal(await page.innerText('#play span'),'Play flight')
-  await page.goto(base+'/?edit=1&fly=loop&flyer=bird#work')
-  await page.waitForSelector('#mixer')
-  assert.equal(await page.inputValue('#fly'),'loop')
-  await check('bird')
-  await button('koi').click()
-  await check('koi')
-  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-  await page.click('#picks')
-  const picks=await page.inputValue('#link')
-  assert.match(picks,/16C · Paper flight/)
-  assert.match(picks,/19E · Koi/)
-  await page.goto(picks.split('\n').at(-1))
-  await check('koi')
-  await page.click('#reset')
-  assert.equal(param('flyer'),null)
-  assert.equal(await page.inputValue('#fly'),'')
-  assert.equal(await page.isVisible('#paper-plane'),false)
-  await button('star').press('Enter')
-  await check('star')
-  assert.equal(await page.inputValue('#fly'),'glide')
-  await page.selectOption('#pages','/projects/copenhagen-airport/')
-  await page.waitForSelector('.cph-reader')
-  assert.equal(await page.getAttribute('#flyers [aria-pressed=true]','data-flyer'),'star')
-  await page.selectOption('#pages','/')
-  await check('star')
   await page.goto(example+'?flyer=star')
   await page.waitForSelector('#flyer-toggle')
   await check('star')
@@ -80,16 +55,6 @@ async function verify(browser){
 
   const touch=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:320,height:640}})
   touch.on('pageerror',e=>errors.push(e.message))
-  for(const [width,height,query] of [[320,640,'&fly=glide&flyer=koi'],[320,601,''],[375,667,''],[640,640,'&fly=glide&flyer=bird'],[600,640,'']]){
-    await touch.setViewportSize({width,height})
-    await touch.goto(base+'/?edit=1'+query+'#work')
-    if(!query)await touch.tap('#flyers button[data-flyer="koi"]')
-    await touch.waitForFunction(()=>{
-      const plane=document.querySelector('.plane').getBoundingClientRect()
-      return !document.querySelector('.plane').hasAttribute('data-moving')&&
-        plane.top>0&&plane.bottom<document.querySelector('#mixer').getBoundingClientRect().top
-    },null,{timeout:5000})
-  }
   await touch.goto(example)
   for(const width of [541,568,640,660,661,760,761]){
     await touch.setViewportSize({width,height:320})
@@ -110,7 +75,7 @@ async function verify(browser){
     assert.equal(await touch.getAttribute('.plane','data-flyer'),'cursor')
   }
   assert.deepEqual(errors,[])
-  console.log('Six flyers × three paths, playback, links, reset, keyboard, touch and reduced motion passed')
+  console.log('Six flyers × three paths, playback, links, keyboard, touch and reduced motion passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

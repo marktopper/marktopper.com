@@ -69,14 +69,14 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
         {case:replace(caseDefaults,i-17,letter)})
     })
   }
-  project(17,'Engineering summary, artwork and responsibility badges. Replay to compare entrances.')
+  project(17,'Compare badge entrances with BG08. Drift is the selected CPH Airport layout.')
   airportBackgrounds.forEach((name,index)=>{
     const cphbg=String(index).padStart(2,'0')
     add(cph,'P03 BG'+cphbg,'Engineering background',name,'airport-role','#role',
-      'View this background with 12A. Use Engineering on the CPH Airport page to pair it with any layout.',{cphbg})
+      'View this background with 12D. BG08 is the selected airport artwork.',{cphbg})
   })
   project(18,'Hover or focus a screenshot to see it ease forward. Swipe or use the arrows to switch screens. Select the current screen to open the original.')
-  project(19,'Choose a topic. In Orbit, Dial, Radar and Pulse, clicks restart the 10-second cycle and Pause orbit holds the selection.')
+  project(19,'Choose a topic. Orbit crossfades the centered caption. In Orbit, Dial, Radar and Pulse, clicks restart the 10-second cycle and Pause orbit holds the selection.')
   project(20,'An illustrated boarding pass connects the stages of a journey.')
   add(cph,'P03 09E','Project story','Files','airport-files','#reading-e','Step through the stack of engineering notes.')
   add(cph,'P03 21A','Disclosure','Technical details','airport-details','.brief-details','Expand the technical notes and milestones.')
@@ -164,8 +164,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['04','Logo','Kiln','header','#top','Replay to see the load animation. Hover or focus the logo.'],
     ['05','Preview','Screenshot pan','home-work','.work-preview','Move vertically over a card or focus it and press ↑ or ↓.'],
     ['06','Gallery','Image viewer','home-apps','#apps','Choose Browse to open the viewer, then swipe or use the arrows.'],
-    ['07','Flight','Device clearance','clearance','#apps','Scroll through the gallery to move the devices around the plane.',{fly:'glide'}],
-    ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or flying object. Close the panel and use Mix layouts to reopen it. Changes stay in this preview.',{edit:'1'}],
+    ['07','Flight','Device clearance','flight-airport','#airport','Scroll past the airport phones to see them part for the plane.'],
+    ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or header position. Close the panel and use Mix layouts to reopen it. Changes stay in this preview.',{edit:'1'}],
     ['09','Buttons','Calls to action','home-intro','.actions','Hover or focus the primary and secondary actions.'],
     ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.'],
     ['11','Buttons','Contact beam','header','#top','Hover or focus Get in touch to brighten the moving border. Reduced motion keeps the colors still.']

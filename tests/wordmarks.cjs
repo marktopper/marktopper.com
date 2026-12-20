@@ -24,7 +24,11 @@ async function check(browser){
   }
   await page.setViewportSize({width:568,height:320})
   await page.locator('#copy').focus()
-  assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollTop>0))
+  assert.ok(await page.locator('#copy').evaluate(el=>{
+    const button=el.getBoundingClientRect()
+    const mixer=el.closest('#mixer').getBoundingClientRect()
+    return el===document.activeElement&&button.top>=mixer.top&&button.bottom<=mixer.bottom
+  }))
   await page.keyboard.press('Escape')
   await page.keyboard.press('Enter')
   assert.ok(await page.locator('#close').evaluate(el=>{
@@ -51,7 +55,7 @@ async function check(browser){
   assert.equal(new URL(await page.getAttribute('#logo','href'),base).searchParams.get('logo'),'ae')
   await page.click('#reset')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
-  assert.equal(await page.inputValue('#sections'),'Engineering')
+  assert.equal(await page.inputValue('#sections'),'Footer')
   await page.goto(base+'/?edit=1&logo=af#logo')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
 

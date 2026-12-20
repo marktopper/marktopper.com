@@ -79,7 +79,7 @@ test('the project explorer follows Selected Work and the writing intro precedes 
   const ids=[...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
   assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','journey'])
   assert.doesNotMatch(html,/id="apps"|src="\/apps\.js"/)
-  assert.match(html,/src="\/fly\.js"/)
+  assert.doesNotMatch(html,/paper-plane|fly\.js|flyers\.css|id="fly(ers)?"/)
 })
 
 test('Open source is readable without scripts and all badges point to project pages',()=>{

@@ -62,7 +62,7 @@ Assign each new public route the next unused P number in `content/page-codes.jso
 
 On preview hosts, choose **Mix layouts** on any page with undecided styles. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
 
-P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. The homepage mixer keeps header position, paper flight and flying object controls. **13 · App screens** and all its variations remain in the library.
+P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. The homepage mixer offers header positions. **13 · App screens** and all its variations remain in the library.
 
 | Code | Section | Selection |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 | 11A | Journey | Orbit |
 | 06D | Contact | Postcard |
 
-In [Mix layouts](https://marktopper-com-2027.vercel.app/?edit=1&header=fixed), choose **Header position** next to Paper flight. **HP1 · Current** scrolls away with the page (default). **HP2 · Fixed** keeps the full header visible. **HP3 · Scroll up** hides it on the way down and returns it on the way up. [HP4 · Floating](https://marktopper-com-2027.vercel.app/components/#HP4) keeps only the navigation links in view after scrolling. The choice is saved across pages, included in copied picks and links, and restored to HP1 by Reset. Run `node tests/header-position.cjs` to check the four behaviors and library previews.
+In [Mix layouts](https://marktopper-com-2027.vercel.app/?edit=1&header=fixed), choose **Header position**. **HP1 · Current** scrolls away with the page (default). **HP2 · Fixed** shrinks as you scroll down. On phones the first row slides away. Scroll back up 24 pixels to expand the header. **HP3 · Scroll up** hides it on the way down and returns it on the way up. [HP4 · Floating](https://marktopper-com-2027.vercel.app/components/#HP4) floats the logo, navigation, theme switch and contact link together in one capsule. The choice is saved across pages, included in copied picks and links, and restored to HP1 by Reset. Run `node tests/header-position.cjs` to check the four behaviors and library previews.
 
 **17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln. [M11 · Contact beam](https://marktopper-com-2027.vercel.app/components/#M11) shows the Get in touch link with the same animated border as Play film on the airport page.
 
@@ -89,18 +89,7 @@ In [Mix layouts](https://marktopper-com-2027.vercel.app/?edit=1&header=fixed), c
 
 The archive has separate A–E choices for 07 Heading, 08 Collection and 09 Reading. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
-**19 · Flying object** is independent of route 16. Use the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#work). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
-
-| Code | Object | Preview |
-| --- | --- | --- |
-| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#work) |
-| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=rocket#work) |
-| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=bird#work) |
-| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=star#work) |
-| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=koi#work) |
-| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=cursor#work) |
-
-Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. Run `node tests/review.cjs` and `node tests/flyers.cjs` with the Chrome setup below.
+The homepage flight (16) and flying object picker (19) are retired. Old links cannot enable them. The independent P02 examples remain in the component library.
 
 ## Lettering and Explorer
 
@@ -156,14 +145,14 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 
 Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) has a custom project page. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
-[Compare P03 sections](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&case=daeba#role). The mixer offers 12 Engineering, 15 Systems and the shared footer. P03 keeps 07A Classic, 11B Pass and 05A Sketch even when another page uses a different heading. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order. The first and third letters are editable. A fresh visit uses `aaaba`.
+[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/#role) uses **P03 12D Drift with BG08 Parking P5** and **P03 15A Orbit**. The project keeps these choices even with an older link or saved mix. Only the shared footer and header position remain in its mixer. Copy picks includes the settled choices. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order, with `daaba` as the default. Try the other layouts in the component library.
 
 | Section | A | B | C | D | E | F |
 | --- | --- | --- | --- | --- | --- | --- |
 | 12 Engineering | Badges | Board | Notes | Drift | Drop | Flip |
 | 15 Systems | Orbit | Grid | Rail | Dial | Radar | Pulse |
 
-[Compare Engineering backgrounds](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&cphbg=01#role) with the menu and arrows under 12A–F. Select a layout and background independently. For example, `P03 12D + BG09` pairs Drift with Split-flap. Copy picks includes both codes. The `cphbg` parameter accepts `00` (the original illustration) through `20`. Reset restores the original. Each [library example](https://marktopper-com-2027.vercel.app/components/#P03-BG01) uses 12A without overriding your picks.
+[Compare Engineering backgrounds](https://marktopper-com-2027.vercel.app/components/#P03-BG08) in the library. In the [isolated example](https://marktopper-com-2027.vercel.app/components/examples/airport-role.html?edit=1#role) try all six layouts with backgrounds BG00–20. Reset returns to 12D with BG08. The [Systems example](https://marktopper-com-2027.vercel.app/components/examples/airport-systems.html?edit=1#systems) supports 15A–F. In 15A the captions crossfade in the center of the orbit, or below it on smaller screens.
 
 BG01–04 are photographic concepts created with ImageGen. They illustrate the airport setting and do not document actual CPH facilities. BG05–08 use the existing app screenshots. BG09–20 are original illustrations inspired by [CPH](https://www.cph.dk/en) and its [passenger app](https://apps.apple.com/dk/app/cph-airport/id381517014). The map, boarding pass and other graphics are illustrative. Rebuild BG05–20 with `node scripts/airport-backgrounds.cjs` using the Chrome setup above. Run `node tests/airport-backgrounds.cjs` against the local preview.
 
@@ -179,6 +168,6 @@ The project opens with the [P03 07A app hero](https://marktopper-com-2027.vercel
 
 ## Paper Flight examples
 
-The standalone P02 page has been retired. The [component library](https://marktopper-com-2027.vercel.app/components/#P02-16A) preserves its routes, flyers and stops F01–F05. `src/examples.mjs` composes these examples with `src/flight.mjs` and assets in `public/components/flight/`. The homepage and examples share `public/flyers.css` and `public/flyers.svg`.
+The standalone P02 page has been retired. The [component library](https://marktopper-com-2027.vercel.app/components/#P02-16A) preserves its routes, flyers and stops F01–F05. `src/examples.mjs` composes these examples with `src/flight.mjs` and assets in `public/components/flight/`. The route controls and artwork load only in the library.
 
 The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.

@@ -2,7 +2,7 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base=process.argv[2]||'http://127.0.0.1:4173'
 const project=base+'/projects/copenhagen-airport/'
-const sections=['Engineering','Systems']
+const example=id=>base+'/components/examples/airport-'+id+'.html'
 const ids=['role','systems']
 
 async function run(browser){
@@ -16,14 +16,9 @@ async function run(browser){
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('.cph-tour.enhanced')
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/b.webp')
-  const order=['Engineering','Systems','Footer']
-  assert.deepEqual(await page.locator('#sections option').evaluateAll(opts=>opts.map(o=>o.value)),order)
-  await page.click('#prev')
+  assert.deepEqual(await page.locator('#sections option').evaluateAll(opts=>opts.map(o=>o.value)),['Footer'])
   assert.equal(await page.inputValue('#sections'),'Footer')
-  for(const name of order){
-    await page.click('#next')
-    assert.equal(await page.inputValue('#sections'),name)
-  }
+  assert.equal(await page.locator('#airport-bg').count(),0)
   const tours=page.locator('.cph-tour')
   assert.deepEqual(await tours.evaluateAll(els=>els.map(el=>el.dataset.layout)),['a','b','c'])
   const selected=()=>page.locator('.capture[aria-current=true]').evaluateAll(els=>els.map(el=>el.closest('figure').dataset.step))
@@ -32,29 +27,22 @@ async function run(browser){
     await tour.locator('.tour-controls>button:last-child').press('Enter')
   }
   assert.deepEqual(await selected(),['1','3','0'])
-  for(const [i,name] of sections.entries()){
-    await page.selectOption('#sections',name)
-    assert.equal(await buttons.count(),6)
-    for(const [n,k] of [...'abcdef'].entries()){
-      await buttons.nth(n).click()
-      assert.equal(await page.getAttribute('#'+ids[i],'data-layout'),k)
-    }
-    await buttons.nth(3+i).click()
-  }
+  await buttons.nth(6).click()
+  assert.equal(await page.getAttribute('#directory','data-layout'),'g')
   assert.deepEqual(await selected(),['1','3','0'])
   assert.equal(await page.locator('#articles a').count(),3)
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const list=await page.inputValue('#link')
-  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 13B','P03 13C','P03 15E','P03 11B','P03 05A','P03 09E'])assert.ok(list.includes(code),code)
+  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 13B','P03 13C','P03 15A','P03 BG08','P03 11B','P03 05A','P03 09E'])assert.ok(list.includes(code),code)
   const link=list.split('\n').at(-1)
-  assert.equal(new URL(link).searchParams.get('case'),'daeba')
+  assert.equal(new URL(link).searchParams.get('case'),'daaba')
   await page.evaluate(()=>localStorage.clear())
   await page.goto(base+'/')
   await page.goto(link)
-  assert.equal(await page.inputValue('#sections'),'Systems')
+  assert.equal(await page.inputValue('#sections'),'Footer')
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/b.webp')
-  for(const [i,id] of ids.entries())assert.equal(await page.getAttribute('#'+id,'data-layout'),'de'[i])
+  for(const [i,id] of ids.entries())assert.equal(await page.getAttribute('#'+id,'data-layout'),'da'[i])
   await page.click('#reset')
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/w.webp')
 
@@ -63,8 +51,8 @@ async function run(browser){
     assert.equal(await page.getAttribute('main','data-heading'),'a')
     assert.equal(await page.getAttribute('#journey','data-layout'),'b')
     assert.equal(await page.getAttribute('#articles','data-layout'),'a')
-    assert.equal(await page.getAttribute('#role','data-layout'),key)
-    assert.equal(await page.getAttribute('#systems','data-layout'),key)
+    assert.equal(await page.getAttribute('#role','data-layout'),'d')
+    assert.equal(await page.getAttribute('#systems','data-layout'),'a')
     await page.locator('.case-tiles button').last().press('Enter')
     assert.equal(await page.textContent('.case-caption strong'),'Releases')
     assert.equal(await page.isVisible('.spin-toggle'),false)
@@ -108,7 +96,7 @@ async function run(browser){
   assert.equal(await selectedShot.evaluate(el=>getComputedStyle(el).transform),'none')
   await page.mouse.move(1,1)
   await page.emulateMedia({reducedMotion:'no-preference'})
-  const imagePath='**/panoramas/copenhagen-airport.webp'
+  const imagePath='**/showcase/cph/backgrounds/08.webp'
   let releaseImage
   const gate=new Promise(resolve=>releaseImage=resolve)
   await page.route(imagePath,async route=>{await gate;await route.continue()})
@@ -124,18 +112,18 @@ async function run(browser){
   await page.emulateMedia({reducedMotion:'no-preference'})
   assert.equal(await page.locator('#role .in-view').count(),0)
   for(const [i,k] of [...'def'].entries()){
-    await page.goto(project+'?case='+k+'aaba#role')
+    await page.goto(example('role')+'?case='+k+'aaba#role')
     await page.waitForSelector('.case-badges span.in-view')
     assert.equal(await page.locator('.case-badges span').first().evaluate(el=>getComputedStyle(el).animationName),
       ['taxi-in','land-badge','flip-badge'][i])
   }
   for(const [width,height] of [[320,568],[390,844],[568,320],[844,390],[820,900],[1024,768],[1280,720]]){
     await page.setViewportSize({width,height})
-    await page.goto(project+'?edit=1&case=daeba#role')
+    await page.goto(example('role')+'?edit=1&case=daeba#role')
     await page.waitForSelector('.case-badges span.in-view')
     assert.ok(await page.evaluate(()=>document.querySelector('.case-badges').getBoundingClientRect().bottom
       <=document.querySelector('#mixer').getBoundingClientRect().top+1),'Badge row covered at '+width)
-    await page.goto(project+'?edit=1&case=daeba#systems')
+    await page.goto(example('systems')+'?edit=1&case=daeba#systems')
     await page.waitForSelector('#systems.orbit-visible')
     // A same-document change from #role can still be scrolling on first intersection.
     await page.waitForFunction(()=>{
@@ -150,15 +138,45 @@ async function run(browser){
     })
   }
   await page.setViewportSize({width:320,height:680})
-  await page.goto(project+'?edit=1&case=aaaba#systems')
+  await page.goto(example('systems')+'?edit=1&case=aaaba#systems')
   for(const index of [5,4,3,2,1])await page.locator('.case-tiles button').nth(index).press('Enter')
   await buttons.nth(3).click()
   assert.equal(await page.textContent('.case-caption strong'),'Schedules')
   assert.equal(await page.locator('.case-tiles').evaluate(el=>el.getAnimations({subtree:true})
     .some(a=>a.transitionProperty==='rotate'&&a.playState==='running')),false)
+  for(const width of [320,390,768,1100,1440]){
+    await page.setViewportSize({width,height:900})
+    await page.goto('about:blank')
+    await page.goto(project+'?edit=0#systems')
+    await page.waitForSelector('#systems.orbit-visible')
+    await page.click('.spin-toggle')
+    const result=await page.locator('#systems').evaluate(panel=>{
+      const buttons=[...panel.querySelectorAll('.case-tiles button')]
+      const rect=s=>panel.querySelector(s).getBoundingClientRect()
+      const track=rect('.case-track')
+      const centers=[]
+      for(const i of [1,3,2,4,0,5]){
+        buttons[i].click()
+        const note=rect('.case-caption')
+        centers.push(Math.abs(track.x+track.width/2-note.x-note.width/2))
+        if(track.width>410)centers.push(Math.abs(track.y+track.height/2-note.y-note.height/2))
+      }
+      return Math.max(...centers)
+    })
+    assert.ok(result<1,'centered topic at '+width)
+    await page.waitForTimeout(600)
+    assert.equal(await page.locator('.case-note:visible').count(),1)
+    await page.locator('.case-tiles button').nth(2).click()
+    assert.ok(await page.locator('.case-notes').evaluate(el=>el.getAnimations({subtree:true})
+      .filter(animation=>animation.transitionProperty==='opacity').length===2),'incoming and outgoing fades')
+    await page.emulateMedia({reducedMotion:'reduce'})
+    assert.equal(await page.locator('.case-notes').evaluate(el=>el.getAnimations({subtree:true}).length),0)
+    await page.emulateMedia({reducedMotion:'no-preference'})
+  }
+  await page.setViewportSize({width:320,height:680})
   await page.clock.install()
   for(const key of 'adef'){
-    await page.goto(project+'?theme=dark&case=aa'+key+'ba#systems')
+    await page.goto(example('systems')+'?theme=dark&case=aa'+key+'ba#systems')
     await page.waitForSelector('#systems.orbit-visible')
     const tile=page.locator('.case-tiles button[aria-pressed=true]')
     assert.equal(await tile.textContent(),'APIs')
@@ -179,6 +197,8 @@ async function run(browser){
     assert.equal(await page.textContent('.spin-toggle'),'Resume orbit')
     await page.click('.spin-toggle')
     await page.waitForSelector('#systems.orbit-visible')
+    // The isolated example ends after the orbit. Give it room to scroll out.
+    await page.evaluate(()=>document.body.style.paddingBottom='100vh')
     await page.locator('.case-track').evaluate(el=>scrollBy({top:el.getBoundingClientRect().bottom+8,behavior:'instant'}))
     await page.waitForSelector('#systems.orbit-visible',{state:'detached'})
     assert.equal(await page.locator('.case-tiles').evaluate(el=>el.getAnimations({subtree:true})
@@ -199,7 +219,7 @@ async function run(browser){
   assert.equal(await orbit.evaluate(el=>getComputedStyle(el).animationPlayState),'running')
   await page.keyboard.press('Enter')
   assert.equal(await page.textContent('.spin-toggle'),'Resume orbit')
-  assert.equal(await page.getAttribute('.case-caption','aria-live'),'polite')
+  assert.equal(await page.getAttribute('.case-notes','aria-live'),'polite')
   await selectTopic(5)
   assert.equal(await page.textContent('.spin-toggle'),'Pause orbit')
   await page.clock.fastForward(6000)
@@ -226,6 +246,9 @@ async function run(browser){
   }
   await page.emulateMedia({reducedMotion:'reduce'})
   assert.equal(await orbit.evaluate(el=>getComputedStyle(el).animationName),'none')
+  await page.emulateMedia({forcedColors:'active'})
+  assert.equal(await page.locator('.case-tiles button[aria-pressed=true]').evaluate(el=>getComputedStyle(el).borderStyle),'double')
+  await page.emulateMedia({forcedColors:'none'})
   await page.goto(project+'?case=bbbbb&theme=dark')
   await page.emulateMedia({media:'print'})
   for(const id of ['.hero-product','.tour-controls','.cph-actions'])assert.equal(await page.isVisible(id),false)
@@ -242,12 +265,14 @@ async function run(browser){
   await page.goto(project+'?edit=1')
   assert.equal(await page.locator('#journey').count(),0)
   assert.equal(await page.locator('#sections option[value=Journey]').count(),0)
-  await page.selectOption('#sections','Systems')
   await buttons.nth(2).click()
-  assert.equal(await page.getAttribute('#systems','data-layout'),'c')
+  assert.equal(await page.getAttribute('#directory','data-layout'),'c')
+  assert.equal(await page.getAttribute('#systems','data-layout'),'a')
   assert.deepEqual(errors,[])
   const fallback=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:680}})
   await fallback.goto(project)
+  assert.equal(await fallback.getAttribute('#role','data-layout'),'d')
+  assert.equal(await fallback.getAttribute('#role img','src'),'/showcase/cph/backgrounds/08.webp')
   assert.equal(await fallback.locator('.case-tiles p:visible').count(),6)
   assert.equal(await fallback.locator('#articles a:visible').count(),3)
   assert.ok(await fallback.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

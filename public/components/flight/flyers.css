@@ -13,16 +13,6 @@
 #flyers svg,#flyer-toggle svg{
   width:36px;height:auto;display:block;filter:drop-shadow(0 1px 1px #16386550)
 }
-#mixer #flyers{display:grid;padding:6px 0;border-bottom:1px solid var(--line)}
-#mixer .flyer-name{display:none}
-#mixer #flyers button:focus-visible{outline-offset:0}
-@media(max-width:440px){
-  #mixer #flyers{gap:1px}
-  #mixer #flyers button{min-height:48px}
-  #mixer #flyers svg{width:32px}
-}
-
-/* P02 has a persistent trigger, leaving the route switch and Play in place. */
 #flyer-toggle{
   position:absolute;left:calc(4% + 74px);display:flex;align-items:center;
   gap:7px;padding:0 12px;height:46px;font-weight:600;font-size:14px;
@@ -83,11 +73,3 @@
   @keyframes twinkle{to{opacity:.35;transform:translateX(-8px)}}
   @keyframes blink-pixels{to{opacity:.45;transform:translateX(-7px)}}
 }
-
-/* The gallery grows with width. Leave room above the mixer for its flight path. */
-@media(min-height:601px) and (max-width:950px) and (prefers-reduced-motion:no-preference){
-  .editing[data-fly]:not([data-fly=""]) #apps{
-    scroll-margin-top:min(0px,100svh - 745px - clamp(0px,35vw - 120px,120px))
-  }
-}
-.editing #paper-plane.resting{opacity:1}

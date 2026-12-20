@@ -10,6 +10,7 @@ export function exampleDocuments(shell,parts){
   for(const id of Object.keys(parts))docs['home-'+id]=homePage(shell,parts,[id])
   docs.header=homePage(shell,parts,[])
   docs['header-position']=homePage(shell,parts,['intro','work','experience','writing'])
+  // The multi-section gallery fixture also exercises entrances from above and below.
   docs.clearance=homePage(shell,parts,['work','apps','experience'])
   docs.flight=flightPage(['airport','food','grocery'])
   for(const id of ['airport','food','grocery'])docs['flight-'+id]=flightPage([id])

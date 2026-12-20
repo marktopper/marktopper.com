@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=file=>readFileSync(file,'utf8')
-const review=read('dist/review.js')
+const review=read('dist/review.js')+'\n'+read('dist/components/flight/picker.js')
 const registry=read('dist/components/catalog.js')
 function library(hostname){
   return runInNewContext(review+'\n'+registry+'\n({entries:componentCatalog(portfolioReview),...portfolioReview})',{

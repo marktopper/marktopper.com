@@ -3,8 +3,8 @@ const all = selector => [...document.querySelectorAll(selector)]
 const library = document.body.classList.contains('library')
 const reader = $('.reader')
 // Preserve the original section numbers and letter positions in shared links.
-// Flight (16) uses a separate URL setting. The final mix letter controls header 17.
-const {defaults,caseDefaults,projectStyles,headerPositions}=portfolioReview
+// The final mix letter controls header 17. Section 16 is retired.
+const {defaults,caseDefaults,airportBackground,projectStyles,headerPositions}=portfolioReview
 const projectList=$('[data-project-list]')
 const sections=portfolioReview.sections.slice()
 if(projectList)sections[7]=[...sections[7],...projectStyles]
@@ -39,13 +39,13 @@ headerPositions.forEach(([key,name,hint],i)=>{
 let logo,projectMix,fall,cphbg
 function readExtras(params){
   positionChoice.value=[params.get('header'),!portfolioReview.inLibrary&&saved('header')].find(validHeader)||'current'
-  cphbg=[params.get('cphbg'),!portfolioReview.inLibrary&&saved('cphbg')].find(validCphBg)||'00'
+  cphbg=portfolioReview.inLibrary&&validCphBg(params.get('cphbg'))?params.get('cphbg'):airportBackground
   const requested=params.get('fall')
   fall=portfolioReview.inLibrary ? (requested==='0'||validFall(requested)?requested:'1')
     : [requested,saved('fall')].find(validFall)||'1'
   logo=validLogo(params.get('logo'))?params.get('logo'):defaultLogo
   // The optional sixth letter is the film. Five-letter links retain the original cut.
-  const value=[params.get('case'),saved('case')].find(validCase)||caseDefaults
+  const value=portfolioReview.inLibrary&&validCase(params.get('case'))?params.get('case'):caseDefaults
   projectMix=value[0]+'a'+value[2]+'ba'+value.slice(5)
 }
 readExtras(preferences)
@@ -59,34 +59,6 @@ const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
 const pages = $('#pages')
-const fly=$('#fly')
-function applyFlightRoute(){
-  const starting=!root.dataset.fly&&fly.value
-  root.dataset.fly=fly.value
-  // Only reframe a gallery that was already aligned above the open mixer.
-  if(starting&&!library&&$('#apps')){
-    const apps=$('#apps')
-    if(parseFloat(getComputedStyle(apps).scrollMarginTop)<0&&
-        Math.abs(apps.getBoundingClientRect().top-parseFloat(getComputedStyle(root).scrollPaddingTop))<4){
-      apps.scrollIntoView({block:'start'})
-    }
-  }
-}
-const flyer=portfolioReview.flyerPicker(()=>{
-  if(!fly.value){
-    fly.value='glide'
-    applyFlightRoute()
-  }
-  syncURL()
-  if(library&&!portfolioReview.inLibrary)openPage('/#work')
-})
-function flightChoice(params){
-  flyer.select(params.get('flyer'))
-  const key=params.get('fly')
-  fly.value=portfolioReview.routes.includes(key)?key:''
-  root.dataset.fly=fly.value
-}
-flightChoice(preferences)
 const sectionLabel=i=>sections[i][1]
 function choiceCode(i){
   const number=portfolioReview.sectionNumber(i)
@@ -100,8 +72,7 @@ const orbit=$('#apps')
 const airportRole=$('#role[data-cph-bg]')
 const backgroundBar=document.createElement('div')
 const backgroundChoice=document.createElement('select')
-const originalArt=airportRole?.querySelector('img').getAttribute('src')
-if(airportRole){
+if(airportRole&&portfolioReview.inLibrary){
   backgroundBar.className='background-picker'
   backgroundBar.hidden=true
   backgroundBar.innerHTML='<label for="airport-bg">Background</label><button aria-label="Previous background">←</button>'
@@ -119,7 +90,6 @@ if(airportRole){
     const count=backgroundChoice.length
     backgroundChoice.selectedIndex=(backgroundChoice.selectedIndex+step+count)%count
     cphbg=backgroundChoice.value
-    save('cphbg',cphbg)
     renderBackground()
     showSection(17,false)
     syncURL()
@@ -139,7 +109,7 @@ function renderBackground(){
   if(airportRole.dataset.cphBg===cphbg)return
   const image=airportRole.querySelector('img')
   airportRole.dataset.cphBg=cphbg
-  image.src=cphbg==='00'?originalArt:'/showcase/cph/backgrounds/'+cphbg+'.webp'
+  image.src=cphbg==='00'?'/panoramas/copenhagen-airport.webp':'/showcase/cph/backgrounds/'+cphbg+'.webp'
 }
 const effects=document.createElement('div')
 if(orbit){
@@ -172,9 +142,9 @@ function renderOrbit(){
 // Only undecided sections appear in the mixer. Project sections have their own
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
-  ?[22,17,19,9].filter(i=>target(i))
+  ?(portfolioReview.inLibrary?[22,17,19,9]:[9]).filter(i=>target(i))
   :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
-// Header position and flight options remain available without a section picker.
+// Header position remains available without a section picker.
 const hasVariations=active.length>0
 const initial=active[0]
 const jump=$('#jump-section')
@@ -191,20 +161,20 @@ function save(key,value) {
 }
 function mixURL(path=location.href){
   const url = new URL(path,location.origin)
-  flyer.write(url)
+  // Strip retired homepage options from newly shared links.
+  url.searchParams.delete('fly')
+  url.searchParams.delete('flyer')
   url.searchParams.set('mix',mix)
   url.searchParams.set('header',positionChoice.value)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
-  if(airportRole||cphbg!=='00')url.searchParams.set('cphbg',cphbg)
+  if(airportRole)url.searchParams.set('cphbg',cphbg)
   else url.searchParams.delete('cphbg')
   if(validFall(fall))url.searchParams.set('fall',fall)
   else url.searchParams.delete('fall')
   url.searchParams.delete('brief')
   url.searchParams.set('theme',root.dataset.theme)
   if(url.searchParams.get('edit')!=='0')url.searchParams.delete('edit')
-  if(fly.value)url.searchParams.set('fly',fly.value)
-  else url.searchParams.delete('fly')
   return url
 }
 const internalLinks=all('a[href^="/"]').filter(link=>{
@@ -215,6 +185,10 @@ function syncLinks(params){
   for(const link of internalLinks){
     const query=new URLSearchParams(link.search)
     previewQuery(query,params)
+    if(!portfolioReview.inLibrary){
+      if(query.has('case'))query.set('case',caseDefaults)
+      if(query.has('cphbg'))query.set('cphbg',airportBackground)
+    }
     const search=query.toString()
     if(search!==link.search.slice(1))link.search=search
   }
@@ -315,14 +289,24 @@ let lastScroll=0
 function sizeHeader(){
   if(positionChoice.value==='current')return
   root.style.setProperty('--header-height',header.offsetHeight+'px')
-  header.style.setProperty('--nav-x',((header.clientWidth-headerNav.offsetWidth)/2-headerNav.offsetLeft)+'px')
-  header.style.setProperty('--nav-y',(12-headerNav.offsetTop)+'px')
+  header.style.setProperty('--bar-width',root.clientWidth+'px')
+  header.style.setProperty('--row-offset',Math.max(0,headerNav.offsetTop-7)+'px')
 }
 function onHeaderScroll(){
   const y=Math.max(0,scrollY)
   const past=y>header.offsetHeight
+  const mode=positionChoice.value
   header.classList.toggle('scrolled',y>2)
-  header.classList.toggle('compact',positionChoice.value==='floating'&&past)
+  header.classList.toggle('compact',mode==='floating'&&past)
+  if(mode==='fixed'){
+    // A little travel in either direction filters trackpad jitter.
+    const short=header.classList.contains('condensed')
+    if(!past||(!short&&y-lastScroll>=24)||(short&&lastScroll-y>=24)){
+      header.classList.toggle('condensed',past&&!short)
+      lastScroll=y
+    }else lastScroll=short?Math.max(y,lastScroll):Math.min(y,lastScroll)
+    return
+  }
   if(positionChoice.value!=='reveal')return
   if(!past||Math.abs(y-lastScroll)>10){
     header.classList.toggle('retracted',past&&y>lastScroll)
@@ -330,22 +314,27 @@ function onHeaderScroll(){
   }
 }
 function applyHeaderPosition(){
+  if(root.dataset.header===positionChoice.value){
+    sizeHeader()
+    return
+  }
   const pinned=positionChoice.value!=='current'
   root.dataset.header=positionChoice.value
   header.classList.toggle('pinned',pinned)
-  header.classList.remove('retracted','scrolled','compact')
+  header.classList.remove('retracted','scrolled','compact','condensed')
   // An empty fragment targets the document start even when #top is already in view.
   for(const link of topLinks)link.setAttribute('href',pinned?'#':'#top')
   window.removeEventListener('scroll',onHeaderScroll)
   if(!pinned)return
   sizeHeader()
-  lastScroll=scrollY
+  lastScroll=0
   onHeaderScroll()
   window.addEventListener('scroll',onHeaderScroll,{passive:true})
 }
 const headerSize=new ResizeObserver(sizeHeader)
 headerSize.observe(header)
 headerSize.observe(headerNav)
+headerSize.observe(root)
 positionChoice.onchange=()=>{
   save('header',positionChoice.value)
   applyHeaderPosition()
@@ -414,7 +403,7 @@ function showSection(i,scroll=true){
     mixer.scrollTop=bottom>mixer.clientHeight?$('.bar').offsetTop-6:0
   }
   if((i===19||i===22)&&!mixer.hidden&&mixer.scrollHeight>mixer.clientHeight){
-    // Leave the layout buttons in view. Page and flight controls remain scrollable.
+    // Leave the layout buttons in view. Page and header controls remain scrollable.
     mixer.scrollTop=$('.bar').offsetTop-6
   }
   // Keep the animated row above the floating mixer on short review screens.
@@ -451,7 +440,6 @@ for(const key of variants.slice(0,buttonCount)){
     if(button.hidden)return
     if(i>=17){
       projectMix=projectMix.slice(0,i-17)+key+projectMix.slice(i-16)
-      save('case',projectMix)
     }else{
       mix=mix.slice(0,i)+key+mix.slice(i+1)
       save(mixPreference,mix)
@@ -487,15 +475,6 @@ function openPage(path){
 }
 if(portfolioReview.inLibrary)$('.pagebar').hidden=true
 else pages.onchange=()=>openPage(pages.value)
-if(library){
-  $('label[for="fly"]').textContent='16 · On home'
-  fly.title='Paper flight on the homepage'
-}
-fly.onchange=()=>{
-  applyFlightRoute()
-  syncURL()
-  if(library&&!portfolioReview.inLibrary)openPage('/')
-}
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
   launch.hidden=open
@@ -524,22 +503,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && !mixer.hidden && !document.querySelector('dialog[open]'))$('#close').click()
 })
 $('#reset').onclick=()=>{
-  flightChoice(new URLSearchParams())
   mix=defaults
   positionChoice.value='current'
   save('header','current')
   logo=defaultLogo
   projectMix=caseDefaults
-  cphbg='00'
-  save('cphbg',cphbg)
+  cphbg=airportBackground
   fall='1'
   save('fall',fall)
-  save('case',projectMix)
   save(mixPreference,mix)
   render()
   showSection(initial)
   syncURL(true)
-  $('#mixer [role=status]').textContent='Layouts and paper flight reset.'
+  $('#mixer [role=status]').textContent='Layouts reset.'
 }
 // Other pages export the full set of picks. On a project, report its mounted variants.
 function projectGroup(number,label,variants){
@@ -552,7 +528,7 @@ async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
   if(hasVariations)url.hash=target(selected()).id
-  else if(!document.getElementById(url.hash.slice(1)))url.hash=fly.value?'work':''
+  else if(!document.getElementById(url.hash.slice(1)))url.hash=''
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
@@ -567,13 +543,10 @@ async function copySelection(button,includePicks){
       const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
-    if(airportRole||!projectPage&&cphbg!=='00')codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
+    if(airportRole||!projectPage)codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
     if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
     const story=projectGroup('09','Project story',[['E','.brief-files','Files']])
     if(story)codes.push(story)
-    const flight=fly.selectedOptions[0].textContent
-    codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
-    codes.push(flyer.label)
     codes.push(positionChoice.selectedOptions[0].text.replace(' · ',' · Header position — '))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
     text=[pageName+' · '+root.dataset.theme,...codes.filter(Boolean),url.href].join('\n')
@@ -600,8 +573,7 @@ function restoreSelector(params,initialLoad=false){
   const available=portfolioReview.showSelector(params)&&(hasVariations||portfolioReview.currentPath==='/'||params.get('edit')==='1')
   $('aside').hidden=!available
   root.classList.toggle('can-mix',available)
-  const compactFlight=initialLoad&&!library&&fly.value&&matchMedia('(max-height:600px)').matches
-  const open=available&&params.get('edit')==='1'&&!compactFlight
+  const open=available&&params.get('edit')==='1'
   edit(open,open&&initialLoad&&!portfolioReview.inLibrary)
 }
 restoreSelector(preferences,true)
@@ -620,7 +592,6 @@ alignToLink()
 window.addEventListener('hashchange',alignToLink)
 window.addEventListener('popstate',()=>{
   const params=new URLSearchParams(location.search)
-  flightChoice(params)
   syncLinks(params)
   mix=readMix(params)
   readExtras(params)

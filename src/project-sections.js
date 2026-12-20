@@ -85,7 +85,18 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
   const panel=document.querySelector('.case-systems')
   if(!panel)return
   const topics=[...panel.querySelectorAll('.case-tiles button')]
-  const caption=panel.querySelector('.case-caption')
+  const captions=panel.querySelector('.case-notes')
+  // Stack the notes in a single cell. The tallest one reserves space even
+  // during a rapid reversal, and only the active copy is accessible.
+  const notes=topics.map(button=>{
+    const note=document.createElement('div')
+    note.className='case-note'
+    const title=document.createElement('strong')
+    title.textContent=button.textContent
+    note.append(title,button.nextElementSibling.cloneNode(true))
+    captions.append(note)
+    return note
+  })
   const pause=panel.querySelector('.spin-toggle')
   const tiles=panel.querySelector('.case-tiles')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -100,10 +111,13 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
     current=index
     tiles.style.setProperty('--turn',-step/topics.length+'turn')
     topics.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
-    const topic=topics[index]
-    caption.querySelector('strong').textContent=topic.textContent
-    caption.querySelector('p').textContent=topic.nextElementSibling.textContent
+    notes.forEach((note,i)=>{
+      note.classList.toggle('case-caption',i===index)
+      note.setAttribute('aria-hidden',String(i!==index))
+    })
+    const caption=notes[index]
     cancelCaption?.()
+    if(panel.dataset.layout==='a')return
     cancelCaption=window.onPortfolioEntry?.(caption,el=>{
       const layout=panel.dataset.layout
       const start=layout==='d'?{translate:'0 -16px'}:layout==='e'?{translate:'18px 0'}:
@@ -121,7 +135,7 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
     pause.hidden=!enabled
     pause.textContent=paused?'Resume orbit':'Pause orbit'
     pause.setAttribute('aria-pressed',String(paused))
-    caption.setAttribute('aria-live',running?'off':'polite')
+    captions.setAttribute('aria-live',running?'off':'polite')
     panel.classList.toggle('track-visible',visible&&!document.hidden)
     panel.classList.toggle('orbit-visible',running)
     if(!running)return
@@ -151,7 +165,7 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
   })
   pause.onclick=()=>{pausedBy=pausedBy?null:'control';playback()}
   choose(0)
-  caption.hidden=false
+  captions.hidden=false
   panel.classList.add('interactive')
   document.addEventListener('visibilitychange',playback)
   reduce.addEventListener('change',playback)
