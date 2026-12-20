@@ -30,7 +30,8 @@ const sections = [
   ['journey','Journey','Poster','Pass','Steps'],
   ['articles','Related articles','Sketch','Cards','Index']
 ]
-const defaults='fegaddaaaaaaaaaa'
+const defaults='fegaddaaaaaaaaab'
+const mixPreference='mix.17b'
 const fixed=i=>sections[i].length===3
 function normalizeMix(value){
   if(!validMix(value))return
@@ -39,7 +40,11 @@ function normalizeMix(value){
   return Array.from(defaults,(key,i)=>fixed(i)?key:value[i]||key).join('')
 }
 function readMix(params){
-  return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
+  const current=normalizeMix(params.get('mix')) || normalizeMix(saved(mixPreference))
+  if(current)return current
+  // Keep earlier section picks, but retire header previews made before Capsule was selected.
+  const previous=normalizeMix(saved('mix'))
+  return previous?previous.slice(0,15)+defaults[15]:defaults
 }
 let mix=readMix(preferences)
 // Keep the original mix encoding stable, even when a project reuses home section numbers.
@@ -277,7 +282,7 @@ for(const key of variants){
       save('case',projectMix)
     }else{
       mix=mix.slice(0,i)+key+mix.slice(i+1)
-      save('mix',mix)
+      save(mixPreference,mix)
     }
     render()
     showSection(i)
@@ -357,7 +362,7 @@ $('#reset').onclick=()=>{
   save('brief',brief)
   save(logoPreference,logo)
   save('case',projectMix)
-  save('mix',mix)
+  save(mixPreference,mix)
   render()
   showSection(initial)
   syncURL(true)

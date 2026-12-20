@@ -7,9 +7,10 @@ const read=path=>readFileSync(path,'utf8')
 const json=name=>JSON.parse(read('content/'+name+'.json'))
 const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.html'))
 
-test('Kiln is the static logo and tab icon throughout the portfolio',()=>{
+test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
   for(const path of pages){
     const html=read('dist/'+path)
+    if(path!=='flight/index.html')assert.match(html,/<header id="top" data-layout="b">/,path)
     assert.match(html,/<header[^>]*>\s*<a[^>]*><img[^>]*src="\/logos\/w\.webp"/,path)
     assert.match(html,/<link rel="icon"[^>]*href="\/kiln\.png"/,path)
   }

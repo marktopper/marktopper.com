@@ -42,13 +42,13 @@ async function verify(browser){
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.slot),String(i))
   }
   await page.locator('.choices button').nth(3).click()
-  assert.equal(new URL(page.url()).searchParams.get('mix'),'fegadddddaaadaaa')
+  assert.equal(new URL(page.url()).searchParams.get('mix'),'fegadddddaaadaab')
   await page.click('.browse-apps')
   for(let n=1;n<=12;n++){
     const current=page.locator('.app-view figure:visible')
     assert.equal(await caption.textContent(),String(n).padStart(2,'0')+' / 12')
     await current.locator('img').evaluate(img=>img.decode())
-    assert.match(await current.locator('a').first().getAttribute('href'),/mix=fegadddddaaadaaa/)
+    assert.match(await current.locator('a').first().getAttribute('href'),/mix=fegadddddaaadaab/)
     await page.keyboard.press('ArrowRight')
   }
   assert.equal(await caption.textContent(),'01 / 12')
