@@ -1,3 +1,4 @@
+import {metadata} from './src/seo.mjs'
 import {previews} from './src/previews.mjs'
 import {typeFilm,explorer} from './src/features.mjs'
 import {apps} from './src/apps.mjs'
@@ -42,7 +43,7 @@ const html=(await readFile('src/index.html','utf8'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))
 .replace('@roles',jobs.map(([date,place,title,description],i)=>`
 <li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join(''))
-await writeFile('dist/index.html',html)
+await writeFile('dist/index.html',html.replace('@metadata',()=>metadata('/')))
 for(const file of ['fly.js','previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 await buildArchive(html)

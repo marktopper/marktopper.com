@@ -102,7 +102,13 @@ For the optional browser regression check, install Chrome and make the Playwrigh
 
 The 2027 site includes a snapshot of the public marktopper.com catalog from December 2026. Project records, articles, milestones, career chapters, employment, packages and captions live in content/. Keep slugs stable and retain individual and Ulties team credits. Use Markdown in article bodies. The static build renders Markdown with raw HTML disabled and copies public/ into dist/. Only add assets approved for publication.
 
-The home page highlights selected entries. The searchable /projects/ and /blog/ indexes, /achievements/, /ride/, /open-source/, /security-work/ and /resume/ work independently of the original site. Links to the original ride and project experiences preserve access to the interactive versions. The résumé PDF is a snapshot. Replace it when revising the public résumé. Review the origin in src/archive.mjs before moving the RSS feed and sitemap to another domain.
+The home page highlights selected entries. The searchable /projects/ and /blog/ indexes, /achievements/, /ride/, /open-source/, /security-work/ and /resume/ work independently of the original site. Links to the original ride and project experiences preserve access to the interactive versions. The résumé PDF is a snapshot. Replace it when revising the public résumé.
+
+## Search and link previews
+
+The build uses the public origin in `src/seo.mjs` for canonical links, structured data, social cards, robots.txt, the sitemap and RSS. Local builds and preview URLs share this origin. Change it only when moving to a new public domain, then rebuild and check the published URLs. Paper Flight remains accessible with `noindex` and stays out of the sitemap.
+
+Descriptions use the first paragraph of each record unless a custom summary is provided in `src/seo.mjs`. Check the generated description when editing a record. To refresh the shared preview image after changing the illustration or logo, build first, run `node scripts/portfolio-card.cjs` using the Chrome and Playwright setup above, then rebuild to include `public/portfolio.png`.
 
 Run npm ci, npm run build, npm run lint and npm test after content changes. The archive checks compare published records with index links, detail pages, article text, project details, assets and the sitemap.
 

@@ -1,3 +1,4 @@
+import {metadata,origin} from './seo.mjs'
 import {cphPage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -24,7 +25,6 @@ const link = (href,label) => `<a href="${esc(href)}">${esc(label)}</a>`
 const dateFormat = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Copenhagen'})
 const date = post => dateFormat.format(new Date(post.date))
 const kind = post => post.slug.startsWith('developer-news-')?'Developer news':'Articles'
-const origin = 'https://marktopper-com-2027.vercel.app'
 const route = (section,p) => '/'+section+'/'+p.slug+'/'
 const titleFor = new Map([
   ...projects.map(p=>[route('projects',p),p.title]),
@@ -53,8 +53,8 @@ function filters(isBlog){
     <button type="reset">Reset</button><output role="status"></output>
   </form>`
 }
-function picture(p){
-  return `<img class="panorama" src="/panoramas/${p.slug}.webp" width="1024" height="376" alt="" loading="lazy">`
+function picture(p,primary=false){
+  return `<img class="panorama" src="/panoramas/${p.slug}.webp" width="1024" height="376" alt="" ${primary?'fetchpriority="high"':'loading="lazy"'}>`
 }
 function cards(records,section){
   return '<div class="cards">'+records.map(p=>`<a class="entry" href="${route(section,p)}"
@@ -114,7 +114,7 @@ function projectBody(p){
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
     <p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`
   if(p.slug==='copenhagen-airport')return details
-  return `<p class="lead">${inline(intro)}</p>${picture(p)}
+  return `<p class="lead">${inline(intro)}</p>${picture(p,true)}
     <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
     ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
@@ -124,7 +124,7 @@ function projectBody(p){
 function achievementBody(m){
   const c=m.certificate
   const base=c && '/certificates/'+c.name.toLowerCase()
-  return `<p class="lead">${esc(m.description)}</p>${picture(m)}
+  return `<p class="lead">${esc(m.description)}</p>${picture(m,true)}
     ${m.story.split('\n\n').map(para).join('')}
     ${c?`<img src="${base}-${m.date}.webp" alt="${esc(c.title+', '+c.issued)}">${link(base+'-mark-topper-diderichsen-'+m.date+'.pdf','View certificate (PDF)')}`:''}
     ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile ↗'):''}
@@ -177,13 +177,13 @@ export function buildArchive(home){
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
     <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
-  function page(path,title,body,description=title){
+  function page(path,title,body,record){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
     directory.push([path,title])
-    const head=shell.replace(/<title>.*?<\/title>/,()=>'<title>'+esc(title)+' — Mark Topper Diderichsen</title>')
-      .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g,(_,name)=>'<meta '+name+' content="'+esc(description.slice(0,200))+'">')
-      .replace(/<meta property="og:title".*?>/,()=>'<meta property="og:title" content="'+esc(title)+'">')
+    const head=shell.replace('@metadata',()=>metadata(path,{
+      title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined
+    }))
     mkdirSync('dist'+path,{recursive:true})
     const pageHead=path==='/projects/copenhagen-airport/'?
       head.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):head
@@ -192,12 +192,13 @@ export function buildArchive(home){
   function detail(section,label,p,meta,body,next=''){
     if(section==='projects'&&p.slug==='copenhagen-airport'){
       const airport=cphPage({p,articles,date,route,next,item:examples[p.slug],esc,back:backLink(section,label),details:body})
-      return page(route(section,p),p.title,airport,p.description)
+      return page(route(section,p),p.title,airport,p)
     }
+    const byline=section==='blog'?`<time datetime="${esc(p.date)}">${esc(meta)}</time> · ${link('/','Mark Topper Diderichsen')}`:esc(meta)
     page(route(section,p),p.title,`<article class="reader">
       ${backLink(section,label)}
-      <div class="mono">${esc(meta)}</div><h1>${esc(p.title)}</h1>
-      <div class="prose">${body}${next}</div></article>`,p.description||p.intro||p.title)
+      <div class="mono">${byline}</div><h1>${esc(p.title)}</h1>
+      <div class="prose">${body}${next}</div></article>`,p)
   }
   const featured=['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to']
   const rank=p=>featured.includes(p.slug)?featured.indexOf(p.slug):featured.length
@@ -205,7 +206,7 @@ export function buildArchive(home){
   page('/projects/','Projects',heading('Projects',projectCount+' projects across developer tools, open source, security, platforms and apps.')+
     filters(false)+cards(sorted,'projects')+
     '<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>')
-  page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>')
+  page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p),nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
     filters(true)+'<div class="posts">'+writing+'</div>')
@@ -237,6 +238,7 @@ export function buildArchive(home){
     return `<item><title>${esc(p.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`
   }).join('')
   writeFileSync('dist/feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Mark Topper Diderichsen</title><link>${origin}/blog/</link><description>Engineering notes and developer news</description>${rss}</channel></rss>`)
+  writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)
   writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>')
   writeFileSync('dist/pages.json',JSON.stringify(directory))
   console.log('Generated',paths.length,'pages')
