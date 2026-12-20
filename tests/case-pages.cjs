@@ -1,0 +1,111 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+const projects=require('../content/projects.json')
+const codes=require('../content/page-codes.json')
+const base=process.argv[2]||'http://127.0.0.1:4173'
+
+async function verify(browser,width,colorScheme,reducedMotion){
+  const mobile=width<600
+  const page=await browser.newPage({viewport:{width,height:844},hasTouch:mobile,colorScheme,reducedMotion})
+  page.setDefaultTimeout(20000)
+  const errors=[]
+  page.on('pageerror',err=>errors.push(err.message))
+  page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
+  const samples=['laravel-voyager','eupry-compliance-platform','applicator-dev','rema-1000-med-vigo-online-shop']
+  const all=!process.argv[2]&&[320,1280].includes(width)
+  let count=0
+  for(const {slug} of projects){
+    if(!all&&!samples.includes(slug))continue
+    count++
+    const path='/projects/'+slug+'/'
+    await page.goto(base+path,{waitUntil:'domcontentloaded'})
+    await page.waitForSelector('html.ready .cph-tour.enhanced',{state:'attached'})
+    assert.equal(await page.getAttribute('.cph-reader','data-project-sections'),codes[path])
+    assert.equal(await page.locator('.enhanced.cph-tour').count(),3)
+    const result=await page.evaluate(()=>{
+      const broken=[...document.querySelectorAll('img')].filter(el=>el.complete&&!el.naturalWidth)
+      const over=[...document.querySelectorAll('.case-stages strong,.case-badges span,.case-tiles button,h1,.cph-deck h3,.file-note,.tour-controls')].filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3)
+      return [document.documentElement.scrollWidth-innerWidth,broken.map(img=>img.src),over.map(el=>el.textContent.slice(0,40))]
+    })
+    if(result[0]||result[1].length||result[2].length)errors.push([slug,result])
+    if(!samples.includes(slug))continue
+    assert.equal(await page.locator('.hero-product').evaluate(el=>getComputedStyle(el).overflow),'visible')
+    await page.click('.launch')
+    assert.ok(await page.isVisible('.story-review'))
+    assert.equal(await page.locator('.story-review a').count(),10)
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+    await page.locator('.story-review a[href="#screens-b"]').click()
+    for(const action of ['#picks','#copy']){
+      await page.click(action)
+      assert.equal(new URL((await page.inputValue('#link')).split('\n').at(-1)).hash,'#screens-b')
+    }
+    await page.click('#jump-section')
+    await page.click('#copy')
+    assert.equal(new URL(await page.inputValue('#link')).hash,'#directory')
+    await page.keyboard.press('Escape')
+    await page.click('.watch')
+    await page.waitForSelector('.cph-reel[open]')
+    await page.locator('.reel-controls input').evaluate(el=>{
+      el.value='8'
+      el.dispatchEvent(new Event('input'))
+    })
+    assert.equal(await page.locator('.film-fleet>*').count(),5)
+    if(reducedMotion==='reduce'){
+      assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
+        const box=el.getBoundingClientRect()
+        return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight
+      })),slug+' reduced-motion film')
+    }
+    await page.locator('.cph-reel').evaluate(dialog=>{
+      dialog.addEventListener('close',()=>dialog.dataset.closed='yes',{once:true})
+    })
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('.cph-reel[data-closed=yes]',{state:'attached'})
+    await page.waitForSelector('.watch:focus')
+    for(const id of ['#screens','#screens-b','#screens-c']){
+      const loc=page.locator(id)
+      const selected=()=>loc.locator('.tour-dots button[aria-current=true]').getAttribute('aria-label')
+      const first=await selected()
+      const next=loc.locator('.tour-controls>button').last()
+      if(mobile)await next.tap()
+      else await next.press('Enter')
+      assert.notEqual(await selected(),first)
+      await next.press('ArrowLeft')
+      assert.equal(await selected(),first)
+    }
+    await page.locator('.case-tiles button').nth(3).press('Enter')
+    assert.equal(await page.locator('.case-caption strong').innerText(),'Project')
+    await page.locator('.file-nav button').last().click()
+    assert.equal(await page.locator('.file-nav span').textContent(),'02 / 04')
+    await page.locator('.brief-details>summary').click()
+    assert.ok(await page.isVisible('.brief-details .prose'))
+    assert.equal(await page.locator('#articles a').count(),slug==='applicator-dev'?1:3)
+    await page.emulateMedia({media:'print'})
+    assert.ok(await page.locator('#screens .capture').evaluateAll(nodes=>nodes.every(el=>{
+      const box=el.getBoundingClientRect(),gallery=el.closest('.cph-deck').getBoundingClientRect()
+      return box.left>=gallery.left-1&&box.right<=gallery.right+1
+    })),slug+' print gallery')
+    await page.emulateMedia({media:'screen'})
+  }
+  for(const [index,slug] of samples.slice(0,3).entries()){
+    const key='CS0'+(index+1)
+    await page.goto(base+'/components/#'+key,{waitUntil:'domcontentloaded'})
+    const ready=()=>page.waitForFunction(k=>document.querySelector('iframe')?.dataset.ready===k,key)
+    await ready()
+    await page.click('#replay')
+    await ready()
+    const frame=page.frameLocator('iframe')
+    assert.equal(await frame.locator('[data-story]').getAttribute('data-story'),slug)
+    assert.equal(await frame.locator('.cph-tour').count(),3)
+  }
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log(count,'projects checked at',width,colorScheme,reducedMotion)
+}
+chromium.launch({channel:'chrome'}).then(async browser=>{
+  try{
+    await Promise.all([verify(browser,320,'dark','reduce'),verify(browser,1280,'light','reduce')])
+    await verify(browser,390,'light','no-preference')
+    await verify(browser,1100,'dark','no-preference')
+  }finally{await browser.close()}
+})

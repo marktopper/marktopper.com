@@ -91,6 +91,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     add(paper,'P02 F'+number(i),'Flight stop',name,['top','arrival'].includes(id)?flight:'flight-'+id,'#'+id,'Scroll in either direction to see the scene respond.')
   }
 
+  for(const [code,slug,name,hint] of [
+    ['CS01','laravel-voyager','Gallery','Play the film and compare the project images in Fan, Stage and Strip.'],
+    ['CS02','eupry-compliance-platform','Illustrations','Step through the illustrated cards, rotate the topics and open the technical details.'],
+    ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
+  ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
   const archive='Archive'
   variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 use 07A Classic.')
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')

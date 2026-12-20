@@ -23,8 +23,9 @@ test('removing public placements leaves every library example unchanged',t=>{
   writeFileSync(join(cwd,'src/placements.mjs'),`
     export const homeSections=['about']
     export const classicArchives=[]
-    export const airportSections=['hero','screens-c']
-    export const omittedProjectBlocks={fuzetea:['video'],meal4u:['example']}
+    export const caseSections=['hero','screens-c','details']
+    export const projectOverrides={fuzetea:['details']}
+    export const omittedProjectBlocks={'copenhagen-airport':['example'],fuzetea:['video'],meal4u:['example']}
   `)
   const archive=join(cwd,'src/archive.mjs')
   const original=readFileSync(archive,'utf8')
@@ -44,7 +45,10 @@ test('removing public placements leaves every library example unchanged',t=>{
   assert.match(read('resume/eupry/index.html'),/class="back" href="\/resume\/"/)
   assert.match(read('components/examples/home-experience.html'),/href="\/components\/examples\/role-eupry.html"/)
   assert.match(airport,/id="screens-c"/)
+  assert.match(airport,/src="\/showcase\/cph\/2\.webp"/)
   assert.doesNotMatch(airport,/id="(?:screens-b|role|systems|reading-e)"/)
+  assert.doesNotMatch(read('projects/laravel-voyager/index.html'),/id="screens-b"/)
+  assert.match(read('components/examples/case-laravel-voyager.html'),/id="screens-b"/)
   for(const stop of ['airport','food','grocery']){
     assert.ok(read('components/examples/flight.html').includes('id="'+stop+'"'))
   }

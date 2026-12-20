@@ -1,0 +1,600 @@
+{
+  "eupry-compliance-platform": {
+    "from": "Room",
+    "to": "Record",
+    "reading": "backend",
+    "stages": [
+      ["Sensor", "A reading starts with a sensor in a particular part of the room."],
+      ["Calibration", "Calibration tells the reviewer how accurately that sensor reads."],
+      ["Mapping", "Temperature mapping helps explain whether that spot represents the rest of the room."]
+    ]
+  },
+  "rema-1000-med-vigo-online-shop": {
+    "from": "List",
+    "to": "Delivery",
+    "reading": "shop",
+    "stages": [
+      ["Basket", "An order can start on the website or in the mobile app."],
+      ["Checkout", "A local shopper picks up the groceries in a REMA 1000 store."],
+      ["Receipt", "In-store validation connects the purchase back to the order."]
+    ],
+    "captions": [
+      "The app brings the grocery shop to a phone.",
+      "Shoppers can browse offers for two different weeks.",
+      "A dinner list can be shared with another shopper.",
+      "The webshop offers a second way to start an order.",
+      "Flyers and recipes give shoppers ideas for the list.",
+      "The basket groups the selected groceries.",
+      "The catalogue shows the product before it goes into the basket.",
+      "Choose how much to buy before updating the list.",
+      "The list shows the quantity and cost of the bananas together."
+    ]
+  },
+  "puzzible": {
+    "from": "Photo",
+    "to": "Puzzle",
+    "reading": "visual",
+    "stages": [
+      ["Picture", "The sender picks a photo for a friend."],
+      ["Pieces", "The generator turns the image into a jigsaw puzzle."],
+      ["Timer", "The recipient has to put the picture back together before time runs out."]
+    ]
+  },
+  "scayle-commerce-engine": {
+    "from": "Brand",
+    "to": "Store",
+    "reading": "shop",
+    "stages": [
+      ["Platform", "Different fashion retailers run their stores on the same commerce platform."],
+      ["Delivery", "My team worked across the frontend and backend, with automated checks for changes."],
+      ["Operations", "I looked after deployments and infrastructure for the projects I led."]
+    ]
+  },
+  "cloudcollect": {
+    "from": "Invoice",
+    "to": "Case",
+    "reading": "backend",
+    "stages": [
+      ["Import", "Accounting systems supply overdue invoices in different formats."],
+      ["Validation", "The platform checks the invoice data before it can move forward."],
+      ["Handoff", "Validated records feed into the collection workflow."]
+    ]
+  },
+  "laravel-voyager": {
+    "from": "Table",
+    "to": "Post",
+    "reading": "voyager",
+    "stages": [
+      ["Database", "Start with the posts table in the database manager."],
+      ["BREAD", "Choose the fields that editors can browse, read, edit, add and delete."],
+      ["Media", "Preview uploaded images before adding them to the story."]
+    ]
+  },
+  "larapack-hooks": {
+    "from": "Package",
+    "to": "Plugin",
+    "reading": "voyager",
+    "stages": [
+      ["Composer", "An extension can ship as a Composer package."],
+      ["Hooks", "Hooks gives the Laravel application a common way to manage extensions."],
+      ["Voyager", "A separate integration brings those controls into Voyager."]
+    ],
+    "captions": [
+      "Composer handles installation of the extensions."
+    ]
+  },
+  "larapack-dd": {
+    "from": "Value",
+    "to": "Output",
+    "reading": "php",
+    "stages": [
+      ["Install", "Composer makes the helper available outside a Laravel application."],
+      ["Inspect", "Symfony VarDumper displays nested data in a readable form."],
+      ["Stop", "The helper stops execution at the point where the value was inspected."]
+    ]
+  },
+  "larapack-mobiledetect": {
+    "from": "Request",
+    "to": "Device",
+    "reading": "php",
+    "stages": [
+      ["Provider", "A service provider registers Mobile Detect with Laravel 4."],
+      ["Facade", "A facade gives application code a familiar entry point."],
+      ["Detection", "The application can distinguish phone and tablet requests."]
+    ]
+  },
+  "voyager-hooks": {
+    "from": "Admin",
+    "to": "Plugin",
+    "reading": "voyager",
+    "stages": [
+      ["Menu", "A Laravel integration adds a Hooks menu to Voyager."],
+      ["Extensions", "Site administrators can manage extensions inside their existing panel."],
+      ["Updates", "Scheduled checks help administrators find extension updates."]
+    ]
+  },
+  "doctrine-dbal-timestamp-type": {
+    "from": "MySQL",
+    "to": "DBAL",
+    "reading": "php",
+    "stages": [
+      ["Column", "An existing MySQL table can contain a TIMESTAMP column."],
+      ["Type", "The custom type gives Doctrine DBAL a way to represent it."],
+      ["Laravel", "A service provider registers the integration for Laravel projects."]
+    ]
+  },
+  "worksome-laravel-devops": {
+    "from": "Brief",
+    "to": "Deploy",
+    "reading": "backend",
+    "stages": [
+      ["Scope", "Worksome needed a short specialist engagement around Laravel services."],
+      ["Deployment", "I handled the technical delivery and communicated directly with the client."],
+      ["Feedback", "The engagement received a five-star review on Worksome."]
+    ]
+  },
+  "poker-engine-saas": {
+    "from": "Move",
+    "to": "Table",
+    "reading": "backend",
+    "stages": [
+      ["Client", "Players interact with a React client at the table."],
+      ["API", "The Laravel API is separate from the single-page client."],
+      ["Live state", "WebSockets keep the players’ views of the game in sync."]
+    ]
+  },
+  "capture-it": {
+    "from": "Start",
+    "to": "Reset",
+    "reading": "security",
+    "stages": [
+      ["Exercise", "Each challenge includes the application and its starting state."],
+      ["Session", "A separate container gives each player an independent exercise."],
+      ["Restart", "Players can return to the same starting point for another attempt."]
+    ]
+  },
+  "testparity": {
+    "from": "Suite",
+    "to": "File",
+    "reading": "php",
+    "stages": [
+      ["Report", "The test runner produces a coverage report for the entire suite."],
+      ["Matching", "Rules connect a source file to the tests written specifically for it."],
+      ["Threshold", "A minimum lets the team check how much of the file those tests exercise."]
+    ]
+  },
+  "outcall": {
+    "from": "Task",
+    "to": "Review",
+    "reading": "agents",
+    "stages": [
+      ["Agent", "A coding assistant runs inside a container."],
+      ["Files", "I decide which local files the assistant can see."],
+      ["Network", "Outbound connections are restricted separately from access to local files."]
+    ],
+    "captions": [
+      "The project website introduces the container workflow.",
+      "Local file access is a separate choice from network access."
+    ]
+  },
+  "autoagents": {
+    "from": "Repo",
+    "to": "Agent",
+    "reading": "agents",
+    "stages": [
+      ["Stack", "The registry starts with the technologies found in a repository."],
+      ["Assistant", "The choice of coding assistant determines which definitions fit."],
+      ["Selection", "A developer can review specialist recommendations before installing anything."]
+    ]
+  },
+  "autoskills": {
+    "from": "Task",
+    "to": "Skill",
+    "reading": "agents",
+    "stages": [
+      ["Skills", "A skill describes a repeatable task such as drafting release notes."],
+      ["Rules", "A rule can keep references to issue numbers consistent."],
+      ["Tools", "A tool can supply the changes the assistant needs to describe."]
+    ]
+  },
+  "sir": {
+    "from": "Request",
+    "to": "Decision",
+    "reading": "agents",
+    "stages": [
+      ["Question", "My starting point is a morning question about what needs attention."],
+      ["Context", "I want Sir to remember the work already in progress."],
+      ["Approval", "The goal is to bring decisions back to me when the assistant needs input."]
+    ],
+    "captions": [
+      "The website introduces the idea behind Sir.",
+      "This dashboard is a concept. The local command-line runner is the working starting point."
+    ]
+  },
+  "hackertxt": {
+    "from": "Policy",
+    "to": "Readers",
+    "reading": "security",
+    "stages": [
+      ["Owner", "The site owner maintains one version of the testing policy."],
+      ["People", "A person should be able to read the policy directly."],
+      ["Software", "Consistent formatting lets software interpret the same text."]
+    ]
+  },
+  "hack-it": {
+    "from": "Board",
+    "to": "Challenge",
+    "reading": "security",
+    "stages": [
+      ["Categories", "The community competition grouped challenges by category."],
+      ["Choice", "Players could choose which problem to tackle first."],
+      ["Progress", "A player who got stuck could move to a different category."]
+    ]
+  },
+  "vulns-cc": {
+    "from": "Sources",
+    "to": "Report",
+    "reading": "security",
+    "stages": [
+      ["Records", "Different sources can describe the same vulnerability differently."],
+      ["Filters", "Readers can narrow the results to a particular source."],
+      ["Attribution", "Keeping the source visible makes it possible to check the original report."]
+    ]
+  },
+  "mathphp": {
+    "from": "Formula",
+    "to": "Result",
+    "reading": "php",
+    "stages": [
+      ["Text", "The expression arrives as text rather than application code."],
+      ["Inputs", "The same formula can be evaluated with different input values."],
+      ["Limits", "The library limits the work a calculation can consume."]
+    ]
+  },
+  "ai-mastery": {
+    "from": "Task",
+    "to": "Guide",
+    "reading": "agents",
+    "stages": [
+      ["Browse", "The shop groups practical guides around specific AI tasks."],
+      ["Choose", "Readers can pick a subject such as evaluating a model or reducing token use."],
+      ["Practice", "Each guide gives the reader a workflow to practice."]
+    ],
+    "captions": [
+      "A field guide on token use in AI workflows.",
+      "This guide focuses on working with Claude.",
+      "This guide covers how to evaluate model output.",
+      "A practical guide to AI security."
+    ]
+  },
+  "shipper": {
+    "from": "YAML",
+    "to": "Deploy",
+    "reading": "backend",
+    "stages": [
+      ["Validate", "A developer describes the Laravel project in a YAML manifest."],
+      ["Plan", "The plan shows what a deployment would change."],
+      ["Apply", "The apply step runs the deployment after review."]
+    ]
+  },
+  "virket": {
+    "from": "Package",
+    "to": "Portal",
+    "reading": "shop",
+    "stages": [
+      ["Compare", "Founders compare setup fees, ongoing costs and delivery times."],
+      ["Quote", "The sales flow takes a package selection into a quote request."],
+      ["Billing", "The customer portal brings subscription and billing information together."]
+    ]
+  },
+  "pricehunter": {
+    "from": "Offer",
+    "to": "Total",
+    "reading": "shop",
+    "stages": [
+      ["Search", "A shopper searches for a product across European retailers."],
+      ["Shipping", "The listed price alone can leave delivery costs out of the comparison."],
+      ["Comparison", "The landed total gives the shopper a common figure to compare."]
+    ]
+  },
+  "takfordinindsats": {
+    "from": "Visit",
+    "to": "Support",
+    "reading": "design",
+    "stages": [
+      ["Help", "A person looking for help needs a direct route to support."],
+      ["Membership", "The concept gives prospective members a separate starting point."],
+      ["Donations", "People who want to contribute can find the donation route directly."]
+    ]
+  },
+  "eventcloud": {
+    "from": "Search",
+    "to": "Booking",
+    "reading": "design",
+    "stages": [
+      ["Discovery", "Event planners can compare performers in Western Australia."],
+      ["Rates", "Profiles bring each creative’s offer and pricing into the decision."],
+      ["Payments", "The booking flow includes flexible payment options."]
+    ]
+  },
+  "essencius": {
+    "from": "Brief",
+    "to": "Agency",
+    "reading": "design",
+    "stages": [
+      ["Services", "The site explains the agency’s strategic and creative services."],
+      ["Sectors", "Examples cover both business and consumer audiences."],
+      ["Markets", "The offer spans Denmark, Sweden and Norway."]
+    ]
+  },
+  "corescue": {
+    "from": "Idea",
+    "to": "Identity",
+    "reading": "design",
+    "stages": [
+      ["Name", "The initiative needed a name for its open-source ventilator project."],
+      ["Identity", "A restrained identity and familiar icons help explain the idea."],
+      ["Website", "The website brings the initiative’s story and its public information together."]
+    ]
+  },
+  "hospitalsklovne": {
+    "from": "Story",
+    "to": "Campaign",
+    "reading": "visual",
+    "stages": [
+      ["Red nose", "A red nose connects the campaign website to an object people can wear."],
+      ["Storybook", "An illustrated story explains the purpose of the campaign."],
+      ["Sharing", "Participants could share a picture of their own red nose."]
+    ]
+  },
+  "fuzetea": {
+    "from": "Screen",
+    "to": "Machine",
+    "reading": "visual",
+    "stages": [
+      ["Launch", "The Danish launch included a special vending machine."],
+      ["Web app", "Our team worked on the web application for the campaign."],
+      ["Activation", "The design connected the experience on screen to the physical machine."]
+    ],
+    "captions": [
+      "The physical machine was part of the same Danish launch as the web app."
+    ]
+  },
+  "solarpolaris": {
+    "from": "Visit",
+    "to": "Enquiry",
+    "reading": "design",
+    "stages": [
+      ["Brand", "The website introduced a new solar energy brand to Danish households."],
+      ["Solar", "The content explained the offer to people considering solar power."],
+      ["Contact", "The site supported the first conversation with the brand."]
+    ]
+  },
+  "bravefilemanager": {
+    "from": "Account",
+    "to": "File",
+    "reading": "design",
+    "stages": [
+      ["Providers", "The prototype brings multiple cloud accounts into one interface."],
+      ["Dashboard", "A dashboard gives the different providers a common frame."],
+      ["Browsing", "The design explores how much detail to show while browsing files."]
+    ]
+  },
+  "designdrop": {
+    "from": "Library",
+    "to": "Asset",
+    "reading": "design",
+    "stages": [
+      ["Browse", "The project opened an internal collection of graphic resources to designers."],
+      ["Preview", "Previews help visitors choose an asset before downloading it."],
+      ["Admin", "The team used Laravel Nova to manage content and users."]
+    ]
+  },
+  "musicbingo": {
+    "from": "Song",
+    "to": "Bingo",
+    "reading": "visual",
+    "stages": [
+      ["Setup", "Organisers could set up rounds ahead of the festival."],
+      ["Plates", "Players could use an online plate or print one."],
+      ["Rounds", "The planned rounds gave staff a way to run the game during the event."]
+    ]
+  },
+  "lick": {
+    "from": "Chat",
+    "to": "Thread",
+    "reading": "design",
+    "stages": [
+      ["Question", "A live chatbox gives a quick question a place to start."],
+      ["Forum", "A forum thread gives a useful answer a title and a category."],
+      ["Pinned", "A moderator can pin the thread so a new visitor can find it."]
+    ],
+    "captions": [
+      "Choose a category for the thread and a format for the conversation."
+    ]
+  },
+  "sorgen": {
+    "from": "Loss",
+    "to": "Support",
+    "reading": "design",
+    "stages": [
+      ["Audience", "The site introduces a Danish grief app for young people and their friends."],
+      ["Desktop", "The desktop layout puts the phone beside the introduction."],
+      ["Mobile", "On mobile, visitors see the phone before the first paragraph."]
+    ],
+    "captions": [
+      "The site introduces the app to people who are grieving and those who want to help.",
+      "A wider screen puts the phone beside the introductory text.",
+      "On a narrow screen, the phone comes first."
+    ]
+  },
+  "meal4u": {
+    "from": "Town",
+    "to": "Takeaway",
+    "reading": "shop",
+    "stages": [
+      ["Location", "A postcode or town brings up nearby restaurants."],
+      ["Menu", "The menu separates removable ingredients from extras."],
+      ["Order", "Customers choose pickup or delivery where available."]
+    ]
+  },
+  "sms-frl": {
+    "from": "Message",
+    "to": "History",
+    "reading": "design",
+    "stages": [
+      ["Compose", "The composer pairs a single message with a recipient list."],
+      ["Queue", "The dashboard tracks activity as messages enter the queue."],
+      ["History", "An ID, timestamp and status distinguish each send in the log."]
+    ]
+  },
+  "pixit": {
+    "from": "Photos",
+    "to": "Album",
+    "reading": "visual",
+    "stages": [
+      ["Selection", "Photos can be grouped into an album or added individually."],
+      ["Upload", "The upload queue shows the progress of each file."],
+      ["Gallery", "The gallery brings the uploaded photographs together."]
+    ],
+    "captions": [
+      "Choose an album to keep a group of photos together.",
+      "Individual images can go straight into the gallery.",
+      "A separate progress bar tracks each upload.",
+      "The album settings include privacy and expiry options.",
+      "Each thumbnail has its own controls for sharing or removing an image."
+    ]
+  },
+  "uptimemonitor": {
+    "from": "Check",
+    "to": "Status",
+    "reading": "backend",
+    "stages": [
+      ["Health", "The service runs a set of checks against a website."],
+      ["Response", "Response time gives another view of a site that is online."],
+      ["History", "The history lets someone compare current status with earlier availability."]
+    ],
+    "captions": [
+      "A green status today can hide a rough month.",
+      "Response times and outages put a current result into context.",
+      "The yearly view makes differences between months visible.",
+      "The history connects each broken link to its source."
+    ]
+  },
+  "getpatched": {
+    "from": "Patch",
+    "to": "Package",
+    "reading": "security",
+    "stages": [
+      ["Release", "Each change starts with a package for a specific Ubuntu or Debian release."],
+      ["Backport", "I adapt the fix and record the changes in a public build recipe."],
+      ["Review", "I compare the original and updated packages before release."]
+    ]
+  },
+  "trackerlie": {
+    "from": "Issue",
+    "to": "Review",
+    "reading": "agents",
+    "stages": [
+      ["Assignment", "A team can assign an issue to a reviewer automatically."],
+      ["Agent", "A coding agent can ask for a review when its task is finished."],
+      ["Review", "The team decides which actions still require a person."]
+    ]
+  },
+  "hackeros": {
+    "noteIntro": "I want choices to follow you from case to case. What happens if you work with the police, take a job for a gang or go freelance? These are mission ideas I’d like to build.",
+    "from": "Case",
+    "to": "Decision",
+    "reading": "security",
+    "stages": [
+      ["Scenario", "In the public beta, players investigate cases in a browser game."],
+      ["Desktop", "A simulated desktop provides the setting for the investigation."],
+      ["Choices", "I want choices to carry over from one mission to the next."]
+    ],
+    "captions": [
+      "The public beta opens in the browser.",
+      "The last lift begins in Copenhagen at night.",
+      "The courier is waiting. The next decision is yours."
+    ]
+  },
+  "dots-to": {
+    "from": "Email",
+    "to": "Address",
+    "reading": "design",
+    "stages": [
+      ["Name", "A short subdomain can describe a personal project."],
+      ["Request", "Requests currently arrive by email."],
+      ["Setup", "I set up the address by hand. Self-service is planned."]
+    ]
+  },
+  "brawl-dots-to": {
+    "from": "Round",
+    "to": "Match",
+    "reading": "visual",
+    "stages": [
+      ["Opponent", "Briarback is the opponent in the woodland ring."],
+      ["Timer", "Each round lasts a minute and a tie awards no point."],
+      ["Score", "Two round wins decide the match."]
+    ]
+  },
+  "avatar-dots-to": {
+    "from": "Seed",
+    "to": "Portrait",
+    "reading": "visual",
+    "stages": [
+      ["Character", "A seed makes a portrait reproducible."],
+      ["Shuffle", "Lock the features you like and shuffle the remaining ones."],
+      ["Export", "Export SVG, PNG or JPG, or embed the animated version."]
+    ]
+  },
+  "icons-dots-to": {
+    "from": "Search",
+    "to": "SVG",
+    "reading": "visual",
+    "stages": [
+      ["Category", "Browse the library by category, detail or motion."],
+      ["Edit", "The editor lets you change stroke and color."],
+      ["Motion", "Preview the movement before copying the SVG into a project."]
+    ]
+  },
+  "applicator-dev": {
+    "from": "Work",
+    "to": "Launch",
+    "reading": "pending",
+    "stages": [
+      ["Purpose", "What will Applicator help people do?"],
+      ["Progress", "Which part is ready for a first look?"],
+      ["Release", "What should visitors know when the public site opens?"]
+    ]
+  },
+  "ulties-com": {
+    "from": "Studio",
+    "to": "Services",
+    "reading": "design",
+    "stages": [
+      ["Clients", "The studio site shows web and mobile projects for clients."],
+      ["Products", "It also brings our own software products together."],
+      ["Engineering", "Teams can explore AI workflows, security reviews and maintenance."]
+    ]
+  },
+  "ui-dots-to": {
+    "from": "Example",
+    "to": "Code",
+    "reading": "visual",
+    "stages": [
+      ["Task", "Start with an interaction such as opening a dialog."],
+      ["Preview", "Try the different states of a working example."],
+      ["Compare", "Compare dependencies and copy the implementation that fits the project."]
+    ]
+  },
+  "checklist-dots-to": {
+    "from": "Checks",
+    "to": "Release",
+    "reading": "backend",
+    "stages": [
+      ["Platforms", "Select the platforms included in the release."],
+      ["Evidence", "Review each result and confirm a check to update progress."],
+      ["Export", "Export the checklist to share the plan with the team."]
+    ]
+  }
+}

@@ -61,7 +61,7 @@ async function verify(browser){
   await page.waitForFunction(()=>window.effects.some(({name})=>name==='open-sky'))
   await page.waitForFunction(()=>!document.documentElement.matches(':active-view-transition'))
   assert.equal(await page.locator('html.changing-theme').count(),0)
-  await page.click('a[href="#screens"]')
+  await page.click('.cph-actions a[href="#screens"]')
   assert.equal(new URL(page.url()).hash,'#screens')
   assert.deepEqual(await page.evaluate(()=>window.effects.map(({name})=>name).filter(name=>name.startsWith('page-'))),[])
 

@@ -1,16 +1,16 @@
 import {borderBeam} from './beam.mjs'
 import {filmArt} from './film-cuts.mjs'
 import {cphBrief} from './cph-brief.mjs'
-import {projectSections} from './project-sections.mjs'
-// Copenhagen Airport is the only project with a custom presentation.
+import {icon,projectSections} from './project-sections.mjs'
+import {projectStory} from './project-story.mjs'
 const plane='<svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="M29 14c3 0 3 4 0 4l-10 .7-9 12H7l5.5-12-8-.9L2 22H0l1-6-1-6h2l2.5 4.2 8-.9L7 1h3l9 12.3z"/></svg>'
-const phone=`<div class="handset" aria-hidden="true">
+const device=(image,mark)=>`<div class="handset" aria-hidden="true">
   <div class="shell">
     ${Array.from({length:13},(_,i)=>`<div style="--z:${i-13}"></div>`).join('')}
     <div class="edge-key"></div><div class="edge-key"></div>
     <div class="glass"><div class="display">
-      <img src="/showcase/cph/2.webp" width="460" height="1000" alt="" fetchpriority="high">
-      <div class="splash"><span>${plane}</span></div>
+      <img src="${image}" width="460" height="1000" alt="" fetchpriority="high">
+      <div class="splash"><span>${mark}</span></div>
     </div></div>
   </div>
 </div>`
@@ -19,54 +19,79 @@ const controls=`<div class="reel-controls">
   <button type="button" class="reel-play" aria-label="Play film"><svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path hidden d="M5 3h3.5v14H5zM12 3h3.5v14H12z"/><path d="M5 3l12 7-12 7z"/></svg></button>
   <input type="range" min="0" max="18" step="0.05" value="0" aria-label="Film position in seconds">
   <output aria-live="off">0:00 / 0:18</output></div>`
-const steps=[
+const airportSteps=[
   [0,'Find a flight','Start with the flight search. The app brings departures, arrivals and parking together on its home screen.'],
   [4,'Park at the airport','The parking pass puts the car park, booking dates and a QR code in one place.'],
   [2,'Check the gate','The Barcelona flight shows gate A20. Below it, the passenger can check the current security wait. My services supplied flight and queue updates.'],
   [3,'Find a stop nearby','The airport directory pairs opening hours with a location, so passengers can find food or shops near their gate.'],
   [1,'Follow updates','The lock screen shows that check-in is open, the wait at security and the scheduled departure. Passengers can check all three without opening the app.']
 ]
-export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
+export function casePage(props,ids){
+  const {p,item,esc,back,details,articles,date,route,next,code='P03'}=props
+  const story=p.slug==='copenhagen-airport'?null:projectStory(props)
   const blocks=projectSections({esc,articles,date,route})
-  const store=`<a class="cph-store" href="${esc(item.links[0][0])}">${esc(item.links[0][1])} ↗</a>`
-  const tour=layout=>blocks.tour({steps,item,symbol:plane,layout,primary:layout==='a'})
+  const symbol=story?story.symbol:plane
+  const [url,label]=(story?story.mainLink:item.links[0])||[]
+  const store=url?`<a class="cph-store" href="${esc(url)}">${esc(label)} ↗</a>`:''
+  const image=story?(story.media[0]||story.cover)[0]:'/showcase/cph/2.webp'
+  const phone=device(esc(image),symbol)
+  const longest=Math.max(...p.title.split(' ').map(word=>word.length))
+  const size=Math.min(6.6,81/longest).toFixed(2)
+  const tour=layout=>blocks.tour({...(story?story.tour(layout):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
+  const filmTitle=story?esc(p.title):'CPH Airport'
+  const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
+  const reviewLinks=[['hero','heading','07A'],['role','role','12D'],['screens','screens','13A'],
+    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],
+    ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A']]
+  const count=story?story.media.length:airportSteps.length
+  const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
   const firstTour=ids.find(id=>id.startsWith('screens'))
   const inline=ids.includes('film')
-  const player=()=>`<p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.${firstTour?' All screens are also available in the walkthrough.':''}</p>
+  const player=()=>`<p class="sr" id="film-description">${story?'An 18-second illustrated overview of '+filmTitle+'.':'An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.'}${firstTour&&!story?' All screens are also available in the walkthrough.':''}</p>
       <div class="reel-player" data-cut="a">
         <div class="film-set">
           ${glow}
           <div class="film-art" aria-hidden="true"></div>
           <div class="film-camera">${phone}</div>
-          <div class="film-word" aria-hidden="true">Copenhagen<br>Airport</div>
-          <div class="film-fleet" aria-hidden="true">${steps.map(([i])=>`<img width="460" height="1000" alt="" src="${esc(item.images[i][0])}">`).join('')}</div>
-          <div class="film-info" aria-hidden="true"><span>Example &nbsp; / &nbsp; SK1585 &nbsp; / &nbsp; Gate A20</span><strong>CPH ${plane} BCN</strong><span>Security &nbsp; 3–5 min</span></div>
-          <div class="film-outro" inert>${plane}<strong>CPH Airport</strong>${store}</div>
+          <div class="film-word" aria-hidden="true">${story?filmTitle:'Copenhagen<br>Airport'}</div>
+          <div class="film-fleet" aria-hidden="true">${frames.map(([file,,card,glyph,format],i)=>{
+            const src=esc(file)
+            if(!story)return `<img width="460" height="1000" alt="" src="${src}">`
+            if(!card)return `<img class="${format}" alt="" src="${src}">`
+            const art=i===0||i===3?`<img alt="" src="${src}">`:icon(glyph)
+            return `<div class="film-card">${art}<span>${esc(card)}</span></div>`
+          }).join('')}</div>
+          <div class="film-info" aria-hidden="true">
+            ${story?`<span>${esc(story.label)}</span><strong>${esc(story.from)} ${symbol} ${esc(story.to)}</strong><span>${esc(story.caption)}</span>`:
+              `<span>Example &nbsp; / &nbsp; SK1585 &nbsp; / &nbsp; Gate A20</span><strong>CPH ${plane} BCN</strong><span>Security &nbsp; 3–5 min</span>`}</div>
+          <div class="film-outro" inert>${symbol}<strong>${filmTitle}</strong>${store}</div>
         </div>
+        ${story?.disclosure?`<small class="film-credit">${esc(story.disclosure)}</small>`:''}
         ${controls}
       </div>`
   const parts={
-    film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
-      ${filmArt(plane)}
+    film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="${filmTitle} product film" aria-describedby="film-description">
+      ${story?'':filmArt(symbol)}
       ${player()}
     </section>`,
-    hero:()=>`<div class="cph-hero">
+    hero:()=>`<div class="cph-hero" id="heading">
       ${glow}
       <div class="cph-copy">
-        <div class="cph-label">${plane} CPH &nbsp; / &nbsp; Mobile app</div>
+        <div class="cph-label">${symbol} ${story?esc(story.label):'CPH &nbsp; / &nbsp; Mobile app'}</div>
         <h1>${esc(p.title)}</h1>
-        <p>I ran the APIs, servers and admin tools behind flight updates and security wait times.</p>
+        <p>${story?esc(story.caption):'I ran the APIs, servers and admin tools behind flight updates and security wait times.'}</p>
         <div class="cph-actions">
           <button type="button" class="watch" hidden>
             ${borderBeam}
             <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
-          ${firstTour?`<a href="#${firstTour}">Explore the app ↓</a>`:''}
+          ${firstTour?`<a href="#${firstTour}">${story?'Explore the project':'Explore the app'} ↓</a>`:''}
         </div>
       </div>
-      <div class="hero-product">${phone}</div>
+      <div class="hero-product${story?.portrait?' tall-device':''}">${phone}</div>
     </div>
-    <div class="cph-credit"><span>${esc(p.role)} · Novasa Interactive</span>${store}</div>`,
-    role:()=>blocks.role({
+    <div class="cph-credit"><span>${story?esc(story.credit):esc(p.role)+' · Novasa Interactive'}</span>${store}</div>
+    ${story?.disclosure?`<p class="story-credit">${esc(story.disclosure)}</p>`:''}`,
+    role:()=>blocks.role(story?.role||{
       layout:'d',background:'08',
       art:'/showcase/cph/backgrounds/08.webp',
       title:'Behind the departures board',
@@ -76,7 +101,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
     screens:()=>tour('a'),
     'screens-b':()=>tour('b'),
     'screens-c':()=>tour('c'),
-    systems:()=>blocks.systems({
+    systems:()=>blocks.systems(story?.systems||{
       title:'What I worked on',
       topics:[
         ['api','APIs','I maintained the services the mobile app called for flight information and security wait times.'],
@@ -87,11 +112,11 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
         ['ship','Releases','I updated the platform while keeping the public service running.']
       ]
     }),
-    journey:()=>blocks.journey({
+    journey:()=>blocks.journey(story?.journey||{
       eyebrow:'Example flight from the app · SK1585',start:'CPH',end:'BCN',transport:plane,
       stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
     }),
-    articles:()=>blocks.reading([
+    articles:()=>blocks.reading(story?.articles||[
       ['interactive-bicycle-ride','bike','Portfolio'],
       ['redis-laravel-locking','lock','Data consistency'],
       ['laravel-10','box','Frameworks']
@@ -99,14 +124,17 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
   }
   const stories=ids.filter(id=>['files','details'].includes(id))
   const content=ids.map(id=>{
-    if(stories.includes(id))return id===stories[0]?cphBrief({plane,details},stories):''
+    if(stories.includes(id))return id===stories[0]?cphBrief({plane:symbol,details,esc,notes:story?.files,project:story&&p.title},stories):''
     return parts[id]()
   })
-  return `<article class="reader cph-reader" data-project-sections>
+  return `<article class="reader cph-reader" data-project-sections="${code}"${story?' data-story="'+esc(p.slug)+'" style="--title-size:'+size+'cqw"':''}>
     ${back}
+    ${back?`<nav class="story-review" aria-label="Project review"><b>${code}</b>
+      ${reviewLinks.filter(([key])=>ids.includes(key)).map(([,id,key])=>`<a href="#${id}">${key}</a>`).join('')}
+      <span>${mediaNote}${story?.pending?' · Project details and articles needed':''}</span></nav>`:''}
     ${content.join('\n    ')}
     ${next?`<div class="prose">${next}</div>`:''}
-    ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
+    ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
       ${inline?'':player()}
     </dialog>`:''}

@@ -126,14 +126,46 @@ test('the flight time narrative is library-only while CPH keeps its technical de
   assert.match(disclosure,/View the original project page/)
 })
 
-test('the CPH film and walkthrough are confined to the Copenhagen Airport project',()=>{
+test('every project uses the complete case study, with airport-specific footage only on P03',()=>{
   const airport='projects/copenhagen-airport/index.html'
   assert.ok(pages.includes(airport))
   for(const path of pages){
     const html=read('dist/'+path)
     for(const token of ['href="/cph.css"','src="/cph.js"','class="cph-reel"','class="cph-tour"']){
-      assert.equal(html.includes(token),path===airport,path+' '+token)
+      assert.equal(html.includes(token),/^projects\/[^/]+\/index\.html$/.test(path),path+' '+token)
     }
+  }
+  const disclosures={
+    eventcloud:'AI-generated profile photos',corescue:'AI-generated mockup',
+    'sms-frl':'sample data',uptimemonitor:'sample data','laravel-voyager':'Voyager 1.8 documentation',
+    'vulns-cc':'sample data',mathphp:'sample data',testparity:'sample data'
+  }
+  const codes=json('page-codes')
+  for(const p of json('projects')){
+    const path='/projects/'+p.slug+'/'
+    const body=read('dist'+path+'index.html')
+    assert.ok(body.includes('data-project-sections="'+codes[path]+'"'),path)
+    let last=-1
+    for(const id of ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']){
+      const token='id="'+id+'"'
+      assert.equal(body.split(token).length,2,path+id)
+      assert.ok(body.indexOf(token)>last,path+id)
+      last=body.indexOf(token)
+    }
+    assert.match(body,/class="story-review"/,path)
+    assert.equal(body.match(/class="capture"/g)?.length,15,path)
+    assert.equal(body.match(/class="file-note"/g)?.length,4,path)
+    assert.match(body,/class="brief-details"/)
+    assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
+    if(disclosures[p.slug]){
+      const credits=[...body.matchAll(/class="(?:story|film)-credit">([^<]+)/g)]
+      assert.equal(credits.length,5,path)
+      assert.ok(credits.every(match=>match[1].includes(disclosures[p.slug])),path)
+    }
+    if(p.slug==='copenhagen-airport')continue
+    assert.doesNotMatch(body,/\/showcase\/cph\/|SK1585|CPH Airport product film|Behind the departures board|Example flight from the app|data-cph-bg=/,path)
+    assert.ok(body.includes('src="/panoramas/'+p.slug+'.webp"'),path)
+    assert.ok(!body.includes('undefined'),path)
   }
   const html=read('dist/'+airport)
   assert.doesNotMatch(html,/class="reel-hero"|id="film"/)

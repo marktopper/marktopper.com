@@ -54,7 +54,7 @@ async function verify(browser){
   assert.ok(await watch.evaluate(el=>document.activeElement===el))
 
   assert.equal(await beamState(),'running')
-  await page.click('a[href="#screens"]')
+  await page.click('.cph-actions a[href="#screens"]')
   await page.waitForSelector('.watch:not(.in-view)')
   assert.equal(await beamState(),'paused')
   const current=page.locator('#screens .capture[aria-current=true]')

@@ -28,7 +28,9 @@ function readMix(params){
 }
 let mix=readMix(preferences)
 // Keep the original mix encoding stable, even when a project reuses home section numbers.
-const projectPage=!!$('[data-project-sections]')
+const projectPage=$('[data-project-sections]')
+const preserveAnchor=classicArchive||(projectPage&&!portfolioReview.inLibrary)
+const projectCode=projectPage?.dataset.projectSections||'P03'
 const projectIndices=[17,18,19,20,21,22].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
@@ -158,7 +160,7 @@ if(active.length<=1){
   choices.hidden=!hasVariations
   jump.onclick=()=>{
     showSection(initial)
-    if(classicArchive)history.replaceState(null,'','#'+target(initial).id)
+    if(preserveAnchor)history.replaceState(null,'','#'+target(initial).id)
   }
 }
 const selected=()=>active[select.selectedIndex]
@@ -530,7 +532,7 @@ $('#reset').onclick=()=>{
 function projectGroup(number,label,variants){
   const shown=variants.filter(([,selector])=>!projectPage||$(selector))
   if(!shown.length)return ''
-  return shown.map(([letter])=>'P03 '+number+letter).join(' + ')+
+  return shown.map(([letter])=>projectCode+' '+number+letter).join(' + ')+
     ' · '+label+' — '+shown.map(([,,name])=>name).join(', ')
 }
 async function copySelection(button,includePicks){
@@ -538,7 +540,7 @@ async function copySelection(button,includePicks){
   const url=mixURL()
   // A settled page can open on a section that no longer has mixer controls.
   const linked=document.getElementById(url.hash.slice(1))
-  if(hasVariations&&!(classicArchive&&linked))url.hash=target(selected()).id
+  if(hasVariations&&!(preserveAnchor&&linked))url.hash=target(selected()).id
   else if(!linked)url.hash=''
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
@@ -549,6 +551,7 @@ async function copySelection(button,includePicks){
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
       ])
+      if(projectCode!=='P03'&&i>=6&&i<=8)return ''
       if(classicArchive&&i>=6&&i<=8){
         if(!archiveSections.includes(i))return ''
         return classicArchive+' '+portfolioReview.sectionNumber(i)+'A · '+entry[1]+' — '+entry[2]
@@ -556,16 +559,17 @@ async function copySelection(button,includePicks){
       if(projectDirectory&&(i===6||i===7))return ''
       if(projectList&&i===7&&mix[i]>'e')return 'P04 08'+mix[i].toUpperCase()+' · Collection — '+projectStyles[variants.indexOf(mix[i])-5]
       if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]
-      const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
+      const prefix=i>=17?projectCode+' ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
     if(projectDirectory||!portfolioReview.inLibrary){
       codes.push('P04 07A · Heading — Classic','P04 08J + P04 08A · Collection — Mosaic + Classic')
     }
     if(airportRole||!projectPage)codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
-    if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
+    if(!projectPage||$('.cph-hero'))codes.push(projectCode+' 07A · Heading — Classic')
     const story=projectGroup('09','Project story',[['E','.brief-files','Files']])
     if(story)codes.push(story)
+    if(projectPage&&$('.brief-details'))codes.push(projectCode+' 21A · Disclosure — Technical details')
     codes.push(positionChoice.selectedOptions[0].text.replace(' · ',' · Header position — '))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
     text=[pageName+' · '+root.dataset.theme,...codes.filter(Boolean),url.href].join('\n')

@@ -44,7 +44,7 @@ Search by name or code, filter by group, or step through the matches with the ar
 
 Home and Copenhagen Airport retain P01 and P03. The library keeps P02 for the archived Paper Flight examples. Shared archive layouts, headers and logos keep their mixer numbers. AR identifies archive components and M identifies motion and controls. Combined references select a layout in context. For example, [AR04 08E](https://marktopper-com-2027.vercel.app/components/#AR04-08E) shows the wide package list. The library includes settled choices without adding them back to the mixer.
 
-Public pages and the library choose their components independently. To remove the Stage app tour from Copenhagen Airport, remove `screens-b` from `airportSections` in `src/placements.mjs`. Keep the renderer, assets and [standalone example](https://marktopper-com-2027.vercel.app/components/examples/airport-screens-b.html) available as `P03 13B`. The iframe provides a resizable viewport for the example. It never needs the airport page to be published.
+Public pages and the library choose their components independently. To remove the Stage app tour from Copenhagen Airport, set `projectOverrides['copenhagen-airport']` to `caseSections.filter(id=>id!=='screens-b')` in `src/placements.mjs`. Keep the renderer, assets and [standalone example](https://marktopper-com-2027.vercel.app/components/examples/airport-screens-b.html) available as `P03 13B`. The iframe provides a resizable viewport for the example. It never needs the airport page to be published.
 
 To hide an archive block, set `omittedProjectBlocks` in `src/placements.mjs`. For example, `{fuzetea:['video'],meal4u:['example']}` hides the campaign clip and the entire Meal4U example section on their project pages. Keep the underlying samples in `content/examples.json` for library use.
 
@@ -147,9 +147,9 @@ Descriptions use the first paragraph of each record unless a custom summary is p
 
 Run npm ci, npm run build, npm run lint and npm test after content changes. The archive checks compare published records with index links, detail pages, article text, project details, assets and the sitemap.
 
-## Copenhagen Airport
+## Shared project template and Copenhagen Airport
 
-Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) has a custom project page. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
+[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) provides the template for all 55 project pages. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
 [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/#role) uses **P03 12D Drift with BG08 Parking P5** and **P03 15A Orbit**. The project keeps these choices even with an older link or saved mix. Only the shared footer and header position remain in its mixer. Copy picks includes the settled choices. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order, with `daaba` as the default. Try the other layouts in the component library.
 
@@ -164,9 +164,17 @@ BG01–04 are photographic concepts created with ImageGen. They illustrate the a
 
 12D–F animate the panorama and individual badges as they enter the viewport. In 15A and 15D–F, the highlighted topic and description advance together every 10 seconds while the section is visible. Clicking or tapping a topic restarts the countdown and keeps the orbit moving. Keyboard focus holds the tiles still until you select with a pointer or choose Resume orbit. An explicit pause stays in effect until you resume. Reduced motion leaves the controls manual.
 
-The three 13 walkthroughs render together. `#screens`, `#screens-b` and `#screens-c` open Fan, Stage and Strip. Change `airportSections` in `src/placements.mjs` to omit individual tours. Each tour has its own controls. Print and script-free views show one complete screenshot gallery. [P03 09E · Files](https://marktopper-com-2027.vercel.app/components/#P03-09E) shows the backend notes above the technical details. The project page keeps the technology list and milestones. The full “When a flight time changes” example remains in [P03 21A · Technical details](https://marktopper-com-2027.vercel.app/components/#P03-21A). Both `#reading` and `#reading-e` still work. Run `node tests/brief.cjs` to verify the note controls and links.
+The three 13 walkthroughs render together. `#screens`, `#screens-b` and `#screens-c` open Fan, Stage and Strip. Change the project’s entry in `projectOverrides` in `src/placements.mjs` to omit individual tours. Each tour has its own controls. Print and script-free views show one complete screenshot gallery. [P03 09E · Files](https://marktopper-com-2027.vercel.app/components/#P03-09E) shows the backend notes above the technical details. The project page keeps the technology list and milestones. The full “When a flight time changes” example remains in [P03 21A · Technical details](https://marktopper-com-2027.vercel.app/components/#P03-21A). Both `#reading` and `#reading-e` still work. Run `node tests/brief.cjs` to verify the note controls and links.
 
-Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
+## Reviewing project pages
+
+Open a project with `?edit=1`. Its review bar identifies the page and links to the numbered sections. The shared mixer still controls the footer and header position. Use **Copy picks** when sending feedback. The public layout uses the same ten sections on every project. The case study library has independent examples of [Voyager with screenshots](https://marktopper-com-2027.vercel.app/components/#CS01), [Eupry with illustrations](https://marktopper-com-2027.vercel.app/components/#CS02) and [Applicator in development](https://marktopper-com-2027.vercel.app/components/#CS03).
+
+- Update the project description, role, links and technical notes in `content/projects.json`. Store gallery images and captions in `content/examples.json`. Original material stays in the technical disclosure.
+- Edit the three stages, endpoints, reading group and optional screenshot captions in `content/project-stories.json`. The stage descriptions also supply the orbit and illustrated cards. The film uses the project's images, cover and labels. The original CPH film and copy live in `src/cph.mjs`.
+- Use `src/placements.mjs` to change the section list per project. Keep the samples in `archiveExamples` independent. Run `node tests/case-pages.cjs` and `node tests/project.cjs` on the preview to check the shared and airport layouts.
+
+## Airport film variations
 
 [Compare P03 20A–K](https://marktopper-com-2027.vercel.app/components/#P03-20A) in the component library. 20A keeps the original inline film. The ten alternatives are Board, Route, Ticket, Radar, Poster, Window, Strip, Runway, Signs and Studio. Select an example or scrub to 0:05 for the titles and 0:08 for the five app screens. The optional sixth letter of `case` selects the film in the standalone example. Run `node tests/film.cjs` to verify the ten alternatives.
 

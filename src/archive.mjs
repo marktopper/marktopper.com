@@ -1,8 +1,8 @@
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
-import {homeSections,airportSections,classicArchives,omittedProjectBlocks} from './placements.mjs'
-import {cphPage} from './cph.mjs'
+import {homeSections,caseSections,projectOverrides,classicArchives,omittedProjectBlocks} from './placements.mjs'
+import {casePage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
 
@@ -14,6 +14,7 @@ const milestones = read('achievements')
 const chapters = read('chapters')
 const jobs = read('employment')
 const archived = read('archive')
+const codes=read('page-codes')
 const {captions,attributes} = read('catalog')
 const {composer,javascript} = read('packages')
 const packages = [...composer,...javascript].flatMap(group=>group.entries)
@@ -124,12 +125,12 @@ function example(item){
     ${steps?steps.map(([name,command,label,sample,note])=>`<details class="step"><summary><span aria-hidden="true"></span>${esc(name)} · ${esc(label)}</summary><pre><code>${esc(command?command+'\n'+sample:sample)}</code></pre>${para(note)}</details>`).join(''):''}
     ${links.length?'<div class="related">'+links.map(([href,label])=>link(href,label+' ↗')).join('')+'</div>':''}`
 }
-function projectExample(slug,omit){
+function visibleExample(slug,omit){
   const item=examples[slug]
-  if(!item||omit.includes('example'))return ''
+  if(!item||omit.includes('example'))return
   const visible={...item}
   for(const field of omit)delete visible[field]
-  return example(visible)
+  return visible
 }
 function projectLead(p){
   const intro=p.description.replace('Pick a task below to explore examples from the registry.','Explore tasks in the AutoSkills registry.')
@@ -157,7 +158,7 @@ function projectBody(p,omit=[]){
   return `${projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
     ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
-    ${projectExample(p.slug,omit)}
+    ${example(visibleExample(p.slug,omit))}
     ${details}`
 }
 function certificate(m){
@@ -250,8 +251,8 @@ function archiveFrame(home){
     <div class="footer-art" aria-hidden="true"></div>
   </footer>`
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
-  return (body,{airport=false,footer=true,classic}={})=>{
-    const pageHead=airport?
+  return (body,{caseStudy=false,footer=true,classic}={})=>{
+    const pageHead=caseStudy?
       shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
@@ -265,7 +266,6 @@ export function buildArchive(home){
   cpSync('src/archive.css','dist/archive.css')
   cpSync('src/project-list.css','dist/project-list.css')
   for(const name of ['cph.css','film.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
-  const codes=read('page-codes')
   const frame=archiveFrame(home)
   const paths=['/']
   const directory=[['/','Home']]
@@ -274,15 +274,20 @@ export function buildArchive(home){
     paths.push(path)
     directory.push([path,title])
     const classic=classicArchives.includes(codes[path])&&codes[path]
-    const html=frame(body,{airport:path==='/projects/copenhagen-airport/',classic})
+    const html=frame(body,{caseStudy:body.includes('data-project-sections'),classic})
     const head=metadata(path,{title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined})
     mkdirSync('dist'+path,{recursive:true})
     writeFileSync('dist'+path+'index.html',html.replace('@metadata',()=>head))
   }
   function detail(section,label,p,meta,body,next=''){
-    if(section==='projects'&&p.slug==='copenhagen-airport'){
-      const airport=cphPage({p,articles,date,route,next,item:examples[p.slug],esc,back:backLink(section,label),details:body},airportSections)
-      return page(route(section,p),p.title,airport,p)
+    if(section==='projects'){
+      const path=route(section,p)
+      const omit=omittedProjectBlocks[p.slug]||[]
+      // The CPH film and tours own their media, independently of archive prose.
+      const item=p.slug==='copenhagen-airport'?examples[p.slug]:visibleExample(p.slug,omit)
+      const study=casePage({p,articles,date,route,next,item,esc,back:backLink(section,label),
+        details:body,code:codes[path],caption:captions[p.slug]},projectOverrides[p.slug]||caseSections)
+      return page(path,p.title,study,p)
     }
     page(route(section,p),p.title,reader(section,p,meta,body+next,backLink(section,label)),p)
   }
@@ -390,10 +395,17 @@ export function archiveExamples(shell){
       link('/components/examples/transition.html','← Projects')),{footer:false})
   }
 
+  for(const slug of ['laravel-voyager','eupry-compliance-platform','applicator-dev']){
+    const p=project(slug)
+    const body=casePage({p,articles,date,route,esc,item:examples[slug],back:'',next:'',
+      code:codes[route('projects',p)],caption:captions[slug],details:projectBody(p)},
+      ['hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
+    docs['case-'+slug]=frame(body,{caseStudy:true,footer:false})
+  }
   const p=project('copenhagen-airport')
   const props={p,articles,date,route,esc,item:examples[p.slug],back:'',next:'',details:projectBody(p)}
   for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']){
-    docs['airport-'+id]=frame(cphPage(props,[id]),{airport:true,footer:false})
+    docs['airport-'+id]=frame(casePage(props,[id]),{caseStudy:true,footer:false})
   }
   return docs
 }

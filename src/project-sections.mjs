@@ -10,29 +10,34 @@ const paths={
   lock:'M4 10h16v12H4zM7 10V7a5 5 0 0 1 10 0v3M12 15v2',
   box:'M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10M7 5l10 5'
 }
-const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+export const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 
 export function projectSections({esc,articles,date,route}){
   return {
-    tour:({steps,item,symbol,layout,primary})=>{
+    tour:({steps,item,symbol,layout,primary,disclosure,label="App walkthrough"})=>{
       const shots=steps.map(([i,title,description],index)=>{
-        const [url,caption]=item.images[i]
+        const [url,caption,card,glyph,format]=item.images[i]
+        const media=card?`<span class="story-card">
+          ${index===0||index===3?`<img src="${esc(url)}" alt="" loading="lazy">`:icon(glyph)}
+          <span>${esc(card)}</span></span>`:
+          `<img${format?' class="'+format+'"':''} src="${esc(url)}" alt="${esc(caption)}" width="460" height="1000" loading="lazy">`
         return `<figure data-step="${index}">
           <a class="capture" href="${esc(url)}" aria-label="Open original image — ${esc(caption)}">
-            <img src="${esc(url)}" alt="${esc(caption)}" width="460" height="1000"></a>
-          <figcaption><span class="stop-number">0${index+1} / ${String(steps.length).padStart(2,'0')}</span><h3>${esc(title)}</h3>
-            <p>${esc(description)}</p><a class="original-shot" href="${esc(url)}">View full screenshot ↗</a></figcaption>
+            ${media}</a>
+          <figcaption><span class="stop-number">${String(index+1).padStart(2,'0')} / ${String(steps.length).padStart(2,'0')}</span><h3>${esc(title)}</h3>
+            <p>${esc(description)}</p><a class="original-shot" href="${esc(url)}">${card?'View illustration':label==='App walkthrough'?'View full screenshot':'View full image'} ↗</a></figcaption>
         </figure>`
       }).join('')
-      return `    <section class="cph-tour" id="screens${primary?'':'-'+layout}" data-layout="${layout}" aria-label="App walkthrough · ${{a:'Fan',b:'Stage',c:'Strip'}[layout]}">
-          <div class="tour-head"><div class="cph-label"><span class="case-code">13${layout.toUpperCase()}</span>${symbol} App walkthrough</div>
+      return `    <section class="cph-tour" id="screens${primary?'':'-'+layout}" data-layout="${layout}" aria-label="${esc(label)} · ${{a:'Fan',b:'Stage',c:'Strip'}[layout]}">
+          <div class="tour-head"><div class="cph-label"><span class="case-code">13${layout.toUpperCase()}</span>${symbol} ${esc(label)}</div>
             <h2>${esc(item.heading)}</h2>
+            ${disclosure?`<p class="story-credit">${esc(disclosure)}</p>`:''}
           </div>
           <div class="cph-deck">${shots}
           <div class="tour-controls" hidden>
-            <button type="button" aria-label="Previous app screen">←</button>
+            <button type="button" aria-label="Previous ${label==='App walkthrough'?'app screen':'slide'}">←</button>
             <div class="tour-dots">${steps.map(([,title],i)=>`<button type="button" aria-label="${i+1}. ${esc(title)}"></button>`).join('')}</div>
-            <button type="button" aria-label="Next app screen">→</button>
+            <button type="button" aria-label="Next ${label==='App walkthrough'?'app screen':'slide'}">→</button>
           </div>
           </div>
           <span class="sr" role="status"></span>
@@ -68,6 +73,7 @@ export function projectSections({esc,articles,date,route}){
     reading:links=>`
       <section id="articles" class="case-reading" data-layout="a" aria-labelledby="articles-title">
         <h2 id="articles-title">Related articles</h2>
+        ${links.length?'':'<p>Related writing to be added. <a href="/blog/">Browse all articles →</a></p>'}
         <div>${links.map(([slug,symbol,topic])=>{
           const post=articles.find(a=>a.slug===slug)
           if(!post)throw Error('Missing related article '+slug)
