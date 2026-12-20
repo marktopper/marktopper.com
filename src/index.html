@@ -38,7 +38,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix','fly','flyer','edit','logo','case']){
       const value=source.get(field)
-      const valid=field==='edit'?value==='1':
+      const valid=field==='edit'?value==='1'||value==='0':
         field==='fly'?['glide','weave','loop'].includes(value):
         field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
         field==='logo'?validLogo(value):

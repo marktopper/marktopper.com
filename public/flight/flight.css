@@ -265,8 +265,13 @@ aside.collapsed :not(#collapse){display:none}
   body:has(aside.collapsed) nav{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px)}
 }
 
-/* Leave the same landing space when the review panel collapses mid-flight. */
+/* Keep landing links clear of the page selector and the mobile route switch. */
 body:has(aside:not([hidden])){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body:has(aside.collapsed){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media(min-height:561px){
+  body:has(aside:not([hidden])) .arrival{top:max(29%,calc(100% - 100svh + 204px + env(safe-area-inset-bottom)))}
+  body:has(aside.collapsed) .arrival{top:max(29%,calc(100% - 100svh + 156px + env(safe-area-inset-bottom)))}
+}
 html:has(aside:not([hidden])){scroll-padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 @media(max-width:760px) and (min-height:561px),(max-width:540px){
   html:has(aside:not([hidden])){scroll-padding-bottom:calc(186px + env(safe-area-inset-bottom))}
@@ -279,9 +284,15 @@ html:has(aside:not([hidden])){scroll-padding-bottom:calc(124px + env(safe-area-i
   body:has(aside:not([hidden])) h1{font-size:min(25.2vw,13.2svh)}
 }
 @media(max-height:560px){
-  body:has(aside.collapsed) .brand{visibility:hidden}
-  aside.collapsed{top:10px;bottom:auto;left:2%;right:auto;padding:0 2px}
+  /* In landscape the collapsed selector moves to the top of the page. */
+  body:has(aside.collapsed){padding-bottom:0}
+  body:has(aside.collapsed) header{padding-right:calc(2% + 88px)}
+  aside.collapsed{top:10px;bottom:auto;right:2%;padding:0 2px}
   .collapsed #collapse{font-size:12px;padding:0 5px}
+}
+@media(max-height:560px) and (min-width:541px) and (max-width:660px){
+  body:has(aside.collapsed) nav{left:calc(50% - 31px)}
+  body:has(aside.collapsed) nav button{padding-inline:6px}
 }
 @media(max-height:560px) and (max-width:540px){
   body:has(aside.collapsed) nav{bottom:8px}
@@ -297,6 +308,42 @@ html:has(aside:not([hidden])){scroll-padding-bottom:calc(124px + env(safe-area-i
   body:has(aside:not([hidden])) .identity p{font-size:16px;margin-top:8px}
   body:has(aside:not([hidden])) h1{font-size:13svh}
   body:has(aside:not([hidden])) .plane{width:50px}
+}
+
+/* In short viewports leave the takeoff link above the expanded controls. */
+@media(max-height:560px) and (min-width:541px),(min-width:761px) and (max-height:840px){
+  aside:not(.collapsed){width:min(640px,100vw - 24px);grid-template-columns:1fr 1fr auto auto}
+  #pages,#apply,#collapse{grid-column:auto;grid-row:auto}
+  #apply{padding-inline:8px}
+}
+@media(max-height:560px) and (min-width:541px){
+  body:has(aside:not([hidden],.collapsed)) .identity{top:46svh}
+  body:has(aside:not([hidden],.collapsed)) .go{bottom:calc(100% - 100svh + max(76px,env(safe-area-inset-bottom) + 62px));min-height:44px;padding-block:4px}
+}
+@media(max-height:560px) and (max-width:540px){
+  body:has(aside:not([hidden],.collapsed)) .identity{top:36svh}
+  body:has(aside:not([hidden],.collapsed)) h1{font-size:11svh}
+  body:has(aside:not([hidden],.collapsed)) .go{bottom:calc(100% - 100svh + 184px + env(safe-area-inset-bottom));min-height:44px;padding-block:4px}
+}
+@media(max-height:500px) and (max-width:540px){
+  body:has(aside:not([hidden],.collapsed)) .identity{top:max(116px,calc(100svh - 283px))}
+  body:has(aside:not([hidden],.collapsed)) .identity span{display:inline}
+  body:has(aside:not([hidden],.collapsed)) .identity p{font-size:16px;margin-top:6px}
+  body:has(aside:not([hidden],.collapsed)) h1{font-size:min(14vw,10svh)}
+  body:has(aside:not([hidden],.collapsed)) .go{bottom:auto;top:max(160px,calc(100svh - 228px - env(safe-area-inset-bottom)))}
+}
+@media(max-height:390px) and (max-width:540px){
+  aside:not(.collapsed){bottom:max(4px,env(safe-area-inset-bottom))}
+  body:has(aside:not([hidden],.collapsed)) nav{bottom:calc(102px + max(4px,env(safe-area-inset-bottom)))}
+  body:has(aside:not([hidden],.collapsed)) .identity{top:27svh}
+  body:has(aside:not([hidden],.collapsed)) h1{font-size:7svh}
+  body:has(aside:not([hidden],.collapsed)) .identity p{font-size:14px;margin-top:2px}
+  body:has(aside:not([hidden],.collapsed)) .go{top:calc(100svh - 210px - env(safe-area-inset-bottom))}
+  body:has(aside:not([hidden],.collapsed)):not(.flying) .plane{left:90%;width:36px}
+}
+@media print{
+  aside[aria-label]{display:none}
+  body:has(aside:not([hidden])){padding-bottom:0}
 }
 
 @media(max-width:480px){

@@ -46,7 +46,7 @@ Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or 
 
 [Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
 
-Open `?edit=1` for the page and section selectors. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. Regular visits hide the controls.
+On preview hosts, choose **Mix layouts** on any page with undecided styles, or **P02 · Pages** on Paper Flight. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
 
 P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. Only **13 · App screens** is still in the home section selector. **16 · Paper flight** has its own control.
 

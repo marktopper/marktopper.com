@@ -38,6 +38,7 @@ async function check(browser){
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
+    if(code!=='M08')assert.equal(await page.frameLocator('iframe').locator('body>aside').isVisible(),false,code)
     if(code==='AR06'){
       const panorama=page.frameLocator('iframe').locator('.reader .panorama.revealed')
       await panorama.waitFor()
@@ -110,6 +111,9 @@ async function check(browser){
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(()=>document.activeElement.id),'copy')
   const mixer=page.frameLocator('iframe')
+  await mixer.locator('#close').click()
+  await page.locator('iframe').evaluate(frame=>frame.scrollIntoView({block:'end',behavior:'instant'}))
+  await mixer.locator('.launch').click()
   assert.equal(await mixer.locator('#pages').isVisible(),false)
   assert.equal(await mixer.locator('#flight-page').isVisible(),false)
   await mixer.locator('.choices button').nth(3).click()
@@ -196,6 +200,7 @@ async function hosts(browser){
       await page.goto('https://'+host+'/')
     }
     assert.equal(await page.locator('.pagebar a[data-component-library]').count(),blocked?0:1)
+    assert.equal(await page.isVisible('.launch'),!blocked&&await page.isVisible('#apps'))
     if(await page.locator('#contact').count()){
       const link=page.locator('#contact a[data-component-library]')
       assert.equal(await link.count(),blocked?0:1)

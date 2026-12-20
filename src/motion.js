@@ -79,13 +79,16 @@ const choices = $('.choices')
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
   ?[17,19,9].filter(i=>target(i))
-  :library?[6,reader?8:7,9].filter(i=>target(i)):[$('#apps')?12:15]
-if(!active.length)active.push(15)
+  :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
+// An explicit review of a standalone sample still needs a copy-link anchor.
+const hasVariations=active.length>0
+if(!hasVariations)active.push(15)
 const initial=active[0]
 const jump=$('#jump-section')
 if(active.length===1){
   select.hidden=$('#prev').hidden=$('#next').hidden=true
-  jump.hidden=false
+  jump.hidden=!hasVariations
+  choices.hidden=!hasVariations
   jump.onclick=()=>showSection(initial)
 }
 const selected=()=>active[select.selectedIndex]
@@ -101,7 +104,7 @@ function mixURL(path=location.href){
   url.searchParams.set('case',projectMix)
   url.searchParams.delete('brief')
   url.searchParams.set('theme',root.dataset.theme)
-  url.searchParams.delete('edit')
+  if(url.searchParams.get('edit')!=='0')url.searchParams.delete('edit')
   if(fly.value)url.searchParams.set('fly',fly.value)
   else url.searchParams.delete('fly')
   return url
@@ -336,10 +339,6 @@ fly.onchange=()=>{
 }
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
-  if(open){
-    $('aside').hidden=false
-    root.classList.add('can-mix')
-  }
   launch.hidden=open
   mixer.hidden=!open
   if(!open&&projectPage)target(17)?.style.removeProperty('scroll-margin-top')
@@ -351,7 +350,7 @@ function edit(open,focus=true){
     const i=scrollY<30 ? initial : atEnd ? active.at(-1) : active.findLast(index=>target(index).getBoundingClientRect().top<=innerHeight*.32)
     showSection(i??initial,false)
   }
-  const control=select.hidden?jump:select
+  const control=hasVariations?(select.hidden?jump:select):$('#close')
   if(focus)(open?control:launch).focus({preventScroll:true})
 }
 launch.onclick=()=>{
@@ -388,9 +387,9 @@ async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
   url.hash=target(selected()).id
+  url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
-    url.searchParams.set('edit','1')
     const codes=sections.map((entry,i)=>{
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
@@ -426,10 +425,15 @@ themeUI()
 render()
 syncLinks(preferences)
 root.classList.add('ready')
-const startEditing=preferences.get('edit')==='1'
-const compactFlight=startEditing&&!library&&fly.value&&matchMedia('(max-height:600px)').matches
-edit(startEditing,startEditing&&!compactFlight&&!portfolioReview.inLibrary)
-if(compactFlight)edit(false,false)
+function restoreSelector(params,initialLoad=false){
+  const available=portfolioReview.showSelector(params)&&(hasVariations||params.get('edit')==='1')
+  $('aside').hidden=!available
+  root.classList.toggle('can-mix',available)
+  const compactFlight=initialLoad&&!library&&fly.value&&matchMedia('(max-height:600px)').matches
+  const open=available&&params.get('edit')==='1'&&!compactFlight
+  edit(open,open&&initialLoad&&!portfolioReview.inLibrary)
+}
+restoreSelector(preferences,true)
 function alignToLink(){
   const id=location.hash.slice(1)
   for(const link of all('#top nav a')){
@@ -452,7 +456,7 @@ window.addEventListener('popstate',()=>{
   render()
   followPreference()
   $('#link').hidden=true
-  edit(params.get('edit')==='1',false)
+  restoreSelector(params)
   alignToLink()
 })
 // Keep native summary semantics and ease both directions, including reversals.

@@ -9,6 +9,63 @@ async function verify(browser){
   const directory=await (await request.request.get(base+'/pages.json')).json()
   const count=new Set([...directory.map(([path])=>path),'/flight/']).size
   await request.close()
+  const fresh=await browser.newPage({viewport:{width:375,height:720},hasTouch:true,reducedMotion:'reduce'})
+  fresh.on('pageerror',error=>errors.push(error.message))
+  for(const [path,variants] of [
+    ['/',['App screens']],
+    ['/projects/copenhagen-airport/',['Engineering','Systems','Footer']],
+    ['/projects/',['Heading','Collection','Footer']],
+    ['/blog/smartcrop/',['Heading','Reading','Footer']]
+  ]){
+    await fresh.goto(base+path)
+    assert.equal(await fresh.isVisible('.launch'),true,path)
+    assert.equal(await fresh.isVisible('#mixer'),false)
+    assert.equal(await fresh.locator('#pages option').count(),1)
+    await fresh.tap('.launch')
+    await fresh.waitForFunction(n=>document.querySelector('#pages').length===n,count)
+    assert.equal(await fresh.inputValue('#pages'),path)
+    assert.equal(new URL(fresh.url()).searchParams.get('edit'),'1')
+    assert.deepEqual(await fresh.locator('#sections option').evaluateAll(options=>options.map(o=>o.value)),variants)
+    await fresh.tap('.choices button:nth-child(2)')
+    assert.equal(await fresh.getAttribute('.choices button:nth-child(2)','aria-pressed'),'true')
+    await fresh.keyboard.press('Escape')
+    assert.ok(await fresh.isVisible('.launch'))
+    assert.ok(await fresh.evaluate(()=>document.activeElement.matches('.launch')))
+  }
+  await fresh.goto(base+'/flight/?theme=light')
+  await fresh.click('.go')
+  assert.equal(await fresh.getAttribute('#collapse','aria-expanded'),'false')
+  assert.equal(await fresh.locator('#pages option').count(),1)
+  await fresh.press('#collapse','Enter')
+  assert.equal(await fresh.evaluate(()=>document.activeElement.id),'pages')
+  await fresh.waitForFunction(n=>document.querySelector('#pages').length===n,count)
+  assert.equal(await fresh.inputValue('#pages'),'/flight/')
+  assert.equal(new URL(fresh.url()).searchParams.get('edit'),'1')
+  for(const [action,open] of [['goBack',false],['goForward',true]]){
+    await fresh[action]()
+    assert.equal(await fresh.getAttribute('#collapse','aria-expanded'),String(open))
+    assert.equal(new URL(await fresh.getAttribute('.brand','href'),base).searchParams.has('edit'),open)
+  }
+  await fresh.keyboard.press('Escape')
+  assert.equal(await fresh.getAttribute('#collapse','aria-expanded'),'false')
+  assert.equal(new URL(await fresh.getAttribute('.brand','href'),base).searchParams.has('edit'),false)
+  await fresh.tap('#theme')
+  assert.equal(new URL(await fresh.getAttribute('.brand','href'),base).searchParams.get('theme'),'dark')
+  await fresh.tap('#collapse')
+  await fresh.selectOption('#pages','/')
+  await fresh.waitForSelector('#mixer:visible')
+  assert.equal(await fresh.inputValue('#sections'),'App screens')
+  const clean='edit=0&theme=dark&mix=fegaddaaaaaafaab'
+  await fresh.goto(base+'/flight/?'+clean)
+  assert.equal(await fresh.isVisible('aside'),false)
+  await fresh.tap('.brand')
+  await fresh.waitForURL(url=>url.pathname==='/')
+  for(const [key,value] of new URLSearchParams(clean)){
+    assert.equal(new URL(fresh.url()).searchParams.get(key),value)
+  }
+  assert.equal(await fresh.isVisible('.launch'),false)
+  assert.equal(await fresh.getAttribute('html','data-theme'),'dark')
+  await fresh.close()
   for(const width of [1280,390,320]){
     const page=await browser.newPage({viewport:{width,height:width===320?640:844},hasTouch:width<600})
     page.setDefaultTimeout(10000)
@@ -123,16 +180,29 @@ async function verify(browser){
     assert.equal(home.searchParams.get('fly'),path)
     assert.equal(home.searchParams.get('theme'),night?'dark':'light')
   }
-  for(const [width,height] of [[390,844],[568,320],[320,640],[844,390],[375,667],[320,568],[1280,800]]){
+  await review.emulateMedia({media:'print'})
+  assert.equal(await review.isVisible('aside'),false)
+  await review.emulateMedia({media:'screen'})
+  for(const [width,height] of [[390,844],[568,320],[320,640],[844,390],[375,667],[375,560],[320,568],[320,460],[1280,800],[761,561],[480,320]]){
     await review.setViewportSize({width,height})
     await review.evaluate(()=>scrollTo(0,0))
     await review.waitForFunction(()=>matchMedia('(max-height:560px)').matches===document.querySelector('aside').classList.contains('collapsed'))
-    assert.ok(await review.locator('.go').evaluate(link=>{
+    const takeoffClear=()=>review.locator('.go').evaluate(link=>{
       const r=link.getBoundingClientRect()
       return link.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&
         document.querySelector('.identity').getBoundingClientRect().bottom<r.top
-    }), 'takeoff link at '+width+'×'+height)
-    if(await review.getAttribute('#collapse','aria-expanded')==='false')await review.click('#collapse')
+    })
+    assert.ok(await takeoffClear(), 'takeoff link at '+width+'×'+height)
+    if(await review.getAttribute('#collapse','aria-expanded')==='false'){
+      for(const selector of ['.brand','#flyer-toggle','nav button','#theme','#collapse']){
+        assert.ok(await review.locator(selector).evaluateAll(els=>els.length&&els.every(el=>{
+          const r=el.getBoundingClientRect()
+          return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        })),selector+' at '+width+'×'+height)
+      }
+      await review.click('#collapse')
+    }
+    assert.ok(await takeoffClear(), 'expanded takeoff link at '+width+'×'+height)
     for(const id of ['airport','food','grocery']){
       await review.selectOption('#stops',id)
       await review.waitForFunction(id=>{

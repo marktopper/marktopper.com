@@ -112,7 +112,7 @@ function componentCatalog({sections,defaults,caseDefaults,routes,flyers,number,s
     ['05','Preview','Screenshot pan','home-work','.work-preview','Move vertically over a card or focus it and press ↑ or ↓.'],
     ['06','Gallery','Image viewer','home-apps','#apps','Choose Browse to open the viewer, then swipe or use the arrows.'],
     ['07','Flight','Device clearance','clearance','#apps','Scroll through the gallery to move the devices around the plane.',{fly:'glide'}],
-    ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or flying object. Changes here stay in this preview.',{edit:'1'}],
+    ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or flying object. Close the panel and use Mix layouts to reopen it. Changes stay in this preview.',{edit:'1'}],
     ['09','Buttons','Calls to action','home-intro','.actions','Hover or focus the primary and secondary actions.'],
     ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.']
   ])add('Motion & controls','M'+id,name,style,example,target,hint,params)

@@ -203,7 +203,8 @@
     schedule()
   }
   let params=new URLSearchParams(location.search)
-  const reviewing=params.get('edit')==='1'
+  const selectorAvailable=portfolioReview.showSelector(params)
+  let reviewing=params.get('edit')==='1'
   const reviewLinks=document.querySelectorAll('a[href^="/"]:not(#apply)')
   const flyer=portfolioReview.flyerPicker(()=>{
     const url=new URL(location.href)
@@ -215,7 +216,8 @@
   function reviewLink(path){
     const url=new URL(path,location.origin)
     flyer.write(url)
-    url.searchParams.set('edit','1')
+    if(reviewing)url.searchParams.set('edit','1')
+    else if(params.get('edit')==='0')url.searchParams.set('edit','0')
     for(const field of ['mix','fly','logo','case','brief']){
       if(params.has(field))url.searchParams.set(field,params.get(field))
     }
@@ -223,7 +225,7 @@
     return url
   }
   function updateReview(){
-    if(!reviewing)return
+    if(!selectorAvailable&&params.get('edit')!=='0')return
     for(const link of reviewLinks)link.href=reviewLink(link.pathname)
     const home=reviewLink('/')
     home.searchParams.set('fly',route)
@@ -231,10 +233,10 @@
     $('#apply').href=home
     $('#apply').textContent='16'+'ABC'[portfolioReview.routes.indexOf(route)]+' · Fly on home'
   }
-  if(reviewing){
+  if(selectorAvailable){
     $('aside').hidden=false
     const pages=$('#pages')
-    portfolioReview.populate(pages).catch(()=>pages.add(new Option('P01 · Home','/')))
+    let loaded=false
     addEventListener('pageshow',()=>{pages.value=portfolioReview.currentPath})
     pages.onchange=()=>location.assign(reviewLink(pages.value))
     const stops=$('#stops')
@@ -255,14 +257,47 @@
     addEventListener('scroll',selectStop,{passive:true})
     selectStop()
     function collapse(closed){
+      if(!closed&&!loaded){
+        loaded=true
+        portfolioReview.populate(pages).catch(()=>{
+          loaded=false
+          if(pages.length===1)pages.add(new Option('P01 · Home','/'))
+        })
+      }
+      const atEnd=scrollY+innerHeight>=root.scrollHeight-4
       $('aside').classList.toggle('collapsed',closed)
+      if(atEnd)scrollTo({top:root.scrollHeight,behavior:'instant'})
+      if(!lowMotion&&max!==undefined)measure()
       $('#collapse').setAttribute('aria-expanded',String(!closed))
       $('#collapse').textContent=closed?'P02 · Pages':'×'
+      $('#collapse').setAttribute('aria-label',closed?'P02 · Pages':'Close page selector')
     }
-    $('#collapse').onclick=()=>collapse(!$('aside').classList.contains('collapsed'))
+    function toggleReview(){
+      reviewing=$('aside').classList.contains('collapsed')
+      const url=new URL(location.href)
+      if(reviewing)url.searchParams.set('edit','1')
+      else url.searchParams.delete('edit')
+      history.replaceState(null,'',url)
+      params=url.searchParams
+      updateReview()
+      collapse(!reviewing)
+      if(reviewing)pages.focus({preventScroll:true})
+    }
+    $('#collapse').onclick=toggleReview
+    addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!auto&&!$('aside').classList.contains('collapsed')&&!$('#flyers').matches(':popover-open')){
+        toggleReview()
+        $('#collapse').focus({preventScroll:true})
+      }
+    })
     const short=matchMedia('(max-height:560px)')
-    collapse(short.matches)
-    short.addEventListener('change',()=>collapse(short.matches))
+    collapse(!reviewing||short.matches)
+    short.addEventListener('change',()=>collapse(!reviewing||short.matches))
+    addEventListener('popstate',()=>{
+      const open=new URLSearchParams(location.search).get('edit')==='1'
+      if(open!==reviewing)collapse(!open)
+      reviewing=open
+    })
   }
   choices.forEach(button=>button.onclick=()=>{
     choose(button.dataset.choice)
@@ -274,7 +309,7 @@
   theme.onclick=()=>{
     night=!root.hasAttribute('data-night')
     palette()
-    if(reviewing||params.has('theme')){
+    if(selectorAvailable||params.has('theme')){
       const url=new URL(location.href)
       url.searchParams.set('theme',night?'dark':'light')
       history.replaceState(null,'',url)
@@ -306,7 +341,7 @@
   $('nav').hidden=false
   function restoreFlight(){
     params=new URLSearchParams(location.search)
-    if(reviewing||params.has('theme')){
+    if(selectorAvailable||params.has('theme')){
       const themeName=params.get('theme')
       night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
     }

@@ -47,6 +47,7 @@ async function verify(browser){
   await page.waitForSelector('.plane[data-moving] .part-wing',{state:'attached'})
   await page.keyboard.press('Escape')
   assert.equal(await page.innerText('#play span'),'Play flight')
+  assert.equal(await page.getAttribute('#collapse','aria-expanded'),'true')
   await page.click('#apply')
   await page.waitForSelector('#mixer')
   assert.equal(await page.inputValue('#fly'),'loop')

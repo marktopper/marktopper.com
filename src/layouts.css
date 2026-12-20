@@ -31,7 +31,10 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
 .editing body{padding-bottom:calc(330px + env(safe-area-inset-bottom,0px))}
 .editing{scroll-padding-bottom:310px}
 aside{position:fixed;z-index:5;right:clamp(12px,2.4vw,36px);bottom:max(15px,env(safe-area-inset-bottom));letter-spacing:-.02em}
-.launch{box-shadow:var(--shadow);gap:10px;padding-block:12px}
+.launch{box-shadow:var(--shadow);gap:8px;min-height:44px;padding:10px 16px;font-size:15px}
+@media(max-width:620px){
+  .launch{gap:6px;padding:8px 12px;font-size:14px}
+}
 #mixer{width:min(424px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;font-size:14px;font-weight:500;max-height:85dvh;overflow:auto}
 .bar{margin:0 -6px 6px}
 .bar select{font-size:16px;font-weight:600;max-width:calc(100% - 164px);background-color:var(--surface)}

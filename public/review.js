@@ -123,6 +123,11 @@ const portfolioReview=(()=>{
   const caseDefaults='aaaba'
   const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
   const showLibrary=location.hostname.toLowerCase().replace(/\.$/,'')!=='marktopper.com'
+  // Explicit review links also power the isolated M08 mixer demo.
+  function showSelector(params){
+    const edit=params.get('edit')
+    return edit==='1'||(showLibrary&&!inLibrary&&edit!=='0')
+  }
   if(showLibrary&&!inLibrary){
     for(const slot of document.querySelectorAll('#contact .base,#directory .more,.pagebar,footer .links')){
       const link=document.createElement('a')
@@ -133,5 +138,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,defaults,caseDefaults,inLibrary,showLibrary}
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
 })()
