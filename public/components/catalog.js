@@ -17,7 +17,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     })
   }
   const homeHints={
-    intro:'Animated desktop illustration with a still version and a pause button.',
+    intro:'Watch the computer type, smile at the code bubble and glance at the coffee. Pause or replay the scene in either theme.',
     about:'Portrait, short biography and external profile links.',
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
     work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews. Vulns.cc, TestParity, MathPHP and Voyager show sample data.',

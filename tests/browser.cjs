@@ -4,6 +4,29 @@ const assert = require('node:assert/strict')
 const url = process.argv[2] || 'http://127.0.0.1:4173'
 
 async function verify(browser) {
+  // Inspect the SVG document directly so we can sample the illustration's own timeline.
+  const scene=await browser.newPage({reducedMotion:'no-preference'})
+  for(const name of ['studio','studio-night']){
+    await scene.goto(url+'/'+name+'.svg')
+    const pose=ms=>scene.evaluate(ms=>{
+      for(const animation of document.getAnimations()){
+        animation.pause()
+        animation.currentTime=ms
+      }
+      const style=selector=>getComputedStyle(document.querySelector(selector))
+      return {x:new DOMMatrix(style('.face').transform).e,bubble:style('.bubble').opacity,
+        typing:[...document.querySelectorAll('.key')].some(key=>getComputedStyle(key).transform!=='none')}
+    },ms)
+    assert.ok((await pose(1300)).typing)
+    const code=await pose(4200)
+    assert.ok(code.x<0&&code.bubble==='1')
+    const coffee=await pose(7100)
+    assert.ok(coffee.x>0&&coffee.bubble==='0')
+    await scene.goto(url+'/'+name+'-still.svg')
+    assert.equal(await scene.evaluate(()=>document.getAnimations().length),0)
+    assert.equal((await pose(4200)).bubble,'0')
+  }
+  await scene.close()
   const capsule=await browser.newPage({colorScheme:'dark',reducedMotion:'no-preference'})
   await capsule.goto(url+'/')
   const experience=capsule.locator('header nav a[href^="/resume/"]')

@@ -18,6 +18,14 @@ async function check(browser){
   }
   await page.goto(base+'/components/')
   await ready('P01 01F')
+  const studio=page.frameLocator('iframe')
+  await studio.getByRole('button',{name:'Pause scene'}).press('Enter')
+  await studio.locator('.scene img[src="/studio-still.svg"]').waitFor()
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mt27.pause')),null)
+  await studio.getByRole('button',{name:'Play scene'}).click()
+  await studio.locator('.scene img[src="/studio.svg"]').waitFor()
+  await page.click('#replay')
+  await ready('P01 01F')
   // Refuse all portfolio documents, including navigation inside the frame.
   // Shared CSS, JS, artwork and content files remain available.
   await page.context().route('**/*',route=>{
