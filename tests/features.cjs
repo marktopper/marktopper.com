@@ -23,8 +23,29 @@ async function verify(browser){
       return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)
     },'#'+id,{polling:250,timeout:14000})
     await section.locator('[data-playback=finished]').waitFor({timeout:11000})
+    if(id==='explore'){
+      const tile=section.locator('.project-tiles a').first()
+      const x=async()=>(await tile.boundingBox()).x
+      const start=await x()
+      await page.waitForTimeout(500)
+      assert.ok(Math.abs((await x())-start)>5)
+      await section.locator('.film-toggle').click()
+      await page.waitForTimeout(100)
+      const stop=await x()
+      await page.waitForTimeout(300)
+      assert.ok(Math.abs((await x())-stop)<1)
+      await section.locator('.film-toggle').click()
+      await section.locator('.project-tiles').evaluate(el=>{
+        el.getAnimations().find(a=>a.animationName==='project-orbit').currentTime=9500
+      })
+    }
     await section.locator('.film-replay').click()
     await section.locator('[data-playback=playing]').waitFor()
+    if(id==='explore'){
+      await page.waitForFunction(()=>document.querySelector('.project-tiles a').style.opacity==='1')
+      const row=await section.locator('.project-tiles a').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().y))
+      assert.ok(Math.max(...row)-Math.min(...row)<2,'Replay starts with a level row of tiles')
+    }
     await section.locator('.film-skip').click()
     assert.equal(await stage.getAttribute('data-playback'),'finished')
     await section.locator('.film-replay').click()
@@ -38,26 +59,26 @@ async function verify(browser){
   assert.equal(await page.locator('#sections').inputValue(),'Explorer')
   assert.equal(await page.locator('#apps').getAttribute('data-layout'),'d')
   await page.emulateMedia({reducedMotion:'reduce'})
-  await page.click('.choices button:nth-child(3)')
+  assert.equal(await page.locator('.choices button:visible').count(),0)
   await page.selectOption('#sections','Lettering')
-  await page.click('.choices button:nth-child(4)')
-  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddadeddc')
-  assert.match(await page.locator('.project-tiles a').first().getAttribute('href'),/mix=heaaaedddadeddc/)
+  assert.equal(await page.locator('.choices button:visible').count(),0)
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
   phone.on('pageerror',e=>errors.push(e.message))
   await phone.goto(base+'/#explore')
   await phone.tap('#explore .film-skip')
-  await phone.tap('.project-tiles a:first-child')
+  // Tap the moving tile directly. Locator.tap waits for stationary elements.
+  const tile=await phone.locator('.project-tiles a:first-child').boundingBox()
+  await phone.touchscreen.tap(tile.x+tile.width/2,tile.y+tile.height/2)
   await phone.waitForURL('**/projects/laravel-voyager/')
   await phone.emulateMedia({reducedMotion:'reduce'})
   for(const id of ['type','explore']){
     await phone.goto(base+'/?edit=1#'+id)
     assert.equal(await phone.locator('#'+id+' .film-tools:visible').count(),0)
-    assert.equal(await phone.locator('.choices button:visible').count(),5)
+    assert.equal(await phone.locator('.choices button:visible').count(),0)
     for(const width of [320,390,540,768,1024,1440]){
       await phone.setViewportSize({width,height:960})
-      for(const choice of await phone.locator('.choices button:visible').all()){
-        await choice.click()
+      {
+        await phone.locator('#sections').dispatchEvent('change')
         const bad=await phone.locator('#'+id).evaluate(el=>{
           const frame=el.querySelector('[data-playback]').getBoundingClientRect()
           const fail=[]
@@ -76,7 +97,7 @@ async function verify(browser){
           }
           return fail
         })
-        assert.deepEqual(bad,[],id+' '+width+' '+await choice.textContent()+' '+bad.join())
+        assert.deepEqual(bad,[],id+' '+width+' '+await phone.inputValue('#sections')+' '+bad.join())
       }
     }
   }

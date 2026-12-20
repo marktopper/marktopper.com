@@ -13,6 +13,10 @@ const shots=features.flatMap(([slug,indexes,credit])=>indexes.map(index=>{
   const [src,caption]=examples[slug].images[index]
   return {src,caption:escape(caption),slug,credit,title:escape(projects.find(p=>p.slug===slug).title)}
 }))
+const desktops=['outcall','autoagents','autoskills'].map(slug=>{
+  const project=projects.find(p=>p.slug===slug)
+  return {slug,title:escape(project.title),caption:escape(project.title+' on desktop'),src:'/previews/'+slug+'.webp',credit:escape(project.description.split(' Pick a task')[0])}
+})
 const devices=[[11,'sorgen'],[0,'flight'],[8,'food'],[5,'shop'],[4,'flight'],[9,'food']]
 const arrow=direction=>`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${direction<0?'M20 12H4m7-7-7 7 7 7':'M4 12h16M13 5l7 7-7 7'}"/></svg>`
 
@@ -23,7 +27,8 @@ export function apps(){
       <span><img loading="lazy" decoding="async" alt="" src="${shot.src}"></span></button>`
   }).join('')
   const satellites=[1,6,3,10,7,2].map((n,i)=>`<img alt="" loading="lazy" src="${shots[n].src}" style="--i:${i}">`).join('')
-  const views=shots.map(({title,caption,src,slug,credit},i)=>`<figure hidden>
+  const screens=desktops.map(({src},i)=>`<img loading="lazy" decoding="async" alt="" src="${src}" data-screen="${i}">`).join('')
+  const views=[...shots,...desktops].map(({title,caption,src,slug,credit},i)=>`<figure hidden${i>=shots.length?' class="desktop-image"':''}>
     <div class="app-image"><img loading="lazy" src="${src}" alt="${caption}"></div>
     <figcaption><small>${String(i+1).padStart(2,'0')} / ${shots.length}</small>
       <h3>${title}</h3><strong>${caption}</strong><p>${credit}</p>
@@ -43,6 +48,7 @@ export function apps(){
     </div>
     <div class="app-sky">
       <div class="app-cards" aria-hidden="true">${satellites}</div>
+      <button type="button" class="computer" hidden><span class="display">${screens}</span></button>
       <div class="app-fan">${phones}</div>
       <div class="app-globe" aria-hidden="true"></div>
     </div>

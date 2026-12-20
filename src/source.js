@@ -93,7 +93,7 @@
     const progress=Math.min(1,Math.max(0,(innerHeight*.28-rect.top)/(innerHeight*.28+rect.height*.62)))
     const lift=progress*(panel.offsetHeight+spark.offsetHeight*1.1)
     spark.style.transform='translateY(calc(40% - '+lift+'px)) rotate('+(-12+progress*84)+'deg)'
-    const drift=rect.width>1060 && section.dataset.layout!=='c'?progress*7:0
+    const drift=rect.width>1060?progress*7:0
     badges.forEach((el,i)=>el.style.translate='0 '+((i%3-1)*drift)+'px')
   }
   function request(){

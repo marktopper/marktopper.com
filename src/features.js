@@ -49,9 +49,13 @@
       frame=last=0
       const done=time>=length
       tools.hidden=reduced.matches
-      if(done&&[toggle,skip].includes(document.activeElement))replay.focus({preventScroll:true})
-      skip.hidden=toggle.hidden=done
-      toggle.title=(paused?'Resume ':'Pause ')+title
+      const orbit=done&&Boolean(scene.orbit)&&!reduced.matches
+      if(done&&(document.activeElement===skip||(!orbit&&document.activeElement===toggle)))replay.focus({preventScroll:true})
+      skip.hidden=done
+      toggle.hidden=done&&!orbit
+      box.classList.toggle('orbiting',orbit)
+      box.classList.toggle('turning',orbit&&!paused&&visible&&!document.hidden)
+      toggle.title=(paused?'Resume ':'Pause ')+(orbit?'orbit':title)
       toggle.setAttribute('aria-label',toggle.title)
       toggle.querySelectorAll('path').forEach((el,i)=>el.toggleAttribute('hidden',i!==Number(paused)))
       box.dataset.playback=done?'finished':paused?'paused':visible&&!document.hidden?'playing':'ready'
@@ -65,6 +69,8 @@
     function restart(){
       time=0
       paused=false
+      // Replay needs the original tile centers, independent of orbit progress.
+      box.classList.remove('orbiting','turning')
       measure()
       paint()
       update()
@@ -158,7 +164,6 @@
   }
 
   function explorer(box,ctx){
-    const section=box.closest('section')
     const tiles=[...box.querySelectorAll('.project-tiles a')]
     const label=box.querySelector('.tile-label')
     const words=box.querySelector('.split-word').children
@@ -201,15 +206,14 @@
       ctx.globalAlpha=1
     }
     return {
+      orbit:true,
       measure(w,h){
         for(const [i,el] of tiles.entries()){
           el.style.transform=''
-          const strip=section.dataset.layout==='e'
-          home[i]=[el.offsetLeft+el.offsetParent.offsetLeft*(strip?1:0)+(strip?el.offsetWidth/2:0)-w/2,
-            el.offsetTop+el.offsetParent.offsetTop*(strip?1:0)+(strip?el.offsetHeight/2:0)-h/2,el.offsetWidth]
+          home[i]=[el.offsetLeft-w/2,el.offsetTop-h/2,el.offsetWidth]
         }
         rx=Math.max(...home.map(p=>Math.abs(p[0])))
-        ry=section.dataset.layout==='e'?h*.28:Math.abs(home[0][1])
+        ry=Math.abs(home[0][1])
       },
       draw(t,w,h){
         const spread=smooth(t,.24,1.16)

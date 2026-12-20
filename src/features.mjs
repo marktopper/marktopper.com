@@ -49,7 +49,7 @@ export function explorer(){
     const graphic=path?`<svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`:
       `<img loading="lazy" decoding="async" alt="" src="/panoramas/${slug}.webp">`
     const a=2*Math.PI*i/tiles.length-Math.PI/2
-    return `<a href="/projects/${slug}/" aria-label="${title}" style="--tile:${color};--dx:${Math.cos(a).toFixed(4)};--dy:${Math.sin(a).toFixed(4)}"><span aria-hidden="true">${graphic}</span><small aria-hidden="true">${shortName}</small></a>`
+    return `<a href="/projects/${slug}/" aria-label="${title}" style="--tile:${color};--start:${a}rad;--dx:${Math.cos(a).toFixed(4)};--dy:${Math.sin(a).toFixed(4)}"><span aria-hidden="true">${graphic}</span><small aria-hidden="true">${shortName}</small></a>`
   }).join('')
   return `<section id="explore" data-layout="a" aria-labelledby="explore-title">
     <div class="explore-mat">

@@ -27,7 +27,7 @@ async function verify(browser){
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto(base+'/?edit=1&mix=heaaaedddade#apps')
   assert.equal(await page.locator('#sections').inputValue(),'App screens')
-  assert.equal(await page.locator('#source').getAttribute('data-layout'),'e')
+  assert.equal(await page.locator('#source').getAttribute('data-layout'),'a')
   assert.equal(await page.locator('#apps').getAttribute('data-layout'),'a')
   assert.equal(await page.isVisible('.app-pause'),false)
   assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationName),'none')
@@ -42,13 +42,13 @@ async function verify(browser){
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.slot),String(i))
   }
   await page.locator('.choices button').nth(3).click()
-  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddadedaa')
+  assert.equal(new URL(page.url()).searchParams.get('mix'),'fegadddddaaadaaa')
   await page.click('.browse-apps')
   for(let n=1;n<=12;n++){
     const current=page.locator('.app-view figure:visible')
     assert.equal(await caption.textContent(),String(n).padStart(2,'0')+' / 12')
     await current.locator('img').evaluate(img=>img.decode())
-    assert.match(await current.locator('a').first().getAttribute('href'),/mix=heaaaedddadedaa/)
+    assert.match(await current.locator('a').first().getAttribute('href'),/mix=fegadddddaaadaaa/)
     await page.keyboard.press('ArrowRight')
   }
   assert.equal(await caption.textContent(),'01 / 12')
@@ -75,17 +75,23 @@ async function verify(browser){
   await phone.tap('.app-close')
   await phone.emulateMedia({reducedMotion:'reduce'})
   await phone.goto(base+'/?edit=1#apps')
-  assert.equal(await phone.locator('.choices button:visible').count(),5)
+  assert.equal(await phone.locator('.choices button:visible').count(),8)
   for(const width of [320,390,540,768,980,1440]){
     await phone.setViewportSize({width,height:900})
     for(const choice of await phone.locator('.choices button:visible').all()){
       await choice.click()
+      if(await phone.isVisible('.computer')){
+        await phone.locator('.computer').evaluate(el=>el.click())
+        await phone.waitForSelector('figure.desktop-image:visible')
+        assert.match(await phone.locator('figure:visible small').textContent(),/ \/ 15$/)
+        await phone.keyboard.press('Escape')
+      }
       const valid=await phone.evaluate(()=>{
         const frame=document.querySelector('.app-stage').getBoundingClientRect()
         const controls=document.querySelector('.app-controls').getBoundingClientRect()
         const phones=[...document.querySelectorAll('.device:not([inert])')]
         return document.documentElement.scrollWidth<=innerWidth&&controls.left>=frame.left&&controls.right<=frame.right&&
-          phones.length===4&&phones.every(el=>{
+          phones.length===(document.querySelector('.computer').hidden?4:2)&&phones.every(el=>{
             const b=el.getBoundingClientRect()
             const x=b.left+b.width*.5
             const y=b.top+b.height*.22

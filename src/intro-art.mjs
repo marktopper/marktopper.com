@@ -1,23 +1,11 @@
-// Alternate intro prints. Each SVG keeps its animation inside a single scene
-// so the same static export works for pause, reduced motion and first paint.
-export function introArt(scene,night){
+export function introArt(night){
   const ink=night?'#a8c4ff':'#173e9d'
   const paper=night?'#101929':'#faf9f4'
   const shade=night?'#273d60':'#d7e3fd'
   const accent=night?'#ffcd81':'#f36437'
-  const frame=(css,art)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${scene==='wave'?'0 180 880 350':'0 0 880 560'}" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><style>@media(prefers-reduced-motion:no-preference){${css}}</style>${art}</svg>`
+  const frame=(css,art)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><style>@media(prefers-reduced-motion:no-preference){${css}}</style>${art}</svg>`
   const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
-  if(scene==='wave'){
-    const strands=(inverted)=>repeat(37,i=>{
-      const y=390+i*3.1
-      return `<path d="M-10 ${y-34}C170 ${y-280+i*5} 265 ${y+125-i*4} 430 ${y-28}S707 ${y-230+i*6} 900 ${y-68}" stroke="${inverted?accent:ink}" stroke-width="1.25"/>`
-    })
-    return frame(`
-      .tide{animation:swell 8s cubic-bezier(.45,0,.55,1) infinite alternate}
-      .surf{animation:swell 10s -4s cubic-bezier(.45,0,.55,1) infinite alternate-reverse}
-      @keyframes swell{from{transform:translate(-5px,5px) scale(1.02,1)}to{transform:translate(-125px,25px) scale(1.19,.96)}}
-      `,`<g transform="translate(880 8) scale(-1 1)" opacity=".8"><g class="surf">${strands(true)}</g></g><g class="tide">${strands(false)}</g>`)
-  }
+
   return frame(`
     .steam{animation:steam 3.8s cubic-bezier(.4,0,.45,1) infinite}
     .second{animation-delay:-1.9s}

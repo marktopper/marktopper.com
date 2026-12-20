@@ -17,18 +17,18 @@ test('content and projects work without script rendering',()=>{
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
 test('motion respects visitor preferences',()=>{
-  for(const file of ['style.css','harbor.svg'])assert.match(readFileSync('dist/'+file,'utf8'),/prefers-reduced-motion:no-preference/)
+  for(const file of ['style.css','studio.svg'])assert.match(readFileSync('dist/'+file,'utf8'),/prefers-reduced-motion:no-preference/)
 })
-test('the mixer and both harbor palettes are in the build',()=>{
+test('the mixer and both Studio palettes are in the build',()=>{
   assert.match(html,/id="mixer"/)
   for(const id of ['intro','about','work','experience','writing','contact']){
     assert.ok(html.includes('id="'+id+'"'))
   }
-  for(const name of ['harbor','night','bridge','bridge-night','mill','mill-night','studio','studio-night','wave','wave-night']){
+  for(const name of ['studio','studio-night']){
     assert.doesNotMatch(readFileSync('dist/'+name+'-still.svg','utf8'),/animation|keyframes/)
   }
-  assert.match(readFileSync('dist/night.svg','utf8'),/#ffda91/)
-  assert.match(readFileSync('dist/harbor.svg','utf8'),/#ff6842/)
+  assert.match(html,/<h1>Mark Topper <br>Diderichsen/)
+  assert.match(html,/id="intro" data-layout="f"/)
   assert.doesNotMatch(html,/@(moon|controls|portrait|sliders)/)
 })
 
@@ -93,6 +93,7 @@ test('the app gallery keeps original images, captions and project links together
     images.add(src)
   }
   assert.equal(images.size,12)
+  assert.equal((section.match(/class="desktop-image"/g)||[]).length,3)
   assert.equal((section.match(/data-shot="/g)||[]).length,6)
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/apps\.(css|js)/)
 })
@@ -109,12 +110,12 @@ test('Lettering and Explorer provide real links before scripts run',()=>{
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
 })
 
-test('interactive project variants use local screenshots and published detail pages',()=>{
-  const gallery=html.split('<div class="work-previews" hidden>')[1].split('</div>')[0]
+test('interactive grid projects use local screenshots and published detail pages',()=>{
+  const gallery=html.split('<div class="work-previews">')[1].split('</div>')[0]
   const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
   assert.deepEqual(slugs,['outcall','autoagents','copenhagen-airport','autoskills'])
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
-  const screenshots=[...gallery.matchAll(/data-src="([^"]+)"/g)]
+  const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
   assert.equal(screenshots.length,6)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/previews\.(css|js)/)

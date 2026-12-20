@@ -5,13 +5,17 @@ const base=process.argv[2]||'http://127.0.0.1:4173'
 
 async function verify(browser){
   const errors=[]
+  const request=await browser.newContext()
+  const directory=await (await request.request.get(base+'/pages.json')).json()
+  const count=new Set([...directory.map(([path])=>path),'/flight/']).size
+  await request.close()
   for(const width of [1280,390,320]){
     const page=await browser.newPage({viewport:{width,height:width===320?640:844},hasTouch:width<600})
     page.setDefaultTimeout(10000)
     page.on('pageerror',error=>errors.push(error.message))
     const mix='aefaaaaaaaaaaaa'
     await page.goto(base+'/?edit=1&fly=glide&mix='+mix+'&theme=dark#apps')
-    await page.waitForFunction(()=>document.querySelector('#pages').length===305)
+    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.equal(await page.locator('#sections option:checked').innerText(),'13A · App screens')
     assert.equal(await page.locator('#pages option:checked').innerText(),'P01 · Home')
     assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollWidth<=el.clientWidth))
@@ -34,7 +38,7 @@ async function verify(browser){
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await page.click('#picks')
     const list=await page.locator('#link').inputValue()
-    for(const entry of ['P01 · Home','02E · About','03F · Projects','13E · App screens','16B · Paper flight'])assert.ok(list.includes(entry),entry)
+    for(const entry of ['P01 · Home','02E · About','03G · Projects','13E · App screens','16B · Paper flight'])assert.ok(list.includes(entry),entry)
     const shared=new URL(list.split('\n').at(-1))
     assert.equal(shared.searchParams.get('edit'),'1')
     assert.equal(shared.hash,'#apps')
@@ -55,10 +59,10 @@ async function verify(browser){
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.waitForSelector('#paper-plane[hidden]',{state:'attached'})
     assert.equal(await page.locator('.app-fan').evaluate(el=>el.style.getPropertyValue('--clearance')),'')
-    await page.waitForFunction(()=>document.querySelector('#pages').length===305)
+    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     await page.selectOption('#pages','/projects/copenhagen-airport/')
     await page.waitForSelector('#screens')
-    await page.waitForFunction(()=>document.querySelector('#pages').length===305)
+    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.match(await page.locator('#pages option:checked').innerText(),/^P03/)
     await page.selectOption('#pages','/')
     await page.waitForSelector('#mixer')
@@ -101,7 +105,7 @@ async function verify(browser){
   }
   for(const [path,canonical] of [['/index.html','/'],['/projects/index.html','/projects/']]){
     await review.goto(base+path+'?edit=1')
-    await review.waitForFunction(()=>document.querySelector('#pages').length===305)
+    await review.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.equal(await review.inputValue('#pages'),canonical)
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await review.click('#picks')

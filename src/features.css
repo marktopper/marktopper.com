@@ -51,18 +51,6 @@
 }
 .read-film{bottom:clamp(12px,2.1cqw,30px);left:6%;padding:0 12px;border-radius:30px;background:var(--base)}
 .read-film:hover,.explore-all:hover{color:inherit;text-decoration:underline;text-underline-offset:.25em}
-#type[data-layout=b] .type-screen{--base:#fff7e6;--letter:#181428}
-#type[data-layout=b] #type-title{font-family:Georgia,serif;letter-spacing:-.045em;font-size:6.7cqw}
-#type[data-layout=b] .spectrum{background-image:linear-gradient(95deg,#1940aa,#9b1959,#4a17a3)}
-#type[data-layout=b] .chrome-type{filter:drop-shadow(0 1px 2px #51408c);-webkit-text-stroke:.025em #402983}
-#type[data-layout=c] #type-title{text-align:center}
-#type[data-layout=c] .type-screen{border-radius:11cqw 1cqw}
-#type[data-layout=c] .read-film{left:auto}
-#type[data-layout=d] .type-mat{background:#ff9867}
-#type[data-layout=d] .type-screen{--base:#1231a0}
-#type[data-layout=d] #type-title{rotate:-5deg}
-#type[data-layout=e] .type-mat{padding:0}
-#type[data-layout=e] #type-title{font-size:8.5cqw}
 
 /* A row of project covers opens into a clickable orbit. */
 .explore-mat{
@@ -72,7 +60,7 @@
     radial-gradient(ellipse at 25% 103%,#f8f4a8,transparent 46%),
     linear-gradient(145deg,#fae5ce,#d6c3fd 40%,#fdc1e3 65%,#a7edda 85%,#f3d9ac)
 }
-[data-theme=dark] .explore-mat,#explore[data-layout=b] .explore-mat{
+[data-theme=dark] .explore-mat{
   --base:#11111c;--letter:#fffcf5;--dots:#bcd5ff1c;background:linear-gradient(134deg,#343b78,#502e66,#054452)
 }
 .project-field{
@@ -99,45 +87,21 @@
 .split-word span:first-child{right:50%}
 .split-word span:last-child{left:50%}
 .tile-label{position:absolute;bottom:3.6%;font-size:clamp(13px,1.24cqw,17px);font-weight:550;letter-spacing:-.025em}
-#explore[data-layout=b] .project-field{--rx:31cqw;--ry:max(100px,12cqw)}
-#explore[data-layout=c] .project-field{
-  background-image:repeating-radial-gradient(circle at center,transparent 0 3cqw,var(--dots) 3.04cqw 3.12cqw);
-  background-size:100% 100%;--rx:max(124px,15cqw);border-radius:12cqw 1cqw
-}
-#explore[data-layout=d] .explore-mat{padding:0}
-#explore[data-layout=d] .project-field{--rx:32cqw;--size:clamp(48px,7.6cqw,112px);border:1px solid var(--line);border-radius:2cqw}
-#explore[data-layout=d] .project-tiles a{border-radius:50%}
-#explore[data-layout=e] .project-field{--rx:32cqw;--ry:max(90px,9cqw);min-height:max(350px,38cqw)}
-#explore[data-layout=e] .explore-all{font-family:Georgia,serif;font-size:clamp(20px,3cqw,40px);font-style:italic}
 @container(max-width:680px){
   .type-mat{padding:11cqw 3.6%}
   .type-screen{min-height:max(316px,78cqw);padding:70px 0}
   #type-title{font-size:10cqw}
-  #type[data-layout=b] #type-title{font-size:9cqw}
-  #type[data-layout=e] #type-title{font-size:8.7cqw}
-  #type[data-layout=d] #type-title{font-size:8.5cqw}
   .read-film{left:3%;bottom:8px;font-size:14px}
   .tumbling{font-size:21cqw}
   .explore-mat{padding:6cqw 3%}
   #explore[data-layout] .project-field{
     --rx:min(34cqw,168px);--ry:115px;--size:clamp(44px,12.5cqw,58px);min-height:410px;border-radius:12px
   }
-  #explore[data-layout=b] .project-field{--ry:97px}
-  #explore[data-layout=c] .project-field{--rx:min(32cqw,115px)}
-  #explore[data-layout=d] .project-field{--rx:min(36cqw,180px);--ry:125px}
-  #explore[data-layout=e] .project-field{--ry:90px;min-height:365px}
   #explore[data-layout] .explore-all{font-size:clamp(16px,4cqw,22px);max-width:31cqw}
   .explore-all .arrow{flex:none}
   .tile-label{bottom:6%}
 }
 /* Strip keeps all seven destinations in reading order. */
-#explore[data-layout=e] .project-tiles{display:flex;align-items:center;justify-content:center;gap:2cqw;padding-bottom:5cqw}
-#explore[data-layout=e] .project-tiles a{position:relative;inset:auto;translate:none}
-#explore[data-layout=e] .explore-all{top:68%}
-@container(max-width:680px){
-  #explore[data-layout=e] .project-tiles{flex-wrap:wrap;align-content:center;inset:10% 5% 29%;padding:0;gap:14px;max-width:305px;margin:auto}
-  #explore[data-layout=e] .explore-all{max-width:none;top:66%}
-}
 @media(prefers-reduced-motion:no-preference){
   .project-tiles a span{transition:transform .38s cubic-bezier(.15,1.58,.44,1),box-shadow .3s var(--soft)}
   .project-tiles a:is(:hover,:focus-visible) span{transform:translateY(-7%) rotate(-7deg) scale(1.13);box-shadow:0 .7em 1.6em -.6em #1c15454d}
@@ -154,10 +118,17 @@
     white-space:nowrap;letter-spacing:-.03em;color:var(--letter)
   }
   .tile-label{display:none}
-  #explore[data-layout=e] .project-tiles small{font-size:clamp(10px,1.05cqw,14px)}
-  @container(max-width:680px){
-    #explore[data-layout=e] .project-tiles{inset:12% 2% 28%;row-gap:24px}
-    #explore[data-layout=e] .project-tiles a{width:clamp(44px,11cqw,54px);height:clamp(44px,11cqw,54px)}
-    #explore[data-layout=e] .explore-all{top:73%}
   }
+
+/* Advance the polar angle without rotating the artwork or its text. */
+@property --orbit-angle{syntax:"<angle>";inherits:true;initial-value:0deg}
+@media(prefers-reduced-motion:no-preference){
+  .project-field.orbiting .project-tiles{animation:project-orbit 38s linear infinite paused}
+  .project-field.orbiting.turning .project-tiles:not(:focus-within,:hover,:active){animation-play-state:running}
+  .project-field.orbiting .project-tiles a{
+    --theta:calc(var(--start) + var(--orbit-angle));
+    left:calc(50% + var(--rx)*cos(var(--theta)));
+    top:calc(50% + var(--ry)*sin(var(--theta)))
+  }
+  @keyframes project-orbit{to{--orbit-angle:1turn}}
 }

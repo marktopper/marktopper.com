@@ -1,14 +1,12 @@
 // Home only. The archive shares the layout code but never needs the previews.
-const showProjectPreviews=(()=>{
+;(()=>{
   const section=document.querySelector('#work')
   const gallery=section.querySelector('.work-previews')
-  const rail=section.querySelector('.work-index')
   const cards=[...gallery.children]
-  const buttons=[...rail.children]
   const frames=cards.map(card=>card.querySelector('.preview-frame'))
   const touch=matchMedia('(hover: none), (pointer: coarse)')
   const still=matchMedia('(prefers-reduced-motion: reduce)')
-  let enabled=false,raf=0,selected=-1
+  let raf=0
 
   function pan(card,value){
     const progress=Math.min(1,Math.max(0,value))
@@ -26,10 +24,6 @@ const showProjectPreviews=(()=>{
   }
   cards.forEach((card,i)=>{
     const frame=frames[i]
-    buttons[i].onclick=()=>{
-      card.focus({preventScroll:true})
-      card.scrollIntoView({block:'center',behavior:still.matches?'instant':'smooth'})
-    }
     frame.onpointerenter=event=>{
       if(event.pointerType!=='mouse'||touch.matches||still.matches)return
       clearTimeout(card.openTimer)
@@ -58,21 +52,11 @@ const showProjectPreviews=(()=>{
     }
   })
 
-  // Keep the index in sync. On touch the viewport replaces pointer hover.
+  // The viewport replaces pointer hover on touch devices.
   function update(){
     raf=0
-    const center=innerHeight*.44
-    let nearest=Infinity,index=0
-    const boxes=frames.map(frame=>frame.getBoundingClientRect())
-    boxes.forEach((box,i)=>{
-      const distance=Math.abs(box.top+box.height/2-center)
-      if(distance<nearest){nearest=distance;index=i}
-    })
-    if(index!==selected){
-      selected=index
-      buttons.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)))
-    }
     if(!touch.matches||still.matches)return
+    const boxes=frames.map(frame=>frame.getBoundingClientRect())
     boxes.forEach((box,i)=>{
       const card=cards[i]
       if(card.matches(':focus-visible'))return
@@ -82,7 +66,7 @@ const showProjectPreviews=(()=>{
     })
   }
   function schedule(){
-    if(enabled&&!raf&&(!rail.hidden||touch.matches))raf=requestAnimationFrame(update)
+    if(!raf&&touch.matches)raf=requestAnimationFrame(update)
   }
   function reset(){
     cards.forEach(card=>{
@@ -101,27 +85,7 @@ const showProjectPreviews=(()=>{
   },{threshold:.12}):null
   still.addEventListener('change',reset)
   touch.addEventListener('change',reset)
-  return layout=>{
-    enabled='fgh'.includes(layout)
-    gallery.hidden=!enabled
-    section.querySelector('.work').hidden=enabled
-    rail.hidden=layout!=='f'
-    cancelAnimationFrame(raf)
-    raf=0
-    visible?.disconnect()
-    reset()
-    for(const card of cards){
-      card.classList.remove('present')
-      if(!enabled)continue
-      for(const img of card.querySelectorAll('[data-src]')){
-        img.src=img.dataset.src
-        delete img.dataset.src
-      }
-      visible?.observe(card)
-    }
-    for(const event of ['scroll','resize']){
-      if(enabled)window.addEventListener(event,schedule,{passive:true})
-      else window.removeEventListener(event,schedule)
-    }
-  }
+  for(const card of cards)visible?.observe(card)
+  for(const event of ['scroll','resize'])window.addEventListener(event,schedule,{passive:true})
+  schedule()
 })()

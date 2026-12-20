@@ -66,13 +66,13 @@ async function verify(browser){
   for(const width of [990,1250,1440]){
     await page.setViewportSize({width,height:900})
     await page.goto(base+'/?mix=aeaaaaaaaaad#source')
-    await page.waitForSelector('#source[data-layout=d]')
+    await page.waitForSelector('#source[data-layout=a]')
     await page.evaluate(()=>scrollBy({top:200,behavior:'instant'}))
     await page.waitForTimeout(1400)
     assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.rack')].every(rack=>{
       const boxes=[...rack.querySelectorAll('span')].map(el=>el.getBoundingClientRect())
       return boxes.slice(1).every((b,i)=>boxes[i].bottom<b.top)
-    })),'Dusk badge spacing during scroll at '+width+'px')
+    })),'Alpine badge spacing during scroll at '+width+'px')
   }
   async function checkTopEdge(context,touch){
     const button=context.locator('.year')
@@ -100,16 +100,16 @@ async function verify(browser){
   await phone.emulateMedia({reducedMotion:'reduce'})
   await phone.goto(base+'/?edit=1&mix=heaaaedddad#source')
   assert.equal(await phone.locator('#sections').inputValue(),'Open source')
-  assert.equal(await phone.locator('#journey').getAttribute('data-layout'),'d')
+  assert.equal(await phone.locator('#journey').getAttribute('data-layout'),'a')
   assert.equal(await phone.locator('#source').getAttribute('data-layout'),'a')
   await phone.click('#next')
   assert.equal(await phone.locator('#sections').inputValue(),'Projects')
   await phone.click('#prev')
-  assert.equal(await phone.locator('.choices button:visible').count(),5)
+  assert.equal(await phone.locator('.choices button:visible').count(),0)
   for(const width of [320,390,472,600,768,820,1024,1440]){
     await phone.setViewportSize({width,height:900})
-    for(const choice of await phone.locator('.choices button:visible').all()){
-      await choice.click()
+    {
+      await phone.locator('#sections').dispatchEvent('change')
       await phone.locator('.year').evaluate(el=>el.click())
       const valid=await phone.evaluate(()=>{
         const frame=document.querySelector('.folio').getBoundingClientRect()
@@ -121,14 +121,14 @@ async function verify(browser){
             r.left>=frame.left&&r.right<=frame.right&&r.top>=frame.top&&r.bottom<=frame.bottom) &&
           badges.every((a,i)=>!overlap(a,tooltip)&&badges.slice(i+1).every(b=>!overlap(a,b)))
       })
-      assert.ok(valid,width+'px '+await choice.textContent())
+      assert.ok(valid,width+'px '+await phone.inputValue('#sections'))
       await phone.locator('.year').evaluate(el=>el.click())
     }
   }
-  assert.equal(new URL(phone.url()).searchParams.get('mix'),'heaaaedddadeaaa')
-  assert.match(await phone.locator('.voyager').getAttribute('href'),/mix=heaaaedddadeaaa/)
+  assert.equal(new URL(phone.url()).searchParams.get('mix'),'heaaaedddad')
+  assert.match(await phone.locator('.voyager').getAttribute('href'),/mix=heaaaedddad/)
   assert.deepEqual(errors,[])
-  console.log('Open source reveal, zoom, keyboard, touch, scroll, reduced motion and five responsive layouts passed')
+  console.log('Open source reveal, zoom, keyboard, touch, scroll, reduced motion and Alpine layout passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

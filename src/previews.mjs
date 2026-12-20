@@ -12,10 +12,9 @@ const projects=[
   ['autoskills','AutoSkills','Developer tools','Match reusable skills, rules and tools to a project.',2356]
 ]
 export function previews(arrow){
-  const rail=projects.map(([,name],i)=>`<button type="button"><span class="mono">0${i+1}</span>${name}</button>`).join('')
   const cards=projects.map(([slug,name,category,summary,height],i)=>{
-    const image=height?`<img data-src="/previews/${slug}.webp" width="1280" height="${height}" alt="">`:
-      `<span class="window-phones">${[0,2,1].map(n=>`<img data-src="/showcase/cph/${n}.webp" width="460" height="1000" alt="">`).join('')}</span>`
+    const image=height?`<img loading="lazy" src="/previews/${slug}.webp" width="1280" height="${height}" alt="">`:
+      `<span class="window-phones">${[0,2,1].map(n=>`<img loading="lazy" src="/showcase/cph/${n}.webp" width="460" height="1000" alt="">`).join('')}</span>`
     return `<a class="work-preview" data-project="${slug}" href="/projects/${slug}/">
       <span class="preview-frame" aria-hidden="true">
         <span class="preview-brand"><span class="preview-mark"><svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg></span><b>${name}</b></span>
@@ -29,6 +28,6 @@ export function previews(arrow){
       </span>
     </a>`
   }).join('')
-  return `<div class="work-heading"><h2>Selected work</h2><div class="work-index" role="group" aria-label="Jump to a project" hidden>${rail}</div></div>
-    <div class="work-previews" hidden>${cards}</div>`
+  return `<div class="work-heading"><h2>Selected work</h2></div>
+    <div class="work-previews">${cards}</div>`
 }

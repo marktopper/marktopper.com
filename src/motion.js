@@ -2,27 +2,33 @@ const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const library = document.body.classList.contains('library')
 const reader = $('.reader')
+// Preserve the original section numbers and letter positions in shared links.
+// Flight (16) uses a separate URL setting. The final mix letter controls header 17.
 const sections = [
-  ['intro','Introduction','Harbor','Portrait','Type','Bridge','Mill','Studio','Index','Wave'],
-  ['about','About','Inline','Essay','Principles','Letter','Profile'],
-  ['work','Projects','Gallery','Index','Cases','Prints','Feature','Stack','Grid','Spread'],
-  ['experience','Experience','Rows','Carousel','Timeline','Badges','Ledger'],
-  ['writing','Writing','List','Covers','Carousel','Sketch','Journal'],
-  ['contact','Contact','Email','Form','Dock','Postcard','Links'],
+  ['intro','Introduction','Studio'],
+  ['about','About','Profile'],
+  ['work','Projects','Grid'],
+  ['experience','Experience','Rows'],
+  ['writing','Writing','Sketch'],
+  ['contact','Contact','Postcard'],
   ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
   ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
   ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
   ['directory','Footer','Classic','Columns','Center','Panel','Index'],
-  ['journey','Journey','Orbit','Paper','Parade','Serif','Wide'],
-  ['source','Open source','Alpine','Print','Poster','Dusk','Wide'],
-  ['apps','App screens','Orbit','Dawn','Stack','Stage','Split'],
-  ['type','Lettering','Alpine','Print','Center','Blue','Wide'],
-  ['explore','Explorer','Orbit','Ink','Halo','Dial','Strip']
+  ['journey','Journey','Orbit'],
+  ['source','Open source','Alpine'],
+  ['apps','App screens','Orbit','Dawn','Stack','Stage','Split','Laptop','Studio','Layers'],
+  ['type','Lettering','Alpine'],
+  ['explore','Explorer','Orbit'],
+  ['top','Header','Classic','Capsule','Index','Ribbon','Masthead']
 ]
-const defaults = 'aeaaaaaaaaaaaaa'
+const defaults='fegaddaaaaaaaaaa'
+const fixed=i=>sections[i].length===3
 function normalizeMix(value){
-  if(/^[abc]{7}$/.test(value))return (value.slice(0,3)+value.slice(4)).padEnd(defaults.length,'a')
-  if(/^[a-h][a-e][a-h][a-e]{7,12}$/.test(value))return value.padEnd(defaults.length,'a')
+  if(!validMix(value))return
+  // Seven-letter links predate the archive, gallery and header controls.
+  if(value.length===7)return defaults
+  return Array.from(defaults,(key,i)=>fixed(i)?key:value[i]||key).join('')
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -40,12 +46,12 @@ function flightChoice(params){
 }
 flightChoice(preferences)
 function choiceCode(i){
-  return portfolioReview.number(i)+mix[i].toUpperCase()+' · '+sections[i][1]
+  return (i===15?'17':portfolioReview.number(i))+mix[i].toUpperCase()+' · '+sections[i][1]
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = 'abcdefgh'
 const choices = $('.choices')
-const active=library?[6,reader?8:7,9]:[0,1,11,2,12,3,14,10,4,13,5]
+const active=library?[6,reader?8:7,9]:[15,0,1,11,2,12,3,14,10,4,13,5]
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
@@ -78,14 +84,7 @@ function syncURL(clearHash=false,themePicked=false){
   $('#link').hidden=true
 }
 let paused=saved('pause')==='yes'
-const scenes={
-  a:['harbor','night','Copenhagen’s waterfront and a sailboat.'],
-  d:['bridge','bridge-night','A train crosses the sound above a sailboat.'],
-  e:['mill','mill-night','A windmill on the Danish coast.'],
-  f:['studio','studio-night','A smiling desktop computer, plant and steaming coffee.'],
-  h:['wave','wave-night','']
-}
-// Request only the active scene, even for a saved layout or theme.
+const scene=['studio','studio-night','A smiling desktop computer, plant and steaming coffee.']
 if(!library){
   const image=new Image(880,560)
   image.fetchPriority='high'
@@ -93,11 +92,8 @@ if(!library){
 }
 function setScene(){
   if(library)return
-  const scene=scenes[mix[0]]
-  $('.scene').hidden=!scene
   const play=$('.play')
-  play.hidden=!scene||reduced.matches
-  if(!scene)return
+  play.hidden=reduced.matches
   const image=$('.scene img')
   const stem=scene[Number(root.dataset.theme==='dark')]
   const file='/'+stem+(paused||reduced.matches?'-still':'')+'.svg'
@@ -152,70 +148,18 @@ function animate(el,direction=0){
   el.animate([{opacity:.42,transform:direction?'translateX('+direction*Math.min(innerWidth*.04,28)+'px)':'translateY(16px)'},{opacity:1,transform:'none'}],
     {duration:500,easing:enterEase})
 }
-function carousel(section,slides,enabled){
-  const turn=$(section+' .turn')
-  turn.hidden=!enabled
-  let current=0
-  const track=slides[0].parentElement
-  function move(delta){
-    const from=delta?track.getBoundingClientRect().height:0
-    track.getAnimations?.().forEach(animation=>animation.cancel())
-    current=(current+delta+slides.length)%slides.length
-    slides.forEach((s,i)=>s.hidden=enabled && current!==i)
-    turn.querySelector('span').textContent=(current+1)+' / '+slides.length
-    if(delta&&!reduced.matches&&track.animate){
-      const to=track.getBoundingClientRect().height
-      if(from!==to)track.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],
-        {duration:420,easing:changeEase})
-      animate(slides[current],delta)
-    }
-  }
-  turn.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
-  move(0)
-}
-function render(changed=-1){
+function render(){
+  $('#top').dataset.layout=mix[15]
   if(library){
     $('#main').dataset.heading=mix[6]
     $('#main').dataset.layout=mix[reader?8:7]
     $('#directory').dataset.layout=mix[9]
     return
   }
-  active.forEach(i=>$('#'+sections[i][0]).dataset.layout=mix[i])
-  const [hero,about,work,jobs,writing,contact]=mix
+  $('#apps').dataset.layout=mix[12]
   setScene()
-  all('[data-hero]').forEach(el=>el.hidden=el.dataset.hero!==hero)
-  $('#bio').hidden=about!=='a' && about!=='e'
-  $('#about').hidden=about==='a'
-  for(const [j,name] of ['essay','principles','dispatch','profile'].entries())$('.'+name).hidden=about!==variants[j+1]
-  all('#about .portrait').forEach(el=>el.hidden=hero==='b')
-  if((changed===-1||changed===2)&&typeof showProjectPreviews==='function')showProjectPreviews(work)
-  all('.case').forEach(el=>el.hidden=work!=='c')
-  all('.work article:first-child :is(.context,.external)').forEach(el=>el.hidden=work!=='e')
-  if(changed===-1 || changed===3)carousel('#experience',all('#experience li'),jobs==='b')
-  if(changed===-1 || changed===4)carousel('#writing',all('.story'),writing==='c')
-  $('.email').hidden=!'ade'.includes(contact)
-  $('#contact form').hidden=contact!=='b'
-  $('.social a:first-child').hidden=contact!=='c'
-  $('.copyEmail').hidden=contact!=='e'
-  $('.postmark').hidden=contact!=='d'
-}
-if(!library){
-  $('.copyEmail').onclick=async event=>{
-    const button=event.currentTarget
-    try{
-      await navigator.clipboard.writeText('mark@diderichsen.com')
-      button.textContent='Email copied'
-    }catch{button.textContent='Select the address above to copy'}
-    setTimeout(()=>button.textContent='Copy email',2200)
-  }
-  $('#contact form').onsubmit=event=>{
-    event.preventDefault()
-    const data=new FormData(event.currentTarget)
-    location.href='mailto:mark@diderichsen.com?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(data.get('message'))
-  }
 }
 function target(i){
-  if(i===1 && mix[i]==='a')return $('#bio')
   if(i===6)return $('.mast')||$('.reader h1')
   if(i===7)return $('.cards,.posts,#main>.prose,#main>.line')
   if(i===8)return $('.reader .prose')
@@ -227,9 +171,12 @@ function showSection(i,scroll=true){
   $('#link').hidden=true
   const [,label,...names]=sections[i]
   choices.setAttribute('aria-label',label+' layout')
+  $('#choice-name').hidden=!fixed(i)
+  $('#choice-name').textContent=names[0]+' · Selected'
+  choices.hidden=fixed(i)
   choices.dataset.count=names.length
   Array.from(choices.children).forEach((b,j)=>{
-    b.hidden=j>=names.length
+    b.hidden=fixed(i)||j>=names.length
     b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===mix[i]))
   })
@@ -254,10 +201,10 @@ for(const key of variants){
     if(button.hidden)return
     mix=mix.slice(0,i)+key+mix.slice(i+1)
     save('mix',mix)
-    render(i)
+    render()
     showSection(i)
     syncURL(true)
-    if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.index-links a,.social a,.profile>div').forEach((el,j)=>{
+    if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.social a,.profile>div').forEach((el,j)=>{
       if(j<6&&!el.hidden)el.animate([{opacity:.3,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
         {duration:540,delay:50*j,easing:enterEase,fill:'backwards'})
     })
@@ -330,7 +277,7 @@ $('#reset').onclick=()=>{
   render()
   showSection(active[0])
   syncURL(true)
-  $('#mixer [role=status]').textContent='Layouts reset. About uses E and all other sections use A.'
+  $('#mixer [role=status]').textContent='Header, gallery, archive and flight reset. Selected layouts retained.'
 }
 async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
@@ -339,9 +286,9 @@ async function copySelection(button,includePicks){
   let text=url.href
   if(includePicks){
     url.searchParams.set('edit','1')
-    const codes=sections.map((entry,i)=>choiceCode(i)+' — '+entry[2+variants.indexOf(mix[i])])
+    const codes=sections.map((entry,i)=>choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(mix[i])])
     const flight=fly.selectedOptions[0].textContent
-    codes.push('16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
+    codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
     text=[pageName+' · '+root.dataset.theme,...codes,url.href].join('\n')
   }
@@ -369,7 +316,7 @@ edit(startEditing,startEditing&&!compactFlight)
 if(compactFlight)edit(false,false)
 function alignToLink(){
   const id=location.hash.slice(1)
-  const index=id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
+  const index=id==='main'&&!library?0:id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
   if(!mixer.hidden && index!==undefined)showSection(index,false)
 }
 alignToLink()
@@ -396,24 +343,10 @@ if('IntersectionObserver' in window){
       observer.unobserve(target)
     }
   })
-  all('.work article,#experience li,.story,footer,section:not(#journey,#type,#explore) h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
+  all('#experience li,.story,footer,section:not(#journey,#type,#explore) h2,.profile,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
 }
-// Keep the illustration attached to its card while the pointer moves.
-for(const plate of all('.plate')){
-  plate.onpointermove=event=>{
-    if(reduced.matches||event.pointerType!=='mouse')return
-    const box=plate.getBoundingClientRect()
-    plate.style.setProperty('--pitch',(0.5-(event.clientY-box.top)/box.height)*10+'deg')
-    plate.style.setProperty('--yaw',((event.clientX-box.left)/box.width-0.5)*12+'deg')
-  }
-  plate.onpointerleave=()=>{
-    plate.style.removeProperty('--pitch')
-    plate.style.removeProperty('--yaw')
-  }
-}
-
 // Keep native summary semantics and ease both directions, including reversals.
-for(const details of all('.principles details,details.step')){
+for(const details of all('details.step')){
   const summary=details.querySelector('summary')
   let tween,closing=false
   summary.addEventListener('click',event=>{

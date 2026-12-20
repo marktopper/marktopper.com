@@ -57,26 +57,10 @@
   bottom:0;left:-1.6%;transform:translateY(40%) rotate(-12deg);
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0Q55 44 100 50Q55 55 50 100Q45 55 0 50Q45 45 50 0'/%3E%3C/svg%3E") center/contain
 }
-#source[data-layout=b]{--panel:#fff6e2;--letter:#172038}
-#source[data-layout=b] .anecdote{font-family:Georgia,serif;letter-spacing:-.03em}
-#source[data-layout=b] .voyager{font-family:Arial,sans-serif}
-#source[data-layout=c] .folio{grid-template-columns:1fr;row-gap:max(4cqw,52px);padding:4cqw 0}
-#source[data-layout=c] .anecdote{grid-area:2/1;text-align:center;max-width:48cqw}
-#source[data-layout=c] .rack{flex-direction:row;width:68%;height:auto}
-#source[data-layout=c] .rack a{align-self:center;margin:0}
-#source[data-layout=d]{--panel:#211632;--tint:#4c267766}
-#source[data-layout=d] .folio{border-radius:16cqw 2cqw;grid-template-columns:1fr 38cqw 1fr}
-#source[data-layout=d] .rack{height:80%}
-#source[data-layout=d] .anecdote{font-size:clamp(20px,2.2cqw,30px)}
-#source[data-layout=e] .valley{padding:0}
-#source[data-layout=e] .folio{grid-template-columns:1fr 46cqw 1fr;padding:8cqw}
-#source[data-layout=e] .anecdote{font-size:clamp(23px,2.75cqw,36px)}
 @container (max-width:1060px){
   .valley{padding:10cqw 5%}
   .folio{grid-template-columns:1fr 46cqw 1fr;padding:10cqw 1cqw}
   .rack{max-height:33cqw}
-  #source[data-layout=d] .folio{grid-template-columns:1fr 45cqw 1fr}
-  #source[data-layout=e] .folio{padding-inline:3cqw}
   #source .rack a:nth-child(n){margin:0;align-self:center}
 }
 @container(max-width:670px){
@@ -85,8 +69,6 @@
   #source[data-layout] .anecdote{grid-area:2/1;font-size:clamp(18px,5.45cqw,25px);max-width:23em;line-height:1.32}
   #source[data-layout] .rack{width:100%;height:auto;max-height:none;flex-flow:row wrap;justify-content:center;column-gap:2cqw}
   .rack span{font-size:clamp(11px,2.8cqw,15px);padding:.55em .7em}
-  #source[data-layout=d] .folio{border-radius:16cqw 3cqw;padding-inline:7cqw}
-  #source[data-layout=e] .anecdote{font-size:clamp(20px,6.1cqw,29px)}
   .spark,.floret{width:14cqw;opacity:.72}
   .spark{left:-6%}
   .floret{right:-6%}
@@ -113,5 +95,4 @@
     .folio.closeup{transform:scale(1.035) rotate(-1deg)}
     .folio.closeup .anecdote{transform:none}
   }
-  #source[data-layout=e] .folio.closeup{transform:scale(1.035)}
 }
