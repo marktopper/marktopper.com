@@ -94,7 +94,12 @@ test('the app gallery keeps original images, captions and project links together
   }
   assert.equal(images.size,12)
   assert.equal((section.match(/class="desktop-image"/g)||[]).length,3)
-  assert.equal((section.match(/data-shot="/g)||[]).length,6)
+  assert.equal((section.match(/data-shot="/g)||[]).length,9)
+  for(const [i,slug] of ['outcall','autoagents','autoskills'].entries()){
+    const desktop=section.split('class="device desktop"')[i+1].split('</button>')[0]
+    assert.ok(desktop.includes('data-shot="'+(images.size+i)+'"'))
+    assert.ok(desktop.includes('src="/previews/'+slug+'.webp"'))
+  }
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/apps\.(css|js)/)
 })
 

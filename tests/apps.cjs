@@ -18,7 +18,7 @@ async function verify(browser){
   const shot=Number(await leading.getAttribute('data-shot'))
   await leading.click({position:{x:80,y:65}})
   const caption=page.locator('.app-view figure:visible small')
-  assert.equal(await caption.textContent(),String(shot+1).padStart(2,'0')+' / 12')
+  assert.equal(await caption.textContent(),String(shot+1).padStart(2,'0')+' / 15')
   await page.keyboard.press('Escape')
   assert.ok(await leading.evaluate(el=>document.activeElement===el))
   await page.click('.app-pause')
@@ -32,7 +32,37 @@ async function verify(browser){
   assert.equal(await page.isVisible('.app-pause'),false)
   assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationName),'none')
   const next=page.locator('.app-controls [data-step="1"]')
-  for(let i=0;i<3;i++)await next.click()
+  const previous=page.locator('.app-controls [data-step="-1"]')
+  const visibleShots=()=>page.locator('.device:not([inert])').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.shot)))
+  const sequence=[11,12,0,8,13,5,4,14,9]
+  const slugs=['outcall','autoagents','autoskills']
+  assert.equal(await page.textContent('.browse-apps'),'Browse 15 screens')
+  for(const direction of [1,-1]){
+    for(let i=0;i<sequence.length;i++){
+      const offset=(sequence.length+i*direction)%sequence.length
+      assert.deepEqual(await visibleShots(),sequence.concat(sequence).slice(offset,offset+4))
+      const index=sequence[(offset+1)%sequence.length]
+      if(index>=12){
+        await leading.click()
+        const slide=page.locator('.app-view .desktop-image:visible')
+        assert.equal(await slide.locator('img').getAttribute('src'),'/previews/'+slugs[index-12]+'.webp')
+        assert.match(await slide.locator('a').first().getAttribute('href'),new RegExp('/projects/'+slugs[index-12]+'/'))
+        assert.equal(await caption.textContent(),(index+1)+' / 15')
+        await page.keyboard.press('Escape')
+        assert.ok(await leading.evaluate(el=>document.activeElement===el))
+      }
+      await (direction===1?next:previous).click()
+    }
+  }
+  await next.click()
+  // The leftmost desktop disappears on a phone-only layout. Next must still advance a phone.
+  await page.locator('.choices button').nth(1).click()
+  assert.deepEqual(await visibleShots(),[0,8,5,4])
+  await next.click()
+  assert.deepEqual(await visibleShots(),[8,5,4,9])
+  await previous.click()
+  await page.locator('.choices button').first().click()
+  await next.click()
   for(let i=0;i<4;i++){
     await page.keyboard.press('Tab')
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.slot),String(i))
@@ -71,7 +101,7 @@ async function verify(browser){
       touchPoints:i===6?[]:[{x:box.x+box.width*.72-i*32,y:box.y+box.height*.52}]
     })
   }
-  await phone.waitForFunction(()=>document.querySelector('figure:not([hidden]) small').textContent==='02 / 12')
+  await phone.waitForFunction(()=>document.querySelector('figure:not([hidden]) small').textContent==='02 / 15')
   await phone.tap('.app-close')
   await phone.emulateMedia({reducedMotion:'reduce'})
   await phone.goto(base+'/?edit=1#apps')
@@ -105,7 +135,7 @@ async function verify(browser){
     await phone.setViewportSize({width,height})
     await phone.goto(base+'/#apps')
     await phone.tap('.browse-apps')
-    for(let i=0;i<12;i++){
+    for(let i=0;i<15;i++){
       const clear=await phone.evaluate(()=>{
         const buttons=[...document.querySelectorAll('.app-view button')].map(el=>el.getBoundingClientRect())
         return [...document.querySelectorAll('.app-view figure:not([hidden]) a')].every(el=>{
@@ -131,7 +161,7 @@ async function verify(browser){
   }),'Original image link stays in view after advancing')
   const staticPage=await browser.newPage({javaScriptEnabled:false})
   await staticPage.goto(base+'/#apps')
-  assert.equal(await staticPage.locator('.app-fallback a:visible').count(),4)
+  assert.equal(await staticPage.locator('.app-fallback a:visible').count(),7)
   assert.deepEqual(errors,[])
   console.log('App screenshots, carousel, viewer, touch swipe, keyboard, reduced motion and responsive layouts passed')
 }

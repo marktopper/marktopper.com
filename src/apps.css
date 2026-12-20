@@ -45,6 +45,27 @@
 .device.food span{border:solid clamp(3px,.5cqw,8px) #141418;background:white;padding-top:16%}
 .device.food span::before{content:'';position:absolute;width:27%;height:4%;border-radius:90px;left:36.5%;top:2%;background:#09090b}
 .device.sorgen img{width:102%;margin:-1%}
+
+/* Orbit shares the same four stops, with room for a landscape display at each one. */
+.device.desktop{
+  width:29%;aspect-ratio:1.38;border-radius:5%/8%;--travel:26%;
+}
+.device.desktop span{
+  border:clamp(2px,.48cqw,7px) solid #111319;
+  box-shadow:0 0 0 1px #b4b8c2,0 .7cqw 2cqw #0005;
+}
+.device.desktop img{height:100%;object-fit:cover;object-position:top}
+#apps[data-layout=a] .device[data-slot="0"]{--x:var(--left,15%);--y:31%}
+#apps[data-layout=a] .device[data-slot="3"]{--x:var(--right,85%);--y:31%}
+.app-fan:has(.desktop[data-slot="1"]){--left:10.5%;--right:81%}
+.app-fan:has(.desktop[data-slot="2"]){--left:19%;--right:89.5%}
+.device.desktop[data-slot="1"]{--x:33%;--y:4%;--tilt:-9deg}
+.device.desktop[data-slot="2"]{--x:67%;--y:4%;--tilt:9deg}
+.device.desktop:is([data-slot="0"],[data-slot="3"]){--size:.79}
+@container(max-width:680px){
+  #apps[data-layout=a] .app-sky{width:104%;margin-left:-2%;height:39cqw}
+  .device.desktop{aspect-ratio:1.2}
+}
 .app-globe{
   position:absolute;top:54%;width:116%;left:-8%;height:222%;border-radius:50%;
   background:radial-gradient(ellipse at 42% 34%,#b5faff 0%,transparent 29%),
@@ -74,7 +95,7 @@
 #apps[data-layout=d] .app-stage{--back:#071c21}
 #apps[data-layout=d] .app-globe{top:77%;height:100%;border-radius:0}
 #apps[data-layout=d] .device{--tilt:0deg;--size:1;--y:6%}
-#apps[data-layout=d] .device:nth-child(even){--y:19%}
+#apps[data-layout=d] .device:is([data-slot="1"],[data-slot="3"],[data-slot="5"]){--y:19%}
 #apps[data-layout=d] .app-cards{display:none}
 #apps[data-layout=e] .app-stage{--back:#0c1327}
 @container(min-width:840px){

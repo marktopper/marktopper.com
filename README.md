@@ -47,7 +47,7 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 
 **17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln.
 
-[13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
+[13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit, which moves desktop screenshots and phones around the same globe. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
 
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
@@ -61,9 +61,9 @@ The intros play once when visible. The final project ring orbits continuously wh
 
 ## App screens
 
-Open `/?edit=1#apps` to compare eight layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a phone to open that image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
+Open `/?edit=1#apps` to compare eight layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a device to open its image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
 
-The gallery uses the existing public images, captions and project links. The three desktop layouts extend the viewer from 12 to 15 screenshots with Outcall, AutoAgents and AutoSkills. In src/apps.mjs, features selects each project's image indexes from content/examples.json and supplies the work context. Devices maps six previews to those gallery positions and their CSS crops. Keep the original frames intact in the viewer, distinguish backend work from screen design and run the gallery checks after changing the selection.
+The gallery uses the existing public images, captions and project links. Orbit and layouts F–H extend the viewer from 12 to 15 screenshots with Outcall, AutoAgents and AutoSkills. In src/apps.mjs, features selects each project's image indexes from content/examples.json and supplies the work context. The devices list interleaves three desktop previews with six phones for Orbit. The other layouts use the same six phones and F–H keep a separate desktop display. Keep the original frames intact in the viewer, distinguish backend work from screen design and run the gallery checks after changing the selection.
 
 ## Open source
 
