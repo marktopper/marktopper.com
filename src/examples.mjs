@@ -9,6 +9,7 @@ export function exampleDocuments(shell,parts){
   const docs=archiveExamples(shell)
   for(const id of Object.keys(parts))docs['home-'+id]=homePage(shell,parts,[id])
   docs.header=homePage(shell,parts,[])
+  docs['header-position']=homePage(shell,parts,['intro','work','experience','writing'])
   docs.clearance=homePage(shell,parts,['work','apps','experience'])
   docs.flight=flightPage(['airport','food','grocery'])
   for(const id of ['airport','food','grocery'])docs['flight-'+id]=flightPage([id])
@@ -21,7 +22,7 @@ function exampleDocument(key,html){
   // Open the role and return to the timeline without loading a public page.
   html=html.replaceAll(/href="\/resume\/([a-z-]+)\/"/g,'href="/components/examples/role-$1.html"')
   // Keep the interactive header inside the standalone library.
-  if(key==='header'){
+  if(key==='header'||key==='header-position'){
     html=html.replace('href="/projects/"','href="/components/examples/archive-projects.html"')
       .replace('href="/resume/"','href="/components/examples/archive-employment.html"')
       .replace('href="/blog/"','href="/components/examples/archive-posts.html"')

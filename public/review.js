@@ -133,6 +133,13 @@ const portfolioReview=(()=>{
     ['Stars','Watch four-point stars brighten and fade on the way down.'],
     ['Meteors','Follow the diagonal trails of light toward the globe.']
   ]
+  // Header position is independent of the selected 17B design.
+  const headerPositions=[
+    ['current','Current','Scroll down to let the entire header leave the screen.'],
+    ['fixed','Fixed','Scroll down. The full header stays at the top.'],
+    ['reveal','Scroll up','Scroll down to hide the header, then scroll up to bring it back.'],
+    ['floating','Floating','Scroll past the introduction to keep just the navigation capsule in view.']
+  ]
   const defaults='fegaddaaaaaaaaab'
   const caseDefaults='aaaba'
   const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
@@ -152,5 +159,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,orbitEffects,airportBackgrounds,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,orbitEffects,airportBackgrounds,headerPositions,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
 })()

@@ -321,14 +321,18 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 }
 
 /* The review controls stay outside the portfolio's regular navigation. */
-.flightbar{display:flex;align-items:center;gap:8px;margin-top:8px;border-block:1px solid var(--line);font-size:13px}
-.flightbar select{min-height:42px;background:var(--surface);min-width:0;font-weight:600;flex:1}
+.flightbar{
+  display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;
+  column-gap:16px;margin-top:8px;padding:6px 5px 0;border-block:1px solid var(--line)
+}
+.flightbar label{font-size:12px;color:var(--muted)}
+.flightbar select{min-height:40px;background:var(--surface);min-width:0;font-weight:600}
 #link{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px}
 .editing body{padding-bottom:calc(394px + env(safe-area-inset-bottom,0px))}
 .editing{scroll-padding-bottom:min(370px,45dvh)}
 @media(max-width:440px){
-  .flightbar{font-size:12px;gap:4px}
-  .flightbar select{font-size:16px}
+  .flightbar{column-gap:8px;padding-inline:0}
+  .flightbar select{font-size:16px;min-height:44px}
   .bottom{font-size:13px}
 }
 
@@ -350,6 +354,46 @@ header[data-layout=b] nav a:is(:active,:focus-visible){background:var(--tint);co
 @media(hover:hover){
   header[data-layout=b] nav a:hover{background:var(--tint);color:var(--blue)}
 }
+/* HP1 keeps normal flow. HP2–4 pin the same navigation, including its focus order. */
+@media screen{
+  :root:is([data-header=fixed],[data-header=reveal],[data-header=floating]){
+    scroll-padding-top:calc(var(--header-height,100px) + 22px)
+  }
+  /* Focusing a pinned link must not scroll the page to clear its own header. */
+  :root:has(#top.pinned :focus-visible){scroll-padding-top:0}
+  #top.pinned{
+    position:sticky;top:0;z-index:5;isolation:isolate
+  }
+  :root[data-header]:not([data-header=current]) .skip:focus{position:fixed;z-index:6}
+  #top.pinned:not([data-layout=d])::before{
+    content:'';position:absolute;inset:0 -2vw -10px;z-index:-1;pointer-events:none;
+    background:var(--paper);border-radius:0 0 20px 20px;
+    box-shadow:0 1px var(--line),0 8px 25px #0e1a3010;opacity:0
+  }
+  #top.pinned.scrolled:not(.compact,[data-layout=d])::before,
+  #top.pinned:not([data-layout=d]):has(:focus-visible)::before{opacity:1}
+  #top.retracted:not(:has(:focus-visible)){translate:0 calc(-100% - 40px)}
+  #top.compact:not(:has(:focus-visible)){
+    background:transparent;border-color:transparent;pointer-events:none
+  }
+  #top.compact:not(:has(:focus-visible)) :is(.top-brand,.tools){
+    opacity:0;pointer-events:none
+  }
+  #top.compact:not(:has(:focus-visible)) nav{
+    translate:var(--nav-x) var(--nav-y);pointer-events:auto;
+    color:var(--ink);background:var(--surface);border-radius:32px;
+    box-shadow:0 0 0 1px var(--line),0 8px 24px #0e1a301a
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  :root[data-header=reveal] #top:not(:has(:focus-visible)),
+  :root[data-header=floating] #top:not(:has(:focus-visible)) nav{
+    transition:translate .32s var(--soft)
+  }
+  :root[data-header=floating] #top:not(:has(:focus-visible)) :is(.top-brand,.tools),
+  #top.pinned::before{transition:opacity .2s var(--soft)}
+}
+
 /* Shared by the header contact link and the airport film control. */
 #top .pill{border-color:transparent}
 #top .pill,.watch{
@@ -400,6 +444,7 @@ header[data-layout=d]{margin-top:22px;padding:0 2.2%;height:78px;border:0;border
 header[data-layout=d] img{filter:brightness(0) invert(1)}
 header[data-layout=d] :is(.theme,nav a):hover{background:none;color:#ffdca1}
 header[data-layout=d] :focus-visible{outline-color:#fff}
+#top.compact[data-layout=d]:not(:has(:focus-visible)) nav a:hover{color:var(--blue)}
 /* 17E — signed masthead with a secondary row. */
 header[data-layout=e]{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:24px;border:0;gap:16px}
 header[data-layout=e] .top-brand span{display:block}
@@ -489,6 +534,10 @@ header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
 /* Keep the gallery's lower devices clear of the picker on wide displays. */
 @media(min-width:1200px) and (min-height:720px){
   #mixer:has(.choices[data-count="8"]){width:640px;padding-block:6px}
+  #mixer:has(.choices[data-count="8"]) .flightbar{
+    grid-template-columns:auto 1fr auto 1fr;grid-template-rows:auto;
+    align-items:center;column-gap:12px;padding-block:0
+  }
   .choices[data-count="8"]{grid-template-columns:repeat(8,1fr)}
   .choices[data-count="8"] button{gap:4px}
 }

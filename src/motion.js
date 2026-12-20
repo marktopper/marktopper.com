@@ -4,7 +4,7 @@ const library = document.body.classList.contains('library')
 const reader = $('.reader')
 // Preserve the original section numbers and letter positions in shared links.
 // Flight (16) uses a separate URL setting. The final mix letter controls header 17.
-const {defaults,caseDefaults,projectStyles}=portfolioReview
+const {defaults,caseDefaults,projectStyles,headerPositions}=portfolioReview
 const projectList=$('[data-project-list]')
 const sections=portfolioReview.sections.slice()
 if(projectList)sections[7]=[...sections[7],...projectStyles]
@@ -29,8 +29,16 @@ const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21,22].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
+const header=$('#top')
+const positionChoice=$('#header-position')
+headerPositions.forEach(([key,name,hint],i)=>{
+  const option=new Option('HP'+(i+1)+' · '+name,key)
+  option.title=hint
+  positionChoice.add(option)
+})
 let logo,projectMix,fall,cphbg
 function readExtras(params){
+  positionChoice.value=[params.get('header'),!portfolioReview.inLibrary&&saved('header')].find(validHeader)||'current'
   cphbg=[params.get('cphbg'),!portfolioReview.inLibrary&&saved('cphbg')].find(validCphBg)||'00'
   const requested=params.get('fall')
   fall=portfolioReview.inLibrary ? (requested==='0'||validFall(requested)?requested:'1')
@@ -186,6 +194,7 @@ function mixURL(path=location.href){
   const url = new URL(path,location.origin)
   flyer.write(url)
   url.searchParams.set('mix',mix)
+  url.searchParams.set('header',positionChoice.value)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
   if(airportRole||cphbg!=='00')url.searchParams.set('cphbg',cphbg)
@@ -300,13 +309,58 @@ function previewEntry(el,delay=0){
       {id:'layout-preview',duration:500,easing:enterEase,fill:'backwards'})
   },()=>delay))
 }
+// Sticky positioning preserves the space above the hero when switching modes.
+const headerNav=header.querySelector('nav')
+const topLinks=all('a[href="#top"]')
+let lastScroll=0
+function sizeHeader(){
+  if(positionChoice.value==='current')return
+  root.style.setProperty('--header-height',header.offsetHeight+'px')
+  header.style.setProperty('--nav-x',((header.clientWidth-headerNav.offsetWidth)/2-headerNav.offsetLeft)+'px')
+  header.style.setProperty('--nav-y',(12-headerNav.offsetTop)+'px')
+}
+function onHeaderScroll(){
+  const y=Math.max(0,scrollY)
+  const past=y>header.offsetHeight
+  header.classList.toggle('scrolled',y>2)
+  header.classList.toggle('compact',positionChoice.value==='floating'&&past)
+  if(positionChoice.value!=='reveal')return
+  if(!past||Math.abs(y-lastScroll)>10){
+    header.classList.toggle('retracted',past&&y>lastScroll)
+    lastScroll=y
+  }
+}
+function applyHeaderPosition(){
+  const pinned=positionChoice.value!=='current'
+  root.dataset.header=positionChoice.value
+  header.classList.toggle('pinned',pinned)
+  header.classList.remove('retracted','scrolled','compact')
+  // An empty fragment targets the document start even when #top is already in view.
+  for(const link of topLinks)link.setAttribute('href',pinned?'#':'#top')
+  window.removeEventListener('scroll',onHeaderScroll)
+  if(!pinned)return
+  sizeHeader()
+  lastScroll=scrollY
+  onHeaderScroll()
+  window.addEventListener('scroll',onHeaderScroll,{passive:true})
+}
+const headerSize=new ResizeObserver(sizeHeader)
+headerSize.observe(header)
+headerSize.observe(headerNav)
+positionChoice.onchange=()=>{
+  save('header',positionChoice.value)
+  applyHeaderPosition()
+  syncURL()
+  $('#mixer [role=status]').textContent=positionChoice.selectedOptions[0].title
+}
 function render(replayFilm=false){
   renderBackground()
-  $('#top').dataset.layout=mix[15]
+  header.dataset.layout=mix[15]
   const brand=$('#logo img')
   brand.setAttribute('src',logoPath(logo))
   brand.toggleAttribute('data-logo',logo!=='k')
   brand.toggleAttribute('data-wordmark',logoGroups.names.includes(logo))
+  applyHeaderPosition()
   for(const i of projectIndices){
     if(i===22)target(i).selectCut?.(picked(i),replayFilm)
     else if((i===17||i===19)&&target(i).dataset.layout!==picked(i))target(i).dataset.layout=picked(i)
@@ -426,7 +480,7 @@ function openPage(path){
 if(portfolioReview.inLibrary)$('.pagebar').hidden=true
 else pages.onchange=()=>openPage(pages.value)
 if(library){
-  $('.flightbar label').textContent='16 · On home'
+  $('label[for="fly"]').textContent='16 · On home'
   fly.title='Paper flight on the homepage'
 }
 fly.onchange=()=>{
@@ -464,6 +518,8 @@ document.addEventListener('keydown',e=>{
 $('#reset').onclick=()=>{
   flightChoice(new URLSearchParams())
   mix=defaults
+  positionChoice.value='current'
+  save('header','current')
   logo=defaultLogo
   projectMix=caseDefaults
   cphbg='00'
@@ -508,6 +564,7 @@ async function copySelection(button,includePicks){
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
     codes.push(flyer.label)
+    codes.push(positionChoice.selectedOptions[0].text.replace(' · ',' · Header position — '))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
     text=[pageName+' · '+root.dataset.theme,...codes,url.href].join('\n')
   }

@@ -41,12 +41,16 @@
   function validFall(value) {
     return /^[1-5]$/.test(value)
   }
+  function validHeader(value) {
+    return ['current','fixed','reveal','floating'].includes(value)
+  }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','flyer','edit','logo','case','fall','cphbg']){
+    for(const field of ['theme','mix','fly','flyer','edit','logo','case','fall','cphbg','header']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1'||value==='0':
         field==='fly'?['glide','weave','loop'].includes(value):
         field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
+        field==='header'?validHeader(value):
         field==='cphbg'?validCphBg(value):
         field==='fall'?validFall(value):
         field==='logo'?validLogo(value):
@@ -105,6 +109,8 @@
 </div>
 <div class="choices" role="group" aria-label="Layout"></div>
 <div class="flightbar">
+<label for="header-position">Header position</label>
+<select id="header-position"></select>
 <label for="fly">16 · Paper flight</label>
 <select id="fly"><option value="">Off</option><option value="glide">A · Glide</option><option value="weave">B · Weave</option><option value="loop">C · Loop</option></select>
 </div>

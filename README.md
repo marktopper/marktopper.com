@@ -77,6 +77,8 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 | 14A | Lettering | Alpine |
 | 06D | Contact | Postcard |
 
+In [Mix layouts](https://marktopper-com-2027.vercel.app/?edit=1&header=fixed), choose **Header position** next to Paper flight. **HP1 · Current** scrolls away with the page (default). **HP2 · Fixed** keeps the full header visible. **HP3 · Scroll up** hides it on the way down and returns it on the way up. [HP4 · Floating](https://marktopper-com-2027.vercel.app/components/#HP4) keeps only the navigation links in view after scrolling. The choice is saved across pages, included in copied picks and links, and restored to HP1 by Reset. Run `node tests/header-position.cjs` to check the four behaviors and library previews.
+
 **17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln. [M11 · Contact beam](https://marktopper-com-2027.vercel.app/components/#M11) shows the Get in touch link with the same animated border as Play film on the airport page.
 
 [13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit, which moves desktop screenshots and phones around the same globe. Use the arrows or swipe to watch one device dip behind the globe as another rises on the opposite side. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.

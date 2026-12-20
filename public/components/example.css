@@ -1,5 +1,5 @@
 /* Keep the real section spacing and controls. Omit surrounding site navigation. */
-html[data-example]:not([data-example=header]) body>header#top,
+html[data-example]:not([data-example=header],[data-example=header-position]) body>header#top,
 html[data-example=archive-directory] #main,
 html[data-example] .skip{display:none!important}
 html[data-example] body.library main{min-height:0;padding-block:20px}

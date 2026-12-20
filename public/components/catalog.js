@@ -1,6 +1,6 @@
 // An example is a standalone renderer key, never a published route. Targets are
 // for focus and framing within the example. They do not supply its contents.
-function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,airportBackgrounds,number,sectionNumber}){
+function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,airportBackgrounds,headerPositions,number,sectionNumber}){
   const entries=[]
   const flight='flight'
   const key=i=>i<26?String.fromCharCode(97+i):'a'+key(i-26)
@@ -140,6 +140,9 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   })
 
   variants(15,'Navigation','','header','Open the project list, résumé or writing samples from the menu. Try the theme switch and Get in touch at phone width.')
+  headerPositions.forEach(([header,name,hint],i)=>{
+    add('Navigation','HP'+(i+1),'Header position',name,'header-position','#top',hint,{header})
+  })
   sections[16].slice(2).forEach((style,i)=>{
     const logo=key(i)
     add('Logos','18'+logo.toUpperCase(),'Logo',style,'header','#top','View the mark at its actual size in the Capsule header.',{logo})
