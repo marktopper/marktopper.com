@@ -176,11 +176,6 @@
   // Share one timeline between the inline hero and the original full-screen film.
   if(watch&&dialog?.showModal){
     watch.hidden=false
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(([entry])=>{
-        watch.classList.toggle('in-view',entry.isIntersecting)
-      }).observe(watch)
-    }
     watch.onclick=()=>{
       setPlaying(false)
       if(inline)dialog.append(player)

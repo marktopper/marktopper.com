@@ -77,7 +77,7 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 | 14A | Lettering | Alpine |
 | 06D | Contact | Postcard |
 
-**17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln.
+**17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln. [M11 · Contact beam](https://marktopper-com-2027.vercel.app/components/#M11) shows the Get in touch link with the same animated border as Play film on the airport page.
 
 [13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit, which moves desktop screenshots and phones around the same globe. Use the arrows or swipe to watch one device dip behind the globe as another rises on the opposite side. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
 

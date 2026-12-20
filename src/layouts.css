@@ -350,27 +350,62 @@ header[data-layout=b] nav a:is(:active,:focus-visible){background:var(--tint);co
 @media(hover:hover){
   header[data-layout=b] nav a:hover{background:var(--tint);color:var(--blue)}
 }
-header[data-layout=b] .pill{background:var(--ink);color:var(--paper)}
+/* Shared by the header contact link and the airport film control. */
+#top .pill{border-color:transparent}
+#top .pill,.watch{
+  position:relative;isolation:isolate;border-radius:var(--beam-radius,40px);
+  background:#161924;color:white;box-shadow:inset 0 0 0 1px #ffffff40
+}
+.border-beam{display:none}
+@supports (offset-path:inset(0 round 40px)){
+  .border-beam{
+    display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none
+  }
+  /* The lights follow the pill at constant speed, even when the label resizes. */
+  .border-beam i{
+    position:absolute;top:0;left:0;width:var(--beam-size,92px);height:var(--beam-size,92px);
+    offset-path:inset(0 round var(--beam-radius,40px));offset-rotate:0deg;offset-distance:var(--start);
+    background:radial-gradient(closest-side,currentColor 10%,transparent);
+  }
+  .border-beam i:nth-child(1){--start:4%;color:#57eeff}
+  .border-beam i:nth-child(2){--start:18%;color:#9990ff}
+  .border-beam i:nth-child(3){--start:50%;color:#ff75b6}
+  .border-beam i:nth-child(4){--start:75%;color:#ffbc63}
+  .border-beam:after{
+    content:"";position:absolute;inset:1.5px;border-radius:inherit;
+    background:#10121edb;box-shadow:inset 0 0 12px 2px #10121e99
+  }
+  :is(#top .pill,.watch):is(:hover,:focus-visible) .border-beam:after{background:#171a28c9}
+}
+:is(#top .pill,.watch):is(:hover,:focus-visible){background:#292c3a}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .border-beam i{animation:beam-lap 6s linear infinite paused}
+  .in-view > .border-beam i{animation-play-state:running}
+  html:has(dialog[open]) .border-beam i{animation-play-state:paused}
+  .border-beam:after{transition:background-color .24s var(--ease)}
+  @keyframes beam-lap{to{offset-distance:calc(var(--start) + 100%)}}
+}
+@media (forced-colors:active){
+  #top .pill,.watch{border:1px solid ButtonText}
+  .border-beam{display:none}
+}
 /* 17C — compact, left-aligned index. */
 header[data-layout=c]{height:84px;border-bottom:2px solid var(--ink)}
 header[data-layout=c] nav{margin:0 auto 0 4vw;counter-reset:link;gap:clamp(16px,3vw,46px)}
 header[data-layout=c] nav a:before{counter-increment:link;content:'0' counter(link);font:11px monospace;vertical-align:super;margin-right:5px;color:var(--blue)}
-header[data-layout=c] .pill{border:0;padding-inline:0;color:var(--blue);gap:8px}
-header[data-layout=c] .pill:hover{background:none;color:var(--blue);text-decoration:underline}
+header[data-layout=c] .pill{padding-inline:10px;gap:8px}
 /* 17D — a solid, inset strip. */
 header[data-layout=d]{margin-top:22px;padding:0 2.2%;height:78px;border:0;border-radius:16px;background:#1a40aa;color:#fff}
 [data-theme=dark] header[data-layout=d]{background:#263e77}
 header[data-layout=d] img{filter:brightness(0) invert(1)}
 header[data-layout=d] :is(.theme,nav a):hover{background:none;color:#ffdca1}
-header[data-layout=d] .pill{background:white;color:#162c6a;border:0}
-header[data-layout=d] .pill:hover{color:#162c6a;background:#ffe4ae}
 header[data-layout=d] :focus-visible{outline-color:#fff}
 /* 17E — signed masthead with a secondary row. */
 header[data-layout=e]{display:grid;grid-template-columns:1fr auto;height:auto;padding-top:24px;border:0;gap:16px}
 header[data-layout=e] .top-brand span{display:block}
 header[data-layout=e] nav{grid-area:2/1/3/3;border-block:1px solid var(--line);margin:0;padding:0;justify-content:space-between;font:italic 22px Georgia,serif}
 header[data-layout=e] nav a{padding:11px 0}
-header[data-layout=e] .pill{border-radius:6px}
+header[data-layout=e] .pill{--beam-radius:6px}
 @media(max-width:880px){
   header:is([data-layout=b],[data-layout=c],[data-layout=d]) nav{margin-left:0;gap:8px;font-size:14px}
   header:is([data-layout=b],[data-layout=c],[data-layout=d]) .pill{padding-inline:10px;gap:6px}
@@ -444,8 +479,8 @@ header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
   header .top-brand img[data-wordmark]{width:min(100%,246px);height:48px}
 }
 @media(max-width:459px){
-  #top:has([data-wordmark]) .pill{width:44px;height:44px;padding:0;justify-content:center}
-  #top:has([data-wordmark]) .pill :is(span,.arrow){display:none}
+  #top:has([data-wordmark]) .pill{width:44px;height:44px;padding:0;justify-content:center;--beam-size:34px}
+  #top:has([data-wordmark]) .pill :is(.contact-label,.arrow){display:none}
   #top:has([data-wordmark]) .mail-icon{display:block}
 }
 

@@ -1,3 +1,4 @@
+import {borderBeam} from './src/beam.mjs'
 import {metadata} from './src/seo.mjs'
 import {homeComponents,homePage,arrow,icon} from './src/home.mjs'
 import {plane} from './src/flight.mjs'
@@ -16,6 +17,7 @@ for(const night of [true,false]){
 }
 const shell=(await readFile('src/index.html','utf8'))
 .replace('@paperPlane','<div id="paper-plane" aria-hidden="true" hidden><svg class="trail"><path/></svg>'+plane+'</div>')
+.replace('@borderBeam',borderBeam)
 .replaceAll('@arrow',arrow)
 .replaceAll('@moon',icon('<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))

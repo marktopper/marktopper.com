@@ -14,6 +14,7 @@ test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
     const html=read('dist/'+path)
     assert.match(html,/<header id="top" data-layout="b">/,path)
     assert.match(html,/<header[^>]*>\s*<a[^>]*><img[^>]*src="\/logos\/w\.webp"/,path)
+    if(path!=='components/index.html')assert.match(html,/<a href="mailto:mark@diderichsen\.com"[^>]*aria-label="Get in touch"><span class="border-beam" aria-hidden="true">/,path)
     assert.match(html,/<link rel="icon"[^>]*href="\/kiln\.png"/,path)
   }
 })

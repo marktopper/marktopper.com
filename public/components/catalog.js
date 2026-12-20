@@ -134,7 +134,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
       {mix:replace(defaults,7,letter)})
   })
 
-  variants(15,'Navigation','','header','Try the navigation, theme switch and contact action at phone width.')
+  variants(15,'Navigation','','header','Try the navigation, theme switch and Get in touch beam at phone width.')
   sections[16].slice(2).forEach((style,i)=>{
     const logo=key(i)
     add('Logos','18'+logo.toUpperCase(),'Logo',style,'header','#top','View the mark at its actual size in the Capsule header.',{logo})
@@ -149,7 +149,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['07','Flight','Device clearance','clearance','#apps','Scroll through the gallery to move the devices around the plane.',{fly:'glide'}],
     ['08','Controls','Layout mixer','home-apps','#apps','Try another layout or flying object. Close the panel and use Mix layouts to reopen it. Changes stay in this preview.',{edit:'1'}],
     ['09','Buttons','Calls to action','home-intro','.actions','Hover or focus the primary and secondary actions.'],
-    ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.']
+    ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.'],
+    ['11','Buttons','Contact beam','header','#top','Hover or focus Get in touch to brighten the moving border. Reduced motion keeps the colors still.']
   ])add('Motion & controls','M'+id,name,style,example,target,hint,params)
   return entries
 }

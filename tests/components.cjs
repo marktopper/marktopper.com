@@ -34,7 +34,7 @@ async function check(browser){
   assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
   for(const entry of entries){
     const {code,target,params}=entry
-    if(process.argv[2]&&!code.startsWith('P01 13A')&&!['AR06','AR20','P01 13G','P03 07A','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
+    if(process.argv[2]&&!code.startsWith('P01 13A')&&!['AR06','AR20','P01 13G','P03 07A','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02','M11'].includes(code))continue
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
@@ -48,9 +48,17 @@ async function check(browser){
       })
       assert.ok(dimensions.length>=70&&dimensions.every(([w,h])=>w===1536&&h===564))
     }
-    if(code==='P03 07A'){
-      const beam=page.frameLocator('iframe').locator('.watch.in-view .watch-beam')
+    if(code==='P03 07A'||code==='M11'){
+      const control=code==='M11'?'#top .pill':'.watch'
+      const beam=page.frameLocator('iframe').locator(control+'.in-view .border-beam')
       await beam.waitFor()
+      if(code==='M11'){
+        const light=beam.locator('i').first()
+        const distance=()=>light.evaluate(el=>getComputedStyle(el).offsetDistance)
+        const start=await distance()
+        await light.evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+        assert.notEqual(await distance(),start)
+      }
       await page.click('#replay')
       await ready(code)
       await beam.waitFor()

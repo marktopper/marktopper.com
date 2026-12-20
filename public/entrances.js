@@ -21,6 +21,12 @@
     document.documentElement.classList.add('scroll-ready')
   }))
   if(!window.IntersectionObserver)return
+  // Each beam pauses independently when its control leaves the viewport.
+  const beams=new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.classList.toggle('in-view',entry.isIntersecting)
+  })
+  document.querySelectorAll('.border-beam').forEach(beam=>beams.observe(beam.parentElement))
+
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const pending=new Map()
   const candidates=new Map()

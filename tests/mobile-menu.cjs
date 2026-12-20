@@ -17,6 +17,12 @@ async function verify(browser){
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
   await page.goto(base+'/')
+  const contact=page.getByRole('link',{name:'Get in touch',exact:true})
+  const beam=contact.locator('.border-beam')
+  assert.equal(await contact.getAttribute('href'),'mailto:mark@diderichsen.com')
+  assert.equal(await beam.getAttribute('aria-hidden'),'true')
+  assert.ok(await beam.isVisible())
+  assert.equal(await beam.locator('i').first().evaluate(el=>getComputedStyle(el).animationName),'none')
   for(const width of [320,375,430,620,710,711,844,932]){
     await page.setViewportSize({width,height:width>710?390:730})
     await fits('header a,header button')
