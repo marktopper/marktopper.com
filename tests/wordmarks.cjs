@@ -6,14 +6,18 @@ async function check(browser){
   page.setDefaultTimeout(process.argv[2]?30000:7500)
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
+  await page.addInitScript(()=>localStorage.setItem('mt27.logo','b'))
   await page.goto(base+'/?edit=1#logo')
   const visible=page.locator('.choices button:visible')
   const brand=page.locator('#logo img')
-  assert.equal(await visible.count(),11)
+  assert.equal(await visible.count(),10)
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
+  assert.equal(await page.getByRole('button',{name:'W Kiln'}).getAttribute('aria-pressed'),'true')
+  assert.equal(await page.locator('#sections option:checked').innerText(),'18W · Logo')
   const names=page.getByRole('button',{name:/Full name · L/})
   await names.press('Enter')
   assert.equal(await visible.count(),10)
-  assert.equal(await brand.getAttribute('src'),'/mark.svg')
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
   for(const [index,key] of [...'lmnopqrstu'].entries()){
     const item=visible.nth(index)
     await item.click()
@@ -48,14 +52,14 @@ async function check(browser){
   assert.equal(new URL(await page.getAttribute('#logo','href'),base).searchParams.get('logo'),'u')
   await page.selectOption('#sections','Logo')
   await page.click('#reset')
-  assert.equal(await brand.getAttribute('src'),'/mark.svg')
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
   await page.goto(base+'/?edit=1&logo=af#logo')
-  assert.equal(await brand.getAttribute('src'),'/mark.svg')
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
 
   const fresh=page.getByRole('button',{name:/New · V/})
   await fresh.press('Enter')
   assert.equal(await visible.count(),10)
-  assert.equal(await brand.getAttribute('src'),'/mark.svg')
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
   for(const [index,key] of ['v','w','x','y','z','aa','ab','ac','ad','ae'].entries()){
     const item=visible.nth(index)
     await item.click()
@@ -87,7 +91,7 @@ async function check(browser){
   assert.equal(await brand.getAttribute('src'),'/logos/ae.webp')
   await page.selectOption('#sections','Logo')
   await page.click('#reset')
-  assert.equal(await brand.getAttribute('src'),'/mark.svg')
+  assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
 
   for(const header of 'abcde'){
     await page.goto(base+'/?edit=1&mix=fegaddaaaaaaaaa'+header+'&logo=m&theme='+(header==='b'||header==='e'?'dark':'light')+'#logo')

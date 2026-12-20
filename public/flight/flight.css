@@ -25,6 +25,7 @@ header{position:fixed;top:0;inset-inline:0;padding:22px 4%;display:flex;align-it
 header>*{pointer-events:auto}
 .brand,.tools,nav,nav button,#play,.go,.email,.links{display:flex;align-items:center;justify-content:center}
 .brand{height:44px}
+.brand img{object-fit:contain}
 [data-night] .brand img{filter:brightness(0) invert(1)}
 nav,.tools,.go,.links{border-radius:40px;box-shadow:var(--shadow);border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(16px)}
 nav{position:absolute;left:50%;translate:-50% 0;padding:4px;gap:2px}

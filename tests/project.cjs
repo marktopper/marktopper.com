@@ -13,6 +13,7 @@ async function run(browser){
   await page.goto(base+'/?edit=1#logo')
   assert.equal(await page.inputValue('#sections'),'Logo')
   const buttons=page.locator('.choices button:visible')
+  await page.getByRole('button',{name:/Symbols · A/}).click()
   assert.equal(await buttons.count(),11)
   for(const [index,k] of [...'abcdefghijk'].entries()){
     await buttons.nth(index).click()
@@ -49,7 +50,7 @@ async function run(browser){
   assert.equal(await page.getAttribute('#logo img','src'),'/logos/b.webp')
   for(const [i,id] of ids.entries())assert.equal(await page.getAttribute('#'+id,'data-layout'),'abcab'[i])
   await page.click('#reset')
-  assert.equal(await page.getAttribute('#logo img','src'),'/mark.svg')
+  assert.equal(await page.getAttribute('#logo img','src'),'/logos/w.webp')
 
   for(const key of ['a','b','c']){
     await page.goto(project+'?theme='+(key==='b'?'dark':'light')+'&case='+key.repeat(5))

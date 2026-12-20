@@ -47,8 +47,9 @@ aside{position:fixed;z-index:5;right:clamp(12px,2.4vw,36px);bottom:max(15px,env(
 #copy{color:var(--blue)}
 .bottom button:hover{text-decoration:underline}
 #link{width:100%}
-.portrait{display:block;background:var(--tint) url(/mark.svg) center/50% no-repeat;width:140px;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 28px}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{display:block;background:var(--tint);position:relative;width:140px;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 28px}
+.portrait:before{content:'';position:absolute;inset:25%;background:var(--ink);mask:url(/logos/w.webp) center/contain no-repeat}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover}
 form p{color:var(--muted);max-width:58ch;margin-bottom:20px}
 table{width:100%;border-collapse:collapse;text-align:left}
 th,td{padding:20px 12px 20px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -153,7 +154,6 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  .actions{gap:16px}
 }
 @media print{aside,.play,.theme,.copyEmail{display:none!important}}
-[data-theme=dark] .portrait{background-image:url(/mark-light.svg)}
 :root[data-theme=dark] .dark:hover{color:var(--paper)}
 :root .pill:hover{color:var(--paper)}
 :root .pill.dark:hover{background:var(--blue)}

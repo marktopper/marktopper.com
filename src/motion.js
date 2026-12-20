@@ -48,11 +48,14 @@ const projectPage=!!$('[data-project-sections]')
 const briefing=$('#reading.cph-brief')
 const storyNames=['Board','Trace','Window','Lens','Files']
 const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
+const defaultLogo='w'
+// Keep old experiments from overriding the chosen mark on returning visits.
+const logoPreference='logo.'+defaultLogo
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
 const logoGroup=key=>Object.keys(logoGroups).find(group=>logoGroups[group].includes(key))
 let logo,projectMix,brief
 function readExtras(params){
-  logo=[params.get('logo'),saved('logo')].find(validLogo)||'k'
+  logo=[params.get('logo'),saved(logoPreference)].find(validLogo)||defaultLogo
   brief=[params.get('brief'),saved('brief')].find(v=>/^[a-e]$/.test(v))||'a'
   projectMix=[params.get('case'),saved('case')].find(value=>/^[abc]{5}$/.test(value))||'aaaaa'
 }
@@ -265,7 +268,7 @@ for(const key of variants){
     if(button.hidden)return
     if(i===16){
       logo=key
-      save('logo',logo)
+      save(logoPreference,logo)
     }else if(i===8&&briefing){
       brief=key
       save('brief',brief)
@@ -348,11 +351,11 @@ document.addEventListener('keydown',e=>{
 $('#reset').onclick=()=>{
   flightChoice(new URLSearchParams())
   mix=defaults
-  logo='k'
+  logo=defaultLogo
   projectMix='aaaaa'
   brief='a'
   save('brief',brief)
-  save('logo',logo)
+  save(logoPreference,logo)
   save('case',projectMix)
   save('mix',mix)
   render()

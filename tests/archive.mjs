@@ -7,6 +7,14 @@ const read=path=>readFileSync(path,'utf8')
 const json=name=>JSON.parse(read('content/'+name+'.json'))
 const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.html'))
 
+test('Kiln is the static logo and tab icon throughout the portfolio',()=>{
+  for(const path of pages){
+    const html=read('dist/'+path)
+    assert.match(html,/<header[^>]*>\s*<a[^>]*><img[^>]*src="\/logos\/w\.webp"/,path)
+    assert.match(html,/<link rel="icon"[^>]*href="\/kiln\.png"/,path)
+  }
+})
+
 test('source collections each have an index and unique local detail pages',()=>{
   for(const [section,file,count] of [['projects','projects',48],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
     const records=json(file)
