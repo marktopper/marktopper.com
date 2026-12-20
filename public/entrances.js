@@ -161,7 +161,7 @@
       // An empty image box can intersect long before its pixels arrive.
       // Observe after load so the first measurement uses the current scroll position.
       const image=el.matches('img')?el:
-        el.matches('.portrait,.preview-window,.handset,.app-fan .device')?el.querySelector('img'):
+        el.matches('.portrait,.portrait-hero .constellation,.preview-window,.handset,.app-fan .device')?el.querySelector('img'):
         el.matches('.computer')?el.querySelector('img.current'):null
       if(!image)return once(el,action)
       function loaded(){
@@ -190,6 +190,7 @@
     watch(`
       header nav a,header .tools,.choices button,.intro>*,.intro h1 span,.scene img,
       .profile .portrait,.profile h3,.profile p,.profile .external,
+      .portrait-hero #bio,.portrait-hero .actions,.portrait-hero .constellation,
       .preview-frame,.preview-window,.preview-copy,.computer,
       #experience li :is(.mono,div,p),.ride-label,.ride-actions,.story .arrow,
       #contact .base,#contact .social a,#directory .footer-art,.more a,.related a,.next a,

@@ -51,3 +51,41 @@ export function journey(){
     </div>
   </section>`
 }
+
+// 01G shares the kinetic lettering and pause controls with the journey panel.
+export function portraitHero(bio){
+  const symbol=path=>`<path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="${path}"/>`
+  const shapes=[
+    emblem(1),symbol('M35 24 11 50l24 26m30-52 24 26-24 26M58 14 42 86'),
+    emblem(3),symbol('M16 24l23 24-23 23m34 0h31'),
+    emblem(2),symbol('M5 41h28l13-27 13 70 13-43h23'),
+    emblem(1),symbol('M42 12q-14 0-14 11v16q0 11-14 11 14 0 14 11v16q0 11 14 11M58 12q14 0 14 11v16q0 11 14 11-14 0-14 11v16q0 11-14 11'),
+    emblem(0),symbol('M24 13v59m0-14q48 0 48-30M16 82a8 8 0 1 1 16 0 8 8 0 1 1-16 0M64 20a8 8 0 1 1 16 0 8 8 0 1 1-16 0')
+  ]
+  const orbit=shapes.map((shape,i)=>{
+    const angle=(i*36-7)*Math.PI/180
+    const x=(50+45*Math.cos(angle)).toFixed(2),y=(50+45*Math.sin(angle)).toFixed(2)
+    return `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;color:var(--tone${[4,0,3,2,5,4,0,3,1,2][i]})"><g>${shape}</g></svg>`
+  }).join('')
+  const name=[...'Diderichsen.'].map((char,i)=>
+    `<span aria-hidden="true" style="--n:${i};--color:var(--tone${[0,2,4,3,5,1][i%6]})">${char}</span>`).join('')
+  return `<div id="intro" data-layout="g" class="portrait-hero coast">
+    <div class="kinetic">
+      <div class="identity-copy">
+        <div class="ride-label"><i aria-hidden="true"></i>Software engineer <span>/</span> Denmark</div>
+        <h1 aria-label="Mark Topper Diderichsen">Mark Topper
+          <button type="button" class="kinetic-word" disabled aria-label="Diderichsen. Replay the lettering">${name}</button>
+        </h1>
+        ${bio.replace('At <a','At&nbsp;<a')}
+      </div>
+      <div class="constellation">
+        <div class="sun-disc"></div>
+        <div class="orbit" aria-hidden="true">${orbit}</div>
+        <img src="/work/mark-at-work.webp" fetchpriority="high" width="1254" height="1254" alt="Illustration of Mark at his laptop">
+      </div>
+      <button class="orbit-control" type="button" hidden aria-label="Pause shapes">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg>
+      </button>
+    </div>
+  </div>`
+}

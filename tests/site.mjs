@@ -16,6 +16,24 @@ test('content and projects work without script rendering',()=>{
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
+test('the portrait preview merges only the introduction and journey and stays out of discovery',()=>{
+  const read=file=>readFileSync('dist/'+file,'utf8')
+  const preview=read('hero-test/index.html')
+  const sample=read('components/examples/home-portrait-hero.html')
+  const intro=page=>page.split('<div id="intro"')[1].split('</main>')[0].split('<section id="about"')[0]
+  assert.match(preview,/id="intro" data-layout="g"/)
+  assert.match(preview,/name="robots" content="noindex"/)
+  assert.equal(preview.match(/<h1/g)?.length,1)
+  assert.doesNotMatch(preview,/id="journey"|Take the ride|Copenhagen by bike|class="scene"/)
+  assert.match(html,/id="journey"/)
+  assert.doesNotMatch(html,/portrait-hero|mark-at-work/)
+  assert.match(intro(sample),/mark-at-work.webp/)
+  assert.doesNotMatch(sample,/id="about"|id="journey"/)
+  const sections=page=>[...page.matchAll(/<section id="([^"]+)"/g)].map(match=>match[1])
+  assert.deepEqual(sections(preview),sections(html).filter(id=>id!=='journey'))
+  for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read(file),/hero-test/)
+})
+
 test('motion respects visitor preferences',()=>{
   for(const file of ['style.css','studio.svg'])assert.match(readFileSync('dist/'+file,'utf8'),/prefers-reduced-motion:no-preference/)
 })

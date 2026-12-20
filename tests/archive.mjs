@@ -85,7 +85,7 @@ test('links, page anchors, assets and sitemap resolve throughout the build',()=>
   for(const filename of pages){
     const html=read('dist/'+filename)
     const listed=sitemap.includes('/'+filename.replace('index.html','')+'</loc>')
-    if(filename==='components/index.html'){
+    if(filename==='components/index.html'||filename==='hero-test/index.html'){
       assert.equal(listed,false)
       assert.ok(html.includes('<meta name="robots" content="noindex">'))
     }else assert.ok(listed,filename)

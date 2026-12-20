@@ -1,5 +1,5 @@
 import {borderBeam} from './src/beam.mjs'
-import {metadata} from './src/seo.mjs'
+import {metadata,origin} from './src/seo.mjs'
 import {homeComponents,homePage,arrow,icon} from './src/home.mjs'
 import {homeSections} from './src/placements.mjs'
 import {buildExamples} from './src/examples.mjs'
@@ -20,11 +20,22 @@ const shell=(await readFile('src/index.html','utf8'))
 .replaceAll('@moon',icon('<path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))
 const parts=homeComponents({projectCount,articleCount})
-let html=homePage(shell,parts,homeSections,directoryFooter)
-for(const [id,dest] of [['work','/projects/'],['experience','/resume/'],['writing','/blog/']]){
-  if(!homeSections.includes(id))html=html.replaceAll(`href="#${id}"`,`href="${dest}"`)
+function frontPage(ids){
+  let html=homePage(shell,parts,ids,directoryFooter)
+  for(const [id,dest] of [['work','/projects/'],['experience','/resume/'],['writing','/blog/']]){
+    if(!ids.includes(id))html=html.replaceAll(`href="#${id}"`,`href="${dest}"`)
+  }
+  return html
 }
-await writeFile('dist/index.html',html.replace('@metadata',()=>metadata('/')))
+await writeFile('dist/index.html',frontPage(homeSections).replace('@metadata',()=>metadata('/')))
+// The experiment is deliberately outside the public directory and sitemap.
+const previewIds=['portrait-hero',...homeSections.filter(id=>id!=='intro'&&id!=='journey')]
+const preview=frontPage(previewIds)
+const previewMeta=`<title>Mark Topper Diderichsen · Portrait preview</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${origin}/">`
+await mkdir('dist/hero-test',{recursive:true})
+await writeFile('dist/hero-test/index.html',preview.replace('@metadata',previewMeta))
 for(const file of ['previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 buildArchive(shell)

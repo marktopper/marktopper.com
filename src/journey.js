@@ -1,9 +1,10 @@
 ;(() => {
-  const section=document.querySelector('#journey')
-  const coast=section.querySelector('.coast')
-  const card=section.querySelector('.kinetic')
-  const word=section.querySelector('.kinetic-word')
-  const control=section.querySelector('.orbit-control')
+  const coast=document.querySelector('.coast')
+  const card=coast.querySelector('.kinetic')
+  const word=card.querySelector('.kinetic-word')
+  const control=card.querySelector('.orbit-control')
+  const portrait=coast.matches('.portrait-hero')
+  const staged=document.documentElement.classList.contains('preparing')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   let seen=false, paused=false, hovering=false, timer
   word.disabled=false
@@ -28,14 +29,16 @@
     clearTimeout(timer)
     light(true,!entrance)
     if(!reduce.matches && word.animate){
+      // A name that is already readable should keep its full opacity during the wave.
+      const rise=entrance&&!portrait
       for(const [index,letter] of Array.from(word.children).entries()){
         letter.getAnimations().filter(a=>a.id==='ink').forEach(a=>a.cancel())
         letter.animate([
-          {opacity:entrance?0:1,translate:entrance?'0 .32em':'0 0',scale:entrance?'.58':'1'},
+          {opacity:rise?0:1,translate:rise?'0 .32em':'0 0',scale:rise?'.58':'1'},
           {opacity:1,translate:'0 -.095em',scale:'1.1',offset:.48},
           {opacity:1,translate:'0 .016em',scale:'.98',offset:.76},
           {opacity:1,translate:'0 0',scale:'1'}
-        ],{id:'ink',duration:590,delay:index*(entrance?72:45),fill:'backwards',easing:'cubic-bezier(.27,.65,.36,1)'})
+        ],{id:'ink',duration:590,delay:index*(portrait?40:entrance?72:45),fill:'backwards',easing:'cubic-bezier(.27,.65,.36,1)'})
       }
     }
     timer=setTimeout(()=>light(hovering),entrance?1080:1250)
@@ -68,11 +71,12 @@
   }
   function enter(){
     coast.classList.add('entered')
-    if(!reduce.matches)replay(true)
+    if(!reduce.matches&&(!portrait||staged))replay(true)
   }
   document.addEventListener('visibilitychange',playback)
   reduce.addEventListener('change',()=>{
     clearTimeout(timer)
+    if(reduce.matches)for(const letter of word.children)letter.getAnimations?.().forEach(a=>a.cancel())
     light(false)
     playback()
   })

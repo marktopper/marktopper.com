@@ -1,0 +1,107 @@
+/* Only the portrait preview and its standalone example load this sheet. */
+.portrait-hero{
+  --tone0:#87d8ff;--tone1:#ff944d;--tone2:#78e7bb;
+  --tone3:#ff8087;--tone4:#ffda60;--tone5:#baa2ff;
+  --title:#fffaf0;--accent:#a9c6ff;--ground:#101934;
+  container-type:inline-size;margin:12px 0 clamp(32px,5vw,76px)
+}
+[data-theme=dark] .portrait-hero{--ground:#060c1c;--accent:#b4ceff}
+.portrait-hero .kinetic{
+  position:relative;isolation:isolate;overflow:clip;display:grid;align-items:center;
+  min-height:51cqw;border-radius:clamp(20px,2.4cqw,34px);color:var(--title);
+  background:radial-gradient(ellipse 52% 85% at 82% 50%,#284b966e,transparent),
+    linear-gradient(125deg,#20325d50,transparent 55%),var(--ground);
+  box-shadow:inset 0 0 0 1px #b1cbff25
+}
+.portrait-hero .identity-copy{padding:6cqw 0 6cqw 6cqw;position:relative;z-index:1;width:50%}
+.portrait-hero .ride-label{
+  display:flex;align-items:center;gap:.8em;color:#d0def5;text-transform:uppercase;
+  font:500 clamp(12px,1.12cqw,15px)/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.065em
+}
+.portrait-hero .ride-label span{opacity:.52}
+.portrait-hero .ride-label i{
+  width:1.55em;aspect-ratio:1.42;border-radius:2px;
+  background:linear-gradient(to right,transparent 31%,white 31% 42%,transparent 42%),
+    linear-gradient(#e6374c 42%,white 42% 58%,#e6374c 58%)
+}
+.portrait-hero h1{
+  width:max-content;margin:2.5cqw 0 2.2cqw -.045em;
+  font:700 7.95cqw/1.055 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.055em
+}
+.portrait-hero .kinetic-word{
+  display:block;font:inherit;letter-spacing:inherit;text-align:left;color:var(--accent);
+  touch-action:manipulation;white-space:nowrap;transform:none
+}
+.portrait-hero .kinetic-word:disabled{opacity:1;cursor:default}
+.portrait-hero .kinetic-word span{display:inline-block;color:inherit;transform-origin:50% 80%}
+.portrait-hero .kinetic-word span:last-child{color:var(--tone1);margin-left:.025em}
+.portrait-hero .kinetic-word.is-color span{color:var(--color)}
+.portrait-hero #bio{
+  font-size:clamp(18px,1.95cqw,27px);line-height:1.4;letter-spacing:-.03em;
+  max-width:18.6em;color:#dce6fa;text-wrap:balance
+}
+.portrait-hero #bio a{text-decoration:underline;text-decoration-color:#91acf0;text-underline-offset:.18em}
+.portrait-hero a:hover{color:var(--tone4)}
+.portrait-hero .actions{margin-top:3.3cqw;gap:2.5cqw;font-size:clamp(15px,1.45cqw,19px)}
+.portrait-hero .actions a{display:inline-flex;align-items:center;gap:.65em;min-height:46px}
+.portrait-hero .actions .pill{background:var(--title);color:#101934;padding:.8em 1.34em;border:0;font:inherit}
+.portrait-hero .actions .pill:hover{background:var(--tone4)}
+.portrait-hero :focus-visible{outline:3px solid var(--tone4);outline-offset:4px}
+.portrait-hero .orbit-control{
+  position:absolute;bottom:1.65cqw;right:1.65cqw;width:44px;height:44px;
+  display:grid;place-items:center;border:1px solid #ffffff62;border-radius:50%;background:var(--ground)
+}
+.portrait-hero .orbit-control:hover{background:var(--title);color:var(--ground)}
+.constellation{width:45%;aspect-ratio:1;position:absolute;right:3%;pointer-events:none}
+.constellation .sun-disc{
+  position:absolute;inset:15%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(155deg,#ffdf81 2%,#ffab52 50%,#f76743 90%)
+}
+.constellation .sun-disc:after{
+  content:'';position:absolute;inset:0;background:radial-gradient(#952c22ad 22%,transparent 26%) 0 0 / 5px 5px;
+  mask:linear-gradient(136deg,transparent 34%,#000)
+}
+.constellation:before,.constellation:after{
+  content:'';position:absolute;border-radius:50%;inset:5%;border:1px dashed #badaff48
+}
+.constellation:after{inset:11%;border:1px solid #badaff25}
+.constellation img{position:absolute;left:15%;width:70%;height:auto;bottom:17%;z-index:1}
+.constellation .orbit{position:absolute;inset:0;z-index:1}
+.constellation .orbit svg{position:absolute;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;fill:currentColor}
+.constellation .orbit svg:nth-child(odd){width:11%;height:11%;margin:-5.5% 0 0 -5.5%}
+.constellation .orbit g{transform-origin:50% 50%}
+@container(max-width:680px){
+  .portrait-hero .kinetic{grid-template-columns:100%;padding:5cqw 6cqw 7cqw;gap:3.5cqw}
+  .portrait-hero .identity-copy{width:100%;padding:0;text-align:center}
+  .portrait-hero .ride-label,.portrait-hero .actions{justify-content:center}
+  .portrait-hero h1{margin:4cqw auto 3.8cqw;font-size:min(14.85cqw,86px)}
+  .portrait-hero .kinetic-word{margin:auto}
+  .portrait-hero #bio{margin:auto;font-size:clamp(17px,4.75cqw,22px);max-width:20em}
+  .portrait-hero .ride-label{font-size:clamp(11px,2.9cqw,13px)}
+  .portrait-hero .actions{margin-top:5cqw;gap:5cqw}
+  .portrait-hero .actions .pill{padding-inline:1.12em}
+  .portrait-hero .orbit-control{top:8px;right:8px}
+  .constellation{position:relative;grid-row:1;right:auto;width:min(78cqw,310px);margin:auto}
+}
+@container(max-width:340px){
+  .portrait-hero .actions{font-size:14px;gap:4cqw}
+  .portrait-hero .actions a{gap:.42em}
+  .portrait-hero .actions .pill{padding-inline:.95em}
+  .portrait-hero .ride-label{gap:.55em;letter-spacing:.035em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .preparing .portrait-hero :is(#bio,.actions,.constellation):not(:focus-within,:target){opacity:0}
+  .portrait-hero .kinetic-word span{transition:color .28s var(--soft),transform .5s var(--ease);transition-delay:calc(var(--n) * 22ms)}
+  .portrait-hero .is-live .kinetic-word span:nth-child(odd){transform:translateY(-.075em) rotate(-5deg)}
+  .portrait-hero .is-live .kinetic-word span:nth-child(even){transform:translateY(.02em) rotate(4deg)}
+  .portrait-hero .orbit{animation:mark-orbit 58s linear infinite}
+  .portrait-hero .orbit svg{animation:mark-orbit 58s linear infinite reverse}
+  .portrait-hero .orbit svg:nth-child(odd) g{animation:mark-orbit 14s linear infinite}
+  .portrait-hero:is(:not(.running),.still) :is(.orbit,.orbit svg,.orbit g){animation-play-state:paused}
+  .portrait-hero .constellation{transition:scale .7s var(--ease)}
+  .portrait-hero .is-live .constellation{scale:1.045}
+  .portrait-hero .identity-copy>.revealed,.portrait-hero .constellation.revealed{animation:lift .72s var(--ease) backwards}
+  .portrait-hero #bio{--entry-ms:140}
+  .portrait-hero .actions{--entry-ms:220}
+  @keyframes mark-orbit{to{transform:rotate(360deg)}}
+}

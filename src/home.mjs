@@ -2,7 +2,7 @@ import {previews} from './previews.mjs'
 import {typeFilm,explorer} from './features.mjs'
 import {apps} from './apps.mjs'
 import {source} from './source.mjs'
-import {journey} from './journey.mjs'
+import {journey,portraitHero} from './journey.mjs'
 import jobs from '../content/employment.json' with {type:'json'}
 import MarkdownIt from 'markdown-it'
 const esc=new MarkdownIt().utils.escapeHtml
@@ -18,15 +18,17 @@ const roles=jobs.map(job=>`
   <p>${esc(job.description)}</p>${arrow}
 </a></li>`).join('')
 export function homeComponents({projectCount,articleCount}){
+  const bio=`<p id="bio">I build tools for AI coding agents. At <a href="#experience">Eupry</a>, I work on backend systems.</p>
+<div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub ${arrow}</a></div>`
   const parts={
+    'portrait-hero':portraitHero(bio),
     intro:`<div class="hero" id="intro" data-layout="f">
 <div class="scene"><noscript><picture><source srcset="/studio-night-still.svg" media="(prefers-color-scheme: dark)"><img src="/studio-still.svg" alt="A smiling desktop computer, plant and steaming coffee." width="880" height="560" fetchpriority="high"></picture></noscript></div>
 <button hidden class="play icon" aria-label="Pause scene" title="Pause scene"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg></button>
 <div class="intro">
 <div class="mono country"><i aria-hidden="true"></i>Software engineer &nbsp; / &nbsp; Denmark</div>
 <h1>Mark Topper <br>Diderichsen<span>.</span></h1>
-<p id="bio">I build tools for AI coding agents. At <a href="#experience">Eupry</a>, I work on backend systems.</p>
-<div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub ${arrow}</a></div>
+${bio}
 </div>
 </div>`,
     about:`<section id="about" data-layout="e">
@@ -66,7 +68,8 @@ export function homePage(shell,parts,ids,directory=''){
     if(!Object.hasOwn(parts,id))throw Error('Unknown home section '+id)
     return parts[id].replace('@contactBase',contactBase)
   })
-  const scripts={work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
+  if(ids.includes('portrait-hero'))shell=shell.replace('/journey.css','/portrait-hero.css')
+  const scripts={'portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
   const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
   return shell.replace('@sections',()=>main.join('\n'))
     .replace('@directory',()=>directory)
