@@ -11,7 +11,7 @@
     list.dataset.style=key
     const active=key>'e'
     list.classList.toggle('showcase',active)
-    // Keep the 48 previews inert until the visitor chooses a showcase layout.
+    // Keep the previews inert until the visitor chooses a showcase layout.
     if(!active&&!reset)return
     for(const card of list.children){
       if(!reset){

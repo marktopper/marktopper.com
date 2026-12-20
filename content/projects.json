@@ -1188,5 +1188,119 @@
       "I plan to build a website so people can request and manage their own subdomains without waiting for my reply.",
       "I’m also considering static hosting so a small site could live at the same address. Hosting is still an open question."
     ]
+  },
+  {
+    "title": "brawl.dots.to",
+    "slug": "brawl-dots-to",
+    "category": "Websites & apps",
+    "tags": [
+      "personal"
+    ],
+    "role": "Wildwood Arena · Browser game",
+    "description": "Wildwood Arena is a single-player WebGL game. You face Briarback in a woodland ring and need two round wins to take the match.",
+    "detailsHeading": "A minute in the ring",
+    "context": "Each round lasts 60 seconds. A tie sends both fighters back into the ring for another round with no point awarded.",
+    "details": [],
+    "repository": "marktopper/brawl.dots.to",
+    "tech": [
+      "WebGL 2"
+    ],
+    "original": false
+  },
+  {
+    "title": "avatar.dots.to",
+    "slug": "avatar-dots-to",
+    "category": "Developer tools",
+    "tags": [
+      "personal"
+    ],
+    "role": "Avatar Studio",
+    "description": "Avatar Studio lets you design a human, critter, bot or blob. Lock the features you like and shuffle the rest.",
+    "detailsHeading": "One portrait, several formats",
+    "context": "The editor, TypeScript library and HTTP handler share an SVG renderer. A seed gives you a repeatable starting point. Export the result as SVG, PNG or JPG, or embed an animated version.",
+    "details": [],
+    "repository": "marktopper/avatar.dots.to",
+    "tech": [
+      "SVG",
+      "TypeScript"
+    ],
+    "link": "https://avatar.dots.to/",
+    "original": false
+  },
+  {
+    "title": "icons.dots.to",
+    "slug": "icons-dots-to",
+    "category": "Developer tools",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "role": "Dots Icons",
+    "description": "Dots Icons pairs an SVG library with a studio for adjusting individual icons. Search by category, level of detail or motion.",
+    "detailsHeading": "From the library to the interface",
+    "context": "Choose an icon, adjust its stroke and colors, then copy the SVG into your project. The studio also lets you combine icons into actions and preview how they move.",
+    "details": [],
+    "repository": "icondots/icons.dots.to",
+    "tech": [
+      "SVG"
+    ],
+    "link": "https://icons.dots.to/",
+    "original": false
+  },
+  {
+    "title": "applicator.dev",
+    "slug": "applicator-dev",
+    "category": "Websites & apps",
+    "tags": [
+      "development"
+    ],
+    "role": "Applicator",
+    "description": "Applicator is in development. I’ll share the public site here when it launches.",
+    "details": [],
+    "original": false
+  },
+  {
+    "title": "ulties.com",
+    "slug": "ulties-com",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "Ulties · Studio website",
+    "description": "Ulties is my software studio. The site brings together client work, our own products and the engineering services we offer.",
+    "detailsHeading": "Choosing a starting point",
+    "context": "Someone planning a new app can explore web and mobile projects. Teams with an existing product can look at how we approach AI workflows, security reviews and ongoing maintenance.",
+    "details": [],
+    "link": "https://ulties.com/",
+    "original": false
+  },
+  {
+    "title": "ui.dots.to",
+    "slug": "ui-dots-to",
+    "category": "Developer tools",
+    "tags": [
+      "source"
+    ],
+    "role": "WebMotionLab",
+    "description": "WebMotionLab is a library of working interface examples. Compare ways to build the same interaction and see which dependencies each version needs.",
+    "detailsHeading": "Start with an interaction",
+    "context": "Pick a task such as opening a dialog or filtering a table. Preview the states, compare implementations by technology and copy the code that fits your project.",
+    "details": [],
+    "repository": "webmotionlab/catalog",
+    "link": "https://ui.dots.to/",
+    "original": false
+  },
+  {
+    "title": "checklist.dots.to",
+    "slug": "checklist-dots-to",
+    "category": "Developer tools",
+    "tags": [],
+    "role": "Checklist · Release planner",
+    "description": "Checklist helps teams prepare a website or app for release. Choose the platforms you’re shipping to and track manual and automated checks together.",
+    "detailsHeading": "What counts as complete",
+    "context": "A website scan examines one public page. You can review each result and save evidence, but progress only changes when you confirm a check. Export the checklist to share the release plan.",
+    "details": [],
+    "link": "https://checklist.dots.to/",
+    "original": false
   }
 ]

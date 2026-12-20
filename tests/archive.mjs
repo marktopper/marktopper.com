@@ -27,7 +27,7 @@ test('all pages opt into the shared navigation styles, including Paper Flight',(
 })
 
 test('source collections each have an index and unique local detail pages',()=>{
-  for(const [section,file,count] of [['projects','projects',48],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
+  for(const [section,file,count] of [['projects','projects',55],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
     const records=json(file)
     const index=read('dist/'+section+'/index.html')
     assert.ok(records.length>=count)
@@ -51,6 +51,20 @@ test('source collections each have an index and unique local detail pages',()=>{
   assert.ok(read('dist/projects/index.html').includes(json('archive').slug))
   for(const group of Object.values(json('packages')).flat()){
     for(const [pkg] of group.entries)assert.ok(read('dist/open-source/index.html').includes(pkg))
+  }
+})
+
+test('new project domains appear once each and only link to available destinations',()=>{
+  const directory=read('dist/projects/index.html')
+  for(const domain of ['brawl.dots.to','avatar.dots.to','icons.dots.to','applicator.dev','ulties.com','ui.dots.to','checklist.dots.to']){
+    const slug=domain.replaceAll('.','-')
+    assert.equal(directory.split('data-project="'+slug+'"').length,2,domain)
+    const page=read('dist/projects/'+slug+'/index.html')
+    assert.ok(page.includes('<h1>'+domain+'</h1>'))
+    assert.ok(!page.includes('View the original project page'))
+    if(domain==='applicator.dev')assert.ok(page.includes('In development'))
+    const live=!['applicator.dev','brawl.dots.to'].includes(domain)
+    assert.equal(page.includes('href="https://'+domain+'/'),live,domain)
   }
 })
 

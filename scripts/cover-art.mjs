@@ -238,6 +238,32 @@ cover('dots-to','rose',7,at(-12,-2,-10,mail,1.14)+at(84,23,0,disc(0,0,42,lilac)+
   tail(-128,0,-12)+star(148,-44,22,paper))
 
 
+// Standalone projects in the 2027 directory.
+const axe=rect(-8,-88,16,191,7,gold)+path('M-7-74Q-32-66-58-86Q-77-47-57-14Q-39-38-7-34Z',paper)+
+  path('M-44-78Q-57-49-43-26L-57-14Q-77-47-58-86Z',sky)+rect(-12,-74,26,40,4,red)+line('M-7 64H7M-7 78H7')
+cover('brawl-dots-to','lime',4,at(-154,31,-12,leaf,.8)+at(152,12,168,leaf,.85)+
+  at(-4,1,-42,axe)+at(4,1,42,'<g transform="scale(-1 1)">'+axe+'</g>')+star(0,-71,20,gold)+rays(0,66,180))
+const avatarEars=path('M-68-15L-62-76Q-35-71-21-46H21Q35-71 62-76L68-15Z',gold)
+cover('avatar-dots-to','violet',6,at(-123,13,-13,bot(mint),.75)+at(123,6,16,disc(0,0,45,pink)+smile(0,0,1.3))+
+  at(-2,3,-6,disc(0,0,95,paper)+circle(0,0,82,sky)+avatarEars+rect(-68,-46,136,109,48,gold)+
+    spot(-26,-6,7)+spot(26,-6,7)+spot(-45,12,9,pink)+spot(45,12,9,pink)+
+    path('M-7 7H7L0 14Z',ink)+line('M0 14q-10 21-23 6M0 14q10 21 23 6'))+star(187,-55,19))
+const iconTiles=repeat(4,i=>at(i%2?44:-44,i<2?-43:43,0,card(-37,-37,74,74,15,paper)+
+  [heart(0,1,23),star(0,0,27,lilac),bolt(0,0,.62),tick(0,0,23)][i]))
+cover('icons-dots-to','peach',1,at(0,-3,8,iconTiles)+code(-159,8,.74)+star(140,-40,21,paper)+plus(166,33,.88))
+cover('applicator-dev','ice',7,at(-2,-4,-7,card(-92,-74,184,148,15,paper)+line('M-92-40H92')+
+  repeat(3,i=>spot(-73+i*15,-57,4,[red,gold,mint][i]))+code(0,15,1.33,blue))+tail(-121,4,-7)+star(135,-47,24,gold)+star(166,25,11,paper))
+cover('ulties-com','lemon',0,at(-22,-7,-5,terminal+code(-12,7,.96,mint))+
+  at(74,17,10,phone+bolt(0,0,.83),.95)+rays(136,-53,47)+star(-168,-20,22,paper))
+const pointer=path('M-23-33L36 9L10 11L23 34L6 42L-7 19L-24 39Z',gold)
+cover('ui-dots-to','rose',2,at(-44,-36,-8,card(-61,-33,122,66,32,blue)+circle(28,0,23,paper))+
+  at(28,34,-8,card(-74,-28,148,56,11,paper)+line('M-50 0H44',ink,5)+circle(-8,0,14,mint))+
+  at(80,10,4,pointer)+star(120,-55,17,paper)+plus(-149,34,.91))
+cover('checklist-dots-to','jade',5,at(-10,1,5,card(-73,-88,146,176,10,paper)+
+  rect(-35,-97,70,25,7,sky)+repeat(3,i=>at(-43,-40+i*42,0,rect(-12,-12,24,24,5,i<2?mint:paper)+
+    (i<2?line('M-6-2l7 7 15-19',ink,5):'')+bars(28,-6,66,2,12))))+
+  tick(75,41,43,gold)+rays(130,-11,53)+star(-154,11,22,paper))
+
 // Milestones. Draw symbolic awards instead of fabricating credentials or seals.
 const laurel=repeat(2,i=>`<g transform="scale(${i?-1:1} 1)">`+
   line('M-51 85Q-167 52-125-61',ink,3)+

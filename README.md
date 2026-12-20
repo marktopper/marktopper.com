@@ -16,6 +16,8 @@ Open http://127.0.0.1:4173 and rebuild after edits. The lint command checks Java
 
 Edit the introduction, featured articles and contact links in `src/home.mjs`. The P01 04A Experience rows, résumé and employer pages share `content/employment.json`. Keep each employer slug stable for `/resume/<slug>/` and its résumé anchor. Each work entry pairs a project slug with its display name. Check the standalone timeline and employer examples (AR19A–C) after editing roles. The home project grid lives in `src/previews.mjs`. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
 
+Add new projects to `content/projects.json` and short list captions to `content/catalog.json`. Set `"original": false` on entries with no counterpart on the original portfolio. Omit `link` until a public site is available. The project list, filters, page directory and sitemap use the same records.
+
 ## Project and achievement artwork
 
 [AR20 · Cover collection](https://marktopper-com-2027.vercel.app/components/#AR20) shows all project and achievement covers. Select a thumbnail to open the full image. Use the PR or AC number and title when discussing a cover.
@@ -54,7 +56,9 @@ Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or 
 
 ## Layout mixer
 
-[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
+Assign each new public route the next unused P number in `content/page-codes.json`. Keep retired numbers reserved and preserve codes across menu reorders. Paper Flight uses P02 separately in `public/review.js` because it stays outside the public directory.
+
+[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Use the P number to identify a page in feedback, even if its menu position changes. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
 
 On preview hosts, choose **Mix layouts** on any page with undecided styles, or **P02 · Pages** on Paper Flight. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
 
@@ -118,7 +122,7 @@ Open [03G · Projects](https://marktopper-com-2027.vercel.app/?edit=1#work) for 
 
 Hold the pointer over a preview to expand it. Move vertically to explore the screenshot. Keyboard users can focus a preview, use ↑ and ↓ to pan and press Enter to visit the project. On touchscreens, scrolling opens previews and one tap follows the link. Reduced motion shows the expanded images without the automatic movement.
 
-Selected work includes 13 cards. AutoAgents and AutoSkills remain in the full Projects directory and the app gallery. The website captures in `public/previews` come from [Outcall](https://www.outcall.dev/), [AutoAgents](https://autoagents.dev/), [AutoSkills](https://autoskills.dev/), [Shipper CLI](https://shippercli.com/), [Sir](https://sir.sh/), [GetPatched](https://getpatched.dev/), [TestParity](https://testparity.com/), [Vulns.cc](https://vulns.cc/) and [MathPHP](https://mathphp.com/). Copenhagen Airport, REMA 1000, HackerOS and Laravel Voyager reuse their project galleries. Dots.to uses the archive illustration. The [Brawl](https://github.com/marktopper/brawl.dots.to) card has original vector artwork and links directly to the public source. Edit the selection, illustrations and captions in src/previews.mjs. The grid lazy-loads the screenshots. Gallery layouts 13F–H reuse the three desktop images. Run node tests/previews.cjs with the browser setup below.
+Selected work includes 13 cards. AutoAgents and AutoSkills remain in the full Projects directory and the app gallery. The website captures in `public/previews` come from [Outcall](https://www.outcall.dev/), [AutoAgents](https://autoagents.dev/), [AutoSkills](https://autoskills.dev/), [Shipper CLI](https://shippercli.com/), [Sir](https://sir.sh/), [GetPatched](https://getpatched.dev/), [TestParity](https://testparity.com/), [Vulns.cc](https://vulns.cc/) and [MathPHP](https://mathphp.com/). Copenhagen Airport, REMA 1000, HackerOS and Laravel Voyager reuse their project galleries. Dots.to uses the archive illustration. The [Brawl](https://github.com/marktopper/brawl.dots.to) card has original vector artwork and links to its project page, where visitors can open the public source. Edit the selection, illustrations and captions in src/previews.mjs. The grid lazy-loads the screenshots. Gallery layouts 13F–H reuse the three desktop images. Run node tests/previews.cjs with the browser setup below.
 
 ## Code in motion
 

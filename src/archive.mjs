@@ -140,7 +140,7 @@ function projectBody(p){
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
     ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
-    <p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`
+    ${p.original===false?'':`<p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`}`
   if(p.slug==='copenhagen-airport')return details
   return `${projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
@@ -297,7 +297,6 @@ export function buildArchive(home){
       (job?'<h2>'+esc(job.company)+'</h2><p class="meta">'+esc([job.position,job.start+' – '+job.end].join(' · '))+'</p>':'')+
       para(ch.story)+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'ride'))
   })
-  // Append employers after the existing page groups to preserve their review numbers.
   const timeline=homeSections.includes('experience')?'/#experience':'/resume/'
   for(const job of jobs)page(route('resume',job),job.title+' · Experience',rolePage(job,timeline),job)
   const rss=articles.slice(0,30).map(p=>{
@@ -307,7 +306,13 @@ export function buildArchive(home){
   writeFileSync('dist/feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Mark Topper Diderichsen</title><link>${origin}/blog/</link><description>Engineering notes and developer news</description>${rss}</channel></rss>`)
   writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)
   writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>')
-  writeFileSync('dist/pages.json',JSON.stringify(directory))
+  // Page references stay fixed when the archive grows or the menu is reordered.
+  const codes=read('page-codes')
+  const entries=directory.map(([path,title])=>{
+    if(!codes[path])throw Error('Missing review code for '+path+' in content/page-codes.json')
+    return [path,title,codes[path]]
+  })
+  writeFileSync('dist/pages.json',JSON.stringify(entries))
   console.log('Generated',paths.length,'pages')
 }
 

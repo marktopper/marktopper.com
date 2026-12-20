@@ -7,8 +7,8 @@ const portfolioReview=(()=>{
   const sectionNumber=i=>['17','18','12','13','15','11','05','20'][i-15]||number(i)
   async function populate(select){
     const entries=await (await fetch('/pages.json')).json()
-    const names=new Map(entries)
-    names.set('/flight/','Paper Flight')
+    const labels=new Map(entries.map(([path,title,code])=>[path,code+' · '+title]))
+    labels.set('/flight/','P02 · Paper Flight')
     const groups=new Map([['Portfolio',new Set(pinned)]])
     for(const [path] of entries){
       const parts=path.split('/').filter(Boolean)
@@ -17,12 +17,11 @@ const portfolioReview=(()=>{
       groups.get(group).add(path)
     }
     const lists=[]
-    let index=0
     for(const [group,paths] of groups){
       const list=document.createElement('optgroup')
       list.label=group[0].toUpperCase()+group.slice(1)
       for(const path of paths){
-        list.append(new Option('P'+number(index++)+' · '+names.get(path),path))
+        list.append(new Option(labels.get(path),path))
       }
       lists.push(list)
     }

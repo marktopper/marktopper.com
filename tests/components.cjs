@@ -46,7 +46,7 @@ async function check(browser){
         await Promise.all(images.map(img=>img.decode()))
         return images.map(img=>[img.naturalWidth,img.naturalHeight])
       })
-      assert.ok(dimensions.length>=63&&dimensions.every(([w,h])=>w===1536&&h===564))
+      assert.ok(dimensions.length>=70&&dimensions.every(([w,h])=>w===1536&&h===564))
     }
     if(entry.example==='airport-film'){
       const progressing=()=>page.waitForFunction(()=>Number(document.querySelector('iframe').contentDocument.querySelector('.reel-controls input')?.value)>0)

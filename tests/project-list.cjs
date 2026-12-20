@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
+const projects=require('../content/projects.json')
 const url=base+'/projects/?edit=1&mix=fegaddafaaaaaaab#catalog'
 
 async function verify(browser){
@@ -19,7 +20,7 @@ async function verify(browser){
     assert.equal(await choices.count(),15)
     const paths=()=>page.locator('.cards a.entry').evaluateAll(rows=>rows.map(row=>row.pathname))
     const links=await paths()
-    assert.equal(new Set(links).size,48)
+    assert.deepEqual(links.slice().sort(),projects.map(p=>'/projects/'+p.slug+'/').sort())
     const choose=async letter=>{
       const button=choices.nth(letter.charCodeAt(0)-97)
       if(width<600)await button.tap()
@@ -32,7 +33,7 @@ async function verify(browser){
     for(const letter of 'fghijklmno'){
       await choose(letter)
       assert.deepEqual(await paths(),links)
-      assert.equal(await page.locator('.work-preview:visible .preview-frame:visible').count(),48)
+      assert.equal(await page.locator('.work-preview:visible .preview-frame:visible').count(),projects.length)
       const result=await page.evaluate(()=>{
         const rect=el=>[el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight]
         const rows=[...document.querySelectorAll('.work-preview')]
@@ -81,7 +82,7 @@ async function verify(browser){
     assert.equal(await page.locator('.entry:visible').count(),1)
     await page.click('button[type=reset]')
     await choose('a')
-    assert.equal(await page.locator('.crop:visible').count(),48)
+    assert.equal(await page.locator('.crop:visible').count(),projects.length)
     assert.equal(await page.locator('.preview-frame:visible').count(),0)
     await choose('o')
     await page.click('#close')
@@ -103,7 +104,7 @@ async function verify(browser){
     await page.close()
   }
   assert.deepEqual(errors,[])
-  console.log('P04 08F–O, 48 project links, filters, keyboard, touch, saved picks and other archives passed')
+  console.log(`P04 08F–O, ${projects.length} project links, filters, keyboard, touch, saved picks and other archives passed`)
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

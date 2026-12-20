@@ -32,6 +32,17 @@ test('the mixer and both Studio palettes are in the build',()=>{
   assert.doesNotMatch(html,/@(moon|controls|portrait|sliders)/)
 })
 
+test('page codes stay unique across menu groups and project additions',()=>{
+  const directory=JSON.parse(readFileSync('dist/pages.json','utf8'))
+  const codes=new Map(directory.map(([path,,code])=>[path,code]))
+  assert.equal(new Set(['P02',...codes.values()]).size,codes.size+1)
+  for(const code of codes.values())assert.match(code,/^P[0-9]{2,}$/)
+  assert.equal(codes.get('/blog/interactive-bicycle-ride/'),'P59')
+  assert.equal(codes.get('/resume/novasa/'),'P308')
+  assert.equal(codes.get('/projects/brawl-dots-to/'),'P309')
+  assert.equal(codes.get('/projects/checklist-dots-to/'),'P315')
+})
+
 test('every page is selectable and has one shared mixer',()=>{
   const directory=JSON.parse(readFileSync('dist/pages.json','utf8'))
   assert.ok(directory.length>=304)
@@ -111,11 +122,11 @@ test('Lettering and Explorer provide real links before scripts run',()=>{
   const targets=[...section('explore').matchAll(/href="\/projects\/([^/]+)\/" aria-label="([^"]+)"/g)]
   assert.equal(new Set(targets.map(m=>m[1])).size,7)
   for(const [,slug,title] of targets)assert.equal(projects.find(p=>p.slug===slug).title,title)
-  assert.match(section('explore'),/href="\/projects\/" class="explore-all">All 48 projects/)
+  assert.ok(section('explore').includes(`href="/projects/" class="explore-all">All ${projects.length} projects`))
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
 })
 
-test('selected work cards use local media and link to project pages or the Brawl source',()=>{
+test('selected work cards use local media and link to project pages',()=>{
   const gallery=html.split('<div class="work-previews">')[1].split('</div>')[0]
   const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
   const expected=[
@@ -123,8 +134,8 @@ test('selected work cards use local media and link to project pages or the Brawl
     'shipper','sir','getpatched','hackeros','testparity','vulns-cc','dots-to','brawl-dots-to','mathphp','laravel-voyager'
   ]
   assert.deepEqual([...gallery.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]),expected)
-  assert.deepEqual(slugs,expected.filter(slug=>slug!=='brawl-dots-to'))
-  assert.match(gallery,/data-project="brawl-dots-to" href="https:\/\/github\.com\/marktopper\/brawl\.dots\.to"/)
+  assert.deepEqual(slugs,expected)
+  assert.ok(readFileSync('dist/projects/brawl-dots-to/index.html','utf8').includes('href="https://github.com/marktopper/brawl.dots.to"'))
   assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]

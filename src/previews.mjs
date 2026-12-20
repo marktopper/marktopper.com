@@ -36,8 +36,8 @@ const selectedWork=[
   ['testparity','TestParity','Developer tools','See which lines a file’s own tests cover and which other tests reach by accident.',screen('testparity',3000)],
   ['vulns-cc','Vulns.cc','Security','Compare what different sources say about the same vulnerability.',screen('vulns-cc',3000)],
   ['dots-to','Dots.to','Subdomains','Free subdomains for personal projects, set up by email.',image('/panoramas/dots-to.webp',1536,564)],
-  ['brawl-dots-to','brawl.dots.to','Browser game','Wildwood Arena, a WebGL duel in a woodland ring. View the source on GitHub.',
-    image('/previews/brawl.svg',1280,832),'https://github.com/marktopper/brawl.dots.to'],
+  ['brawl-dots-to','brawl.dots.to','Browser game','Wildwood Arena, a WebGL duel in a woodland ring.',
+    image('/previews/brawl.svg',1280,832)],
   ['mathphp','MathPHP','PHP library','Evaluate formulas written as text and limit how much work a calculation can take.',screen('mathphp',3000)],
   ['laravel-voyager','Laravel Voyager','Open source','I maintained this Laravel admin panel and added multilingual support and Composer plugins.',
     image('/showcase/voyager/database-manager.png',2224,1540)+image('/showcase/voyager/media_manager.png',2206,1148)]
@@ -54,8 +54,8 @@ export function previewFrame(slug,name,arrow,panorama='',initials=''){
       </span>`
 }
 export function previews(arrow){
-  const cards=selectedWork.map(([slug,name,category,summary,,href='/projects/'+slug+'/'],i)=>{
-    return `<a class="work-preview" data-project="${slug}" href="${href}">
+  const cards=selectedWork.map(([slug,name,category,summary],i)=>{
+    return `<a class="work-preview" data-project="${slug}" href="/projects/${slug}/">
       ${previewFrame(slug,name,arrow)}
       <span class="preview-copy">
         <span class="preview-type mono"><span>${String(i+1).padStart(2,'0')}</span> ${category}</span>
