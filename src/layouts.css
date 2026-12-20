@@ -346,6 +346,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 header[data-layout=b]{border:0}
 header[data-layout=b] nav{padding:2px 6px;gap:0;border-radius:32px;background:var(--surface);box-shadow:0 6px 26px #162d570d,0 0 0 1px var(--line)}
 header[data-layout=b] nav a{padding:12px clamp(11px,1.65vw,26px);border-radius:24px}
+header[data-layout=b] nav a::after{content:none}
 header[data-layout=b] nav a:is(:hover,:focus-visible){background:var(--tint);color:var(--blue)}
 header[data-layout=b] .pill{background:var(--ink);color:var(--paper)}
 /* 17C — compact, left-aligned index. */
@@ -390,7 +391,7 @@ header[data-layout=e] .pill{border-radius:6px}
 }
 @media(prefers-reduced-motion:no-preference){
   header[data-layout] nav a{transition:color .22s,background .32s var(--soft),translate .34s var(--ease)}
-  header[data-layout] nav a:hover{translate:0 -2px}
+  header[data-layout]:not([data-layout=b]) nav a:hover{translate:0 -2px}
 }
 
 .top-brand img[data-logo]{height:40px;object-fit:contain}

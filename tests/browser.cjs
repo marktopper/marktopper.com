@@ -4,6 +4,23 @@ const assert = require('node:assert/strict')
 const url = process.argv[2] || 'http://127.0.0.1:4173'
 
 async function verify(browser) {
+  const capsule=await browser.newPage({colorScheme:'dark',reducedMotion:'no-preference'})
+  await capsule.goto(url+'/')
+  const experience=capsule.locator('header nav a[href="#experience"]')
+  const restingColor=await experience.evaluate(link=>getComputedStyle(link).backgroundColor)
+  await experience.hover()
+  await experience.evaluate(async link=>{
+    await Promise.allSettled(link.getAnimations({subtree:true}).map(animation=>animation.finished))
+  })
+  assert.ok(await experience.evaluate((link,resting)=>{
+    const nav=link.parentElement.getBoundingClientRect()
+    const pill=link.getBoundingClientRect()
+    const tint=getComputedStyle(link).backgroundColor
+    return getComputedStyle(link,'::after').content==='none' &&
+      tint!==resting && tint!=='rgba(0, 0, 0, 0)' &&
+      Math.abs((pill.top-nav.top)-(nav.bottom-pill.bottom))<1
+  },restingColor),'Capsule hover stays centered without the shared underline')
+  await capsule.close()
   const page = await browser.newPage({viewport:{width:1200,height:880},reducedMotion:'reduce'})
   page.setDefaultTimeout(30000)
   await page.goto(url+'/?mix=aaaaaaa&theme=light')
