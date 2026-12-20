@@ -228,19 +228,7 @@ function reader(section,p,meta,body,back=''){
       <div class="prose">${body}</div></article>`
 }
 
-function archiveFrame(home){
-  const archiveScript=readFileSync('src/archive.js','utf8')
-  const shell=home.split('<main id="main">')[0]
-    .replace('<link rel="stylesheet" href="/journey.css">','')
-    .replace('<link rel="stylesheet" href="/source.css">','')
-    .replace('<link rel="stylesheet" href="/apps.css">','')
-    .replace('<link rel="stylesheet" href="/features.css">','')
-    .replace('<link rel="stylesheet" href="/previews.css">','')
-    .replace('<body>','<body class="library">')
-    .replace('</head>','<link rel="stylesheet" href="/archive.css"><link rel="stylesheet" href="/footer.css"></head>')
-    .replace('href="#top"','href="/"')
-  const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
-  const directory=`<footer id="directory">
+export const directoryFooter=`<footer id="directory" data-layout="f">
     <a class="brand" href="/" aria-label="Mark Topper Diderichsen">Mark Topper<span> Diderichsen</span></a>
     <a class="post-contact" href="mailto:mark@diderichsen.com">Get in touch ${arrow}</a>
     <div class="more">
@@ -250,6 +238,19 @@ function archiveFrame(home){
     <a href="/feed.xml">RSS</a><a class="return-top" href="#top">Back to top ↑</a></div>
     <div class="footer-art" aria-hidden="true"></div>
   </footer>`
+
+function archiveFrame(home){
+  const archiveScript=readFileSync('src/archive.js','utf8')
+  const shell=home.split('<main id="main">')[0]
+    .replace('<link rel="stylesheet" href="/journey.css">','')
+    .replace('<link rel="stylesheet" href="/source.css">','')
+    .replace('<link rel="stylesheet" href="/apps.css">','')
+    .replace('<link rel="stylesheet" href="/features.css">','')
+    .replace('<link rel="stylesheet" href="/previews.css">','')
+    .replace('<body>','<body class="library">')
+    .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
+    .replace('href="#top"','href="/"')
+  const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
   return (body,{caseStudy=false,footer=true,classic}={})=>{
     const pageHead=caseStudy?
@@ -257,7 +258,7 @@ function archiveFrame(home){
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
     const layout=classic?` data-classic="${classic}" data-heading="a" data-layout="a"`:''
-    return head+'<main id="main"'+layout+'>'+body+'</main>'+(footer?directory:'')+scripts
+    return head+'<main id="main"'+layout+'>'+body+'</main>'+(footer?directoryFooter:'')+scripts
   }
 }
 

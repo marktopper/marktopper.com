@@ -6,7 +6,7 @@ const classicArchive=$('#main').dataset.classic
 const archiveSections=[6,reader?8:7]
 // Preserve the original section numbers and letter positions in shared links.
 // The final mix letter controls header 17. Section 16 is retired.
-const {defaults,caseDefaults,airportBackground,projectStyles,headerPositions}=portfolioReview
+const {defaults,defaultHeader,caseDefaults,airportBackground,projectStyles,headerPositions}=portfolioReview
 const projectList=$('[data-project-list]')
 const projectDirectory=$('.project-directory')
 const sections=portfolioReview.sections.slice()
@@ -17,12 +17,13 @@ function normalizeMix(value){
   if(!validMix(value))return
   // Seven-letter links predate the archive, gallery and header controls.
   if(value.length===7)return defaults
-  return Array.from(defaults,(key,i)=>fixed(i)?key:value[i]||key).join('')
+  return Array.from(defaults,(key,i)=>(fixed(i)||(!portfolioReview.inLibrary&&i===9))?key:value[i]||key).join('')
 }
 function readMix(params){
   // Explicit previews can still show earlier headers. Local experiments must not override 17B.
   const shared=normalizeMix(params.get('mix'))
   if(shared)return shared
+  if(portfolioReview.inLibrary)return defaults
   const stored=normalizeMix(saved(mixPreference)) || normalizeMix(saved('mix')) || defaults
   return stored.slice(0,15)+defaults[15]
 }
@@ -43,7 +44,7 @@ headerPositions.forEach(([key,name,hint],i)=>{
 })
 let logo,projectMix,fall,cphbg
 function readExtras(params){
-  positionChoice.value=[params.get('header'),!portfolioReview.inLibrary&&saved('header')].find(validHeader)||'current'
+  positionChoice.value=portfolioReview.inLibrary&&validHeader(params.get('header'))?params.get('header'):defaultHeader
   cphbg=portfolioReview.inLibrary&&validCphBg(params.get('cphbg'))?params.get('cphbg'):airportBackground
   const requested=params.get('fall')
   fall=portfolioReview.inLibrary ? (requested==='0'||validFall(requested)?requested:'1')
@@ -64,6 +65,11 @@ const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
 const pages = $('#pages')
+if(!portfolioReview.inLibrary){
+  $('.position-bar').hidden=true
+  launch.lastChild.textContent=' Review pages'
+  $('aside').setAttribute('aria-label','Page review')
+}
 const sectionLabel=i=>sections[i][1]
 function choiceCode(i){
   const number=portfolioReview.sectionNumber(i)
@@ -144,13 +150,10 @@ function renderOrbit(){
   effects.hidden=mix[12]!=='a'
   Array.from(effects.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(fall===String(i+1))))
 }
-// Only undecided sections appear in the mixer. Project sections have their own
-// indices even when they share a display number with a final homepage design.
-const active=projectPage
-  ?(portfolioReview.inLibrary?[22,17,19,9]:[9]).filter(i=>target(i))
-  :projectDirectory||classicArchive?[9].filter(i=>target(i))
-  :library?[...archiveSections,9].filter(i=>target(i)):$('#apps')?[12]:[]
-// Header position remains available without a section picker.
+// Public pages keep numbered review links. Layout choices live in standalone examples.
+const active=!portfolioReview.inLibrary?[]
+  :projectPage?[22,17,19,9].filter(i=>target(i))
+  :library?[...archiveSections,9].filter(i=>target(i)):orbit?[12]:[]
 const hasVariations=active.length>0
 const initial=active[0]
 const jump=$('#jump-section')
@@ -345,7 +348,6 @@ headerSize.observe(header)
 headerSize.observe(headerNav)
 headerSize.observe(root)
 positionChoice.onchange=()=>{
-  save('header',positionChoice.value)
   applyHeaderPosition()
   syncURL()
   $('#mixer [role=status]').textContent=positionChoice.selectedOptions[0].title
@@ -515,8 +517,7 @@ document.addEventListener('keydown',e=>{
 })
 $('#reset').onclick=()=>{
   mix=defaults
-  positionChoice.value='current'
-  save('header','current')
+  positionChoice.value=defaultHeader
   logo=defaultLogo
   projectMix=caseDefaults
   cphbg=airportBackground
@@ -593,7 +594,8 @@ render()
 syncLinks(preferences)
 root.classList.add('ready')
 function restoreSelector(params,initialLoad=false){
-  const available=portfolioReview.showSelector(params)&&(hasVariations||portfolioReview.currentPath==='/'||params.get('edit')==='1')
+  // Keep the launcher available after collapsing review and following a hash link.
+  const available=(params.get('edit')??preferences.get('edit'))==='1'
   $('aside').hidden=!available
   root.classList.toggle('can-mix',available)
   const open=available&&params.get('edit')==='1'

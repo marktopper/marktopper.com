@@ -19,7 +19,7 @@ async function verify(browser){
   await word.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   await page.waitForSelector('.coast.entered .kinetic-word.is-color')
   await page.waitForSelector('.kinetic-word:not(.is-color)')
-  assert.equal(await page.isVisible('.launch'),true)
+  assert.equal(await page.isVisible('.launch'),false)
   assert.equal(await page.isVisible('#mixer'),false)
   await word.hover()
   await page.waitForSelector('.kinetic.is-live')
@@ -44,7 +44,7 @@ async function verify(browser){
   // Ten-letter links published before this section still resolve to their original choices.
   await page.goto(base+'/?edit=1&mix=heaaaeddda#journey',{waitUntil:'domcontentloaded'})
   await page.waitForSelector('#intro[data-layout=f]')
-  assert.ok(await page.isVisible('#header-position'))
+  assert.ok(await page.isHidden('#header-position'))
   assert.equal(await page.locator('#journey').getAttribute('data-layout'),'a')
   assert.equal(await page.locator('.choices button:visible').count(),0)
   assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaeddda')

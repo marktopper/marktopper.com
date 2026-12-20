@@ -56,7 +56,7 @@ async function verify(browser){
     assert.equal(await stage.getAttribute('data-playback'),'finished')
   }
   await page.goto(base+'/?edit=1&mix=heaaaedddaded#explore')
-  assert.ok(await page.isVisible('#header-position'))
+  assert.ok(await page.isHidden('#header-position'))
   assert.equal(await page.locator('#apps').count(),0)
   await page.emulateMedia({reducedMotion:'reduce'})
   assert.equal(await page.locator('.choices button:visible').count(),0)
@@ -73,7 +73,7 @@ async function verify(browser){
   for(const id of ['type','explore']){
     await phone.goto(base+'/?edit=1#'+id)
     assert.equal(await phone.locator('#'+id+' .film-tools:visible').count(),0)
-    assert.ok(await phone.isVisible('#header-position'))
+    assert.ok(await phone.isHidden('#header-position'))
     await phone.click('#close')
     for(const width of [320,390,540,768,1024,1440]){
       await phone.setViewportSize({width,height:960})

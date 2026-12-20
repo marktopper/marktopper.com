@@ -42,12 +42,11 @@ export function homeComponents({projectCount,articleCount}){
 <a class="story" href="/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time><span class="cover" aria-hidden="true">${bike}</span>Turning My Portfolio Into an Interactive Bicycle Ride ${arrow}</a>
 <a class="story" href="/blog/codex-vaultwarden-local-credential-approvals/"><time class="mono" datetime="2026-12-10">10 Dec 2026</time><span class="cover" aria-hidden="true">${key}</span>Letting Codex Request a Login Without Seeing the Password ${arrow}</a>
 </div><div class="more"><a class="pill" href="/blog/">All ${articleCount} posts →</a><a href="/feed.xml">RSS feed</a></div></section>`,
-    contact:`<footer id="contact" data-layout="d"><h2>Get in touch</h2>
+    contact:`<section id="contact" data-layout="d"><h2>Get in touch</h2>
 <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com ${arrow}</a>
 <div class="postmark"><span>Denmark</span><svg width="118" height="64" viewBox="0 0 118 64" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="85" cy="32" r="30"/><circle cx="85" cy="32" r="25"/><path d="M71 30l29-10-10 25-6-10zM84 35l16-15M1 22q10-6 28 0t33 0M1 32q10-6 28 0t33 0M1 42q10-6 28 0t33 0"/></svg></div>
 <div class="social"><a href="https://github.com/marktopper">GitHub ${arrow}</a><a href="https://dk.linkedin.com/in/mark-topper-diderichsen-00754070">LinkedIn ${arrow}</a><a href="https://www.toptal.com/developers/resume/mark-topper-diderichsen">Toptal ${arrow}</a><a href="https://x.com/marktopper">X ${arrow}</a></div>
-<div class="base"><span>Mark Topper Diderichsen</span><a href="#top">Back to top ↑</a></div>
-</footer>`,
+@contactBase</section>`,
     source:source(),
     apps:apps(),
     explore:explorer(),
@@ -60,14 +59,16 @@ export function homeComponents({projectCount,articleCount}){
   return parts
 }
 
-export function homePage(shell,parts,ids){
-  const main=ids.filter(id=>id!=='contact').map(id=>{
+export function homePage(shell,parts,ids,directory=''){
+  // Standalone contact previews retain their own sign-off.
+  const contactBase=directory?'':'<div class="base"><span>Mark Topper Diderichsen</span><a href="#top">Back to top ↑</a></div>'
+  const main=ids.map(id=>{
     if(!Object.hasOwn(parts,id))throw Error('Unknown home section '+id)
-    return parts[id]
+    return parts[id].replace('@contactBase',contactBase)
   })
   const scripts={work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
   const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
   return shell.replace('@sections',()=>main.join('\n'))
-    .replace('@contact',()=>ids.includes('contact')?parts.contact:'')
+    .replace('@directory',()=>directory)
     .replace('@scripts',()=>Array.from(files,file=>`<script defer src="/${file}.js"></script>`).join('\n'))
 }

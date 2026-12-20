@@ -47,7 +47,7 @@ async function verify(browser){
   await page.waitForSelector('html.ready [data-story="autoagents"]')
   assert.equal(await page.locator('#reading.cph-brief').count(),1)
   assert.equal(await page.getAttribute('main','data-layout'),'a')
-  assert.equal(await page.inputValue('#sections'),'Footer')
+  assert.equal(await page.locator('#sections option').count(),0)
   const code=await page.getAttribute('[data-project-sections]','data-project-sections')
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')

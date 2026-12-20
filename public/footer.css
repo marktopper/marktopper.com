@@ -1,6 +1,9 @@
 /* The shared directory keeps its original links and fallback for 10A–E. */
 #directory :is(.post-contact,.footer-art){display:none}
+@media print{#directory{display:none}}
 @media screen{
+  main:has(#contact) + #directory{margin-top:clamp(20px,4vw,60px)}
+  #directory[data-layout=f]{margin-bottom:clamp(16px,2.4vw,36px)}
   #directory:is([data-layout=f],[data-layout=g],[data-layout=h],[data-layout=i],[data-layout=j]){
     --pad:clamp(20px,3.8vw,60px);
     display:grid;position:relative;isolation:isolate;align-items:start;

@@ -20,7 +20,7 @@ async function check(browser){
     await page.keyboard.press('Escape')
     await page.keyboard.press('Enter')
     assert.equal(await page.evaluate(()=>document.activeElement.id),'close')
-    assert.ok(await page.isVisible('#header-position'))
+    assert.ok(await page.isHidden('#header-position'))
   }
   await page.setViewportSize({width:568,height:320})
   await page.locator('#copy').focus()
@@ -55,7 +55,7 @@ async function check(browser){
   assert.equal(new URL(await page.getAttribute('#logo','href'),base).searchParams.get('logo'),'ae')
   await page.click('#reset')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
-  assert.equal(await page.inputValue('#sections'),'Footer')
+  assert.equal(await page.locator('#sections option').count(),0)
   await page.goto(base+'/?edit=1&logo=af#logo')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
 

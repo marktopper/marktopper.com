@@ -1,7 +1,7 @@
 @media screen and (prefers-reduced-motion:no-preference){
   /* Keep archive rows readable even during a fling that skips their entrances. */
   :is(.entry,.line,.package,.passing){--entry-opacity:.8}
-  .preparing :is(header img,header nav a,header .tools,.mast>h1,.mast>p,.reader>h1,footer h2,footer .email,.intro>*,.scene img,.portrait,.profile h3,.profile p,.profile .external,.preview-frame,.preview-window,.preview-copy,.app-fan,.computer,.ride-label,.ride-actions,.social a,.more a,.related a,.next a,.base,.cph-copy>*,.hero-product .handset,.case-stages>div,.entry,.line,.package,.choices button):not(:focus-within,:target),
+  .preparing :is(header img,header nav a,header .tools,.mast>h1,.mast>p,.reader>h1,#contact h2,#contact .email,.intro>*,.scene img,.portrait,.profile h3,.profile p,.profile .external,.preview-frame,.preview-window,.preview-copy,.app-fan,.computer,.ride-label,.ride-actions,.social a,.more a,.related a,.next a,.base,.cph-copy>*,.hero-product .handset,.case-stages>div,.entry,.line,.package,.choices button):not(:focus-within,:target),
   :is(.before-entry,.entry-wait):not(:focus-within,:target){opacity:var(--entry-opacity,0)}
 }
 html:not(.ready) .theme{visibility:hidden}
@@ -189,9 +189,9 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  #experience li,.story,.line,.package{position:relative}
  #experience li:after,.story:after,.line:after,.package:after{content:'';position:absolute;inset:-1px 0 auto;height:1px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .62s var(--ease);pointer-events:none}
  :is(#experience li,.story,.line,.package):is(:hover,:focus-within):after{transform:scaleX(1)}
- #experience li .revealed,.story .arrow.revealed,footer .base.revealed{animation:lift .63s var(--ease) backwards}
+ #experience li .revealed,.story .arrow.revealed,#contact .base.revealed{animation:lift .63s var(--ease) backwards}
  #experience li div{--entry-ms:70}
- #experience li p,.story .arrow,footer .base{--entry-ms:140}
+ #experience li p,.story .arrow,#contact .base{--entry-ms:140}
  #experience li h3,.email .arrow,.story .cover svg{transition:transform .45s var(--ease),color .2s}
  .job-link:is(:hover,:focus-visible) h3{transform:translateX(5px)}
  #writing[data-layout=d] .story:is(:hover,:focus-visible) .cover svg{transform:rotate(8deg) scale(1.15)}
@@ -276,7 +276,6 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   #contact .social{display:grid;grid-template-columns:repeat(2,1fr);width:100%;margin-block:22px 0;gap:0 18px;font-size:17px}
   #contact .social a{justify-content:space-between;border-top:1px solid var(--line);padding-block:12px}
   #contact[data-layout=d] .email{font-size:6.7vw}
-  #contact[data-layout=d]{margin-bottom:20px}
   #contact[data-layout=d] h2{margin-bottom:30px}
   #contact[data-layout=d] .base{font-size:12px}
   #mixer{max-height:min(80dvh,410px);overscroll-behavior:contain}
@@ -301,11 +300,11 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference){
   .more a,.external,.base a,.related a,.next a{transition:color .24s var(--soft),transform .46s var(--ease),background-color .3s var(--soft)}
   .intro h1{animation-duration:.78s}
-  footer .social a.revealed,.profile .external.revealed,.more a.revealed,.related a.revealed,.next a.revealed{animation:lift .58s var(--ease) backwards}
-  footer .social a:nth-child(2),.more a:nth-child(2),.related a:nth-child(2){--entry-ms:60}
-  footer .social a:nth-child(3),.more a:nth-child(3),.related a:nth-child(3){--entry-ms:120}
-  footer .social a:nth-child(4),.related a:nth-child(4){--entry-ms:180}
-  footer .social a:nth-child(5){--entry-ms:240}
+  #contact .social a.revealed,.profile .external.revealed,.more a.revealed,.related a.revealed,.next a.revealed{animation:lift .58s var(--ease) backwards}
+  #contact .social a:nth-child(2),.more a:nth-child(2),.related a:nth-child(2){--entry-ms:60}
+  #contact .social a:nth-child(3),.more a:nth-child(3),.related a:nth-child(3){--entry-ms:120}
+  #contact .social a:nth-child(4),.related a:nth-child(4){--entry-ms:180}
+  #contact .social a:nth-child(5){--entry-ms:240}
   .profile .portrait.revealed img{animation:focus-in .88s var(--ease) backwards}
   @keyframes focus-in{from{transform:scale(1.13);opacity:.45}}
   .profile :is(h3,p).revealed{animation:lift .65s var(--ease) backwards}
@@ -334,6 +333,24 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   .position-bar{column-gap:8px;padding-inline:0}
   .position-bar select{font-size:16px;min-height:44px}
   .bottom{font-size:13px}
+}
+
+/* Leave room between the floating header and the review controls on a sideways phone. */
+@media screen and (max-height:520px) and (orientation:landscape){
+  .editing:not([data-example]){scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .editing:not([data-example]) aside{right:12px;bottom:max(8px,env(safe-area-inset-bottom))}
+  .editing:not([data-example]) #mixer{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+    width:min(760px,calc(100vw - 24px));padding:5px 8px;gap:0 6px;font-size:13px;
+    & .pagebar,& .bar,& .bottom{margin:0;padding:0;border:0;gap:4px;min-width:0}
+    & #pages{max-width:100%;height:44px}
+    & .bottom button{min-height:44px}
+    & #link{grid-column:1/-1;margin:4px 0}
+  }
+  @media(max-width:539px){
+    .editing:not([data-example]){scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+    .editing:not([data-example]) #mixer .bottom{grid-column:1/-1}
+  }
 }
 
 #jump-section{min-height:44px;padding:0 6px;font-size:16px;font-weight:600;color:var(--blue)}
@@ -418,7 +435,8 @@ header[data-layout=b] nav a:is(:active,:focus-visible){background:var(--tint);co
     #top.compact[data-layout=b]>:is(.top-brand,nav,.tools){translate:none}
     #top.compact[data-layout=b]{translate:0 2px;padding-inline:8px}
     #top.compact[data-layout=b]::before{inset:6px -4px -7px;border-radius:26px}
-    #top.compact[data-layout=b] nav{margin-top:5px}
+    /* Preserve the header's flow height so scrolling into HP4 never moves the document. */
+    #top.compact[data-layout=b] nav{translate:0 -4px}
     #top.compact[data-layout=b] .top-brand{margin-left:6px}
   }
 }

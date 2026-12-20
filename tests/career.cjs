@@ -28,7 +28,7 @@ async function verify(browser){
     await page.waitForSelector('html.ready main[data-classic=P10] #catalog')
     assert.equal(new URL(page.url()).hash,'#catalog')
     assert.equal(await page.inputValue('#pages'),'/career/')
-    assert.equal(await page.inputValue('#header-position'),'fixed')
+    assert.equal(await page.inputValue('#header-position'),'floating')
     assert.equal(await page.locator('#main .line').count(),chapters.length)
     await page.keyboard.press('Escape')
     const start=page.locator('#main .line').first()

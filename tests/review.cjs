@@ -14,16 +14,12 @@ async function verify(browser){
   await request.close()
   const fresh=await browser.newPage({viewport:{width:375,height:720},hasTouch:true,reducedMotion:'reduce'})
   fresh.on('pageerror',error=>errors.push(error.message))
-  for(const [path,variants] of [
-    ['/',[]],
-    ['/projects/copenhagen-airport/',['Footer']],
-    ['/projects/',['Footer']],
-    ['/blog/smartcrop/',['Footer']]
-  ]){
+  for(const path of ['/','/projects/copenhagen-airport/','/projects/','/blog/smartcrop/']){
     await fresh.goto(base+path)
-    assert.equal(await fresh.isVisible('.launch'),true,path)
-    assert.equal(await fresh.isVisible('#mixer'),false)
-    assert.equal(await fresh.locator('#pages option').count(),1)
+    assert.ok(await fresh.isHidden('aside'),path)
+    await fresh.goto(base+path+'?edit=1')
+    assert.ok(await fresh.isVisible('#mixer'))
+    await fresh.keyboard.press('Escape')
     await fresh.tap('.launch')
     await fresh.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     assert.equal(await fresh.inputValue('#pages'),path)
@@ -31,14 +27,9 @@ async function verify(browser){
     assert.deepEqual(await fresh.locator('#pages option').evaluateAll(options=>options.slice(0,2).map(o=>o.textContent)),
       ['P01 · Home','P03 · Copenhagen Airport'])
     assert.equal(new URL(fresh.url()).searchParams.get('edit'),'1')
-    if(variants.length){
-      assert.deepEqual(await fresh.locator('#sections option').evaluateAll(options=>options.map(o=>o.value)),variants)
-      await fresh.tap('.choices button:nth-child(2)')
-      assert.equal(await fresh.getAttribute('.choices button:nth-child(2)','aria-pressed'),'true')
-    }else{
-      assert.ok(await fresh.isVisible('#header-position'))
-      assert.ok(await fresh.isHidden('.choices'))
-    }
+    assert.ok(await fresh.isHidden('#header-position'))
+    assert.ok(await fresh.isHidden('.choices'))
+    assert.equal(await fresh.locator('#sections option').count(),0)
     await fresh.keyboard.press('Escape')
     assert.ok(await fresh.isVisible('.launch'))
     assert.ok(await fresh.evaluate(()=>document.activeElement.matches('.launch')))
@@ -83,7 +74,7 @@ async function verify(browser){
     await small.goto(base+'/?edit=1&fly=glide#work')
     await small.waitForSelector('#mixer')
     assert.equal(await small.locator('#paper-plane').count(),0)
-    assert.ok(await small.isVisible('#header-position'))
+    assert.ok(await small.isHidden('#header-position'))
     await small.close()
   }
   const review=await browser.newPage({reducedMotion:'reduce'})
@@ -92,13 +83,13 @@ async function verify(browser){
   for(const path of ['/achievements/','/projects/copenhagen-airport/']){
     await review.goto(base+path+'?edit=1')
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-    await review.click('#jump-section')
+    await review.evaluate(()=>location.hash='directory')
     await review.click('#picks')
     const copied=(await review.inputValue('#link')).split('\n').at(-1)
     assert.ok(new URL(copied).hash)
     await review.goto(base+'/')
     await review.goto(copied)
-    assert.equal(await review.inputValue('#sections'),'Footer')
+    assert.equal(await review.locator('#sections option').count(),0)
     await review.waitForFunction(()=>document.querySelector(location.hash).getBoundingClientRect().top<innerHeight)
   }
   for(const [path,canonical] of [['/index.html','/'],['/projects/index.html','/projects/']]){
@@ -108,6 +99,31 @@ async function verify(browser){
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await review.click('#picks')
     assert.match(await review.inputValue('#link'),/^P[0-9]+ · /)
+  }
+  for(const width of [568,640]){
+    const landscape=await browser.newPage({viewport:{width,height:320},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
+    await landscape.goto(base+'/projects/copenhagen-airport/?edit=1')
+    const links=landscape.locator('.story-review a')
+    assert.equal(await links.count(),10)
+    await links.first().evaluate(el=>el.parentElement.scrollIntoView({block:'center'}))
+    await links.first().focus()
+    for(const [index,link] of (await links.all()).entries()){
+      if(index)await landscape.keyboard.press('Tab')
+      assert.ok(await link.evaluate(el=>{
+        const r=el.getBoundingClientRect()
+        return document.activeElement===el&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+      }),width+'px review link '+index)
+    }
+    for(const link of await links.all()){
+      await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+      const hash=await link.getAttribute('href')
+      const box=await link.boundingBox()
+      await landscape.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+      await landscape.waitForURL(url=>url.hash===hash,{timeout:2000})
+      const top=(await landscape.locator(hash).first().boundingBox()).y
+      assert.ok(top>=0&&top<(await landscape.locator('#mixer').boundingBox()).y,hash)
+    }
+    await landscape.close()
   }
   const classic=directory.filter(([,,code])=>/^P(0[5-9]|1[01])$/.test(code))
   assert.equal(classic.length,7)
@@ -128,8 +144,8 @@ async function verify(browser){
       assert.equal(await review.getAttribute('#main','data-classic'),code)
       assert.ok(await review.isVisible('#heading')&&await review.isVisible('#'+anchor),code)
       assert.ok(await review.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code)
-      assert.deepEqual(await review.locator('#sections option').allTextContents(),['10B · Footer'])
-      assert.equal(await review.inputValue('#header-position'),'fixed')
+      assert.deepEqual(await review.locator('#sections option').allTextContents(),[])
+      assert.equal(await review.inputValue('#header-position'),'floating')
       await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
       await review.click('#picks')
       const picks=await review.inputValue('#link')
@@ -137,11 +153,13 @@ async function verify(browser){
       assert.ok(picks.includes(code+(detail?' 09A · Reading':' 08A · Collection')+' — Classic'),code)
       assert.doesNotMatch(picks,/^(07E|08D|09C) · /m)
       const shared=new URL(picks.split('\n').at(-1))
-      assert.equal(shared.searchParams.get('mix'),legacy)
+      assert.equal(shared.searchParams.get('mix'),legacy.slice(0,9)+'f'+legacy.slice(10))
+      assert.match(picks,/10F · Footer — Harbour/)
+      assert.match(picks,/HP4 · Header position — Floating/)
       assert.equal(shared.hash,'#'+anchor)
       await review.click('#copy')
       assert.equal(new URL(await review.inputValue('#link')).hash,'#'+anchor)
-      await review.click('#jump-section')
+      await review.evaluate(()=>location.hash='directory')
       await review.click('#copy')
       assert.equal(new URL(await review.inputValue('#link')).hash,'#directory')
     }

@@ -192,15 +192,15 @@
       .profile .portrait,.profile h3,.profile p,.profile .external,
       .preview-frame,.preview-window,.preview-copy,.computer,
       #experience li :is(.mono,div,p),.ride-label,.ride-actions,.story .arrow,
-      footer .base,footer .social a,#directory .footer-art,.more a,.related a,.next a,
+      #contact .base,#contact .social a,#directory .footer-art,.more a,.related a,.next a,
       details p,.mast>h1,.mast>p,.reader>h1,.gallery img,.reader .panorama,
       .hero-product .handset,.cph-hero .runway,.cph-copy>*,
       .case-journey h2 svg,.case-stages>div
     `,reveal)
     watch(`
       section:not(#journey,#type,#explore) h2,.story,.entry,.package,.prose h2,
-      .prose h3,.step,#main>.line,.index-links a,footer h2,footer .email,
-      footer .postmark,#directory .brand,.next>.mono
+      .prose h3,.step,#main>.line,.index-links a,#contact h2,#contact .email,
+      #contact .postmark,#directory .brand,.next>.mono
     `,appear)
     // The fan can fill the whole stage while its phones are still below the fold.
     watch('.app-fan .device',phone=>{

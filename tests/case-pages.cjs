@@ -30,7 +30,8 @@ async function verify(browser,width,colorScheme,reducedMotion){
     if(result[0]||result[1].length||result[2].length)errors.push([slug,result])
     if(!samples.includes(slug))continue
     assert.equal(await page.locator('.hero-product').evaluate(el=>getComputedStyle(el).overflow),'visible')
-    await page.click('.launch')
+    assert.ok(await page.isHidden('.launch'))
+    await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
     assert.equal(await page.locator('.story-review a').count(),10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
@@ -39,7 +40,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
       await page.click(action)
       assert.equal(new URL((await page.inputValue('#link')).split('\n').at(-1)).hash,'#screens-b')
     }
-    await page.click('#jump-section')
+    await page.evaluate(()=>location.hash='directory')
     await page.click('#copy')
     assert.equal(new URL(await page.inputValue('#link')).hash,'#directory')
     await page.keyboard.press('Escape')

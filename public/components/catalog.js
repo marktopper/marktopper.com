@@ -101,7 +101,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')
   variants(8,archive,'','archive-reading','P11, posts, achievements, career chapters and résumé roles use 09A Classic. Compare article typography, line length and reading surface.')
   const footerHints={
-    f:'Follow the Copenhagen skyline and use Back to top.',
+    f:'The shared footer on every page, including Home. Follow the Copenhagen skyline and use Back to top.',
     g:'Follow the oversized wordmark home. Compare the two colour schemes.',
     h:'Hover or focus Get in touch to tilt the bicycle stamp.',
     i:'Hover or focus a numbered link to turn the star.',

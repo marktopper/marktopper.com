@@ -8,7 +8,7 @@ async function verify(browser){
   const page=await browser.newPage({viewport:{width:1440,height:940}})
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(base+'/?edit=1#work')
-  assert.ok(await page.isVisible('#header-position'))
+  assert.ok(await page.isHidden('#header-position'))
   assert.equal(await page.locator('.choices button:visible').count(),0)
   const frame=page.locator('.preview-frame').first()
   const card=page.locator('.work-preview').first()

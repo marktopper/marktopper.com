@@ -74,20 +74,16 @@ const portfolioReview=(()=>{
     ['current','Current','Scroll down to let the entire header leave the screen.'],
     ['fixed','Fixed','Scroll down for a shorter fixed bar. Scroll up a little to expand it.'],
     ['reveal','Scroll up','Scroll down to hide the header, then scroll up to bring it back.'],
-    ['floating','Floating','Scroll to float the logo, navigation, theme and contact controls together.']
+    ['floating','Floating','Used across the portfolio. Scroll to float the logo, navigation, theme and contact controls together.']
   ]
-  const defaults='fegaddaaaaaaaaab'
+  const defaults='fegaddaaafaaaaab'
+  const defaultHeader='floating'
   const caseDefaults='daaba'
   const airportBackground='08'
   const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
   const showLibrary=location.hostname.toLowerCase().replace(/\.$/,'')!=='marktopper.com'
-  // Explicit review links also power the isolated M08 mixer demo.
-  function showSelector(params){
-    const edit=params.get('edit')
-    return edit==='1'||(showLibrary&&!inLibrary&&edit!=='0')
-  }
   if(showLibrary&&!inLibrary){
-    for(const slot of document.querySelectorAll('#contact .base,#directory .more,.pagebar,footer .links')){
+    for(const slot of document.querySelectorAll('#directory .more,.pagebar,footer .links')){
       const link=document.createElement('a')
       link.href='/components/'
       link.textContent=slot.matches('.pagebar')?'Library':'Components'
@@ -96,5 +92,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,number,sectionNumber,currentPath,orbitEffects,airportBackgrounds,headerPositions,sections,projectStyles,defaults,caseDefaults,airportBackground,inLibrary,showLibrary,showSelector}
+  return {populate,number,sectionNumber,currentPath,orbitEffects,airportBackgrounds,headerPositions,sections,projectStyles,defaultHeader,defaults,caseDefaults,airportBackground,inLibrary,showLibrary}
 })()

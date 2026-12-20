@@ -50,6 +50,10 @@ test('every page is selectable and has one shared mixer',()=>{
   for(const [path,title,code] of directory){
     const page=readFileSync('dist'+path+'index.html','utf8')
     assert.ok(title)
+    assert.equal(page.match(/<footer\b/g)?.length,1,path)
+    assert.ok(page.includes('<footer id="directory" data-layout="f">'),path)
+    assert.equal(page.match(/Back to top ↑/g)?.length,1,path)
+    assert.ok(page.includes('href="/footer.css"'),path)
     if(/^P(0[5-9]|1[01])$/.test(code)||['blog','achievements','career','resume'].includes(path.split('/')[1])){
       assert.ok(page.includes(`data-classic="${code}" data-heading="a" data-layout="a"`),path)
     }else assert.doesNotMatch(page,/data-classic=/,path)
@@ -63,7 +67,7 @@ test('every page is selectable and has one shared mixer',()=>{
 test('About defaults to the local profile and contact lists all original profiles',()=>{
   assert.match(html,/<section id="about" data-layout="e">/)
   assert.match(html,/<div class="profile"><span class="portrait"><img src="\/work\/mark-topper-avatar.jpg"/)
-  const contact=html.split('<footer id="contact"')[1].split('</footer>')[0]
+  const contact=html.split('<section id="contact"')[1].split('</section>')[0]
   for(const path of ['github.com/marktopper','dk.linkedin.com/in/mark-topper-diderichsen-00754070','www.toptal.com/developers/resume/mark-topper-diderichsen','x.com/marktopper']){
     assert.ok(contact.includes('href="https://'+path+'"'),path)
   }
@@ -80,7 +84,7 @@ test('the homepage offers both the animated journey and text chapters without sc
 
 test('the project explorer follows Selected Work and the writing intro precedes Writing',()=>{
   const ids=[...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','journey'])
+  assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','journey','contact'])
   assert.doesNotMatch(html,/id="apps"|src="\/apps\.js"/)
   assert.doesNotMatch(html,/paper-plane|fly\.js|flyers\.css|id="fly(ers)?"/)
 })
