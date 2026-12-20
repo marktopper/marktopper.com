@@ -58,6 +58,13 @@ test('library references are unique and have independent noindex examples',()=>{
     assert.equal(entry?.example,'home-apps')
     assert.equal(entry.params.fall,fall)
   }
+  for(let i=0;i<=20;i++){
+    const id=String(i).padStart(2,'0')
+    const entry=entries.find(e=>e.code==='P03 BG'+id)
+    assert.equal(entry?.example,'airport-role')
+    assert.equal(entry.params.cphbg,id)
+    if(i)assert.ok(existsSync('dist/showcase/cph/backgrounds/'+id+'.webp'))
+  }
   for(const letter of 'ABCDEFGHIJK'){
     const entry=entries.find(e=>e.code==='P03 20'+letter)
     assert.equal(entry?.example,'airport-film')

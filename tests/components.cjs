@@ -93,6 +93,12 @@ async function check(browser){
     },target)
     assert.equal(result.example,entry.example,code)
     if(!result.visible)errors.push(code+' target out of view at '+result.top)
+    if(params.cphbg){
+      const image=page.frameLocator('iframe').locator('#role img')
+      const path=params.cphbg==='00'?'/panoramas/copenhagen-airport.webp':'/showcase/cph/backgrounds/'+params.cphbg+'.webp'
+      assert.equal(await image.getAttribute('src'),path,code)
+      await image.evaluate(el=>el.decode())
+    }
     if(params.fall){
       const orbit=page.frameLocator('iframe').locator('#apps')
       assert.equal(await orbit.getAttribute('data-layout'),'a',code)

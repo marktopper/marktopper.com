@@ -120,6 +120,12 @@ const portfolioReview=(()=>{
   ]
   // P04 extends the five shared collection layouts without renumbering them.
   const projectStyles=['Tilt','Trio','Zigzag','Index','Mosaic','Posters','Pairs','Journal','Icons','Cinema']
+  // The number is the persistent background ID. Keep the original panorama at 00.
+  const airportBackgrounds=[
+    'Original','Blue hour','Terminal light','Turbofan','Window seat','Flight details','Live Activities',
+    'Shop and dine','Parking P5','Split-flap','Boarding pass','Radar sweep','Gate A20','Øresund map',
+    'Baggage tag','Sunset jet','Control tower','Runway 22L','API network','Airport clock','Night routes'
+  ]
   const orbitEffects=[
     ['Snow','Watch soft flakes drift past the phones at different depths.'],
     ['Confetti','Watch the little paper strips tumble as they descend.'],
@@ -146,5 +152,5 @@ const portfolioReview=(()=>{
       else slot.lastElementChild.before(link)
     }
   }
-  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,orbitEffects,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,orbitEffects,airportBackgrounds,sections,projectStyles,defaults,caseDefaults,inLibrary,showLibrary,showSelector}
 })()

@@ -1,6 +1,6 @@
 // An example is a standalone renderer key, never a published route. Targets are
 // for focus and framing within the example. They do not supply its contents.
-function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,number,sectionNumber}){
+function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,airportBackgrounds,number,sectionNumber}){
   const entries=[]
   const flight='flight'
   const key=i=>i<26?String.fromCharCode(97+i):'a'+key(i-26)
@@ -70,6 +70,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     })
   }
   project(17,'Engineering summary, artwork and responsibility badges. Replay to compare entrances.')
+  airportBackgrounds.forEach((name,index)=>{
+    const cphbg=String(index).padStart(2,'0')
+    add(cph,'P03 BG'+cphbg,'Engineering background',name,'airport-role','#role',
+      'View this background with 12A. Use Engineering on the CPH Airport page to pair it with any layout.',{cphbg})
+  })
   project(18,'Swipe between app screens, use the arrows or open an original screenshot.')
   project(19,'Choose a topic. Orbit, Dial, Radar and Pulse also cycle while in view.')
   project(20,'An illustrated boarding pass connects the stages of a journey.')

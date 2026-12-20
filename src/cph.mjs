@@ -67,6 +67,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
     </div>
     <div class="cph-credit"><span>${esc(p.role)} · Novasa Interactive</span>${store}</div>`,
     role:()=>blocks.role({
+      airportArt:true,
       art:'/panoramas/copenhagen-airport.webp',
       title:'Behind the departures board',
       summary:'The app shows one departure time. My job was to keep it current, from the scheduled update to the API response.',

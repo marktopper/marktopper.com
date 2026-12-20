@@ -29,8 +29,9 @@ const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21,22].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
-let logo,projectMix,fall
+let logo,projectMix,fall,cphbg
 function readExtras(params){
+  cphbg=[params.get('cphbg'),!portfolioReview.inLibrary&&saved('cphbg')].find(validCphBg)||'00'
   const requested=params.get('fall')
   fall=portfolioReview.inLibrary ? (requested==='0'||validFall(requested)?requested:'1')
     : [requested,saved('fall')].find(validFall)||'1'
@@ -87,6 +88,51 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = logoKeys
 const choices = $('.choices')
 const orbit=$('#apps')
+// The artwork can be chosen independently of 12A–F.
+const airportRole=$('#role[data-cph-bg]')
+const backgroundBar=document.createElement('div')
+const backgroundChoice=document.createElement('select')
+const originalArt=airportRole?.querySelector('img').getAttribute('src')
+if(airportRole){
+  backgroundBar.className='background-picker'
+  backgroundBar.hidden=true
+  backgroundBar.innerHTML='<label for="airport-bg">Background</label><button aria-label="Previous background">←</button>'
+  backgroundChoice.id='airport-bg'
+  portfolioReview.airportBackgrounds.forEach((name,i)=>{
+    const id=String(i).padStart(2,'0')
+    backgroundChoice.add(new Option('BG'+id+' · '+name,id))
+  })
+  const next=document.createElement('button')
+  next.textContent='→'
+  next.setAttribute('aria-label','Next background')
+  backgroundBar.append(backgroundChoice,next)
+  choices.after(backgroundBar)
+  function changeBackground(step){
+    const count=backgroundChoice.length
+    backgroundChoice.selectedIndex=(backgroundChoice.selectedIndex+step+count)%count
+    cphbg=backgroundChoice.value
+    save('cphbg',cphbg)
+    renderBackground()
+    showSection(17,false)
+    syncURL()
+    history.replaceState(null,'','#role')
+    const bounds=airportRole.getBoundingClientRect()
+    if(bounds.top<0||bounds.bottom>mixer.getBoundingClientRect().top+1||bounds.bottom<innerHeight*.25)
+      airportRole.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+    $('#mixer [role=status]').textContent=backgroundChoice.selectedOptions[0].text
+  }
+  backgroundBar.querySelector('button').onclick=()=>changeBackground(-1)
+  next.onclick=()=>changeBackground(1)
+  backgroundChoice.onchange=()=>changeBackground(0)
+}
+function renderBackground(){
+  if(!airportRole)return
+  backgroundChoice.value=cphbg
+  if(airportRole.dataset.cphBg===cphbg)return
+  const image=airportRole.querySelector('img')
+  airportRole.dataset.cphBg=cphbg
+  image.src=cphbg==='00'?originalArt:'/showcase/cph/backgrounds/'+cphbg+'.webp'
+}
 const effects=document.createElement('div')
 if(orbit){
   effects.className='orbit-effects'
@@ -142,6 +188,8 @@ function mixURL(path=location.href){
   url.searchParams.set('mix',mix)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
+  if(airportRole||cphbg!=='00')url.searchParams.set('cphbg',cphbg)
+  else url.searchParams.delete('cphbg')
   if(validFall(fall))url.searchParams.set('fall',fall)
   else url.searchParams.delete('fall')
   url.searchParams.delete('brief')
@@ -253,6 +301,7 @@ function previewEntry(el,delay=0){
   },()=>delay))
 }
 function render(replayFilm=false){
+  renderBackground()
   $('#top').dataset.layout=mix[15]
   const brand=$('#logo img')
   brand.setAttribute('src',logoPath(logo))
@@ -293,8 +342,15 @@ function showSection(i,scroll=true){
     b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===picked(i)))
   })
+  backgroundBar.hidden=i!==17
+  mixer.classList.toggle('engineering-preview',i===17&&!!airportRole)
   mixer.classList.toggle('film-preview',i===22)
   mixer.classList.toggle('systems-preview',i===19)
+  if(i===17&&!mixer.hidden&&airportRole){
+    // Show the page selector too when all Engineering controls fit.
+    const bottom=backgroundBar.offsetTop+backgroundBar.offsetHeight
+    mixer.scrollTop=bottom>mixer.clientHeight?$('.bar').offsetTop-6:0
+  }
   if((i===19||i===22)&&!mixer.hidden&&mixer.scrollHeight>mixer.clientHeight){
     // Leave the layout buttons in view. Page and flight controls remain scrollable.
     mixer.scrollTop=$('.bar').offsetTop-6
@@ -304,7 +360,9 @@ function showSection(i,scroll=true){
     const role=target(i)
     const gap=parseFloat(getComputedStyle(root).scrollPaddingTop)||0
     const room=mixer.getBoundingClientRect().top-gap
-    role.style.scrollMarginTop=Math.min(0,room-role.offsetHeight)+'px'
+    // Notes places the art above the copy on phones. Align that image first.
+    const imageFirst=role.dataset.layout==='c'&&role.clientWidth<=690
+    role.style.scrollMarginTop=imageFirst?'0px':Math.min(0,room-role.offsetHeight)+'px'
   }
   previewQueue.forEach(cancel=>cancel())
   previewQueue=[]
@@ -408,6 +466,8 @@ $('#reset').onclick=()=>{
   mix=defaults
   logo=defaultLogo
   projectMix=caseDefaults
+  cphbg='00'
+  save('cphbg',cphbg)
   fall='1'
   save('fall',fall)
   save('case',projectMix)
@@ -441,6 +501,7 @@ async function copySelection(button,includePicks){
       const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
+    if(airportRole||!projectPage&&cphbg!=='00')codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
     if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
     const story=projectGroup('09','Project story',[['A','.brief-board','Board'],['E','.brief-files','Files']])
     if(story)codes.push(story)
