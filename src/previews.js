@@ -5,6 +5,10 @@
     bindPreviews(document.querySelector('#work .work-previews'))
     return
   }
+  if(list.classList.contains('showcase')){
+    bindPreviews(list)
+    return
+  }
   let reset
   list.showLayout=key=>{
     if(list.dataset.style===key)return

@@ -17,7 +17,7 @@ async function verify(browser){
   for(const [path,variants] of [
     ['/',[]],
     ['/projects/copenhagen-airport/',['Footer']],
-    ['/projects/',['Heading','Collection','Footer']],
+    ['/projects/',['Footer']],
     ['/blog/smartcrop/',['Heading','Reading','Footer']]
   ]){
     await fresh.goto(base+path)
@@ -89,7 +89,7 @@ async function verify(browser){
   const review=await browser.newPage({reducedMotion:'reduce'})
   review.setDefaultTimeout(12000)
   review.on('pageerror',error=>errors.push(error.message))
-  for(const [path,name] of [['/projects/','Collection'],['/projects/copenhagen-airport/','Footer']]){
+  for(const [path,name] of [['/achievements/','Collection'],['/projects/copenhagen-airport/','Footer']]){
     await review.goto(base+path+'?edit=1')
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     if(name==='Footer')await review.click('#jump-section')

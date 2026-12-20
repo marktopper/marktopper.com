@@ -1,3 +1,7 @@
+/* One search covers both grids. Collapse an empty group after filtering. */
+.project-directory{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,76px)}
+.project-directory .cards:not(:has(.entry:not([hidden]))){display:none}
+
 /* P04 08F–O. One set of links, filters and captions in every layout. */
 [data-project-list]:not(.showcase) :is(.preview-frame,.project-number,.arrow),
 .showcase .crop{display:none}
@@ -67,6 +71,7 @@
 [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-brand b{font-size:3.5cqw}
 [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-mark{width:8cqw}
 [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-window{translate:0 44%}
+[data-style=j] [data-project=getpatched] .preview-scroll img{object-position:center top}
 /* K · Posters puts type over a dark, fixed-contrast lower edge. */
 [data-style=k]{--ratio:.86;gap:clamp(15px,2vw,30px)}
 [data-style=k] .entry{position:relative;display:block;isolation:isolate}

@@ -6,8 +6,9 @@ const reader = $('.reader')
 // The final mix letter controls header 17. Section 16 is retired.
 const {defaults,caseDefaults,airportBackground,projectStyles,headerPositions}=portfolioReview
 const projectList=$('[data-project-list]')
+const projectDirectory=$('.project-directory')
 const sections=portfolioReview.sections.slice()
-if(projectList)sections[7]=[...sections[7],...projectStyles]
+if(projectList&&!projectDirectory)sections[7]=[...sections[7],...projectStyles]
 const mixPreference='mix.17b'
 const fixed=i=>sections[i].length===3
 function normalizeMix(value){
@@ -143,6 +144,7 @@ function renderOrbit(){
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
   ?(portfolioReview.inLibrary?[22,17,19,9]:[9]).filter(i=>target(i))
+  :projectDirectory?[9].filter(i=>target(i))
   :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
 // Header position remains available without a section picker.
 const hasVariations=active.length>0
@@ -354,8 +356,9 @@ function render(replayFilm=false){
     else if((i===17||i===19)&&target(i).dataset.layout!==picked(i))target(i).dataset.layout=picked(i)
   }
   if(library){
-    $('#main').dataset.heading=projectPage?'a':mix[6]
-    $('#main').dataset.layout=projectPage?'a':picked(reader?8:7)
+    const settled=projectPage||projectDirectory
+    $('#main').dataset.heading=settled?'a':mix[6]
+    $('#main').dataset.layout=settled?'a':picked(reader?8:7)
     if(projectList)projectList.showLayout?.(picked(7))
     const footer=$('#directory')
     if(footer&&footer.dataset.layout!==mix[9]){
@@ -538,11 +541,15 @@ async function copySelection(button,includePicks){
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
       ])
-      if(i===7&&mix[i]>'e')return 'P04 08'+mix[i].toUpperCase()+' · Collection — '+projectStyles[variants.indexOf(mix[i])-5]
+      if(projectDirectory&&(i===6||i===7))return ''
+      if(projectList&&i===7&&mix[i]>'e')return 'P04 08'+mix[i].toUpperCase()+' · Collection — '+projectStyles[variants.indexOf(mix[i])-5]
       if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]
       const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
+    if(projectDirectory||!portfolioReview.inLibrary){
+      codes.push('P04 07A · Heading — Classic','P04 08J + P04 08A · Collection — Mosaic + Classic')
+    }
     if(airportRole||!projectPage)codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
     if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
     const story=projectGroup('09','Project story',[['E','.brief-files','Files']])

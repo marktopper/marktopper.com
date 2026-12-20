@@ -148,9 +148,11 @@ test('selected work cards use local media and link to project pages',()=>{
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   const directory=readFileSync('dist/projects/index.html','utf8')
   assert.match(directory,/data-project-list/)
+  const samples=readFileSync('dist/components/examples/archive-projects.html','utf8')
   for(const slug of ['autoagents','autoskills']){
     assert.ok(directory.includes('href="/projects/'+slug+'/"'))
-    assert.ok(directory.includes('src="/previews/'+slug+'.webp"'))
+    assert.ok(!directory.includes('src="/previews/'+slug+'.webp"'))
+    assert.ok(samples.includes('src="/previews/'+slug+'.webp"'))
   }
   assert.match(directory,/src="\/previews.js"/)
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/previews\.(css|js)/)

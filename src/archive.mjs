@@ -42,12 +42,12 @@ function related(paths,label){
     return link(path,titleFor.get(path)+' →')
   }).join('')+'</div>'
 }
-function heading(title,subtitle,extra=''){
-  return `<div class="mast"><h1>${esc(title)}<span>.</span></h1><p>${esc(subtitle)}</p>${extra}</div>`
+function heading(title,subtitle,extra='',id=''){
+  return `<div class="mast"${id?` id="${id}"`:''}><h1>${esc(title)}<span>.</span></h1><p>${esc(subtitle)}</p>${extra}</div>`
 }
-function filters(isBlog){
+function filters(isBlog,records=projects){
   const options=values=>values.map(v=>`<option>${esc(v)}</option>`).join('')
-  const categories=isBlog?['Articles','Developer news']:[...new Set(projects.map(p=>p.category))]
+  const categories=isBlog?['Articles','Developer news']:[...new Set(records.map(p=>p.category))]
   const extra=isBlog?options([...new Set(articles.map(a=>a.date.slice(0,4)))]):attributes.map(([tag,label])=>`<option value="${tag}">${esc(label)}</option>`).join('')
   return `<form class="filters" role="search" hidden>
     <input type="search" name="q" aria-label="Search ${isBlog?'post titles':'projects'}" placeholder="Search ${isBlog?'titles':'projects or technologies'}…">
@@ -59,27 +59,39 @@ function filters(isBlog){
 function picture(p,primary=false){
   return `<img class="panorama" src="/panoramas/${p.slug}.webp" width="1024" height="376" alt="" ${primary?'fetchpriority="high"':'loading="lazy"'}>`
 }
-function cards(records,section,href=p=>route(section,p),showcase=false){
-  return '<div class="cards"'+(showcase?' data-project-list':'')+'>'+records.map((p,i)=>{
+function cards(records,section,href=p=>route(section,p),style=''){
+  const mosaic=style==='j'
+  const picker=style==='picker'
+  const grid=mosaic?'<div class="cards showcase" data-project-list data-style="j">':
+    picker?'<div class="cards" data-project-list>':'<div class="cards">'
+  return grid+records.map((p,i)=>{
     const title=esc(p.title)
     const category=esc(p.category||p.date)
     const summary=esc(captions[p.slug]||p.description)
     let content=`<span class="mono">${category}</span><h2>${title}</h2><p>${summary}</p>`
-    if(showcase){
+    if(picker||mosaic){
       const initials=esc(p.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())
-      content=`<template>${previewFrame(p.slug,title,arrow,picture(p),initials)}</template>
+      const frame=previewFrame(p.slug,title,arrow,picture(p),initials)
+      content=`${picker?`<template>${frame}</template>`:frame}
         <div class="project-copy">
           <span class="mono"><span class="project-number" aria-hidden="true" data-number="${String(i+1).padStart(2,'0')}"></span>${category}</span>
           <h2>${title} ${arrow}</h2><p>${summary}</p>
         </div>`
     }
-    return `<a class="entry" href="${href(p)}"${showcase?' data-project="'+esc(p.slug)+'"':''}
+    return `<a class="entry${mosaic?' work-preview':''}" href="${href(p)}"${style?' data-project="'+esc(p.slug)+'"':''}
       data-category="${esc(p.category||'')}" data-filter="${esc(p.tags?.join(' ')||'')}"
       data-extra="${esc([p.role,p.tech?.join(' '),p.description].join(' '))}">
       <div class="crop">${picture(p)}</div>${content}</a>`
   }).join('')+'</div>'
 }
-const projectCards=records=>cards(records,'projects',undefined,true)
+// 08J repeats in threes. Keep two complete groups, then continue with 08A.
+function projectDirectory(records){
+  const first=6
+  return heading('Projects',records.length+' projects across developer tools, open source, security, platforms and apps.','','heading')+
+    filters(false,records)+'<div id="catalog" class="project-directory">'+
+    cards(records.slice(0,first),'projects',undefined,'j')+
+    cards(records.slice(first),'projects',undefined,'a')+'</div>'
+}
 const writing = records=>records.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
   <time class="mono" datetime="${p.date}">${date(p)}</time><span>${esc(p.title)}</span><span aria-hidden="true">→</span></a>`).join('')
 // Restore the return URL as soon as the browser parses the link, even if
@@ -271,9 +283,7 @@ export function buildArchive(home){
     }
     page(route(section,p),p.title,reader(section,p,meta,body+next,backLink(section,label)),p)
   }
-  page('/projects/','Projects',heading('Projects',projectCount+' projects across developer tools, open source, security, platforms and apps.')+
-    filters(false)+projectCards(sorted)+
-    legacy)
+  page('/projects/','Projects',projectDirectory(sorted)+legacy)
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p,omittedProjectBlocks[p.slug]),nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
@@ -335,10 +345,12 @@ export function archiveExamples(shell){
       ${picture(item)}<span class="mono">${esc(coverCodes[item.slug])}</span>
       ${esc(item.title)} ${arrow}
     </a>`).join('')}</div>`
+  const projectSamples=['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to','copenhagen-airport','rema-1000-med-vigo-online-shop','eupry-compliance-platform','laravel-voyager','autoagents','autoskills'].map(project)
   const samples={
     covers:'<div class="cover-collection">'+covers('Projects',projects)+covers('Achievements',milestones)+'</div>',
     heading:heading('Projects','Selected software projects and development tools.'),
-    projects:projectCards(['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to','copenhagen-airport','rema-1000-med-vigo-online-shop','eupry-compliance-platform','laravel-voyager'].map(project)),
+    projects:cards(projectSamples,'projects',undefined,'picker'),
+    'project-directory':projectDirectory(projectSamples),
     catalog:cards(sorted.slice(0,6),'projects'),
     reading:reader('blog',post,date(post),articleText(post)),
     directory:'',

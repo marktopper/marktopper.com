@@ -142,6 +142,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
       'Read about the role, explore the project links or use Experience to return to the timeline.')
   }
 
+  add('Project lists','P04 08J+08A','Collection','Mosaic + Classic','archive-project-directory','#heading',
+    '07A leads into six Mosaic previews and a Classic grid. Search across both groups or reset to see all examples.')
   projectStyles.forEach((style,index)=>{
     const letter=key(index+5)
     add('Project lists','P04 08'+letter.toUpperCase(),'Collection',style,'archive-projects','#catalog',
