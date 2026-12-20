@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
 async function check(browser){
   const page=await browser.newPage({reducedMotion:'reduce'})
-  page.setDefaultTimeout(7500)
+  page.setDefaultTimeout(process.argv[2]?30000:7500)
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
   await page.goto(base+'/?edit=1#logo')
@@ -43,7 +43,7 @@ async function check(browser){
   assert.equal(await visible.count(),10)
   assert.equal(await brand.getAttribute('src'),'/logos/u.webp')
   await page.selectOption('#pages','/projects/copenhagen-airport/')
-  await page.waitForSelector('.cph-reader')
+  await page.waitForSelector('html.ready .cph-reader')
   assert.equal(await brand.getAttribute('src'),'/logos/u.webp')
   assert.equal(new URL(await page.getAttribute('#logo','href'),base).searchParams.get('logo'),'u')
   await page.selectOption('#sections','Logo')
