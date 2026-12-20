@@ -4,4 +4,5 @@ export const airportSections=['hero','role','screens','screens-b','screens-c','s
 
 // Omit optional archive blocks by project slug, e.g. {fuzetea:['video']}.
 // Use ['example'] for the whole section. Keep its sample data in content/examples.json.
-export const omittedProjectBlocks={}
+// 'practice' omits the project narrative and responsibilities, retaining tech and milestones.
+export const omittedProjectBlocks={'copenhagen-airport':['practice']}

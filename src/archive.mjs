@@ -112,9 +112,8 @@ function example(item){
     ${steps?steps.map(([name,command,label,sample,note])=>`<details class="step"><summary><span aria-hidden="true"></span>${esc(name)} · ${esc(label)}</summary><pre><code>${esc(command?command+'\n'+sample:sample)}</code></pre>${para(note)}</details>`).join(''):''}
     ${links.length?'<div class="related">'+links.map(([href,label])=>link(href,label+' ↗')).join('')+'</div>':''}`
 }
-function projectExample(slug){
+function projectExample(slug,omit){
   const item=examples[slug]
-  const omit=omittedProjectBlocks[slug]||[]
   if(!item||omit.includes('example'))return ''
   const visible={...item}
   for(const field of omit)delete visible[field]
@@ -125,7 +124,7 @@ function projectLead(p){
   return `<p class="lead">${inline(intro)}</p>${picture(p,true)}
     <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>`
 }
-function projectBody(p){
+function projectBody(p,omit=[]){
   const screen=p.image && !['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug)
   const studio=p.studio
   const github='https://github.com/'+p.repository
@@ -134,8 +133,9 @@ function projectBody(p){
     p.link && p.link!==github && link(p.link,'Visit '+p.title+' ↗'),
     p.video && link(p.video.url,p.video.title+' · '+p.video.duration+' ↗')
   ].filter(Boolean)
-  const details=`${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
-    ${para(p.context)}${list(p.details.map(x=>x.replace('For the checkout example above','For a checkout issue')))}
+  const practice=omit.includes('practice')?'':`${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
+    ${para(p.context)}${list(p.details.map(x=>x.replace('For the checkout example above','For a checkout issue')))}`
+  const details=`${practice}
     ${(p.sections||[]).map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(para).join('')+(s.href?link(s.href,s.action):'')).join('')}
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
     ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
@@ -145,7 +145,7 @@ function projectBody(p){
   return `${projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
     ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
-    ${projectExample(p.slug)}
+    ${projectExample(p.slug,omit)}
     ${details}`
 }
 function certificate(m){
@@ -270,7 +270,7 @@ export function buildArchive(home){
     filters(false)+projectCards(sorted)+
     legacy)
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
-  sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p),nextLink(sorted,i,'projects')))
+  sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p,omittedProjectBlocks[p.slug]),nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
     filters(true)+'<div class="posts">'+writing(articles)+'</div>')
   articles.forEach((post,i)=>{

@@ -52,7 +52,8 @@ test('source collections each have an index and unique local detail pages',()=>{
         assert.ok(html.replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
       }
       if(section==='projects'){
-        for(const text of [...entry.details,...(entry.studio?.details||[]),...(entry.sections||[]).flatMap(s=>s.paragraphs)]){
+        const practice=entry.slug==='copenhagen-airport'?[]:entry.details
+        for(const text of [...practice,...(entry.studio?.details||[]),...(entry.sections||[]).flatMap(s=>s.paragraphs)]){
           assert.ok(html.includes(md.renderInline(text.replace('For the checkout example above','For a checkout issue'))),path)
         }
       }
@@ -108,6 +109,21 @@ test('project galleries, samples and credits are present on their project pages'
       assert.ok(html.includes('href="'+md.utils.escapeHtml(url)+'"'),slug+' '+url)
     }
   }
+})
+
+test('the flight time narrative is library-only while CPH keeps its technical details and milestones',()=>{
+  const project=json('projects').find(p=>p.slug==='copenhagen-airport')
+  const page=read('dist/projects/copenhagen-airport/index.html')
+  const sample=read('dist/components/examples/airport-details.html')
+  for(const text of [project.detailsHeading,project.context,...project.details]){
+    const content=md.renderInline(text)
+    assert.ok(!page.includes(content),text)
+    assert.ok(sample.includes(content),text)
+  }
+  const disclosure=page.match(/<details class="brief-details">[\s\S]*?<\/details>/)[0]
+  assert.ok(disclosure.includes(project.tech.join(' · ')))
+  assert.match(disclosure,/<h2>Milestones<\/h2>/)
+  assert.match(disclosure,/View the original project page/)
 })
 
 test('the CPH film and walkthrough are confined to the Copenhagen Airport project',()=>{
