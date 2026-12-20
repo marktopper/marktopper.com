@@ -89,17 +89,16 @@ async function verify(browser){
   const review=await browser.newPage({reducedMotion:'reduce'})
   review.setDefaultTimeout(12000)
   review.on('pageerror',error=>errors.push(error.message))
-  for(const [path,name] of [['/achievements/','Collection'],['/projects/copenhagen-airport/','Footer']]){
+  for(const path of ['/achievements/','/projects/copenhagen-airport/']){
     await review.goto(base+path+'?edit=1')
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-    if(name==='Footer')await review.click('#jump-section')
-    else await review.selectOption('#sections',name)
+    await review.click('#jump-section')
     await review.click('#picks')
     const copied=(await review.inputValue('#link')).split('\n').at(-1)
     assert.ok(new URL(copied).hash)
     await review.goto(base+'/')
     await review.goto(copied)
-    assert.equal(await review.inputValue('#sections'),name)
+    assert.equal(await review.inputValue('#sections'),'Footer')
     await review.waitForFunction(()=>document.querySelector(location.hash).getBoundingClientRect().top<innerHeight)
   }
   for(const [path,canonical] of [['/index.html','/'],['/projects/index.html','/projects/']]){
@@ -110,6 +109,43 @@ async function verify(browser){
     await review.click('#picks')
     assert.match(await review.inputValue('#link'),/^P[0-9]+ · /)
   }
+  const classic=directory.filter(([,,code])=>/^P(0[5-9]|1[01])$/.test(code))
+  assert.equal(classic.length,7)
+  const legacy='fegaddedcbaaaaab'
+  await review.evaluate(value=>localStorage.setItem('mt27.mix.17b',value),legacy)
+  for(const width of [390,1280]){
+    await review.setViewportSize({width,height:844})
+    await review.emulateMedia({colorScheme:width===390?'dark':'light',reducedMotion:width===390?'reduce':'no-preference'})
+    for(const [path,,code] of classic){
+      const detail=code==='P11'
+      const anchor=detail?'reading':'catalog'
+      const params=width===390?'':'&mix='+legacy
+      await review.goto(base+path+'?edit=1&header=fixed'+params+'#'+anchor)
+      await review.waitForSelector('html.ready #main[data-heading=a][data-layout=a]')
+      assert.equal(await review.getAttribute('#main','data-classic'),code)
+      assert.ok(await review.isVisible('#heading')&&await review.isVisible('#'+anchor),code)
+      assert.ok(await review.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code)
+      assert.deepEqual(await review.locator('#sections option').allTextContents(),['10B · Footer'])
+      assert.equal(await review.inputValue('#header-position'),'fixed')
+      await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+      await review.click('#picks')
+      const picks=await review.inputValue('#link')
+      assert.ok(picks.includes(code+' 07A · Heading — Classic'),code)
+      assert.ok(picks.includes(code+(detail?' 09A · Reading':' 08A · Collection')+' — Classic'),code)
+      assert.doesNotMatch(picks,/^(07E|08D|09C) · /m)
+      const shared=new URL(picks.split('\n').at(-1))
+      assert.equal(shared.searchParams.get('mix'),legacy)
+      assert.equal(shared.hash,'#'+anchor)
+      await review.click('#copy')
+      assert.equal(new URL(await review.inputValue('#link')).hash,'#'+anchor)
+      await review.click('#jump-section')
+      await review.click('#copy')
+      assert.equal(new URL(await review.inputValue('#link')).hash,'#directory')
+    }
+  }
+  await review.goto(base+'/blog/interactive-bicycle-ride/?edit=1')
+  await review.waitForSelector('html.ready #main[data-heading=e][data-layout=c]')
+  assert.deepEqual(await review.locator('#sections option').allTextContents(),['07E · Heading','09C · Reading','10B · Footer'])
   await review.close()
   assert.deepEqual(errors,[])
   console.log('Page codes, pick export, retired flight controls, reduced motion and return navigation passed')

@@ -145,7 +145,8 @@ async function verify(browser){
     assert.match(archived,/P04 08J \+ P04 08A/)
     assert.doesNotMatch(archived,/P04 08O/)
     assert.equal(await page.getAttribute('#main','data-layout'),'a')
-    assert.equal(await choices.count(),5)
+    assert.equal(await page.inputValue('#sections'),'Footer')
+    assert.equal(await choices.count(),10)
     await page.close()
   }
   const plain=await browser.newPage({javaScriptEnabled:false})

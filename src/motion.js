@@ -2,6 +2,8 @@ const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const library = document.body.classList.contains('library')
 const reader = $('.reader')
+const classicArchive=$('#main').dataset.classic
+const archiveSections=[6,reader?8:7]
 // Preserve the original section numbers and letter positions in shared links.
 // The final mix letter controls header 17. Section 16 is retired.
 const {defaults,caseDefaults,airportBackground,projectStyles,headerPositions}=portfolioReview
@@ -144,8 +146,8 @@ function renderOrbit(){
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
   ?(portfolioReview.inLibrary?[22,17,19,9]:[9]).filter(i=>target(i))
-  :projectDirectory?[9].filter(i=>target(i))
-  :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
+  :projectDirectory||classicArchive?[9].filter(i=>target(i))
+  :library?[...archiveSections,9].filter(i=>target(i)):$('#apps')?[12]:[]
 // Header position remains available without a section picker.
 const hasVariations=active.length>0
 const initial=active[0]
@@ -154,7 +156,10 @@ if(active.length<=1){
   select.hidden=$('#prev').hidden=$('#next').hidden=true
   jump.hidden=!hasVariations
   choices.hidden=!hasVariations
-  jump.onclick=()=>showSection(initial)
+  jump.onclick=()=>{
+    showSection(initial)
+    if(classicArchive)history.replaceState(null,'','#'+target(initial).id)
+  }
 }
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
@@ -356,7 +361,7 @@ function render(replayFilm=false){
     else if((i===17||i===19)&&target(i).dataset.layout!==picked(i))target(i).dataset.layout=picked(i)
   }
   if(library){
-    const settled=projectPage||projectDirectory
+    const settled=projectPage||projectDirectory||classicArchive
     $('#main').dataset.heading=settled?'a':mix[6]
     $('#main').dataset.layout=settled?'a':picked(reader?8:7)
     if(projectList)projectList.showLayout?.(picked(7))
@@ -427,11 +432,12 @@ function showSection(i,scroll=true){
     previewEntry(dest.matches('.posts,.cards,.prose')?dest.firstElementChild||dest:dest)
   }
 }
+// Preserve old #heading, #catalog and #reading links after a page is settled.
+if(library)for(const i of classicArchive?[...archiveSections,...active]:active){
+  const dest=target(i)
+  if(dest&&!dest.id)dest.id=sections[i][0]
+}
 active.forEach(i=>{
-  if(library){
-    const dest=target(i)
-    if(dest&&!dest.id)dest.id=sections[i][0]
-  }
   select.add(new Option(choiceCode(i),sections[i][1]))
 })
 const buttonCount=Math.max(0,...active.map(i=>sections[i].length-2))
@@ -530,8 +536,10 @@ function projectGroup(number,label,variants){
 async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
-  if(hasVariations)url.hash=target(selected()).id
-  else if(!document.getElementById(url.hash.slice(1)))url.hash=''
+  // A settled page can open on a section that no longer has mixer controls.
+  const linked=document.getElementById(url.hash.slice(1))
+  if(hasVariations&&!(classicArchive&&linked))url.hash=target(selected()).id
+  else if(!linked)url.hash=''
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
@@ -541,6 +549,10 @@ async function copySelection(button,includePicks){
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
       ])
+      if(classicArchive&&i>=6&&i<=8){
+        if(!archiveSections.includes(i))return ''
+        return classicArchive+' '+portfolioReview.sectionNumber(i)+'A · '+entry[1]+' — '+entry[2]
+      }
       if(projectDirectory&&(i===6||i===7))return ''
       if(projectList&&i===7&&mix[i]>'e')return 'P04 08'+mix[i].toUpperCase()+' · Collection — '+projectStyles[variants.indexOf(mix[i])-5]
       if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]

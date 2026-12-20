@@ -92,9 +92,9 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   }
 
   const archive='Archive'
-  variants(6,archive,'','archive-heading','Archive title, summary and optional action.')
-  variants(7,archive,'','archive-catalog','Browse the project cards and compare spacing and typography.')
-  variants(8,archive,'','archive-reading','Article typography, line length and reading surface.')
+  variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 use 07A Classic.')
+  variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')
+  variants(8,archive,'','archive-reading','P11 uses 09A Classic. Compare article typography, line length and reading surface.')
   const footerHints={
     f:'Follow the Copenhagen skyline and use Back to top.',
     g:'Follow the oversized wordmark home. Compare the two colour schemes.',

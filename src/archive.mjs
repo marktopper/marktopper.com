@@ -1,7 +1,7 @@
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
-import {homeSections,airportSections,omittedProjectBlocks} from './placements.mjs'
+import {homeSections,airportSections,classicArchives,omittedProjectBlocks} from './placements.mjs'
 import {cphPage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -250,12 +250,13 @@ function archiveFrame(home){
     <div class="footer-art" aria-hidden="true"></div>
   </footer>`
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
-  return (body,{airport=false,footer=true}={})=>{
+  return (body,{airport=false,footer=true,classic}={})=>{
     const pageHead=airport?
       shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
-    return head+'<main id="main">'+body+'</main>'+(footer?directory:'')+scripts
+    const layout=classic?` data-classic="${classic}" data-heading="a" data-layout="a"`:''
+    return head+'<main id="main"'+layout+'>'+body+'</main>'+(footer?directory:'')+scripts
   }
 }
 
@@ -264,6 +265,7 @@ export function buildArchive(home){
   cpSync('src/archive.css','dist/archive.css')
   cpSync('src/project-list.css','dist/project-list.css')
   for(const name of ['cph.css','film.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
+  const codes=read('page-codes')
   const frame=archiveFrame(home)
   const paths=['/']
   const directory=[['/','Home']]
@@ -271,7 +273,8 @@ export function buildArchive(home){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
     directory.push([path,title])
-    const html=frame(body,{airport:path==='/projects/copenhagen-airport/'})
+    const classic=classicArchives.includes(codes[path])&&codes[path]
+    const html=frame(body,{airport:path==='/projects/copenhagen-airport/',classic})
     const head=metadata(path,{title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined})
     mkdirSync('dist'+path,{recursive:true})
     writeFileSync('dist'+path+'index.html',html.replace('@metadata',()=>head))
@@ -319,7 +322,6 @@ export function buildArchive(home){
   writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)
   writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>')
   // Page references stay fixed when the archive grows or the menu is reordered.
-  const codes=read('page-codes')
   const entries=directory.map(([path,title])=>{
     if(!codes[path])throw Error('Missing review code for '+path+' in content/page-codes.json')
     return [path,title,codes[path]]

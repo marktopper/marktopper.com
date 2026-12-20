@@ -47,9 +47,12 @@ test('every page is selectable and has one shared mixer',()=>{
   const directory=JSON.parse(readFileSync('dist/pages.json','utf8'))
   assert.ok(directory.length>=304)
   assert.equal(new Set(directory.map(([path])=>path)).size,directory.length)
-  for(const [path,title] of directory){
+  for(const [path,title,code] of directory){
     const page=readFileSync('dist'+path+'index.html','utf8')
     assert.ok(title)
+    if(/^P(0[5-9]|1[01])$/.test(code)){
+      assert.ok(page.includes(`data-classic="${code}" data-heading="a" data-layout="a"`),path)
+    }else assert.doesNotMatch(page,/data-classic=/,path)
     for(const id of ['mixer','sections','pages']){
       assert.equal(page.split('id="'+id+'"').length,2,path+' '+id)
     }
