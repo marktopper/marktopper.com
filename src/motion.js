@@ -44,16 +44,20 @@ function readMix(params){
 let mix=readMix(preferences)
 // Keep the original mix encoding stable, even when a project reuses home section numbers.
 const projectPage=!!$('[data-project-sections]')
+// P03 keeps section 09, but its choices are independent of archive typography.
+const briefing=$('#reading.cph-brief')
+const storyNames=['Board','Trace','Window','Lens','Files']
 const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
 const logoGroup=key=>Object.keys(logoGroups).find(group=>logoGroups[group].includes(key))
-let logo,projectMix
+let logo,projectMix,brief
 function readExtras(params){
   logo=[params.get('logo'),saved('logo')].find(validLogo)||'k'
+  brief=[params.get('brief'),saved('brief')].find(v=>/^[a-e]$/.test(v))||'a'
   projectMix=[params.get('case'),saved('case')].find(value=>/^[abc]{5}$/.test(value))||'aaaaa'
 }
 readExtras(preferences)
-const picked=i=>i===16?logo:i>=17?projectMix[i-17]:mix[i]
+const picked=i=>i===8&&briefing?brief:i===16?logo:i>=17?projectMix[i-17]:mix[i]
 const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
@@ -65,9 +69,10 @@ function flightChoice(params){
   root.dataset.fly=fly.value
 }
 flightChoice(preferences)
+const sectionLabel=i=>briefing&&i===8?'Project story':sections[i][1]
 function choiceCode(i){
   const number=['17','18','12','13','15','11','05'][i-15]||portfolioReview.number(i)
-  return number+picked(i).toUpperCase()+' · '+sections[i][1]
+  return number+picked(i).toUpperCase()+' · '+sectionLabel(i)
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = logoKeys
@@ -89,6 +94,7 @@ function mixURL(path=location.href){
   url.searchParams.set('mix',mix)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
+  url.searchParams.set('brief',brief)
   url.searchParams.set('theme',root.dataset.theme)
   url.searchParams.delete('edit')
   if(fly.value)url.searchParams.set('fly',fly.value)
@@ -190,9 +196,10 @@ function render(){
   brand.toggleAttribute('data-logo',logo!=='k')
   brand.toggleAttribute('data-wordmark',logoGroup(logo)==='names')
   for(const i of projectIndices)target(i).dataset.layout=picked(i)
+  if(briefing&&briefing.dataset.brief!==brief)briefing.dataset.brief=brief
   if(library){
     $('#main').dataset.heading=mix[6]
-    $('#main').dataset.layout=mix[reader?8:7]
+    $('#main').dataset.layout=briefing?'a':mix[reader?8:7]
     $('#directory').dataset.layout=mix[9]
     return
   }
@@ -202,14 +209,15 @@ function render(){
 function target(i){
   if(i===6)return $('.mast')||$('.reader h1')
   if(i===7)return $('.cards,.posts,#main>.prose,#main>.line')
-  if(i===8)return $('.reader .prose')
+  if(i===8)return briefing||$('.reader .prose')
   return $('#'+sections[i][0])
 }
 function showSection(i,scroll=true,group=logoGroup(logo)){
   active.forEach((index,j)=>select.options[j].textContent=choiceCode(index))
   select.selectedIndex=active.indexOf(i)
   $('#link').hidden=true
-  const [,label,...names]=sections[i]
+  const label=sectionLabel(i)
+  const names=i===8&&briefing?storyNames:sections[i].slice(2)
   choices.setAttribute('aria-label',label+' layout')
   $('#choice-name').hidden=!fixed(i)
   $('#choice-name').textContent=names[0]+' · Selected'
@@ -258,6 +266,9 @@ for(const key of variants){
     if(i===16){
       logo=key
       save('logo',logo)
+    }else if(i===8&&briefing){
+      brief=key
+      save('brief',brief)
     }else if(i>=17){
       projectMix=projectMix.slice(0,i-17)+key+projectMix.slice(i-16)
       save('case',projectMix)
@@ -268,7 +279,7 @@ for(const key of variants){
     render()
     showSection(i)
     syncURL(true)
-    if(i>=16)history.replaceState(null,'','#'+target(i).id)
+    if(i>=16||(i===8&&briefing))history.replaceState(null,'','#'+target(i).id)
     if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.social a,.profile>div').forEach((el,j)=>{
       if(j<6)previewEntry(el,50*j)
     })
@@ -339,6 +350,8 @@ $('#reset').onclick=()=>{
   mix=defaults
   logo='k'
   projectMix='aaaaa'
+  brief='a'
+  save('brief',brief)
   save('logo',logo)
   save('case',projectMix)
   save('mix',mix)
@@ -354,9 +367,12 @@ async function copySelection(button,includePicks){
   let text=url.href
   if(includePicks){
     url.searchParams.set('edit','1')
-    const codes=sections.map((entry,i)=>
-      (i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':'')+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))])
-      .filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
+    const codes=sections.map((entry,i)=>{
+      if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]
+      const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
+      return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
+    }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
+    codes.push('P03 09'+brief.toUpperCase()+' · Project story — '+storyNames[variants.indexOf(brief)])
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
     const pageName=pages.selectedOptions[0]?.textContent||document.title

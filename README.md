@@ -109,6 +109,10 @@ Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenh
 | 11 Journey | Poster | Pass | Steps |
 | 05 Related articles | Sketch | Cards | Index |
 
+[P03 09 · Project story](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&brief=a#reading) replaces the long reading section on this project. The `brief` parameter selects A Board, B Trace, C Window, D Lens or E Files. The choice is independent of the archive reading style and the five existing `case` settings. Technical details and milestones are available below every layout.
+
+The board and magnifier refer to `public/showcase/cph/2.webp`. The times are an example from the app screenshot. The magnifier uses coordinates in the original 460 × 1000 image. If the image changes, check all three positions. The window view is an original ImageGen illustration. Run `node tests/brief.cjs` against the preview to verify interaction and sharing.
+
 Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
 
 Use the film slider or arrow keys to seek, and Escape to close. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.

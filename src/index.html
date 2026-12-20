@@ -36,11 +36,12 @@
     return logoKeys.includes(value)
   }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','edit','logo','case']){
+    for(const field of ['theme','mix','fly','edit','logo','case','brief']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1':
         field==='fly'?['glide','weave','loop'].includes(value):
         field==='logo'?validLogo(value):
+        field==='brief'?/^[a-e]$/.test(value):
         field==='case'?/^[abc]{5}$/.test(value):
         field==='theme'?['dark','light'].includes(value):validMix(value)
       if(valid)target.set(field,value)

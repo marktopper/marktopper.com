@@ -201,7 +201,7 @@
   function reviewLink(path){
     const url=new URL(path,location.origin)
     url.searchParams.set('edit','1')
-    for(const field of ['mix','fly','logo','case']){
+    for(const field of ['mix','fly','logo','case','brief']){
       if(params.has(field))url.searchParams.set(field,params.get(field))
     }
     if(night!==undefined)url.searchParams.set('theme',night?'dark':'light')

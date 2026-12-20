@@ -186,7 +186,7 @@ export function buildArchive(home){
       .replace(/<meta property="og:title".*?>/,()=>'<meta property="og:title" content="'+esc(title)+'">')
     mkdirSync('dist'+path,{recursive:true})
     const pageHead=path==='/projects/copenhagen-airport/'?
-      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):head
+      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):head
     writeFileSync('dist'+path+'index.html',pageHead+'<main id="main">'+body+'</main>'+footer)
   }
   function detail(section,label,p,meta,body,next=''){

@@ -1,3 +1,4 @@
+import {cphBrief} from './cph-brief.mjs'
 import {projectSections} from './project-sections.mjs'
 // Copenhagen Airport is the only project with a custom presentation.
 const plane='<svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="M29 14c3 0 3 4 0 4l-10 .7-9 12H7l5.5-12-8-.9L2 22H0l1-6-1-6h2l2.5 4.2 8-.9L7 1h3l9 12.3z"/></svg>'
@@ -64,7 +65,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
       eyebrow:'Example flight from the app · SK1585',start:'CPH',end:'BCN',transport:plane,
       stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
     })}
-    <div class="prose">${details}</div>
+    ${cphBrief({plane,details,shot:esc(item.images[2][0])})}
     ${blocks.reading([
       ['interactive-bicycle-ride','bike','Portfolio'],
       ['redis-laravel-locking','lock','Data consistency'],
