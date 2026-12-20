@@ -1,6 +1,6 @@
 // Public page composition only. Removing a placement must never retire a component.
 export const homeSections=['intro','about','source','work','explore','experience','type','writing','journey','contact']
-export const airportSections=['hero','role','screens','screens-b','screens-c','systems','journey','board','files','details','articles']
+export const airportSections=['hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']
 
 // Omit optional archive blocks by project slug, e.g. {fuzetea:['video']}.
 // Use ['example'] for the whole section. Keep its sample data in content/examples.json.

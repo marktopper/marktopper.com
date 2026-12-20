@@ -30,6 +30,7 @@ await writeFile('dist/index.html',html.replace('@metadata',()=>metadata('/')))
 for(const file of ['fly.js','previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 buildArchive(shell)
-// Remove the retired P02 output on incremental builds too.
+// Remove retired outputs on incremental builds too.
+await rm('dist/components/examples/airport-board.html',{force:true})
 await rm('dist/flight',{recursive:true,force:true})
 await buildExamples(shell,parts)

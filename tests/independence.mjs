@@ -13,7 +13,9 @@ test('removing public placements leaves every library example unchanged',t=>{
   cpSync('build.mjs',join(cwd,'build.mjs'))
   for(const dir of ['node_modules','content'])symlinkSync(resolve(dir),join(cwd,dir),'dir')
   mkdirSync(join(cwd,'public'))
-  // Simulate an incremental build with the previous standalone page still on disk.
+  // Simulate an incremental build with the retired pages still on disk.
+  mkdirSync(join(cwd,'dist/components/examples'),{recursive:true})
+  writeFileSync(join(cwd,'dist/components/examples/airport-board.html'),'retired')
   mkdirSync(join(cwd,'dist/flight'),{recursive:true})
   writeFileSync(join(cwd,'dist/flight/index.html'),'retired')
   writeFileSync(join(cwd,'src/placements.mjs'),`

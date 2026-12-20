@@ -373,7 +373,7 @@ export function archiveExamples(shell){
 
   const p=project('copenhagen-airport')
   const props={p,articles,date,route,esc,item:examples[p.slug],back:'',next:'',details:projectBody(p)}
-  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','board','files','details','articles']){
+  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']){
     docs['airport-'+id]=frame(cphPage(props,[id]),{airport:true,footer:false})
   }
   return docs

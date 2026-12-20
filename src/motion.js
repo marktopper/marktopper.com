@@ -561,7 +561,7 @@ async function copySelection(button,includePicks){
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
     if(airportRole||!projectPage&&cphbg!=='00')codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
     if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
-    const story=projectGroup('09','Project story',[['A','.brief-board','Board'],['E','.brief-files','Files']])
+    const story=projectGroup('09','Project story',[['E','.brief-files','Files']])
     if(story)codes.push(story)
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))

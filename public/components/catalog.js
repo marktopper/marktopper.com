@@ -78,7 +78,6 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   project(18,'Hover or focus a screenshot to see it ease forward. Swipe or use the arrows to switch screens. Select the current screen to open the original.')
   project(19,'Choose a topic. In Orbit, Dial, Radar and Pulse, clicks restart the 10-second cycle and Pause orbit holds the selection.')
   project(20,'An illustrated boarding pass connects the stages of a journey.')
-  add(cph,'P03 09A','Project story','Board','airport-board','#reading','Switch between flight events to update the split-flap time.')
   add(cph,'P03 09E','Project story','Files','airport-files','#reading-e','Step through the stack of engineering notes.')
   add(cph,'P03 21A','Disclosure','Technical details','airport-details','.brief-details','Expand the technical notes and milestones.')
   project(21,'Illustrated links to related articles.')

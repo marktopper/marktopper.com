@@ -97,7 +97,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
       ['laravel-10','box','Frameworks']
     ])
   }
-  const stories=ids.filter(id=>['board','files','details'].includes(id))
+  const stories=ids.filter(id=>['files','details'].includes(id))
   const content=ids.map(id=>{
     if(stories.includes(id))return id===stories[0]?cphBrief({plane,details},stories):''
     return parts[id]()

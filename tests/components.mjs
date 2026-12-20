@@ -30,6 +30,9 @@ test('library references are unique and have independent noindex examples',()=>{
   const {entries,sections,flyers,routes}=library('localhost')
   const codes=new Set(entries.map(e=>e.code))
   assert.equal(codes.size,entries.length)
+  assert.ok(!codes.has('P03 09A'))
+  assert.ok(!existsSync('dist/components/examples/airport-board.html'))
+  assert.doesNotMatch(read('dist/projects/copenhagen-airport/index.html'),/Three times\.|brief-board|split-digits/)
   for(const {example,code,target,hint,style,params} of entries){
     assert.match(example,/^[a-z0-9-]+$/,code)
     const html=read('dist/components/examples/'+example+'.html')

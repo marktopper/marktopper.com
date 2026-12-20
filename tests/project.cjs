@@ -46,7 +46,7 @@ async function run(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const list=await page.inputValue('#link')
-  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 13B','P03 13C','P03 15E','P03 11B','P03 05A','P03 09A','P03 09E'])assert.ok(list.includes(code),code)
+  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 13B','P03 13C','P03 15E','P03 11B','P03 05A','P03 09E'])assert.ok(list.includes(code),code)
   const link=list.split('\n').at(-1)
   assert.equal(new URL(link).searchParams.get('case'),'daeba')
   await page.evaluate(()=>localStorage.clear())
