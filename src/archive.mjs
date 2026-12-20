@@ -155,7 +155,7 @@ function resume(){
 export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
   cpSync('src/archive.css','dist/archive.css')
-  for(const name of ['cph.css','cph.js'])cpSync('src/'+name,'dist/'+name)
+  for(const name of ['cph.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
   const archiveScript=readFileSync('src/archive.js','utf8')
   const paths=['/']
   const directory=[['/','Home']]
@@ -186,18 +186,18 @@ export function buildArchive(home){
       .replace(/<meta property="og:title".*?>/,()=>'<meta property="og:title" content="'+esc(title)+'">')
     mkdirSync('dist'+path,{recursive:true})
     const pageHead=path==='/projects/copenhagen-airport/'?
-      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><script defer src="/cph.js"></script></head>'):head
+      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):head
     writeFileSync('dist'+path+'index.html',pageHead+'<main id="main">'+body+'</main>'+footer)
   }
-  function detail(section,label,p,meta,body){
+  function detail(section,label,p,meta,body,next=''){
     if(section==='projects'&&p.slug==='copenhagen-airport'){
-      const airport=cphPage({p,item:examples[p.slug],esc,back:backLink(section,label),details:body})
+      const airport=cphPage({p,articles,date,route,next,item:examples[p.slug],esc,back:backLink(section,label),details:body})
       return page(route(section,p),p.title,airport,p.description)
     }
     page(route(section,p),p.title,`<article class="reader">
       ${backLink(section,label)}
       <div class="mono">${esc(meta)}</div><h1>${esc(p.title)}</h1>
-      <div class="prose">${body}</div></article>`,p.description||p.intro||p.title)
+      <div class="prose">${body}${next}</div></article>`,p.description||p.intro||p.title)
   }
   const featured=['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to']
   const rank=p=>featured.includes(p.slug)?featured.indexOf(p.slug):featured.length
@@ -206,7 +206,7 @@ export function buildArchive(home){
     filters(false)+cards(sorted,'projects')+
     '<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>')
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>')
-  sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p)+nextLink(sorted,i,'projects')))
+  sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p),nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
     filters(true)+'<div class="posts">'+writing+'</div>')
   articles.forEach((post,i)=>{

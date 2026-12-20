@@ -385,3 +385,24 @@ header[data-layout=e] .pill{border-radius:6px}
   header[data-layout] nav a{transition:color .22s,background .32s var(--soft),translate .34s var(--ease)}
   header[data-layout] nav a:hover{translate:0 -2px}
 }
+
+/* Logo picker. Keep each mark on light stock for comparison in either theme. */
+.choices img{display:none}
+.choices[data-count="11"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices[data-count="11"] button{padding:5px 2px;gap:4px 2px;grid-template-columns:auto auto;align-items:center;justify-content:center}
+.choices[data-count="11"] img{grid-column:span 2;display:block;width:60px;height:40px;padding:4px;object-fit:contain;background:#faf9f4;border-radius:6px}
+.choices[data-count="11"] b{font-size:12px}
+.choices[data-count="11"] span{font-size:11px}
+.top-brand img[data-logo]{height:40px;object-fit:contain}
+[data-theme=dark] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180deg) brightness(1.3)}
+header[data-layout=d] .top-brand img[data-logo]{filter:invert(1) hue-rotate(180deg) brightness(1.3)}
+@media(max-width:620px) and (orientation:portrait){
+  #mixer:has(.choices[data-count="11"]){max-height:min(80dvh,490px)}
+}
+@media(max-width:375px){
+  header[data-layout=e] .top-brand img[data-logo]{display:block}
+  header[data-layout=e] .top-brand img[data-logo]+span,.choices[data-count="11"] span{display:none}
+  .choices[data-count="11"] img{width:50px}
+  .choices[data-count="11"] button{grid-template-columns:1fr}
+  .choices[data-count="11"] img{grid-column:auto}
+}

@@ -20,7 +20,13 @@ const sections = [
   ['apps','App screens','Orbit','Dawn','Stack','Stage','Split','Laptop','Studio','Layers'],
   ['type','Lettering','Alpine'],
   ['explore','Explorer','Orbit'],
-  ['top','Header','Classic','Capsule','Index','Ribbon','Masthead']
+  ['top','Header','Classic','Capsule','Index','Ribbon','Masthead'],
+  ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original'],
+  ['role','Engineering','Badges','Board','Notes'],
+  ['screens','App tour','Fan','Stage','Strip'],
+  ['systems','Systems','Orbit','Grid','Rail'],
+  ['journey','Journey','Poster','Pass','Steps'],
+  ['articles','Related articles','Sketch','Cards','Index']
 ]
 const defaults='fegaddaaaaaaaaaa'
 const fixed=i=>sections[i].length===3
@@ -34,6 +40,18 @@ function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
 }
 let mix=readMix(preferences)
+// Keep the original mix encoding stable, even when a project reuses home section numbers.
+const projectPage=!!$('[data-project-sections]')
+const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
+const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
+const preference=(params,key,pattern,fallback)=>[params.get(key),saved(key)].find(value=>pattern.test(value))||fallback
+let logo,projectMix
+function readExtras(params){
+  logo=preference(params,'logo',/^[a-k]$/,'k')
+  projectMix=preference(params,'case',/^[abc]{5}$/,'aaaaa')
+}
+readExtras(preferences)
+const picked=i=>i===16?logo:i>=17?projectMix[i-17]:mix[i]
 const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
@@ -46,12 +64,16 @@ function flightChoice(params){
 }
 flightChoice(preferences)
 function choiceCode(i){
-  return (i===15?'17':portfolioReview.number(i))+mix[i].toUpperCase()+' · '+sections[i][1]
+  const number=['17','18','12','13','15','11','05'][i-15]||portfolioReview.number(i)
+  return number+picked(i).toUpperCase()+' · '+sections[i][1]
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const variants = 'abcdefgh'
+const variants = 'abcdefghijk'
 const choices = $('.choices')
-const active=library?[6,reader?8:7,9]:[15,0,1,11,2,12,3,14,10,4,13,5]
+const active=projectPage
+  ?[16,6,17,18,19,20,8,21,9].filter(i=>i<17||projectIndices.includes(i))
+  :library?[16,6,reader?8:7,9]:[15,16,0,1,11,2,12,3,14,10,4,13,5]
+const initial=library?6:15
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
@@ -59,6 +81,8 @@ function save(key,value) {
 function mixURL(path=location.href){
   const url = new URL(path,location.origin)
   url.searchParams.set('mix',mix)
+  url.searchParams.set('logo',logo)
+  url.searchParams.set('case',projectMix)
   url.searchParams.set('theme',root.dataset.theme)
   url.searchParams.delete('edit')
   if(fly.value)url.searchParams.set('fly',fly.value)
@@ -150,6 +174,10 @@ function animate(el,direction=0){
 }
 function render(){
   $('#top').dataset.layout=mix[15]
+  const brand=$('#logo img')
+  brand.setAttribute('src',logoPath(logo))
+  brand.toggleAttribute('data-logo',logo!=='k')
+  for(const i of projectIndices)target(i).dataset.layout=picked(i)
   if(library){
     $('#main').dataset.heading=mix[6]
     $('#main').dataset.layout=mix[reader?8:7]
@@ -178,7 +206,15 @@ function showSection(i,scroll=true){
   Array.from(choices.children).forEach((b,j)=>{
     b.hidden=fixed(i)||j>=names.length
     b.querySelector('span').textContent=names[j]||''
-    b.setAttribute('aria-pressed',String(variants[j]===mix[i]))
+    b.setAttribute('aria-pressed',String(variants[j]===picked(i)))
+    if(i===16)b.setAttribute('aria-label',variants[j].toUpperCase()+' '+names[j])
+    else b.removeAttribute('aria-label')
+    if(i===16&&!b.querySelector('img')){
+      const thumb=new Image()
+      thumb.alt=''
+      thumb.src=logoPath(variants[j])
+      b.prepend(thumb)
+    }
   })
   if(scroll){
     const dest=target(i)
@@ -199,11 +235,20 @@ for(const key of variants){
   button.onclick=()=>{
     const i=selected()
     if(button.hidden)return
-    mix=mix.slice(0,i)+key+mix.slice(i+1)
-    save('mix',mix)
+    if(i===16){
+      logo=key
+      save('logo',logo)
+    }else if(i>=17){
+      projectMix=projectMix.slice(0,i-17)+key+projectMix.slice(i-16)
+      save('case',projectMix)
+    }else{
+      mix=mix.slice(0,i)+key+mix.slice(i+1)
+      save('mix',mix)
+    }
     render()
     showSection(i)
     syncURL(true)
+    if(i>=16)history.replaceState(null,'','#'+target(i).id)
     if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.social a,.profile>div').forEach((el,j)=>{
       if(j<6&&!el.hidden)el.animate([{opacity:.3,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
         {duration:540,delay:50*j,easing:enterEase,fill:'backwards'})
@@ -254,8 +299,8 @@ function edit(open,focus=true){
   launch.setAttribute('aria-expanded',String(open))
   if(open){
     loadPages()
-    const i=scrollY<30 ? active[0] : atEnd ? active.at(-1) : active.findLast(index=>target(index).getBoundingClientRect().top<=innerHeight*.32)
-    showSection(i??active[0],false)
+    const i=scrollY<30 ? initial : atEnd ? active.at(-1) : active.findLast(index=>(index!==16||!library)&&target(index).getBoundingClientRect().top<=innerHeight*.32)
+    showSection(i??initial,false)
   }
   if(focus)(open?select:launch).focus({preventScroll:true})
 }
@@ -273,11 +318,15 @@ document.addEventListener('keydown',e=>{
 $('#reset').onclick=()=>{
   flightChoice(new URLSearchParams())
   mix=defaults
+  logo='k'
+  projectMix='aaaaa'
+  save('logo',logo)
+  save('case',projectMix)
   save('mix',mix)
   render()
-  showSection(active[0])
+  showSection(initial)
   syncURL(true)
-  $('#mixer [role=status]').textContent='Header, gallery, archive and flight reset. Selected layouts retained.'
+  $('#mixer [role=status]').textContent='Header, logo, gallery, archive, project and flight reset. Selected layouts retained.'
 }
 async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
@@ -286,7 +335,9 @@ async function copySelection(button,includePicks){
   let text=url.href
   if(includePicks){
     url.searchParams.set('edit','1')
-    const codes=sections.map((entry,i)=>choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(mix[i])])
+    const codes=sections.map((entry,i)=>
+      (i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':'')+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))])
+      .filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
@@ -316,7 +367,7 @@ edit(startEditing,startEditing&&!compactFlight)
 if(compactFlight)edit(false,false)
 function alignToLink(){
   const id=location.hash.slice(1)
-  const index=id==='main'&&!library?0:id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
+  const index=id==='main'&&!library?0:id==='top'||id==='main'?initial:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
   if(!mixer.hidden && index!==undefined)showSection(index,false)
 }
 alignToLink()
@@ -325,11 +376,9 @@ window.addEventListener('popstate',()=>{
   const params=new URLSearchParams(location.search)
   flightChoice(params)
   syncLinks(params)
-  const next=readMix(params)
-  if(next!==mix){
-    mix=next
-    render()
-  }
+  mix=readMix(params)
+  readExtras(params)
+  render()
   followPreference()
   $('#link').hidden=true
   edit(params.get('edit')==='1',false)
@@ -343,7 +392,7 @@ if('IntersectionObserver' in window){
       observer.unobserve(target)
     }
   })
-  all('#experience li,.story,footer,section:not(#journey,#type,#explore) h2,.profile,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
+  all('#experience li,.story,footer,.case-journey,section:not(#journey,#type,#explore) h2,.profile,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
 }
 // Keep native summary semantics and ease both directions, including reversals.
 for(const details of all('details.step')){

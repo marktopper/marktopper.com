@@ -161,7 +161,7 @@ async function verify(browser) {
   const animated=await browser.newPage({viewport:{width:390,height:844},colorScheme:'light'})
   await animated.goto(url+'/?mix=dadeeaaaaa&edit=1')
   await animated.waitForFunction(()=>document.querySelector('#pages').length>=304)
-  assert.equal(await animated.locator('#sections option').count(),12)
+  assert.equal(await animated.locator('#sections option').count(),13)
   assert.match(await animated.locator('#sections option').first().textContent(),/^17/)
   assert.equal(await animated.locator('.choices button:visible').count(),5)
   await animated.click('#close')

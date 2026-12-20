@@ -12,56 +12,6 @@
   }
   hero.onpointerleave=()=>shell.style.transform=''
 
-  const tour=get('.cph-tour')
-  const deck=get('.cph-deck')
-  const shots=[...deck.querySelectorAll('.capture')]
-  const controls=get('.tour-controls')
-  const dots=[...controls.querySelectorAll('.tour-dots button')]
-  const status=tour.querySelector('[role=status]')
-  const labels=shots.map(shot=>shot.getAttribute('aria-label'))
-  let current=0
-  function select(index,announce=true){
-    current=(index+shots.length)%shots.length
-    shots.forEach((shot,i)=>{
-      const half=Math.floor(shots.length/2)
-      const offset=(i-current+shots.length+half)%shots.length-half
-      shot.style.setProperty('--slot',offset)
-      shot.style.setProperty('--level',Math.abs(offset))
-      shot.setAttribute('aria-current',String(i===current))
-      shot.setAttribute('aria-label',i===current?labels[i]:'Show '+dots[i].getAttribute('aria-label'))
-      shot.tabIndex=i===current?0:-1
-      dots[i].setAttribute('aria-current',String(i===current))
-    })
-    if(announce)status.textContent=dots[current].getAttribute('aria-label')+'. '+shots[current].nextElementSibling.querySelector('p').textContent
-  }
-  controls.firstElementChild.onclick=()=>select(current-1)
-  controls.lastElementChild.onclick=()=>select(current+1)
-  dots.forEach((dot,i)=>dot.onclick=()=>select(i))
-  shots.forEach((shot,i)=>shot.onclick=e=>{
-    if(i===current||e.metaKey||e.ctrlKey||e.shiftKey)return
-    e.preventDefault()
-    select(i)
-  })
-  deck.addEventListener('keydown',e=>{
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
-    e.preventDefault()
-    select(current+(e.key==='ArrowRight'?1:-1))
-    if(e.target.closest('.tour-dots'))dots[current].focus({preventScroll:true})
-    else if(e.target.closest('.original-shot'))shots[current].closest('figure').querySelector('.original-shot').focus()
-    else if(e.target.closest('.capture'))shots[current].focus()
-  })
-  let touch
-  deck.addEventListener('touchstart',e=>touch=e.touches.length===1?e.touches[0]:null,{passive:true})
-  deck.addEventListener('touchend',e=>{
-    if(!touch)return
-    const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY
-    if(Math.abs(x)>46&&Math.abs(x)>1.5*Math.abs(y))select(current+(x<0?1:-1))
-    touch=null
-  },{passive:true})
-  select(0,false)
-  controls.hidden=false
-  tour.classList.add('enhanced')
-
   const dialog=get('.cph-reel')
   const watch=get('.watch')
   if(!dialog.showModal)return

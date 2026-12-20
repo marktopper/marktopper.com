@@ -102,8 +102,6 @@
 .tour-dots button{width:30px;height:44px;display:grid;place-items:center}
 .tour-dots button:before{content:'';background:var(--muted);width:7px;height:7px;border-radius:12px}
 .tour-dots button[aria-current=true]:before{width:23px;background:var(--blue)}
-.cph-lights{margin:0 auto 5cqw;overflow:clip;border-radius:20px}
-.cph-lights img{width:100%;height:auto;display:block}
 .cph-reader .prose{margin:auto}
 .cph-reader .prose h2:first-child{margin-top:0}
 
@@ -177,7 +175,6 @@ html:has(.cph-reel[open]){overflow:hidden}
   .tour-head .cph-label{height:24px}
   .cph-deck h3{margin:8px 0 10px;font-size:27px}
   .cph-deck p{max-width:43ch}
-  .cph-lights{margin-block:24px 48px}
 }
 @media(max-aspect-ratio:4/5){
   .film-set .handset{width:min(55cqw,26dvh)}
@@ -222,7 +219,7 @@ html:has(.cph-reel[open]){overflow:hidden}
   .cph-reader .cph-copy h1,.film-word{-webkit-text-fill-color:currentColor}
 }
 @media print{
-  .hero-product,.watch,.cph-actions,.tour-controls,.cph-lights,.runway{display:none!important}
+  .hero-product,.watch,.cph-actions,.tour-controls,.runway{display:none!important}
   .cph-hero{min-height:0;background:white;color:black}
   .cph-copy,.cph-copy p{width:100%;color:black;padding:0}
   .cph-copy h1{-webkit-text-fill-color:black}

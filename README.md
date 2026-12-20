@@ -43,6 +43,8 @@ P01 keeps Mark's selections in both static HTML and shared previews. The selecte
 
 Compare [17 · Header](https://marktopper-com-2027.vercel.app/?edit=1#top) using A Classic, B Capsule, C Index, D Ribbon or E Masthead. The portfolio pages share the chosen header. The standalone Paper Flight keeps its own controls. [13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) retains A Orbit, B Dawn, C Stack, D Stage and E Split. F Laptop, G Studio and H Layers pair desktop and phone screenshots. Default choices for 13 and 17 remain A.
 
+[18 · Logo](https://marktopper-com-2027.vercel.app/?edit=1#logo) has ten transparent ImageGen marks, A–J, plus the original K (default). The header uses the compact WebP assets in public/logos. The logo choice travels separately in the `logo` parameter.
+
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
 Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. P02 has stops F01–F05 and **Fly on home** applies its route to P01. Run `node tests/review.cjs` with the Chrome setup below.
@@ -92,6 +94,18 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 ## Copenhagen Airport
 
 Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) has a custom project page. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
+
+[Compare P03 sections](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&case=aaaaa#role). The five letters of `case` correspond to these rows in order. Settings stay independent of P01.
+
+| Section | A | B | C |
+| --- | --- | --- | --- |
+| 12 Engineering | Badges | Board | Notes |
+| 13 App tour | Fan | Stage | Strip |
+| 15 Systems | Orbit | Grid | Rail |
+| 11 Journey | Poster | Pass | Steps |
+| 05 Related articles | Sketch | Cards | Index |
+
+Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
 
 Use the film slider or arrow keys to seek, and Escape to close. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
 

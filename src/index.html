@@ -27,10 +27,12 @@
     return /^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,9}|[a-h][a-e][a-h][a-e]{9}[a-h][a-e]{0,3})$/.test(value)
   }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','edit']){
+    for(const field of ['theme','mix','fly','edit','logo','case']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1':
         field==='fly'?['glide','weave','loop'].includes(value):
+        field==='logo'?/^[a-k]$/.test(value):
+        field==='case'?/^[abc]{5}$/.test(value):
         field==='theme'?['dark','light'].includes(value):validMix(value)
       if(valid)target.set(field,value)
       else target.delete(field)
@@ -50,7 +52,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top" data-layout="a">
-<a href="#top" class="top-brand" aria-label="Mark Topper Diderichsen home"><img width="46" height="32" src="/mark.svg" alt=""><span>Mark Topper<br>Diderichsen</span></a>
+<a href="#top" class="top-brand" id="logo" aria-label="Mark Topper Diderichsen home"><img width="46" height="32" src="/mark.svg" alt=""><span>Mark Topper<br>Diderichsen</span></a>
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a></nav>
 <div class="tools"><button class="icon theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">@moon</button>
 <a href="mailto:mark@diderichsen.com" class="pill">Get in touch @arrow</a></div>

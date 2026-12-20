@@ -1,3 +1,4 @@
+import {projectSections} from './project-sections.mjs'
 // Copenhagen Airport is the only project with a custom presentation.
 const plane='<svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="M29 14c3 0 3 4 0 4l-10 .7-9 12H7l5.5-12-8-.9L2 22H0l1-6-1-6h2l2.5 4.2 8-.9L7 1h3l9 12.3z"/></svg>'
 const phone=`<div class="handset" aria-hidden="true">
@@ -22,18 +23,10 @@ const steps=[
   [3,'Find a stop nearby','The airport directory pairs opening hours with a location, so passengers can find food or shops near their gate.'],
   [1,'Follow updates','The lock screen shows that check-in is open, the wait at security and the scheduled departure. Passengers can check all three without opening the app.']
 ]
-export function cphPage({p,item,esc,back,details}){
-  const shots=steps.map(([i,title,description],index)=>{
-    const [url,caption]=item.images[i]
-    return `<figure data-step="${index}">
-      <a class="capture" href="${esc(url)}" aria-label="Open original image — ${esc(caption)}">
-        <img src="${esc(url)}" alt="${esc(caption)}" width="460" height="1000"></a>
-      <figcaption><span class="stop-number">0${index+1} / 05</span><h3>${title}</h3>
-        <p>${description}</p><a class="original-shot" href="${esc(url)}">View full screenshot ↗</a></figcaption>
-    </figure>`
-  }).join('')
+export function cphPage({p,item,esc,back,details,articles,date,route,next}){
+  const blocks=projectSections({esc,articles,date,route})
   const store=`<a class="cph-store" href="${esc(item.links[0][0])}">${esc(item.links[0][1])} ↗</a>`
-  return `<article class="reader cph-reader">
+  return `<article class="reader cph-reader" data-project-sections>
     ${back}
     <div class="cph-hero">
       ${glow}
@@ -49,21 +42,35 @@ export function cphPage({p,item,esc,back,details}){
       <div class="hero-product">${phone}</div>
     </div>
     <div class="cph-credit"><span>${esc(p.role)} · Novasa Interactive</span>${store}</div>
-    <section class="cph-tour" id="screens" aria-label="Airport app walkthrough">
-      <div class="tour-head"><div class="cph-label">${plane} App walkthrough</div>
-        <h2>${esc(item.heading)}</h2>
-      </div>
-      <div class="cph-deck">${shots}
-      <div class="tour-controls" hidden>
-        <button type="button" aria-label="Previous app screen">←</button>
-        <div class="tour-dots">${steps.map(([,title],i)=>`<button type="button" aria-label="${i+1}. ${title}"></button>`).join('')}</div>
-        <button type="button" aria-label="Next app screen">→</button>
-      </div>
-      </div>
-      <span class="sr" role="status"></span>
-    </section>
-    <div class="cph-lights"><img src="/panoramas/copenhagen-airport.webp" alt="" width="1024" height="376" loading="lazy"></div>
+    ${blocks.role({
+      art:'/panoramas/copenhagen-airport.webp',
+      title:'Behind the departures board',
+      summary:'The app shows one departure time. My job was to keep it current, from the scheduled update to the API response.',
+      badges:[['clock','Flight times'],['pulse','Security waits'],['api','Mobile APIs'],['server','Servers']]
+    })}
+    ${blocks.tour({steps,item,symbol:plane})}
+    ${blocks.systems({
+      title:'What I worked on',
+      topics:[
+        ['api','APIs','I maintained the services the mobile app called for flight information and security wait times.'],
+        ['clock','Schedules','I automated the scheduled updates that kept departure times and queue estimates current.'],
+        ['server','Servers','I ran the production infrastructure behind the mobile services.'],
+        ['pulse','Monitoring','I monitored the services that passengers relied on for time-sensitive information.'],
+        ['tools','Admin','I owned the administration backend as well as the APIs used by the app.'],
+        ['ship','Releases','I updated the platform while keeping the public service running.']
+      ]
+    })}
+    ${blocks.journey({
+      eyebrow:'Example flight from the app · SK1585',start:'CPH',end:'BCN',transport:plane,
+      stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
+    })}
     <div class="prose">${details}</div>
+    ${blocks.reading([
+      ['interactive-bicycle-ride','bike','Portfolio'],
+      ['redis-laravel-locking','lock','Data consistency'],
+      ['laravel-10','box','Frameworks']
+    ])}
+    <div class="prose">${next}</div>
     <dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
       <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times. All screens are also available in the walkthrough.</p>
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
