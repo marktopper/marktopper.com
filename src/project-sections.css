@@ -174,9 +174,6 @@
   .interactive.orbit-started.orbit-visible :is(.case-tiles,.case-tiles button){animation-play-state:running}
   .interactive :is(.case-tiles,.case-tiles button){transition:scale .45s var(--ease),background .25s var(--soft),box-shadow .3s var(--soft)}
   .case-tiles button:hover{scale:1.06}
-  @media(hover:hover){
-    .interactive.is-orbit:has(.case-tiles button:hover) :is(.case-tiles,.case-tiles button){animation-play-state:paused}
-  }
   .case-badges span{transition:translate .55s var(--ease),rotate .55s var(--ease)}
   .case-badges span:hover{translate:0 -8px;rotate:0deg}
 }

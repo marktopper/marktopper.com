@@ -90,7 +90,7 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
   const tiles=panel.querySelector('.case-tiles')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const orbit=()=>['a','d','e','f'].includes(panel.dataset.layout)
-  let current=0,step=0,timer,paused=false,visible=false,cancelCaption
+  let current=0,step=0,timer,pausedBy=null,visible=false,cancelCaption
 
   function choose(index){
     const count=topics.length
@@ -116,6 +116,7 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
     clearTimeout(timer)
     panel.classList.toggle('is-orbit',orbit())
     const enabled=orbit()&&!reduce.matches&&!!window.IntersectionObserver
+    const paused=pausedBy!==null
     const running=enabled&&visible&&!document.hidden&&!paused
     pause.hidden=!enabled
     pause.textContent=paused?'Resume orbit':'Pause orbit'
@@ -128,21 +129,27 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
     timer=setTimeout(()=>{
       choose((current+1)%topics.length)
       playback()
-    },5500)
+    },10_000)
   }
   topics.forEach((button,i)=>{
     button.disabled=false
-    button.onclick=()=>{
-      if(orbit())paused=true
+    button.onclick=event=>{
+      // A keyboard activation can follow a click without another focusin.
+      if(orbit()&&pausedBy!=='control'){
+        const keyboard=event.isTrusted&&!event.pointerType&&event.detail===0
+        pausedBy=keyboard?'keyboard':null
+      }
       playback()
       choose(i)
     }
   })
-  // Stop moving keyboard targets. An explicit Resume starts from the chosen topic.
-  tiles.addEventListener('focusin',()=>{
-    if(orbit()){paused=true;playback()}
+  tiles.addEventListener('focusin',event=>{
+    if(orbit()&&!pausedBy&&event.target.matches(':focus-visible')){
+      pausedBy='keyboard'
+      playback()
+    }
   })
-  pause.onclick=()=>{paused=!paused;playback()}
+  pause.onclick=()=>{pausedBy=pausedBy?null:'control';playback()}
   choose(0)
   caption.hidden=false
   panel.classList.add('interactive')
