@@ -57,7 +57,6 @@ form p{color:var(--muted);max-width:58ch;margin-bottom:20px}
 table{width:100%;border-collapse:collapse;text-align:left}
 th,td{padding:20px 12px 20px 0;border-top:1px solid var(--line);vertical-align:top}
 thead{color:var(--blue)}
-.stamp{display:none}
 .story .arrow{flex:none}
 form{max-width:660px}
 input,textarea{display:block;width:100%;background:var(--surface);border-radius:10px;border:1px solid var(--muted);padding:12px;margin:6px 0 18px;font-size:16px}
@@ -189,12 +188,12 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  #work article:nth-child(3){--entry-ms:140}
  #experience li,.story,.line,.package{position:relative}
  #experience li:after,.story:after,.line:after,.package:after{content:'';position:absolute;inset:-1px 0 auto;height:1px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .62s var(--ease);pointer-events:none}
- #experience li:hover:after,:is(.story,.line,.package):is(:hover,:focus-within):after{transform:scaleX(1)}
+ :is(#experience li,.story,.line,.package):is(:hover,:focus-within):after{transform:scaleX(1)}
  #experience li .revealed,.story .arrow.revealed,footer .base.revealed{animation:lift .63s var(--ease) backwards}
  #experience li div{--entry-ms:70}
  #experience li p,.story .arrow,footer .base{--entry-ms:140}
  #experience li h3,.email .arrow,.story .cover svg{transition:transform .45s var(--ease),color .2s}
- #experience li:hover h3{transform:translateX(6px);color:var(--blue)}
+ .job-link:is(:hover,:focus-visible) h3{transform:translateX(5px)}
  #writing[data-layout=d] .story:is(:hover,:focus-visible) .cover svg{transform:rotate(8deg) scale(1.15)}
  .postmark svg{transform:rotate(-10deg)}
  #contact:hover .postmark svg{transform:rotate(3deg)}
@@ -266,7 +265,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   .more{gap:4px 18px;margin-top:20px}
   .more a{font-size:15px}
   .more .pill{padding-inline:16px}
-  #experience li,.story{padding-block:20px}
+  .job-link,.story{padding-block:20px}
   #about[data-layout=e] .profile:not(:has(.portrait[hidden])){grid-template-columns:clamp(58px,18vw,84px) minmax(0,1fr);column-gap:15px}
   .profile p:first-of-type{font-size:15px}
   .profile h3{font-size:clamp(21px,5.35vw,27px);text-wrap:balance}

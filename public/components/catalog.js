@@ -22,7 +22,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
     work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews.',
     apps:'Select a device or choose Browse to inspect the original screenshots.',
-    experience:'Scroll through the staggered company marks, roles and dates.',
+    experience:'Hover or focus a row, then open the full role and use Experience to return.',
     explore:'Watch the tiles form a ring. Hover to pause or use the playback controls.',
     journey:'Move across the word “motion” or press it to replay the lettering.',
     writing:'Illustrated links with dates and a link to the full writing archive.',
@@ -97,7 +97,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['02','Writing','Dated rows','archive-posts','.posts','Compact dated links with a reading arrow.'],
     ['03','Chapters','Numbered rows','archive-chapters','.line','A numbered list of career chapters.'],
     ['04','Registry','Package list','archive-packages','.package','Package links, metadata and related projects.'],
-    ['05','Résumé','Employment','archive-employment','#eupry','Role history, dates and responsibilities.'],
+    ['05','Résumé','Employment','archive-employment','#eupry','Select a company name to read about the role and its projects.'],
     ['06','Project','Panorama','archive-panorama','.lead','Lead paragraph, wide illustration and project role.'],
     ['07','Gallery','Screenshots','archive-gallery','.gallery','Select a screenshot to open the original.'],
     ['08','Guide','Command steps','archive-steps','.step','Open a step to inspect sample commands and output.'],
@@ -119,6 +119,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
       variants(7,'Archive layouts',code+' ',example,'Compare the collection styles on '+style.toLowerCase()+'.',name,target)
     }
     if(id==='09')variants(6,'Archive layouts',code+' ',example,'Compare headings on a single article.','Article heading')
+  }
+
+  for(const [letter,slug,company] of [['A','eupry','Eupry'],['B','scayle','ABOUT YOU / SCAYLE'],['C','novasa','Novasa Interactive']]){
+    add(archive,'AR19'+letter,'Experience',company,'role-'+slug,'.reader',
+      'Read about the role, explore the project links or use Experience to return to the timeline.')
   }
 
   projectStyles.forEach((style,index)=>{

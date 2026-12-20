@@ -31,6 +31,8 @@ test('removing public placements leaves every library example unchanged',t=>{
   const flight=read('flight/index.html')
   assert.match(home,/id="about"/)
   assert.doesNotMatch(home,/id="(?:intro|apps|experience|journey|type|source)"/)
+  assert.match(read('resume/eupry/index.html'),/class="back" href="\/resume\/"/)
+  assert.match(read('components/examples/home-experience.html'),/href="\/components\/examples\/role-eupry.html"/)
   assert.match(airport,/id="screens-c"/)
   assert.doesNotMatch(airport,/id="(?:screens-b|role|systems|reading-e)"/)
   assert.match(flight,/id="grocery"/)

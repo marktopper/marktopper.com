@@ -1,7 +1,7 @@
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
-import {airportSections,omittedProjectBlocks} from './placements.mjs'
+import {homeSections,airportSections,omittedProjectBlocks} from './placements.mjs'
 import {cphPage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -172,8 +172,23 @@ function packagePage(){
 }
 const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub ↗</a></div>'
 const employment=jobs.map(j=>`
-    <h3 id="${j.chapter.split('-')[0]==='eupry'?'eupry':j.chapter==='building-for-denmark'?'novasa':'scayle'}">${esc(j.position)} · ${link('/ride/'+j.chapter+'/',j.company)}</h3>
+    <h3 id="${esc(j.slug)}">${esc(j.position)} · ${link(route('resume',j),j.company)}</h3>
     <div class="mono">${esc(j.start+' – '+j.end)}</div>${list(j.details)}`).join('')
+function rolePage(job,backPath){
+  const back=`<a class="back" href="${backPath}">← Experience</a>`
+  const work=job.work.map(([slug,label])=>{
+    const project=projects.find(p=>p.slug===slug)
+    return `<a class="entry role-project" href="${route('projects',project)}">
+      <span class="role-art">${picture(project)}</span>
+      <span>${esc(label)}<small>${esc(captions[slug])}</small></span>${arrow}
+    </a>`
+  }).join('')
+  const body=`<p class="lead">${esc(job.intro)}</p>
+    <h2>${esc(job.heading)}</h2>${job.story.map(para).join('')}
+    <h2>${job.work.length===1?'Project':'Projects'}</h2>${work}
+    <div class="related">${link('/ride/'+job.chapter+'/','Career chapter →')}${link('/resume/#'+job.slug,'Full résumé →')}</div>`
+  return reader('resume',job,job.position+' · '+job.start+' – '+job.end,body,back)
+}
 function resume(){
   return heading('Mark Topper Diderichsen','Senior software developer in Denmark. I work on backend systems, infrastructure and application security.',
   resumeActions)+
@@ -282,6 +297,9 @@ export function buildArchive(home){
       (job?'<h2>'+esc(job.company)+'</h2><p class="meta">'+esc([job.position,job.start+' – '+job.end].join(' · '))+'</p>':'')+
       para(ch.story)+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'ride'))
   })
+  // Append employers after the existing page groups to preserve their review numbers.
+  const timeline=homeSections.includes('experience')?'/#experience':'/resume/'
+  for(const job of jobs)page(route('resume',job),job.title+' · Experience',rolePage(job,timeline),job)
   const rss=articles.slice(0,30).map(p=>{
     const url=origin+route('blog',p)
     return `<item><title>${esc(p.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`
@@ -332,6 +350,9 @@ export function archiveExamples(shell){
   const docs={}
   for(const [name,body] of Object.entries(samples)){
     docs['archive-'+name]=frame(body,{footer:name==='directory'})
+  }
+  for(const job of jobs){
+    docs['role-'+job.slug]=frame(rolePage(job,'/components/examples/home-experience.html'),{footer:false})
   }
   // Forward and Back must work even when none of these projects has a public route.
   const cardsForMotion=sorted.slice(0,3)

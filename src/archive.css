@@ -148,3 +148,25 @@
   .filters{padding-bottom:16px}
   .library footer{padding-bottom:26px}
 }
+
+/* Project links inside an employer profile share the archive illustrations. */
+.prose a.role-project{
+  display:grid;grid-template-columns:clamp(100px,24%,200px) 1fr auto;align-items:center;
+  gap:clamp(12px,2.1vw,30px);padding-block:18px;border-top:1px solid var(--line);
+  font-size:1.16em;font-weight:550;letter-spacing:-.035em;line-height:1.24;color:var(--ink);text-decoration:none
+}
+.reader:has(.role-project)>.mono{text-wrap:balance}
+.role-art{overflow:hidden;border-radius:9px}
+.prose .role-project img{margin:0;aspect-ratio:2.08;object-fit:cover;border-radius:0}
+@media(prefers-reduced-motion:no-preference){
+  .role-project img{transition:transform .55s var(--ease)}
+  .role-project:is(:hover,:focus-visible) img{transform:scale(1.055)}
+}
+.role-project small{display:block;color:var(--muted);font-size:max(15px,.73em);line-height:1.4;font-weight:400;letter-spacing:-.01em;margin-top:5px}
+.prose .role-project:is(:hover,:focus-visible),.role-project .arrow{color:var(--blue)}
+.role-project+.related{border-top:1px solid var(--line);margin-top:0;padding-top:24px}
+@media(max-width:540px){
+  .prose a.role-project{grid-template-columns:1fr auto;font-size:1.12em}
+  .role-art{grid-column:1/-1}
+  .prose .role-project img{aspect-ratio:1024/376}
+}

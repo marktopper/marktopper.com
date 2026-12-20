@@ -9,6 +9,21 @@
       "Develop and maintain Eupry's GxP thermal-compliance platform for monitoring, calibration, mapping, and validation.",
       "Work on backend services, architecture, product features, and production reliability for customers in regulated industries.",
       "Take responsibility for DevOps and application and infrastructure security, including CI/CD, deployments, observability, access control, and dependency maintenance."
+    ],
+    "slug": "eupry",
+    "title": "Eupry",
+    "description": "I work on backend services for temperature monitoring, calibration and validation. I also look after deployments, reliability and security.",
+    "intro": "At Eupry, I build software that helps life science teams document the conditions in which they store temperature-sensitive products.",
+    "heading": "Making sense of a temperature reading",
+    "story": [
+      "To check a storage room, a team needs to know where temperatures vary and how accurately each sensor measures them. I work on the PHP and Laravel services behind temperature monitoring, sensor calibration, mapping and validation.",
+      "I also look after the systems that run those services. I maintain deployment pipelines, monitor production, manage access and keep dependencies up to date."
+    ],
+    "work": [
+      [
+        "eupry-compliance-platform",
+        "Eupry compliance platform"
+      ]
     ]
   },
   {
@@ -21,6 +36,21 @@
       "Continued in the same lead role as ABOUT YOU's B2B commerce technology unit became SCAYLE GmbH.",
       "Led full-stack platform work across architecture, delivery, code quality, and performance.",
       "As my scope grew, I took ownership of DevOps for the projects I led, including CI/CD, deployments, observability, production reliability, and application and infrastructure security."
+    ],
+    "slug": "scayle",
+    "title": "ABOUT YOU / SCAYLE",
+    "description": "I led full-stack work on commerce systems and took responsibility for deployment pipelines and production reliability on my projects.",
+    "intro": "I joined ABOUT YOU in 2022 to lead full-stack development on its commerce platform. I continued in the same role when the B2B technology unit became SCAYLE.",
+    "heading": "From code review to production",
+    "story": [
+      "Our team built software that brands and retailers use to run their online stores. I led work on the Laravel backend and the frontend built with React and TypeScript. We used code reviews and automated tests to check changes before release.",
+      "Over time I took responsibility for running the projects I led. That included the pipelines that deployed our changes, the monitoring we used to follow a release and the security of the applications and infrastructure."
+    ],
+    "work": [
+      [
+        "scayle-commerce-engine",
+        "SCAYLE Commerce Engine"
+      ]
     ]
   },
   {
@@ -32,6 +62,25 @@
     "details": [
       "Delivered backend systems and production infrastructure for REMA 1000 with Vigo and Copenhagen Airport.",
       "Built e-commerce and delivery workflows, payment integrations, APIs, and SaaS products."
+    ],
+    "slug": "novasa",
+    "title": "Novasa Interactive",
+    "description": "I built backend services and ran infrastructure for Copenhagen Airport and REMA 1000 with Vigo.",
+    "intro": "At Novasa Interactive, I built backend services for passengers checking flight times and for people ordering groceries from a local shopper.",
+    "heading": "Flight updates and grocery orders",
+    "story": [
+      "For Copenhagen Airport, I ran the servers, APIs and administration backend for the mobile app. I automated the updates that brought flight times and security queue estimates to passengers.",
+      "For REMA 1000 with Vigo, I built APIs for the webshop, mobile apps and partners. I worked on the checks that matched in-store purchases to online orders, automated parts of the order process and built tools for customer support."
+    ],
+    "work": [
+      [
+        "copenhagen-airport",
+        "Copenhagen Airport"
+      ],
+      [
+        "rema-1000-med-vigo-online-shop",
+        "REMA 1000 with Vigo"
+      ]
     ]
   }
 ]

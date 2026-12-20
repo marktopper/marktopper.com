@@ -18,6 +18,8 @@ export function exampleDocuments(shell,parts){
 function exampleDocument(key,html){
   const title=key.replaceAll('-',' ')+' · Component library'
   const meta=`<meta name="robots" content="noindex"><title>${title}</title>`
+  // Open the role and return to the timeline without loading a public page.
+  html=html.replaceAll(/href="\/resume\/([a-z-]+)\/"/g,'href="/components/examples/role-$1.html"')
   // Footer-only examples hide the site header, so use the document's top.
   if(key==='archive-directory'||key==='home-contact')html=html.replaceAll('href="#top"','href="#"')
   // A standalone example has no neighboring home sections to jump to.

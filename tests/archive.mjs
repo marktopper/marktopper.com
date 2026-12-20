@@ -100,3 +100,29 @@ test('the CPH film and walkthrough are confined to the Copenhagen Airport projec
   }
   assert.ok(html.includes('Backend Developer &amp; Infrastructure Owner'))
 })
+
+test('Experience and résumé link to role pages with the correct projects and return paths',()=>{
+  const home=read('dist/index.html').split('<section id="experience"')[1].split('</section>')[0]
+  const resume=read('dist/resume/index.html')
+  const jobs=json('employment')
+  const expected={
+    eupry:['eupry-compliance-platform'],
+    scayle:['scayle-commerce-engine'],
+    novasa:['copenhagen-airport','rema-1000-med-vigo-online-shop']
+  }
+  assert.equal(home.match(/class="job-link"/g).length,jobs.length)
+  for(const job of jobs){
+    const path='/resume/'+job.slug+'/'
+    const href='href="'+path+'"'
+    const role=read('dist'+path+'index.html')
+    const row=home.split(href)[1].split('</a>')[0]
+    assert.ok(row.includes('<h3>'+md.utils.escapeHtml(job.title)+'</h3>'))
+    assert.ok(resume.includes(href)&&resume.includes('id="'+job.slug+'"'))
+    assert.ok(role.includes('<h1>'+md.utils.escapeHtml(job.title)+'</h1>'))
+    assert.ok(role.includes(job.position+' · '+job.start+' – '+job.end))
+    assert.ok(role.includes('href="/#experience"'))
+    assert.ok(role.includes('href="/ride/'+job.chapter+'/"'))
+    assert.ok(role.includes('href="/resume/#'+job.slug+'"'))
+    assert.deepEqual([...role.matchAll(/class="entry role-project" href="\/projects\/([^/]+)\/"/g)].map(m=>m[1]),expected[job.slug])
+  }
+})

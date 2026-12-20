@@ -140,6 +140,16 @@ async function check(browser){
   await mixer.locator('[data-flyer="bird"]').click()
   assert.equal(await mixer.locator('.plane').getAttribute('data-flyer'),'bird')
   await page.fill('#search','')
+  await page.locator('nav a[href="#P01-04A"]').click()
+  await ready('P01 04A')
+  for(const [i,slug] of ['eupry','scayle','novasa'].entries()){
+    const row=mixer.locator('.job-link').nth(i)
+    await row.press('Enter')
+    await mixer.locator('html[data-example="role-'+slug+'"] .reader').waitFor()
+    assert.equal(await mixer.locator('.role-project').count(),slug==='novasa'?2:1)
+    await mixer.locator('.back').click()
+    await row.waitFor()
+  }
   await page.locator('nav a[href="#M03"]').click()
   await ready('M03')
   const preview=page.frameLocator('iframe')

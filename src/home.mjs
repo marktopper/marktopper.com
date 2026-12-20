@@ -3,18 +3,20 @@ import {typeFilm,explorer} from './features.mjs'
 import {apps} from './apps.mjs'
 import {source} from './source.mjs'
 import {journey} from './journey.mjs'
-const jobs = [
- ['Jan 2026 – Present','Eupry','Senior Software Developer','I work on backend services for temperature monitoring, calibration and validation. I also look after deployments, reliability and security.'],
- ['Aug 2022 – Dec 2025','ABOUT YOU / SCAYLE','Lead Full Stack Developer','I led full stack work on commerce systems and took responsibility for deployment pipelines and production reliability on my projects.'],
- ['Mar 2014 – 2022','Novasa Interactive','Software Developer','I built backend services and ran infrastructure for Copenhagen Airport and REMA 1000 with Vigo.']
-]
+import jobs from '../content/employment.json' with {type:'json'}
+import MarkdownIt from 'markdown-it'
+const esc=new MarkdownIt().utils.escapeHtml
 export const arrow='<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'
 export const icon = path => `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`
 const portrait = '<span class="portrait"><img src="/work/mark-topper-avatar.jpg" loading="lazy" width="160" height="160" alt="" referrerpolicy="no-referrer"></span>'
 const bike=icon('<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16 9 8l4 8H5m8 0 4-8H9L8 5m-2 0h4m9 11L16 4h3"/>')
 const key=icon('<circle cx="16" cy="8" r="6"/><path d="M10 9 2 17v5h5v-3h3v-3l3-3M17 7l1-1"/>')
-const roles=jobs.map(([date,place,title,description],i)=>`
-<li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join('')
+const roles=jobs.map(job=>`
+<li><a class="job-link" href="/resume/${esc(job.slug)}/" aria-labelledby="job-${esc(job.slug)}">
+  <span class="mono">${esc(job.start+' – '+job.end)}</span>
+  <div id="job-${esc(job.slug)}"><h3>${esc(job.title)}</h3>${esc(job.position)}</div>
+  <p>${esc(job.description)}</p>${arrow}
+</a></li>`).join('')
 export function homeComponents({projectCount,articleCount}){
   const parts={
     intro:`<div class="hero" id="intro" data-layout="f">

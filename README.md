@@ -14,7 +14,7 @@ Use Node.js 22 or newer and Python 3 for the local server.
 
 Open http://127.0.0.1:4173 and rebuild after edits. The lint command checks JavaScript syntax. Tests inspect the built page.
 
-Edit the introduction, featured articles, employment summaries and contact links in `src/home.mjs`. The home project grid lives in `src/previews.mjs`. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
+Edit the introduction, featured articles and contact links in `src/home.mjs`. The P01 04A Experience rows, résumé and employer pages share `content/employment.json`. Keep each employer slug stable for `/resume/<slug>/` and its résumé anchor. Each work entry pairs a project slug with its display name. Check the standalone timeline and employer examples (AR19A–C) after editing roles. The home project grid lives in `src/previews.mjs`. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
 
 ## Deployment
 
