@@ -97,9 +97,9 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
   const archive='Archive'
-  variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 use 07A Classic.')
+  variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 and all posts, achievements, career chapters and résumé roles use 07A Classic.')
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')
-  variants(8,archive,'','archive-reading','P11 uses 09A Classic. Compare article typography, line length and reading surface.')
+  variants(8,archive,'','archive-reading','P11, posts, achievements, career chapters and résumé roles use 09A Classic. Compare article typography, line length and reading surface.')
   const footerHints={
     f:'Follow the Copenhagen skyline and use Back to top.',
     g:'Follow the oversized wordmark home. Compare the two colour schemes.',

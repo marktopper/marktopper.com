@@ -22,7 +22,7 @@ test('removing public placements leaves every library example unchanged',t=>{
   writeFileSync(join(cwd,'dist/flight/index.html'),'retired')
   writeFileSync(join(cwd,'src/placements.mjs'),`
     export const homeSections=['about']
-    export const classicArchives=[]
+    export const isClassicArchive=()=>false
     export const caseSections=['hero','screens-c','details']
     export const projectOverrides={fuzetea:['details']}
     export const omittedProjectBlocks={'copenhagen-airport':['example'],fuzetea:['video'],meal4u:['example']}
@@ -34,6 +34,7 @@ test('removing public placements leaves every library example unchanged',t=>{
   const read=path=>readFileSync(join(cwd,'dist',path),'utf8')
   assert.doesNotMatch(read('projects/index.html'),/data-project-list/)
   assert.doesNotMatch(read('blog/index.html'),/data-classic/)
+  assert.doesNotMatch(read('resume/eupry/index.html'),/data-classic/)
   assert.match(read('components/examples/archive-projects.html'),/data-project-list/)
   assert.match(read('components/examples/archive-project-directory.html'),/class="project-directory"/)
   const home=read('index.html')

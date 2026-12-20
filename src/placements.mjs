@@ -5,8 +5,11 @@ export const caseSections=['hero','role','screens','screens-b','screens-c','syst
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={}
 
-// Classic heading and collection (or reading layout for a detail page).
-export const classicArchives=['P05','P06','P07','P08','P09','P10','P11']
+// Apply Classic to entire archive families, including future entries, and three standalone pages.
+const classicFamilies=['/blog/','/achievements/','/career/','/resume/']
+export function isClassicArchive(path,code){
+  return classicFamilies.some(prefix=>path.startsWith(prefix))||['P07','P09','P11'].includes(code)
+}
 
 // Omit optional archive blocks by project slug, e.g. {fuzetea:['video']}.
 // Use ['example'] for the whole section. Keep its sample data in content/examples.json.

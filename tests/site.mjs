@@ -50,7 +50,7 @@ test('every page is selectable and has one shared mixer',()=>{
   for(const [path,title,code] of directory){
     const page=readFileSync('dist'+path+'index.html','utf8')
     assert.ok(title)
-    if(/^P(0[5-9]|1[01])$/.test(code)){
+    if(/^P(0[5-9]|1[01])$/.test(code)||['blog','achievements','career','resume'].includes(path.split('/')[1])){
       assert.ok(page.includes(`data-classic="${code}" data-heading="a" data-layout="a"`),path)
     }else assert.doesNotMatch(page,/data-classic=/,path)
     for(const id of ['mixer','sections','pages']){

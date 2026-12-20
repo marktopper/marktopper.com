@@ -18,7 +18,7 @@ async function verify(browser){
     ['/',[]],
     ['/projects/copenhagen-airport/',['Footer']],
     ['/projects/',['Footer']],
-    ['/blog/smartcrop/',['Heading','Reading','Footer']]
+    ['/blog/smartcrop/',['Footer']]
   ]){
     await fresh.goto(base+path)
     assert.equal(await fresh.isVisible('.launch'),true,path)
@@ -111,13 +111,16 @@ async function verify(browser){
   }
   const classic=directory.filter(([,,code])=>/^P(0[5-9]|1[01])$/.test(code))
   assert.equal(classic.length,7)
+  const details=['/blog/interactive-bicycle-ride/','/achievements/cybersecurity/','/career/eupry-office/','/resume/eupry/']
+  const samples=directory.filter(([path])=>details.includes(path))
+  assert.equal(samples.length,details.length)
   const legacy='fegaddedcbaaaaab'
   await review.evaluate(value=>localStorage.setItem('mt27.mix.17b',value),legacy)
   for(const width of [390,1280]){
     await review.setViewportSize({width,height:844})
     await review.emulateMedia({colorScheme:width===390?'dark':'light',reducedMotion:width===390?'reduce':'no-preference'})
-    for(const [path,,code] of classic){
-      const detail=code==='P11'
+    for(const [path,,code] of [...classic,...samples]){
+      const detail=code==='P11'||details.includes(path)
       const anchor=detail?'reading':'catalog'
       const params=width===390?'':'&mix='+legacy
       await review.goto(base+path+'?edit=1&header=fixed'+params+'#'+anchor)
@@ -143,9 +146,9 @@ async function verify(browser){
       assert.equal(new URL(await review.inputValue('#link')).hash,'#directory')
     }
   }
-  await review.goto(base+'/blog/interactive-bicycle-ride/?edit=1')
+  await review.goto(base+'/components/examples/archive-reading.html?edit=1&mix='+legacy)
   await review.waitForSelector('html.ready #main[data-heading=e][data-layout=c]')
-  assert.deepEqual(await review.locator('#sections option').allTextContents(),['07E · Heading','09C · Reading','10B · Footer'])
+  assert.deepEqual(await review.locator('#sections option').allTextContents(),['07E · Heading','09C · Reading'])
   await review.close()
   assert.deepEqual(errors,[])
   console.log('Page codes, pick export, retired flight controls, reduced motion and return navigation passed')

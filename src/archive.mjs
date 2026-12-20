@@ -1,7 +1,7 @@
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
-import {homeSections,caseSections,projectOverrides,classicArchives,omittedProjectBlocks} from './placements.mjs'
+import {homeSections,caseSections,projectOverrides,isClassicArchive,omittedProjectBlocks} from './placements.mjs'
 import {casePage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -273,7 +273,7 @@ export function buildArchive(home){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
     directory.push([path,title])
-    const classic=classicArchives.includes(codes[path])&&codes[path]
+    const classic=isClassicArchive(path,codes[path])&&codes[path]
     const html=frame(body,{caseStudy:body.includes('data-project-sections'),classic})
     const head=metadata(path,{title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined})
     mkdirSync('dist'+path,{recursive:true})
