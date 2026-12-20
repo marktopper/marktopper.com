@@ -12,11 +12,13 @@ test('removing public placements leaves every library example unchanged',t=>{
   cpSync('src',join(cwd,'src'),{recursive:true})
   cpSync('build.mjs',join(cwd,'build.mjs'))
   for(const dir of ['node_modules','content'])symlinkSync(resolve(dir),join(cwd,dir),'dir')
-  mkdirSync(join(cwd,'public/flight'),{recursive:true})
+  mkdirSync(join(cwd,'public'))
+  // Simulate an incremental build with the previous standalone page still on disk.
+  mkdirSync(join(cwd,'dist/flight'),{recursive:true})
+  writeFileSync(join(cwd,'dist/flight/index.html'),'retired')
   writeFileSync(join(cwd,'src/placements.mjs'),`
     export const homeSections=['about']
     export const airportSections=['hero','screens-c']
-    export const flightStops=['grocery']
     export const omittedProjectBlocks={fuzetea:['video'],meal4u:['example']}
   `)
   const archive=join(cwd,'src/archive.mjs')
@@ -28,15 +30,16 @@ test('removing public placements leaves every library example unchanged',t=>{
   assert.match(read('components/examples/archive-projects.html'),/data-project-list/)
   const home=read('index.html')
   const airport=read('projects/copenhagen-airport/index.html')
-  const flight=read('flight/index.html')
+  assert.ok(!readdirSync(join(cwd,'dist')).includes('flight'))
   assert.match(home,/id="about"/)
   assert.doesNotMatch(home,/id="(?:intro|apps|experience|journey|type|source)"/)
   assert.match(read('resume/eupry/index.html'),/class="back" href="\/resume\/"/)
   assert.match(read('components/examples/home-experience.html'),/href="\/components\/examples\/role-eupry.html"/)
   assert.match(airport,/id="screens-c"/)
   assert.doesNotMatch(airport,/id="(?:screens-b|role|systems|reading-e)"/)
-  assert.match(flight,/id="grocery"/)
-  assert.doesNotMatch(flight,/id="(?:airport|food)"/)
+  for(const stop of ['airport','food','grocery']){
+    assert.ok(read('components/examples/flight.html').includes('id="'+stop+'"'))
+  }
 
   const campaign=read('projects/fuzetea/index.html')
   assert.match(campaign,/class="gallery"/)

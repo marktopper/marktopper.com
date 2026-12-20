@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
+const example=base+'/components/examples/flight.html'
 const objects=['plane','rocket','bird','star','koi','cursor']
 async function verify(browser){
   const page=await browser.newPage({viewport:{width:1280,height:840}})
@@ -21,7 +22,7 @@ async function verify(browser){
     assert.equal(await page.locator('.plane svg:visible').count(),1)
   }
 
-  await page.goto(base+'/flight/?edit=1')
+  await page.goto(example)
   const toggle=page.locator('#flyer-toggle')
   const pick=async key=>{
     await toggle.click()
@@ -33,9 +34,6 @@ async function verify(browser){
     for(const key of objects){
       await pick(key)
       assert.equal(param('route'),route)
-      const home=new URL(await page.getAttribute('#apply','href'))
-      assert.equal(home.searchParams.get('flyer'),param('flyer'))
-      assert.equal(home.searchParams.get('fly'),route)
     }
   }
   await toggle.press('Enter')
@@ -47,8 +45,7 @@ async function verify(browser){
   await page.waitForSelector('.plane[data-moving] .part-wing',{state:'attached'})
   await page.keyboard.press('Escape')
   assert.equal(await page.innerText('#play span'),'Play flight')
-  assert.equal(await page.getAttribute('#collapse','aria-expanded'),'true')
-  await page.click('#apply')
+  await page.goto(base+'/?edit=1&fly=loop&flyer=bird#apps')
   await page.waitForSelector('#mixer')
   assert.equal(await page.inputValue('#fly'),'loop')
   await check('bird')
@@ -71,7 +68,9 @@ async function verify(browser){
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('.cph-reader')
   assert.equal(await page.getAttribute('#flyers [aria-pressed=true]','data-flyer'),'star')
-  await page.click('#flight-page')
+  await page.selectOption('#pages','/')
+  await check('star')
+  await page.goto(example+'?flyer=star')
   await page.waitForSelector('#flyer-toggle')
   await check('star')
   await page.emulateMedia({reducedMotion:'reduce'})
@@ -92,19 +91,14 @@ async function verify(browser){
         plane.top>0&&plane.bottom<document.querySelector('#mixer').getBoundingClientRect().top
     },null,{timeout:5000})
   }
-  await touch.tap('#flight-page')
-  await touch.waitForSelector('#flyer-toggle')
-  for(const edit of ['0','1']){
-    await touch.goto(base+'/flight/?edit='+edit)
-    for(const width of [541,568,640,660,661,760,761]){
-      await touch.setViewportSize({width,height:320})
-      await touch.waitForFunction(()=>!location.search.includes('edit=1')||document.querySelector('aside').classList.contains('collapsed'))
-      const visible=await touch.locator('#flyer-toggle').evaluate(el=>{
-        const r=el.getBoundingClientRect()
-        return [r.left+2,r.right-2].every(x=>el.contains(document.elementFromPoint(x,r.top+r.height/2)))
-      })
-      assert.ok(visible,'Unobstructed flight picker at '+width+'px, edit='+edit)
-    }
+  await touch.goto(example)
+  for(const width of [541,568,640,660,661,760,761]){
+    await touch.setViewportSize({width,height:320})
+    const visible=await touch.locator('#flyer-toggle').evaluate(el=>{
+      const r=el.getBoundingClientRect()
+      return [r.left+2,r.right-2].every(x=>el.contains(document.elementFromPoint(x,r.top+r.height/2)))
+    })
+    assert.ok(visible,'Unobstructed flight picker at '+width+'px')
   }
   for(const [width,height] of [[320,320],[320,568],[390,844],[568,320],[768,1024],[1024,768]]){
     await touch.setViewportSize({width,height})

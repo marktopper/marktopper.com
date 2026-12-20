@@ -1,7 +1,7 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base=process.argv[2]||'http://127.0.0.1:4173'
-const url=base+'/flight/'
+const url=base+'/components/examples/flight.html'
 async function verify(browser){
   const errors=[]
   async function check(width,height){

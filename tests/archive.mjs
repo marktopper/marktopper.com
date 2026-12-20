@@ -12,14 +12,13 @@ const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.htm
 test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
   for(const path of pages){
     const html=read('dist/'+path)
-    if(path!=='flight/index.html')assert.match(html,/<header id="top" data-layout="b">/,path)
+    assert.match(html,/<header id="top" data-layout="b">/,path)
     assert.match(html,/<header[^>]*>\s*<a[^>]*><img[^>]*src="\/logos\/w\.webp"/,path)
     assert.match(html,/<link rel="icon"[^>]*href="\/kiln\.png"/,path)
   }
 })
 
-test('all pages opt into the shared navigation styles, including Paper Flight',()=>{
-  assert.ok(pages.includes('flight/index.html'))
+test('all pages opt into the shared navigation styles',()=>{
   for(const path of pages){
     assert.equal(read('dist/'+path).split('href="/transitions.css"').length,2,path)
   }
@@ -74,7 +73,7 @@ test('links, page anchors, assets and sitemap resolve throughout the build',()=>
   for(const filename of pages){
     const html=read('dist/'+filename)
     const listed=sitemap.includes('/'+filename.replace('index.html','')+'</loc>')
-    if(['flight/index.html','components/index.html'].includes(filename)){
+    if(filename==='components/index.html'){
       assert.equal(listed,false)
       assert.ok(html.includes('<meta name="robots" content="noindex">'))
     }else assert.ok(listed,filename)

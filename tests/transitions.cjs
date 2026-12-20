@@ -67,8 +67,8 @@ async function verify(browser){
 
   await page.setViewportSize({width:390,height:844})
   await page.goto(base+'/?edit=1&theme=dark')
-  await page.selectOption('#pages','/flight/')
-  await page.waitForURL('**/flight/**')
+  await page.selectOption('#pages','/resume/')
+  await page.waitForURL('**/resume/**')
   await check()
   await page.selectOption('#pages','/blog/')
   await page.waitForURL('**/blog/**')

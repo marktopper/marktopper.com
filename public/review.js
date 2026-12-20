@@ -1,6 +1,6 @@
 // The same page numbers and route names appear in both review panels.
 const portfolioReview=(()=>{
-  const pinned=['/','/flight/','/projects/copenhagen-airport/']
+  const pinned=['/','/projects/copenhagen-airport/']
   const currentPath=location.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/')
   const routes=['glide','weave','loop']
   const number=i=>String(i+1).padStart(2,'0')
@@ -8,7 +8,6 @@ const portfolioReview=(()=>{
   async function populate(select){
     const entries=await (await fetch('/pages.json')).json()
     const labels=new Map(entries.map(([path,title,code])=>[path,code+' · '+title]))
-    labels.set('/flight/','P02 · Paper Flight')
     const groups=new Map([['Portfolio',new Set(pinned)]])
     for(const [path] of entries){
       const parts=path.split('/').filter(Boolean)
@@ -46,7 +45,7 @@ const portfolioReview=(()=>{
     const options=flyers.map(([key,name,layers],index)=>{
       const code='19'+'ABCDEF'[index]
       const art='<svg aria-hidden="true" viewBox="0 0 150 88">'+layers.map(part=>
-        '<use class="part-'+part+'" href="/flight/flyers.svg#'+part+'"/>').join('')+'</svg>'
+        '<use class="part-'+part+'" href="/flyers.svg#'+part+'"/>').join('')+'</svg>'
       const button=document.createElement('button')
       button.type='button'
       button.dataset.flyer=key

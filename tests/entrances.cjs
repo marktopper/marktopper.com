@@ -80,7 +80,8 @@ async function verify(browser){
   await started('.app-fan','launch-phones')
 
   // Loading at a fragment must leave skipped reveals available for scrolling up.
-  await page.goto(base+'/projects/copenhagen-airport/#articles')
+  // Test the public layout. The preview launcher covers the tour button at this scroll offset.
+  await page.goto(base+'/projects/copenhagen-airport/?edit=0#articles')
   await started('#articles h2','appear')
   await untouched('.cph-copy h1,.hero-product .handset,.case-stages>div')
   await scroll('.case-journey h2 svg',545)
@@ -117,7 +118,7 @@ async function verify(browser){
   await page.waitForTimeout(500)
   assert.equal(await page.evaluate(()=>starts.filter(e=>e.target===document.querySelector('details.step p')).length),1)
 
-  await page.goto(base+'/flight/#work')
+  await page.goto(base+'/components/examples/flight.html#work')
   await page.waitForFunction(()=>scrollY>0)
   await untouched('.identity h1')
   await started('header img','kiln-write')

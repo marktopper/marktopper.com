@@ -18,7 +18,7 @@ test('crawl instructions, RSS and sitemap agree on public routes',()=>{
   assert.deepEqual(new Set(sitemap),urls)
   assert.match(read('dist/robots.txt'),/^User-agent: \*\nAllow: \//)
   assert.ok(read('dist/robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'))
-  assert.match(load('/flight/'),/<meta name="robots" content="noindex">/)
+  assert.ok(!existsSync('dist/flight'))
   assert.ok(!urls.has(origin+'/flight/'))
   const links=[...read('dist/feed.xml').matchAll(/<link>(.*?)<\/link>/g)]
   assert.ok(links.length>1)

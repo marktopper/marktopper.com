@@ -1,9 +1,9 @@
 import {metadata} from './src/seo.mjs'
 import {homeComponents,homePage,arrow,icon} from './src/home.mjs'
-import {flightPage,plane} from './src/flight.mjs'
-import {homeSections,flightStops} from './src/placements.mjs'
+import {plane} from './src/flight.mjs'
+import {homeSections} from './src/placements.mjs'
 import {buildExamples} from './src/examples.mjs'
-import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises'
+import {mkdir,rm,copyFile,writeFile,readFile} from 'node:fs/promises'
 import {buildArchive, projectCount, articleCount} from './src/archive.mjs'
 import {introArt} from './src/intro-art.mjs'
 await mkdir('dist',{recursive:true})
@@ -28,5 +28,6 @@ await writeFile('dist/index.html',html.replace('@metadata',()=>metadata('/')))
 for(const file of ['fly.js','previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 buildArchive(shell)
-await writeFile('dist/flight/index.html',flightPage(flightStops))
+// Remove the retired P02 output on incremental builds too.
+await rm('dist/flight',{recursive:true,force:true})
 await buildExamples(shell,parts)

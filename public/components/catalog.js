@@ -78,7 +78,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   add(cph,'P03 21A','Disclosure','Technical details','airport-details','.brief-details','Expand the technical notes and milestones.')
   project(21,'Illustrated links to related articles.')
 
-  const paper='Paper Flight'
+  const paper='Paper Flight (library only)'
   routes.forEach((route,i)=>add(paper,'P02 16'+key(i).toUpperCase(),'Flight path',route[0].toUpperCase()+route.slice(1),
     flight,'#top','Press Play or scroll through the phone gates.',{route}))
   flyers.forEach(([flyer,name],i)=>add(paper,'P02 19'+key(i).toUpperCase(),'Flying object',name,

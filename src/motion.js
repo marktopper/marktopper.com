@@ -361,18 +361,12 @@ async function loadPages(){
 pages.add(new Option(document.title,portfolioReview.currentPath))
 function openPage(path){
   const url=mixURL(path)
-  if(path==='/flight/'&&fly.value)url.searchParams.set('route',fly.value)
   if(!themeChoice(new URLSearchParams(location.search)))url.searchParams.delete('theme')
   url.searchParams.set('edit','1')
   location.assign(url)
 }
-if(portfolioReview.inLibrary){
-  $('.pagebar').hidden=true
-  $('#flight-page').hidden=true
-}else{
-  pages.onchange=()=>openPage(pages.value)
-  $('#flight-page').onclick=()=>openPage('/flight/')
-}
+if(portfolioReview.inLibrary)$('.pagebar').hidden=true
+else pages.onchange=()=>openPage(pages.value)
 if(library){
   $('.flightbar label').textContent='16 · On home'
   fly.title='Paper flight on the homepage'

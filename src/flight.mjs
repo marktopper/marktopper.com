@@ -16,7 +16,6 @@ export const plane=`<div class="plane">
       </g>
     </svg>
   </div>`
-const labels={airport:'F02 · Airport',food:'F03 · Meal4U',grocery:'F04 · Vigo'}
 const stops={
   airport:`<article id="airport">
       <div class="stage" aria-hidden="true">
@@ -63,13 +62,13 @@ export function flightPage(ids){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Paper flight · Mark Topper</title>
+<title>Paper flight · Component library</title>
 <meta name="description" content="Fly through three mobile projects from Mark Topper’s portfolio, from the airport to the dinner table.">
 <link rel="icon" type="image/png" sizes="64x64" href="/kiln.png">
-<link rel="stylesheet" href="/flight/flight.css">
+<link rel="stylesheet" href="/components/flight/flight.css">
 <link rel="stylesheet" href="/kiln.css">
 <link rel="stylesheet" href="/transitions.css">
-<link rel="stylesheet" href="/flight/flyers.css">
+<link rel="stylesheet" href="/flyers.css">
 <script>
   // Stage the first frame only briefly if scripts or styles are slow to load.
   if(window.IntersectionObserver){
@@ -79,7 +78,7 @@ export function flightPage(ids){
 </script>
 <script defer src="/entrances.js"></script>
 <script defer src="/review.js"></script>
-<script defer src="/flight/flight.js"></script>
+<script defer src="/components/flight/flight.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to selected work</a>
@@ -123,16 +122,6 @@ ${ids.map(id=>stops[id]).join('\n')}
   <svg class="wake"><path class="shade"/><path class="dashes"/></svg>
   ${plane}
 </div>
-<aside hidden aria-label="Flight review">
-  <select id="pages" aria-label="Choose page"><option value="/flight/">P02 · Paper Flight</option></select>
-  <select id="stops" aria-label="Choose flight section">
-    <option value="top">F01 · Takeoff</option>
-    ${ids.map(id=>`<option value="${id}">${labels[id]}</option>`).join('\n')}
-    <option value="arrival">F05 · Arrival</option>
-  </select>
-  <a id="apply" href="/">Fly on home</a>
-  <button id="collapse" aria-expanded="true" aria-label="Toggle flight review">×</button>
-</aside>
 </body></html>
 `
 }

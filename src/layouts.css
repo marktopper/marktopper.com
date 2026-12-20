@@ -322,10 +322,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 
 /* The review controls stay outside the portfolio's regular navigation. */
 .flightbar{display:flex;align-items:center;gap:8px;margin-top:8px;border-block:1px solid var(--line);font-size:13px}
-.flightbar select,.flightbar button{min-height:42px}
-.flightbar select{background:var(--surface);min-width:0;font-weight:600;flex:1}
-.flightbar button{color:var(--blue)}
-.flightbar button:hover{text-decoration:underline}
+.flightbar select{min-height:42px;background:var(--surface);min-width:0;font-weight:600;flex:1}
 #link{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px}
 .editing body{padding-bottom:calc(394px + env(safe-area-inset-bottom,0px))}
 .editing{scroll-padding-bottom:min(370px,45dvh)}

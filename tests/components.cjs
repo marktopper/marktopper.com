@@ -140,7 +140,7 @@ async function check(browser){
   await page.locator('iframe').evaluate(frame=>frame.scrollIntoView({block:'end',behavior:'instant'}))
   await mixer.locator('.launch').click()
   assert.equal(await mixer.locator('#pages').isVisible(),false)
-  assert.equal(await mixer.locator('#flight-page').isVisible(),false)
+  assert.equal(await mixer.locator('#flight-page').count(),0)
   await mixer.locator('.orbit-effects button').nth(3).click()
   assert.equal(await mixer.locator('.orbit-sky').getAttribute('data-mode'),'4')
   assert.equal(await page.evaluate(()=>localStorage.getItem('mt27.fall')),null)

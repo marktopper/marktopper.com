@@ -202,119 +202,24 @@
     choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.choice===route)))
     schedule()
   }
-  let params=new URLSearchParams(location.search)
-  const selectorAvailable=portfolioReview.showSelector(params)
-  let reviewing=params.get('edit')==='1'
-  const reviewLinks=document.querySelectorAll('a[href^="/"]:not(#apply)')
   const flyer=portfolioReview.flyerPicker(()=>{
     const url=new URL(location.href)
     flyer.write(url)
     history.replaceState(null,'',url)
-    updateReview()
   })
   $('#flyer-toggle').hidden=false
-  function reviewLink(path){
-    const url=new URL(path,location.origin)
-    flyer.write(url)
-    if(reviewing)url.searchParams.set('edit','1')
-    else if(params.get('edit')==='0')url.searchParams.set('edit','0')
-    for(const field of ['mix','fly','logo','case','brief','fall']){
-      if(params.has(field))url.searchParams.set(field,params.get(field))
-    }
-    if(night!==undefined)url.searchParams.set('theme',night?'dark':'light')
-    return url
-  }
-  function updateReview(){
-    if(!selectorAvailable&&params.get('edit')!=='0')return
-    for(const link of reviewLinks)link.href=reviewLink(link.pathname)
-    const home=reviewLink('/')
-    home.searchParams.set('fly',route)
-    home.hash='apps'
-    $('#apply').href=home
-    $('#apply').textContent='16'+'ABC'[portfolioReview.routes.indexOf(route)]+' · Fly on home'
-  }
-  if(selectorAvailable){
-    $('aside').hidden=false
-    const pages=$('#pages')
-    let loaded=false
-    addEventListener('pageshow',()=>{pages.value=portfolioReview.currentPath})
-    pages.onchange=()=>location.assign(reviewLink(pages.value))
-    const stops=$('#stops')
-    const stopIds=[...stops.options].map(option=>option.value)
-    const selectStop=()=>{
-      stops.value=stopIds.findLast(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.54)||'top'
-    }
-    stops.onchange=()=>{
-      const dest=$('#'+stops.value)
-      const link=dest.querySelector(':scope > .copy a')
-      const style=getComputedStyle(root)
-      const available=innerHeight-parseFloat(style.scrollPaddingTop)-parseFloat(style.scrollPaddingBottom)
-      const alignLink=link&&dest.offsetHeight>available
-      const block=alignLink?'end':stops.value==='top'?'start':'center'
-      const anchor=alignLink?link:dest
-      anchor.scrollIntoView({block,behavior:lowMotion?'instant':'smooth'})
-    }
-    addEventListener('scroll',selectStop,{passive:true})
-    selectStop()
-    function collapse(closed){
-      if(!closed&&!loaded){
-        loaded=true
-        portfolioReview.populate(pages).catch(()=>{
-          loaded=false
-          if(pages.length===1)pages.add(new Option('P01 · Home','/'))
-        })
-      }
-      const atEnd=scrollY+innerHeight>=root.scrollHeight-4
-      $('aside').classList.toggle('collapsed',closed)
-      if(atEnd)scrollTo({top:root.scrollHeight,behavior:'instant'})
-      if(!lowMotion&&max!==undefined)measure()
-      $('#collapse').setAttribute('aria-expanded',String(!closed))
-      $('#collapse').textContent=closed?'P02 · Pages':'×'
-      $('#collapse').setAttribute('aria-label',closed?'P02 · Pages':'Close page selector')
-    }
-    function toggleReview(){
-      reviewing=$('aside').classList.contains('collapsed')
-      const url=new URL(location.href)
-      if(reviewing)url.searchParams.set('edit','1')
-      else url.searchParams.delete('edit')
-      history.replaceState(null,'',url)
-      params=url.searchParams
-      updateReview()
-      collapse(!reviewing)
-      if(reviewing)pages.focus({preventScroll:true})
-    }
-    $('#collapse').onclick=toggleReview
-    addEventListener('keydown',event=>{
-      if(event.key==='Escape'&&!auto&&!$('aside').classList.contains('collapsed')&&!$('#flyers').matches(':popover-open')){
-        toggleReview()
-        $('#collapse').focus({preventScroll:true})
-      }
-    })
-    const short=matchMedia('(max-height:560px)')
-    collapse(!reviewing||short.matches)
-    short.addEventListener('change',()=>collapse(!reviewing||short.matches))
-    addEventListener('popstate',()=>{
-      const open=new URLSearchParams(location.search).get('edit')==='1'
-      if(open!==reviewing)collapse(!open)
-      reviewing=open
-    })
-  }
   choices.forEach(button=>button.onclick=()=>{
     choose(button.dataset.choice)
     const url=new URL(location.href)
     url.searchParams.set('route',route)
     history.replaceState(null,'',url)
-    updateReview()
   })
   theme.onclick=()=>{
     night=!root.hasAttribute('data-night')
     palette()
-    if(selectorAvailable||params.has('theme')){
-      const url=new URL(location.href)
-      url.searchParams.set('theme',night?'dark':'light')
-      history.replaceState(null,'',url)
-      updateReview()
-    }
+    const url=new URL(location.href)
+    url.searchParams.set('theme',night?'dark':'light')
+    history.replaceState(null,'',url)
   }
   play.onclick=()=>{
     if(!auto&&scrollY>=max-1){scrollTo({top:0,behavior:'instant'});directionOrigin=position=0;heading=-12;reverse=false}
@@ -340,15 +245,12 @@
   $('.tools').hidden=false
   $('nav').hidden=false
   function restoreFlight(){
-    params=new URLSearchParams(location.search)
-    if(selectorAvailable||params.has('theme')){
-      const themeName=params.get('theme')
-      night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
-    }
+    const params=new URLSearchParams(location.search)
+    const themeName=params.get('theme')
+    night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
     flyer.select(params.get('flyer'))
     choose(params.get('route'))
     palette()
-    updateReview()
   }
   addEventListener('popstate',restoreFlight)
   restoreFlight()

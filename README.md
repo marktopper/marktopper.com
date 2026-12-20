@@ -42,7 +42,7 @@ Page content animates once per visit as each element comes into view. The shared
 
 Search by name or code, filter by group, or step through the matches with the arrows. Each preview runs a standalone example built from the same renderer as the portfolio. **Open example** loads it directly in a new tab. Replay restarts it. Use the phone button to narrow the frame on desktop. Use **Copy reference** to insert the ID and name into a request like “Add P03 13B · App tour — Stage below the hero on Meal4U.” **Copy link** opens that exact example, such as [P03 13B](https://marktopper-com-2027.vercel.app/components/#P03-13B). The same number can identify different designs on different pages, so include the prefix.
 
-Home, Paper Flight and Copenhagen Airport retain P01, P02 and P03. Shared archive layouts, headers and logos keep their mixer numbers. AR identifies archive components and M identifies motion and controls. Combined references select a layout in context. For example, [AR04 08E](https://marktopper-com-2027.vercel.app/components/#AR04-08E) shows the wide package list. The library includes settled choices without adding them back to the mixer.
+Home and Copenhagen Airport retain P01 and P03. The library keeps P02 for the archived Paper Flight examples. Shared archive layouts, headers and logos keep their mixer numbers. AR identifies archive components and M identifies motion and controls. Combined references select a layout in context. For example, [AR04 08E](https://marktopper-com-2027.vercel.app/components/#AR04-08E) shows the wide package list. The library includes settled choices without adding them back to the mixer.
 
 Public pages and the library choose their components independently. To remove the Stage app tour from Copenhagen Airport, remove `screens-b` from `airportSections` in `src/placements.mjs`. Keep the renderer, assets and [standalone example](https://marktopper-com-2027.vercel.app/components/examples/airport-screens-b.html) available as `P03 13B`. The iframe provides a resizable viewport for the example. It never needs the airport page to be published.
 
@@ -56,11 +56,11 @@ Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or 
 
 ## Layout mixer
 
-Assign each new public route the next unused P number in `content/page-codes.json`. Keep retired numbers reserved and preserve codes across menu reorders. Paper Flight uses P02 separately in `public/review.js` because it stays outside the public directory.
+Assign each new public route the next unused P number in `content/page-codes.json`. Keep retired numbers reserved and preserve codes across menu reorders. P02 is retired from the page selector.
 
-[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Use the P number to identify a page in feedback, even if its menu position changes. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
+[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home and P03 is Copenhagen Airport. Use the P number to identify a page in feedback, even if its menu position changes. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
 
-On preview hosts, choose **Mix layouts** on any page with undecided styles, or **P02 · Pages** on Paper Flight. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
+On preview hosts, choose **Mix layouts** on any page with undecided styles. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
 
 P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. Only **13 · App screens** is still in the home section selector. **16 · Paper flight** has its own control.
 
@@ -85,18 +85,18 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
-[19 · Flying object](https://marktopper-com-2027.vercel.app/flight/?edit=1) is independent of route 16. Use the illustrated button beside the logo on P02, or the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
+**19 · Flying object** is independent of route 16. Use the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
 
 | Code | Object | Preview |
 | --- | --- | --- |
-| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/flight/?edit=1) |
-| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=rocket) |
-| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=bird) |
-| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=star) |
-| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=koi) |
-| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=cursor) |
+| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps) |
+| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=rocket#apps) |
+| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=bird#apps) |
+| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=star#apps) |
+| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=koi#apps) |
+| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=cursor#apps) |
 
-Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. P02 has stops F01–F05 and **Fly on home** applies its route to P01. Run `node tests/review.cjs` and `node tests/flyers.cjs` with the Chrome setup below.
+Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. Run `node tests/review.cjs` and `node tests/flyers.cjs` with the Chrome setup below.
 
 ## Lettering and Explorer
 
@@ -142,7 +142,7 @@ The home page highlights selected entries. The searchable /projects/ and /blog/ 
 
 ## Search and link previews
 
-The build uses the public origin in `src/seo.mjs` for canonical links, structured data, social cards, robots.txt, the sitemap and RSS. Local builds and preview URLs share this origin. Change it only when moving to a new public domain, then rebuild and check the published URLs. Paper Flight remains accessible with `noindex` and stays out of the sitemap.
+The build uses the public origin in `src/seo.mjs` for canonical links, structured data, social cards, robots.txt, the sitemap and RSS. Local builds and preview URLs share this origin. Change it only when moving to a new public domain, then rebuild and check the published URLs. Component examples remain outside the sitemap and use `noindex`.
 
 Descriptions use the first paragraph of each record unless a custom summary is provided in `src/seo.mjs`. Check the generated description when editing a record. To refresh the shared preview image after changing the illustration or logo, build first, run `node scripts/portfolio-card.cjs` using the Chrome and Playwright setup above, then rebuild to include `public/portfolio.png`.
 
@@ -169,8 +169,8 @@ Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-se
 
 The inline film plays once on a normal page load. Reduced motion, data saving, a reported autoplay block or a link to another section leaves the Play button ready. Scrolling past the film pauses it. The original hero’s Play film button starts the same player full-screen. Use the slider or arrow keys to seek and Escape to close the full-screen view. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
 
-## Paper flight
+## Paper Flight examples
 
-[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The build renders `src/flight.mjs` with the public stop list and serves its styles and scripts from `public/flight/`. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page is listed in the review picker and excluded from the sitemap.
+The standalone P02 page has been retired. The [component library](https://marktopper-com-2027.vercel.app/components/#P02-16A) preserves its routes, flyers and stops F01–F05. `src/examples.mjs` composes these examples with `src/flight.mjs` and assets in `public/components/flight/`. The homepage and examples share `public/flyers.css` and `public/flyers.svg`.
 
 The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.
