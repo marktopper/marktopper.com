@@ -26,7 +26,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,14})$/.test(value)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,12})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="/source.css">
 <link rel="stylesheet" href="/apps.css">
 <link rel="stylesheet" href="/features.css">
+<link rel="stylesheet" href="/previews.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +82,7 @@
 <div class="profile">@portrait<div><h3>Mark Topper Diderichsen</h3><p>Senior Software Developer at Eupry · Denmark</p><p>I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.</p><a class="external" href="/resume/">View résumé @arrow</a></div></div>
 </section>
 @source
-<section id="work" data-layout="a"><h2>Selected work</h2>
+<section id="work" data-layout="a">@previews
 <div class="work">@projects</div>
 <div class="more"><a class="pill" href="/projects/">All @projectCount projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>
 @apps
@@ -135,6 +136,7 @@
     document.querySelector('.scene').append(image)
   }
 </script>
+<script defer src="/previews.js"></script>
 <script defer src="/motion.js" onerror="stillScene()"></script>
 <script defer src="/journey.js"></script>
 <script defer src="/source.js"></script>

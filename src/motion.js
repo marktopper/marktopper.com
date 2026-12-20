@@ -5,7 +5,7 @@ const reader = $('.reader')
 const sections = [
   ['intro','Introduction','Harbor','Portrait','Type','Bridge','Mill','Studio','Index','Wave'],
   ['about','About','Inline','Essay','Principles','Letter','Profile'],
-  ['work','Projects','Gallery','Index','Cases','Prints','Feature'],
+  ['work','Projects','Gallery','Index','Cases','Prints','Feature','Stack','Grid','Spread'],
   ['experience','Experience','Rows','Carousel','Timeline','Badges','Ledger'],
   ['writing','Writing','List','Covers','Carousel','Sketch','Journal'],
   ['contact','Contact','Email','Form','Dock','Postcard','Links'],
@@ -22,7 +22,7 @@ const sections = [
 const defaults = 'aeaaaaaaaaaaaaa'
 function normalizeMix(value){
   if(/^[abc]{7}$/.test(value))return (value.slice(0,3)+value.slice(4)).padEnd(defaults.length,'a')
-  if(/^[a-h][a-e]{9,14}$/.test(value))return value.padEnd(defaults.length,'a')
+  if(/^[a-h][a-e][a-h][a-e]{7,12}$/.test(value))return value.padEnd(defaults.length,'a')
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -176,6 +176,7 @@ function render(changed=-1){
   $('#about').hidden=about==='a'
   for(const [j,name] of ['essay','principles','dispatch','profile'].entries())$('.'+name).hidden=about!==variants[j+1]
   all('#about .portrait').forEach(el=>el.hidden=hero==='b')
+  if((changed===-1||changed===2)&&typeof showProjectPreviews==='function')showProjectPreviews(work)
   all('.case').forEach(el=>el.hidden=work!=='c')
   all('.work article:first-child :is(.context,.external)').forEach(el=>el.hidden=work!=='e')
   if(changed===-1 || changed===3)carousel('#experience',all('#experience li'),jobs==='b')

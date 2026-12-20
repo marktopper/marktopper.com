@@ -22,7 +22,7 @@ Import this repository into a dedicated Vercel project. Use main for production.
 
 ## Layout mixer
 
-Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The mixer and its launcher are hidden on ordinary visits. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Introduction also has F (Studio), G (Index) and H (Wave). Escape or × collapses it for this page. Settings are saved in this browser when you change a layout. New visitors and Reset layouts use About E and A everywhere else. Reset keeps the theme.
+Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The mixer and its launcher are hidden on ordinary visits. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Introduction also has F (Studio), G (Index) and H (Wave). Projects adds F (Stack), G (Grid) and H (Spread). Escape or × collapses it for this page. Settings are saved in this browser when you change a layout. New visitors and Reset layouts use About E and A everywhere else. Reset keeps the theme.
 
 | Number | Applies to | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -59,6 +59,14 @@ The gallery uses the existing public images, captions and project links. In src/
 ## Open source
 
 The illustrated story before Selected work is based on the [open-source vignette reference](https://x.com/javiiarchive/status/2048677546632351853). Open `/?edit=1#source` to compare its five layouts. Hover, tap or activate “open source” with the keyboard to see the year. Escape closes the note. Each badge opens a project that used that technology. The landscape is original SVG artwork. Reduced motion keeps the date and project links available without the zoom, staged reveal or scrolling portrait.
+
+## Interactive project previews
+
+Open [03 · Projects](https://marktopper-com-2027.vercel.app/?edit=1&mix=aefaaaaaaaaaaaa#work) to compare Stack, Grid and Spread. The stacked layout keeps a project index beside the previews on large screens. Grid pairs tilted windows. Spread alternates larger windows with project summaries. The staged reveal and pointer interaction take inspiration from [Nexvyn](https://nexvyn.dev/).
+
+Hold the pointer over a preview to expand it. Move vertically to explore the screenshot. Keyboard users can focus a preview, use ↑ and ↓ to pan and press Enter to visit the project. On touchscreens, scrolling opens previews and one tap follows the link. Reduced motion shows the expanded images without the automatic movement.
+
+The full-page screenshots in public/previews come from [Outcall](https://www.outcall.dev/), [AutoAgents](https://autoagents.dev/) and [AutoSkills](https://autoskills.dev/). The Copenhagen Airport card uses the existing public app screenshots. Edit the selection, illustrations and captions in src/previews.mjs. Only F–H request the additional screenshot files. Run node tests/previews.cjs with the browser setup below.
 
 ## Code in motion
 

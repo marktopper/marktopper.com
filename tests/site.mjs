@@ -108,3 +108,14 @@ test('Lettering and Explorer provide real links before scripts run',()=>{
   assert.match(section('explore'),/href="\/projects\/" class="explore-all">All 48 projects/)
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
 })
+
+test('interactive project variants use local screenshots and published detail pages',()=>{
+  const gallery=html.split('<div class="work-previews" hidden>')[1].split('</div>')[0]
+  const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
+  assert.deepEqual(slugs,['outcall','autoagents','copenhagen-airport','autoskills'])
+  for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
+  const screenshots=[...gallery.matchAll(/data-src="([^"]+)"/g)]
+  assert.equal(screenshots.length,6)
+  for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
+  assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/previews\.(css|js)/)
+})

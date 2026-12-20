@@ -164,6 +164,7 @@ export function buildArchive(home){
     .replace('<link rel="stylesheet" href="/source.css">','')
     .replace('<link rel="stylesheet" href="/apps.css">','')
     .replace('<link rel="stylesheet" href="/features.css">','')
+    .replace('<link rel="stylesheet" href="/previews.css">','')
     .replace('<body>','<body class="library">')
     .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
     .replace('href="#top"','href="/"')
