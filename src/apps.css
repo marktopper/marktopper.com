@@ -123,8 +123,14 @@
   #apps[data-layout=e] .app-globe{top:68%}
 }
 @media(prefers-reduced-motion:no-preference){
-  .device{transition:left .85s var(--change),top .85s var(--change),rotate .85s var(--change),scale .85s var(--change),opacity .45s var(--soft)}
-  .device:is([data-slot="4"],[data-slot="5"]){transition:opacity .28s var(--soft),left .72s var(--change),top .72s var(--change),rotate .72s var(--change),scale .72s var(--change)}
+  .device{
+    transition-property:left,top,rotate,scale,opacity;
+    transition-duration:.85s,.85s,.85s,.85s,.45s;
+    transition-timing-function:var(--change),var(--change),var(--change),var(--change),var(--soft)
+  }
+  .device:is([data-slot="4"],[data-slot="5"]){transition-duration:.72s,.72s,.72s,.72s,.28s}
+  /* Both edges follow the same easing as the four visible stops. */
+  #apps[data-layout=a] .device{transition-duration:.85s;transition-timing-function:var(--change)}
   .device span{transition:transform .55s var(--ease)}
   .device:is(:hover,:focus-visible) span{transform:translateY(-7%)}
   .app-stage .app-fan.revealed{animation:launch-phones 1s var(--ease) backwards}

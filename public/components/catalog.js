@@ -21,7 +21,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     about:'Portrait, short biography and external profile links.',
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
     work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews.',
-    apps:'Select a device or choose Browse to inspect the original screenshots.',
+    apps:'Swipe or use the arrows to slide the screens in either direction. Choose a device to see the full screenshot.',
     experience:'Hover or focus a row, then open the full role and use Experience to return.',
     explore:'Watch the tiles form a ring. Hover to pause or use the playback controls.',
     journey:'Move across the word “motion” or press it to replay the lettering.',

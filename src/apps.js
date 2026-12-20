@@ -44,6 +44,12 @@
   updateField()
   new MutationObserver(updateField).observe(section,{attributeFilter:['data-layout','data-fall']})
 
+  // Keep the logical order starting at the first visible device. In the DOM,
+  // park two behind the left edge so neither end of a slide gets reinserted.
+  const queue=[...fan.children]
+  const buffer=2
+  fan.prepend(...queue.slice(-buffer))
+
   let screenIndex=0, current=0, timer, visible=false, paused=false, pointing=false
   const wrap=(i,n)=>(i+n)%n
   function screenCount(){
@@ -57,7 +63,7 @@
     for(const [i,screen] of screens.entries())screen.classList.toggle('current',i===screenIndex)
     computer.setAttribute('aria-label','View '+views[mobileCount+screenIndex].querySelector('strong').textContent)
 
-    const devices=[...fan.children].filter(device=>{
+    const devices=queue.filter(device=>{
       device.hidden=section.dataset.layout!=='a'&&device.classList.contains('desktop')
       if(device.hidden){
         device.inert=true
@@ -65,21 +71,28 @@
       }
       return !device.hidden
     })
-    // Slots 0–3 are visible. Queue the rest on the right, with one ready on the left.
+    // Slots 0–3 are visible. Keep the remaining devices at their nearest edge.
+    const left=section.dataset.layout==='a'?buffer:1
     devices.forEach((device,i)=>{
-      device.dataset.slot=i===devices.length-1?5:Math.min(i,4)
+      device.dataset.slot=i>=devices.length-left?5:Math.min(i,4)
       device.inert=computer.hidden?i>3:i!==1&&i!==2
     })
   }
   function rotate(step){
-    // Move only the wrapping nodes. DOM order stays in sync with visual and Tab order.
-    const queue=[...fan.children]
-    if(step<0)queue.reverse()
-    for(const device of queue){
-      if(step>0)fan.append(device)
-      else fan.prepend(device)
-      if(!device.hidden)break
-    }
+    // Only recycle an offstage node. Reparenting a sliding button cancels its
+    // CSS transition, even when it goes straight back into the same container.
+    let moved
+    do{
+      if(step>0){
+        moved=queue.shift()
+        queue.push(moved)
+        fan.append(fan.firstElementChild)
+      }else{
+        moved=queue.pop()
+        queue.unshift(moved)
+        fan.prepend(fan.lastElementChild)
+      }
+    }while(moved.hidden)
     screenIndex=wrap(screenIndex+step,screens.length)
     refresh()
   }
@@ -96,6 +109,7 @@
     }
   }
   function show(index){
+    pending=0
     const previousLink=views[current].querySelector('a:focus')
     current=wrap(index,screenCount())
     views.forEach((view,i)=>view.hidden=i!==current)
@@ -117,16 +131,39 @@
       origin=null
     },{passive:true})
   }
+  // A burst of swipes can reach the same edge again before its fade ends.
+  // Wait only for that device. Opposite inputs cancel outstanding steps.
+  let pending=0,waiting
+  function slide(){
+    while(pending){
+      const step=Math.sign(pending)
+      if(section.dataset.layout==='a'&&!reduced.matches){
+        const edge=step>0?fan.firstElementChild:fan.lastElementChild
+        const fade=edge.getAnimations().find(a=>a.transitionProperty==='opacity')
+        if(fade){
+          if(waiting!==fade){
+            waiting=fade
+            fade.finished.then(slide,slide)
+          }
+          return
+        }
+      }
+      waiting=null
+      pending-=step
+      rotate(step)
+    }
+  }
   function advance(step){
     paused=true
-    rotate(step)
+    pending+=step
+    slide()
     playback()
   }
   stage.querySelector('.app-fallback').hidden=true
   stage.querySelector('.app-controls').hidden=false
   stage.querySelector('.browse-apps').onclick=()=>show(0)
   computer.onclick=()=>show(mobileCount+screenIndex)
-  new MutationObserver(()=>{refresh();playback()}).observe(section,{attributeFilter:['data-layout']})
+  new MutationObserver(()=>{pending=0;refresh();playback()}).observe(section,{attributeFilter:['data-layout']})
   for(const device of fan.children)device.onclick=()=>show(Number(device.dataset.shot))
   for(const button of stage.querySelectorAll('[data-step]'))button.onclick=()=>advance(Number(button.dataset.step))
   for(const button of dialog.querySelectorAll('[data-step]'))button.onclick=()=>show(current+Number(button.dataset.step))

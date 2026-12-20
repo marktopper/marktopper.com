@@ -2,6 +2,42 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base=process.argv[2]||'http://127.0.0.1:4173'
 
+// Inspect the actual CSS transitions at a fixed point, independent of frame rate.
+async function checkOrbit(page){
+  const fan=page.locator('.app-fan')
+  // Let the first image loads and the viewport entrance finish before seeking.
+  await page.waitForFunction(()=>[...document.querySelectorAll('.app-fan .device')].every(d=>
+    d.querySelector('img').naturalWidth && !d.matches('.before-entry,.entry-wait') &&
+    !d.getAnimations().some(a=>a.transitionProperty)))
+  for(const direction of [1,-1]){
+    const samples=await fan.evaluate((fan,direction)=>{
+      const visible=()=>[...fan.querySelectorAll('.device:not([inert])')]
+      const read=device=>{
+        const style=getComputedStyle(device)
+        return {opacity:Number(style.opacity),x:parseFloat(style.left),y:parseFloat(style.top)}
+      }
+      const before=visible()
+      const start=new Map([...fan.children].map(d=>[d,read(d)]))
+      document.querySelector('.app-controls [data-step="'+direction+'"]').click()
+      const after=visible()
+      const edges=[before.find(d=>!after.includes(d)),after.find(d=>!before.includes(d))]
+      const animations=fan.getAnimations({subtree:true}).filter(a=>a.transitionProperty)
+      for(const a of animations)a.currentTime=a.effect.getTiming().duration*.3
+      const during=edges.map(read)
+      for(const a of animations)a.finish()
+      return edges.map((d,i)=>[start.get(d),during[i],read(d)])
+    },direction)
+    for(const [index,[from,mid,to]] of samples.entries()){
+      assert.equal(from.opacity,1-index)
+      assert.equal(to.opacity,index)
+      for(const key of ['opacity','x','y']){
+        assert.ok((mid[key]-from[key])*(to[key]-mid[key])>0,
+          `Edge ${index} must ease through ${key} in direction ${direction}`)
+      }
+    }
+  }
+}
+
 async function verify(browser){
   const page=await browser.newPage({viewport:{width:1440,height:910}})
   const errors=[]
@@ -35,6 +71,7 @@ async function verify(browser){
   assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
   assert.deepEqual([...new Set(await motion())],['paused'])
   await page.waitForTimeout(1000)
+  await checkOrbit(page)
   const shot=Number(await leading.getAttribute('data-shot'))
   await leading.click({position:{x:80,y:65}})
   const caption=page.locator('.app-view figure:visible small')
@@ -126,6 +163,13 @@ async function verify(browser){
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
   phone.on('pageerror',e=>errors.push(e.message))
   await phone.goto(base+'/#apps')
+  await phone.tap('.app-pause')
+  await checkOrbit(phone)
+  const controls=phone.locator('.app-controls [data-step="1"]')
+  const firstDevice=phone.locator('.device[data-shot="11"]')
+  for(let i=0;i<3;i++)await controls.tap()
+  await phone.waitForSelector('.device[data-shot="8"][data-slot="0"]')
+  assert.equal(await firstDevice.evaluate(el=>getComputedStyle(el).opacity),'0')
   await phone.tap('.browse-apps')
   await phone.waitForSelector('dialog[open]')
   await phone.waitForTimeout(500)
