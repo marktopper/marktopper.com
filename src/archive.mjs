@@ -223,7 +223,7 @@ function archiveFrame(home){
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
   return (body,{airport=false,footer=true}={})=>{
     const pageHead=airport?
-      shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
+      shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
     return head+'<main id="main">'+body+'</main>'+(footer?directory:'')+scripts
@@ -234,7 +234,7 @@ export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
   cpSync('src/archive.css','dist/archive.css')
   cpSync('src/project-list.css','dist/project-list.css')
-  for(const name of ['cph.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
+  for(const name of ['cph.css','film.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
   const frame=archiveFrame(home)
   const paths=['/']
   const directory=[['/','Home']]

@@ -1,3 +1,4 @@
+import {filmArt} from './film-cuts.mjs'
 import {cphBrief} from './cph-brief.mjs'
 import {projectSections} from './project-sections.mjs'
 // Copenhagen Airport is the only project with a custom presentation.
@@ -30,11 +31,13 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
   const tour=layout=>blocks.tour({steps,item,symbol:plane,layout,primary:layout==='a'})
   const firstTour=ids.find(id=>id.startsWith('screens'))
   const parts={
-    film:()=>`<section class="reel-hero" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
+    film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
       <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.${firstTour?' All screens are also available in the walkthrough.':''}</p>
-      <div class="reel-player">
+      ${filmArt(plane)}
+      <div class="reel-player" data-cut="a">
         <div class="film-set">
           ${glow}
+          <div class="film-art" aria-hidden="true"></div>
           <div class="film-camera">${phone}</div>
           <div class="film-word" aria-hidden="true">Copenhagen<br>Airport</div>
           <div class="film-fleet" aria-hidden="true">${steps.map(([i])=>`<img width="460" height="1000" alt="" src="${esc(item.images[i][0])}">`).join('')}</div>

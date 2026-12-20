@@ -49,6 +49,10 @@ test('removing public placements leaves every library example unchanged',t=>{
     const path=join(examples,name)
     assert.ok(read(path)===readFileSync(join('dist',path),'utf8'),name+' depends on public placements')
   }
+  assert.doesNotMatch(airport,/class="reel-hero"/)
+  const film=read(examples+'/airport-film.html')
+  assert.match(film,/class="reel-hero"/)
+  for(const key of 'bcdefghijk')assert.ok(film.includes('<template data-cut="'+key+'">'))
   assert.match(read(examples+'/home-apps.html'),/id="apps"/)
   const tour=read(examples+'/airport-screens-b.html')
   assert.match(tour,/id="screens-b"/)

@@ -34,7 +34,24 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   }
 
   const cph='Copenhagen Airport'
-  add(cph,'P03 20A','Product film','Inline','airport-film','.reel-hero','Play, pause or scrub the 18-second product film.')
+  const filmHints=[
+    'Original inline film with the gradient title and five app screens.',
+    'Watch the departure board flip and the screens slide into their slots.',
+    'Trace the route as the phone flies over a map and the screens form an arc.',
+    'Watch a boarding pass unfold into a fan of app screens.',
+    'Follow the rotating radar sweep and orbiting screens.',
+    'Watch the red title wipe across the screen and the diagonal stack open.',
+    'Look through a cabin window as the screens drift through the clouds.',
+    'Watch the filmstrip advance through the five passenger screens.',
+    'Follow the runway lights into a formation of phones.',
+    'Look for the terminal arrows and sliding signs.',
+    'Watch the studio turntable rotate the screens into view.'
+  ]
+  sections[22].slice(2).forEach((style,i)=>{
+    const letter=key(i)
+    add(cph,'P03 20'+letter.toUpperCase(),'Product film',style,'airport-film','#film',
+      filmHints[i]+' Play or scrub to 0:08 to compare the screens.',{case:caseDefaults+letter})
+  })
   add(cph,'P03 07A','Heading','Classic','airport-hero','.cph-hero','The product hero opens the film in a full-screen player.')
   function project(i,hint){
     const [id,name,...styles]=sections[i]

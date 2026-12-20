@@ -34,11 +34,20 @@ async function check(browser){
   assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
   for(const entry of entries){
     const {code,target,params}=entry
-    if(process.argv[2]&&!['AR06','P01 13G','P03 13C','P03 15E','09D','P02 19B','18W','M02'].includes(code))continue
+    if(process.argv[2]&&!['AR06','P01 13G','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
     if(code!=='M08')assert.equal(await page.frameLocator('iframe').locator('body>aside').isVisible(),false,code)
+    if(entry.example==='airport-film'){
+      const progressing=()=>page.waitForFunction(()=>Number(document.querySelector('iframe').contentDocument.querySelector('.reel-controls input')?.value)>0)
+      await progressing()
+      if(code==='P03 20B'){
+        await page.click('#replay')
+        await ready(code)
+        await progressing()
+      }
+    }
     if(code==='AR06'){
       const panorama=page.frameLocator('iframe').locator('.reader .panorama.revealed')
       await panorama.waitFor()

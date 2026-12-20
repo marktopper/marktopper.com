@@ -4,7 +4,7 @@ const portfolioReview=(()=>{
   const currentPath=location.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/')
   const routes=['glide','weave','loop']
   const number=i=>String(i+1).padStart(2,'0')
-  const sectionNumber=i=>['17','18','12','13','15','11','05'][i-15]||number(i)
+  const sectionNumber=i=>['17','18','12','13','15','11','05','20'][i-15]||number(i)
   async function populate(select){
     const entries=await (await fetch('/pages.json')).json()
     const names=new Map(entries)
@@ -117,7 +117,8 @@ const portfolioReview=(()=>{
     ['screens','App tour','Fan','Stage','Strip'],
     ['systems','Systems','Orbit','Grid','Rail','Dial','Radar','Pulse'],
     ['journey','Journey','Poster','Pass','Steps'],
-    ['articles','Related articles','Sketch','Cards','Index']
+    ['articles','Related articles','Sketch','Cards','Index'],
+    ['film','Product film','Inline','Board','Route','Ticket','Radar','Poster','Window','Strip','Runway','Signs','Studio']
   ]
   // P04 extends the five shared collection layouts without renumbering them.
   const projectStyles=['Tilt','Trio','Zigzag','Index','Mosaic','Posters','Pairs','Journal','Icons','Cinema']

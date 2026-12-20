@@ -33,7 +33,7 @@
     return logoKeys.includes(value)
   }
   function validCase(value) {
-    return /^[a-f][abc][a-f][abc]{2}$/.test(value)
+    return /^[a-f][abc][a-f][abc]{2}[a-k]?$/.test(value)
   }
   function previewQuery(target,source) {
     for(const field of ['theme','mix','fly','flyer','edit','logo','case']){

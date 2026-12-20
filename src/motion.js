@@ -26,20 +26,21 @@ function readMix(params){
 let mix=readMix(preferences)
 // Keep the original mix encoding stable, even when a project reuses home section numbers.
 const projectPage=!!$('[data-project-sections]')
-const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
+const projectIndices=[17,18,19,20,21,22].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
 let logo,projectMix
 function readExtras(params){
   logo=validLogo(params.get('logo'))?params.get('logo'):defaultLogo
-  // Only 12 and 15 are undecided. Keep five-letter links from older reviews valid.
+  // The optional sixth letter is the film. Five-letter links retain the original cut.
   const value=[params.get('case'),saved('case')].find(validCase)||caseDefaults
-  projectMix=value[0]+'a'+value[2]+'ba'
+  projectMix=value[0]+'a'+value[2]+'ba'+value.slice(5)
 }
 readExtras(preferences)
 function picked(i){
   // Project-only styles travel in shared links but do not style other archives.
   if(i===7&&!projectList&&mix[i]>'e')return defaults[i]
+  if(i===22)return projectMix[5]||'a'
   return i===16?logo:i>=17?projectMix[i-17]:mix[i]
 }
 const mixer = $('#mixer')
@@ -85,7 +86,7 @@ const choices = $('.choices')
 // Only undecided sections appear in the mixer. Project sections have their own
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
-  ?[17,19,9].filter(i=>target(i))
+  ?[22,17,19,9].filter(i=>target(i))
   :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
 // An explicit review of a standalone sample still needs a copy-link anchor.
 const hasVariations=active.length>0
@@ -217,14 +218,15 @@ function previewEntry(el,delay=0){
       {id:'layout-preview',duration:500,easing:enterEase,fill:'backwards'})
   },()=>delay))
 }
-function render(){
+function render(replayFilm=false){
   $('#top').dataset.layout=mix[15]
   const brand=$('#logo img')
   brand.setAttribute('src',logoPath(logo))
   brand.toggleAttribute('data-logo',logo!=='k')
   brand.toggleAttribute('data-wordmark',logoGroups.names.includes(logo))
   for(const i of projectIndices){
-    if((i===17||i===19)&&target(i).dataset.layout!==picked(i))target(i).dataset.layout=picked(i)
+    if(i===22)target(i).selectCut?.(picked(i),replayFilm)
+    else if((i===17||i===19)&&target(i).dataset.layout!==picked(i))target(i).dataset.layout=picked(i)
   }
   if(library){
     $('#main').dataset.heading=projectPage?'a':mix[6]
@@ -257,8 +259,9 @@ function showSection(i,scroll=true){
     b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===picked(i)))
   })
+  mixer.classList.toggle('film-preview',i===22)
   mixer.classList.toggle('systems-preview',i===19)
-  if(i===19&&!mixer.hidden&&mixer.scrollHeight>mixer.clientHeight){
+  if((i===19||i===22)&&!mixer.hidden&&mixer.scrollHeight>mixer.clientHeight){
     // Leave the layout buttons in view. Page and flight controls remain scrollable.
     mixer.scrollTop=$('.bar').offsetTop-6
   }
@@ -299,7 +302,7 @@ for(const key of variants.slice(0,buttonCount)){
       mix=mix.slice(0,i)+key+mix.slice(i+1)
       save(mixPreference,mix)
     }
-    render()
+    render(i===22)
     showSection(i)
     syncURL(true)
     if(i>=17)history.replaceState(null,'','#'+target(i).id)

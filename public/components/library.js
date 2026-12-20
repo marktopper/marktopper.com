@@ -200,7 +200,7 @@ if(!portfolioReview.showLibrary){
     },{once:true})
     // A native fragment in an iframe also scrolls the parent document on mobile.
     // Wait for entry observers like a deep link, then scroll only the preview.
-    url.hash=target==='.reel-hero'?'':'component-preview'
+    url.hash=example==='airport-film'?'':'component-preview'
     frame.src=url.href
     stage.replaceChildren(frame)
   }

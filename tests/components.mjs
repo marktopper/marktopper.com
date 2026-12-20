@@ -53,6 +53,11 @@ test('library references are unique and have independent noindex examples',()=>{
   for(const prefix of ['AR02 08','AR03 08','AR04 08','AR05 08','AR09 07']){
     for(const letter of 'ABCDE')assert.ok(codes.has(prefix+letter),prefix+letter)
   }
+  for(const letter of 'ABCDEFGHIJK'){
+    const entry=entries.find(e=>e.code==='P03 20'+letter)
+    assert.equal(entry?.example,'airport-film')
+    assert.equal(entry.params.case[5],letter.toLowerCase())
+  }
   for(const letter of 'FGHIJKLMNO'){
     const entry=entries.find(e=>e.code==='P04 08'+letter)
     assert.equal(entry?.example,'archive-projects')
