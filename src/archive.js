@@ -24,8 +24,6 @@ function archiveQuery(url){
   }
   return search.toString()
 }
-const back=document.querySelector('.back')
-if(back)back.search=archiveQuery(new URL(location.href))
 const form=document.querySelector('.filters')
 if(form){
   const entries=[...document.querySelectorAll('.entry')]

@@ -64,6 +64,19 @@ function cards(records,section){
 }
 const writing = articles.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
   <time class="mono" datetime="${p.date}">${date(p)}</time><span>${esc(p.title)}</span><span aria-hidden="true">→</span></a>`).join('')
+// Restore the return URL as soon as the browser parses the link, even if
+// a long article is still arriving. The plain href remains usable without JS.
+function backLink(section,label){
+  return `<a class="back" href="/${section}/">← ${esc(label)}</a><script>
+    {
+      const query=new URLSearchParams()
+      for(const field of ['q','category','filter']){
+        if(preferences.get(field))query.set(field,preferences.get(field))
+      }
+      document.currentScript.previousElementSibling.search=query.toString()
+    }
+  </script>`
+}
 function nextLink(records,i,section){
   const next=records[(i+1)%records.length]
   return `<div class="next"><span class="mono">Next ${section==='blog'?'post':section==='ride'?'chapter':'project'}</span>${link(route(section,next),next.title+' →')}</div>`
@@ -137,10 +150,11 @@ function resume(){
 
 export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
-  for(const file of ['archive.css','archive.js'])cpSync('src/'+file,'dist/'+file)
+  cpSync('src/archive.css','dist/archive.css')
+  const archiveScript=readFileSync('src/archive.js','utf8')
   const paths=['/']
   const shell=home.split('<main id="main">')[0]
-    .replace('/motion.js','/archive.js')
+    .replace('<script defer src="/motion.js"></script>','')
     .replace('<body>','<body class="library">')
     .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
     .replace('href="#top"','href="/"')
@@ -151,7 +165,7 @@ export function buildArchive(home){
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
-    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer></body></html>`
+    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer><script>${archiveScript}</script></body></html>`
   function page(path,title,body,description=title){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
@@ -163,7 +177,7 @@ export function buildArchive(home){
   }
   function detail(section,label,p,meta,body){
     page(route(section,p),p.title,`<article class="reader">
-      <a class="back" href="/${section}/">← ${esc(label)}</a>
+      ${backLink(section,label)}
       <div class="mono">${esc(meta)}</div><h1>${esc(p.title)}</h1>
       <div class="prose">${body}</div></article>`,p.description||p.intro||p.title)
   }
@@ -173,7 +187,7 @@ export function buildArchive(home){
   page('/projects/','Projects',heading('Projects',projectCount+' projects across developer tools, open source, security, platforms and apps.')+
     filters(false)+cards(sorted,'projects')+
     '<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>')
-  page(route('archive',archived),archived.title,'<article class="reader"><a class="back" href="/projects/">← Projects</a><div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>')
+  page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>')
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p)+nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
     filters(true)+'<div class="posts">'+writing+'</div>')

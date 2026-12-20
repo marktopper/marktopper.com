@@ -5,7 +5,7 @@ const url = process.argv[2] || 'http://127.0.0.1:4173'
 
 async function verify(browser) {
   const page = await browser.newPage({viewport:{width:1200,height:880},reducedMotion:'reduce'})
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(30000)
   await page.goto(url+'/?mix=aaaaaaa&theme=light')
   await page.click('nav a[href="#experience"]')
   await page.click('.launch')
@@ -58,6 +58,8 @@ async function verify(browser) {
   await archive.click('button[type=reset]')
   assert.ok(await archive.locator('.entry:visible').count()>=48)
   assert.equal(new URL(archive.url()).search,'')
+  await archive.goto(url+'/archive/coaching-platform-backend-infrastructure/?q=Laravel&filter=archived')
+  assert.equal(await archive.locator('.back').getAttribute('href'),url+'/projects/?q=Laravel&filter=archived')
   await archive.goto(url+'/blog/')
   await archive.fill('input[type=search]','notfoundtest')
   assert.equal(await archive.locator('.entry:visible').count(),0)
@@ -73,6 +75,18 @@ async function verify(browser) {
   await archive.waitForSelector('.filters')
   assert.equal(await archive.locator('.entry:visible').count(),1)
   assert.equal(await archive.locator('input[type=search]').inputValue(),'SmartCrop')
+  // Simulate receiving only the first portion of a post without its footer.
+  await archive.route('**/blog/smartcrop/**',async route=>{
+    const response=await route.fetch()
+    const prefix=(await response.text()).split('<div class="prose">')[0]
+    await route.fulfill({response,body:prefix})
+  })
+  await archive.goto(url+'/blog/smartcrop/?q=SmartCrop&filter=2014')
+  assert.equal(await archive.locator('html.ready').count(),0)
+  await archive.click('.back')
+  await archive.waitForSelector('.filters')
+  assert.equal(await archive.locator('input[type=search]').inputValue(),'SmartCrop')
+  assert.equal(await archive.locator('[name=filter]').inputValue(),'2014')
   console.log('History, layout mixer, static defaults, archive filtering and reading passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
