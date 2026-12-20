@@ -8,8 +8,10 @@
   const dots=[...controls.querySelectorAll('.tour-dots button')]
   const status=tour.querySelector('[role=status]')
   const labels=shots.map(shot=>shot.getAttribute('aria-label'))
-  let current=0
+  let current=0,cancelCaption
   function select(index,announce=true){
+    cancelCaption?.()
+    shots[current].nextElementSibling.classList.remove('revealed')
     current=(index+shots.length)%shots.length
     shots.forEach((shot,i)=>{
       const half=Math.floor(shots.length/2)
@@ -21,6 +23,8 @@
       shot.tabIndex=i===current?0:-1
       dots[i].setAttribute('aria-current',String(i===current))
     })
+    const caption=shots[current].nextElementSibling
+    cancelCaption=window.onPortfolioEntry?.(caption,el=>el.classList.add('revealed'))
     if(announce)status.textContent=dots[current].getAttribute('aria-label')+'. '+shots[current].nextElementSibling.querySelector('p').textContent
   }
   controls.firstElementChild.onclick=()=>select(current-1)
@@ -58,14 +62,15 @@
   const topics=[...panel.querySelectorAll('.case-tiles button')]
   const caption=panel.querySelector('.case-caption')
   const pause=panel.querySelector('.spin-toggle')
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let cancelCaption
   function choose(topic){
     for(const button of topics)button.setAttribute('aria-pressed',String(button===topic))
     caption.querySelector('strong').textContent=topic.textContent
     caption.querySelector('p').textContent=topic.nextElementSibling.textContent
-    if(!reduced.matches)caption.querySelector('p').animate(
+    cancelCaption?.()
+    cancelCaption=window.onPortfolioEntry?.(caption.querySelector('p'),text=>text.animate(
       [{opacity:.4,translate:'0 8px'},{opacity:1,translate:'none'}],
-      {duration:380,easing:'cubic-bezier(.16,1,.3,1)'})
+      {duration:380,easing:'cubic-bezier(.16,1,.3,1)'}))
   }
   topics.forEach(button=>{
     button.disabled=false
@@ -80,4 +85,18 @@
     pause.textContent=paused?'Resume orbit':'Pause orbit'
   }
   panel.classList.add('interactive')
+  if(window.IntersectionObserver){
+    const tiles=panel.querySelector('.case-tiles')
+    let visible=false
+    function playback(){
+      const playing=visible&&!document.hidden
+      if(playing)panel.classList.add('orbit-started')
+      panel.classList.toggle('orbit-visible',playing)
+    }
+    document.addEventListener('visibilitychange',playback)
+    new IntersectionObserver(entries=>{
+      visible=entries.at(-1).isIntersecting
+      playback()
+    }).observe(tiles)
+  }
 })()

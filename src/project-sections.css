@@ -117,9 +117,9 @@
 }
 @keyframes case-spin{to{transform:rotate(1turn)}}
 @media screen and (prefers-reduced-motion:no-preference){
-  .interactive[data-layout=a] .case-tiles,.interactive[data-layout=a] .case-tiles button{animation:case-spin 65s linear infinite}
+  .interactive:where(.orbit-started)[data-layout=a] :is(.case-tiles,.case-tiles button){animation:case-spin 65s linear infinite}
   .interactive[data-layout=a] .case-tiles button{animation-direction:reverse;transition:scale .45s var(--ease)}
-  .interactive[data-layout=a]:is(.paused,:has(.case-tiles:is(:hover,:focus-within))) :is(.case-tiles,.case-tiles button){animation-play-state:paused}
+  .interactive[data-layout=a]:is(:not(.orbit-visible),.paused,:has(.case-tiles:is(:hover,:focus-within))) :is(.case-tiles,.case-tiles button){animation-play-state:paused}
   .case-tiles button:hover{scale:1.06}
   .case-badges span{transition:translate .55s var(--ease),rotate .55s var(--ease)}
   .case-badges span:hover{translate:0 -8px;rotate:0deg}
@@ -162,10 +162,10 @@
 }
 @keyframes depart{from{translate:-76% 0}to{translate:76% 0}}
 @media(prefers-reduced-motion:no-preference){
-  .case-journey.arrive svg{animation:depart 2s var(--change) alternate 2}
-  .case-journey.arrive .case-stages>div{animation:lift .72s var(--ease) backwards}
-  .case-journey.arrive .case-stages>div:nth-child(2){animation-delay:.13s}
-  .case-journey.arrive .case-stages>div:nth-child(3){animation-delay:.26s}
+  .case-journey h2 svg.revealed{animation:depart 2s var(--change) alternate 2}
+  .case-journey .case-stages>div.revealed{animation:lift .72s var(--ease) backwards}
+  .case-journey .case-stages>div:nth-child(2){--entry-ms:130}
+  .case-journey .case-stages>div:nth-child(3){--entry-ms:260}
 }
 
 /* 05 · Titles, links and dates always come from the writing archive. */

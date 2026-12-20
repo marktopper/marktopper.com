@@ -120,6 +120,6 @@
       visible=entries.at(-1).intersectionRatio>=.25
       if(visible)stage.classList.add('rise')
       playback()
-    },{threshold:.25}).observe(stage)
+    },{threshold:.25}).observe(sky)
   }
 })()

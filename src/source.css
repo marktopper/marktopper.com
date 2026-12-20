@@ -50,7 +50,7 @@
   background:url(/work/mark-topper-avatar.jpg) center/cover
 }
 .floret{
-  right:4%;top:0;transform:translateY(-110%);
+  right:4%;top:0;visibility:hidden;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 20Q50-19 60 20Q91-6 76 30Q116 26 82 49Q119 67 78 68Q97 105 63 81Q51 120 40 81Q7 106 23 69Q-17 68 17 50Q-17 28 23 30Q8-7 40 20'/%3E%3C/svg%3E") center/contain
 }
 .spark{

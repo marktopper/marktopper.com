@@ -196,19 +196,19 @@ html:has(.cph-reel[open]){overflow:hidden}
   .film-outro{gap:1cqw}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero-product .handset{animation:land 1.65s cubic-bezier(.16,.76,.2,1) both}
+  .hero-product .handset.revealed{animation:land 1.65s cubic-bezier(.16,.76,.2,1) both}
   .hero-product .shell{transition:transform .65s var(--ease)}
-  .cph-hero .runway div{animation:sunrise 1.9s var(--ease) backwards}
-  .cph-copy>*{animation:lift .9s var(--ease) both}
-  .cph-copy h1{animation-delay:.09s}
-  .cph-copy p{animation-delay:.16s}
-  .cph-copy .cph-actions{animation-delay:.24s}
+  .cph-hero .runway.revealed div{animation:sunrise 1.9s var(--ease) backwards}
+  .cph-copy>:where(.revealed){animation:lift .9s var(--ease) both}
+  .cph-copy h1{--entry-ms:90}
+  .cph-copy p{--entry-ms:160}
+  .cph-copy .cph-actions{--entry-ms:240}
   @keyframes land{from{transform:translate3d(20%,35%,22cqw) rotateY(-49deg) rotateZ(22deg);opacity:0}}
   @keyframes sunrise{from{translate:10% 27%;opacity:0}}
   .capture{transition:translate .78s var(--change),rotate .78s var(--change),scale .78s var(--change)}
   .capture:after{transition:opacity .55s var(--soft)}
   .tour-dots button:before{transition:width .34s var(--ease)}
-  .enhanced figure:has([aria-current=true]) figcaption{animation:lift .55s var(--ease)}
+  .enhanced figure:has([aria-current=true]) figcaption.revealed{animation:lift .55s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){
   .shell>div:not(.glass){display:none}

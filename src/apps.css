@@ -106,7 +106,7 @@
   .device:is([data-slot="4"],[data-slot="5"]){transition:opacity .28s var(--soft),left .72s var(--change),top .72s var(--change),rotate .72s var(--change),scale .72s var(--change)}
   .device span{transition:transform .55s var(--ease)}
   .device:is(:hover,:focus-visible) span{transform:translateY(-7%)}
-  .app-stage.rise .app-fan{animation:launch-phones 1s var(--ease) backwards}
+  .app-stage .app-fan.revealed{animation:launch-phones 1s var(--ease) backwards}
   .app-stage.rise :is(#apps-title span,.app-globe){animation:aurora 14s linear infinite paused}
   .app-stage.rise .app-cards img{display:block;animation:drift-card 7s linear infinite paused;animation-delay:calc(-2.31s * var(--i))}
   .app-stage.rise .app-cards img:nth-child(odd){animation-name:drift-left}
@@ -264,6 +264,6 @@ html:has(.app-view[open]){overflow:hidden}
   .computer img.current{transform:scale(1)}
   .computer{transition:scale .45s var(--ease)}
   .computer:is(:hover,:focus-visible){scale:1.025}
-  .app-stage.rise .computer{animation:desk-rise .95s var(--ease) backwards}
+  .app-stage .computer.revealed{animation:desk-rise .95s var(--ease) backwards}
   @keyframes desk-rise{from{opacity:0;transform:translateY(25%) scale(.9)}}
 }

@@ -9,7 +9,7 @@
   const badges=[...panel.querySelectorAll('.rack a')]
   const words=[...copy.querySelectorAll('p span,button,a')]
   let leaveTimer, pinned=false, over=false, dismissed=false
-  let animations=[], frame=0, visible=false, entered=false
+  let animations=[], frame=0, visible=false
   year.disabled=false
 
   function place(){
@@ -65,26 +65,34 @@
     for(const animation of animations)animation.cancel()
     animations=[]
   }
-  function reveal(){
-    entered=true
-    finish()
-    if(reduced.matches||!panel.animate||!note.hidden)return
-    for(const [index,el] of words.entries()){
-      animations.push(el.animate([{opacity:.06},{opacity:1}],{
-        duration:440,delay:index*32,easing:'cubic-bezier(.36,.1,.28,1)',fill:'backwards'
-      }))
-    }
-    for(const el of badges){
-      animations.push(el.animate([
-        {opacity:0,translate:'0 38px',scale:.68},
-        {opacity:1,translate:'0 -6px',scale:1.04,offset:.7},
-        {opacity:1,translate:'0 0',scale:1}
-      ],{duration:760,delay:parseFloat(el.style.getPropertyValue('--delay')),easing:'cubic-bezier(.22,.62,.34,1)',fill:'backwards'}))
-    }
-    animations.push(panel.querySelector('.floret').animate([
-      {transform:'translateY(45%) rotate(-32deg)'},{transform:'translateY(-110%) rotate(18deg)'}
-    ],{duration:1100,easing:'cubic-bezier(.42,0,.2,1)'}))
+  // The two badge racks sit above and below the copy on narrow screens.
+  // Stagger only words entering together, even on a slow scroll.
+  let wordFrame=-1,wordIndex=0
+  function enter(target,play,delay){
+    window.onPortfolioEntry?.(target,()=>{
+      if(!panel.animate||!note.hidden||panel.matches(':focus-within'))return
+      animations.push(play())
+    },delay)
   }
+  function wordDelay(){
+    const now=document.timeline.currentTime
+    if(now!==wordFrame){wordFrame=now;wordIndex=0}
+    return Math.min(wordIndex++*32,640)
+  }
+  for(const word of words)enter(word,()=>word.animate([{opacity:.06},{opacity:1}],{
+      duration:440,easing:'cubic-bezier(.36,.1,.28,1)',fill:'backwards'
+    }),wordDelay)
+  for(const badge of badges)enter(badge,()=>badge.animate([
+    {opacity:0,translate:'0 38px',scale:.68},
+    {opacity:1,translate:'0 -6px',scale:1.04,offset:.7},
+    {opacity:1,translate:'0 0',scale:1}
+  ],{duration:760,easing:'cubic-bezier(.22,.62,.34,1)',fill:'backwards'}),()=>parseFloat(badge.style.getPropertyValue('--delay')))
+  // Measure the floret at the top edge of the panel, even when scrolling up.
+  const floret=panel.querySelector('.floret')
+  enter(floret,()=>floret.animate([
+    {visibility:'visible',transform:'translateY(45%) rotate(-32deg)'},
+    {visibility:'visible',transform:'translateY(-110%) rotate(18deg)'}
+  ],{duration:1100,easing:'cubic-bezier(.42,0,.2,1)'}))
   // Native page scrolling carries the portrait out through the top of the panel.
   function draw(){
     frame=0
@@ -105,9 +113,6 @@
       if(visible)request()
       else finish()
     }).observe(section)
-    new IntersectionObserver(entries=>{
-      if(!entered&&entries.some(e=>e.intersectionRatio>=.38))reveal()
-    },{threshold:.38}).observe(copy)
   }
   window.addEventListener('scroll',request,{passive:true})
   if('ResizeObserver' in window)new ResizeObserver(()=>{
@@ -121,7 +126,6 @@
     request()
   })
   new MutationObserver(()=>{
-    if(entered&&visible)reveal()
     if(!note.hidden)place()
     request()
   }).observe(section,{attributeFilter:['data-layout']})

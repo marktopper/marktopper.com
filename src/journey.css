@@ -106,8 +106,8 @@
   .coast.running.still .orbit,.coast.running.still .orbit svg{animation-play-state:paused}
   @keyframes wheel-drift{to{transform:rotate(-360deg)}}
   @keyframes petal-spin{to{transform:rotate(360deg)}}
-  .coast.running .ride-label,.coast.entered .ride-actions{animation:lift .6s var(--ease) backwards}
-  .coast.entered .ride-actions{animation-delay:.26s}
+  .coast .ride-label.revealed,.coast .ride-actions.revealed{animation:lift .6s var(--ease) backwards}
+  .coast .ride-actions{--entry-ms:260}
   @container(max-width:735px){
     .kinetic.is-live{transform:rotate(-1.6deg) scale(1.03)}
   }

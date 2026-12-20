@@ -64,7 +64,7 @@
 .mast{margin-bottom:24px}
 }
 @media(prefers-reduced-motion:no-preference){
-.mast,.reader>h1{animation:lift .48s var(--ease)}
+.mast>.revealed,.reader>h1.revealed{animation:lift .48s var(--ease)}
 .crop img,.line span:last-child{transition:transform .55s var(--ease)}
 .entry:is(:hover,:focus-visible) .crop img{transform:scale(1.055)}
 .line:hover span:last-child{transform:translateX(4px)}

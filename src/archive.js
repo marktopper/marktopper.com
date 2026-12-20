@@ -23,7 +23,9 @@ if(form){
       row.hidden=Boolean((category && row.dataset.category!==category)||
         (type && !row.dataset.filter.split(' ').includes(type))||
         !words.every(word=>labels[i].includes(word)))
-      if(!row.hidden)count++
+      // Restoring a filtered row must not restart its completed CSS entrance.
+      if(row.hidden)row.classList.remove('arrive')
+      else count++
     })
     form.querySelector('output').textContent=count?count+' of '+entries.length:'No matches. Try another search or reset.'
     const url=new URL(location.href)

@@ -20,6 +20,10 @@ Edit the introduction, featured article links and contact links in src/index.htm
 
 Import this repository into a dedicated Vercel project. Use main for production. vercel.json specifies the build and dist output. No environment variables or custom domain are required.
 
+## Entrance animations
+
+Page content animates once per visit as each element comes into view. The shared observer in public/entrances.js waits for the destination on direct links and skips content passed during fast scrolling. Use the same observer for new page entrances. Without JavaScript, Intersection Observer or motion enabled, the content stays readable. Explicit replay, hover and playback controls remain independent. Run `node tests/entrances.cjs` against the preview with the browser setup below.
+
 ## Layout mixer
 
 [Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaaa#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.

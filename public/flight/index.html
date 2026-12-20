@@ -8,6 +8,14 @@
 <meta name="description" content="Fly through three mobile projects from Mark Topper’s portfolio, from the airport to the dinner table.">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="/flight/flight.css">
+<script>
+  // Stage the first frame only briefly if scripts or styles are slow to load.
+  if(window.IntersectionObserver){
+    document.documentElement.classList.add('preparing')
+    setTimeout(()=>document.documentElement.classList.remove('preparing'),700)
+  }
+</script>
+<script defer src="/entrances.js"></script>
 <script defer src="/review.js"></script>
 <script defer src="/flight/flight.js"></script>
 </head>

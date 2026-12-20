@@ -50,6 +50,14 @@
 <link rel="stylesheet" href="/apps.css">
 <link rel="stylesheet" href="/features.css">
 <link rel="stylesheet" href="/previews.css">
+<script>
+  // Stage the first frame only briefly if scripts or styles are slow to load.
+  if(window.IntersectionObserver){
+    document.documentElement.classList.add('preparing')
+    setTimeout(()=>document.documentElement.classList.remove('preparing'),700)
+  }
+</script>
+<script defer src="/entrances.js"></script>
 <script defer src="/review.js"></script>
 </head>
 <body>

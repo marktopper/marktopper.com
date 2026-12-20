@@ -1,3 +1,9 @@
+@media screen and (prefers-reduced-motion:no-preference){
+  .passing{--entry-opacity:.8}
+  .preparing .departure :is(.identity h1,.identity p,.go),
+  .departure .before-entry:not(:focus-within),
+  .entry-wait:not(:focus-within,:target){opacity:var(--entry-opacity,0)}
+}
 :root {
   color-scheme:light;--ink:#091f39;--text:#253d54;--air:#dff1ff;--glass:#f9fcffb8;
   --edge:#ffffffd9;--shadow:0 12px 35px #0f467515;--ease:cubic-bezier(.18,.84,.21,1)
@@ -157,14 +163,14 @@ footer{height:max(640px,111svh);margin-top:18svh}
   .go{bottom:27%}
 }
 @media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
+  html.scroll-ready{scroll-behavior:smooth}
   .go,.email,.copy a span{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
   .go:hover,.email:hover{transform:translateY(-4px);box-shadow:0 10px 24px #071a4229}
   .copy a:hover span{transform:translate(3px,-3px)}
-  .identity h1,.identity p,.go{animation:appear .84s var(--ease) backwards}
-  .identity p{animation-delay:.09s}
-  .go{animation-delay:.18s}
-  @keyframes appear{from{opacity:0;transform:translateY(25px)}}
+  .identity h1.revealed,.identity p.revealed,.go.revealed{animation:appear .84s var(--ease) backwards}
+  .identity p{--entry-ms:90}
+  .go{--entry-ms:180}
+  @keyframes appear{from{opacity:var(--entry-opacity,0);transform:translateY(25px)}}
 }
 @media(prefers-reduced-motion:reduce){
   .flight{height:90svh}

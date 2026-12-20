@@ -172,10 +172,15 @@ reduced.onchange=()=>{
 }
 const enterEase='cubic-bezier(.16,1,.3,1)'
 const changeEase='cubic-bezier(.37,0,.18,1)'
-function animate(el,direction=0){
-  if(!el||reduced.matches||!el.animate)return
-  el.animate([{opacity:.42,transform:direction?'translateX('+direction*Math.min(innerWidth*.04,28)+'px)':'translateY(16px)'},{opacity:1,transform:'none'}],
-    {duration:500,easing:enterEase})
+// Keep a fast sequence of picker changes from replaying stale entrances.
+let previewQueue=[]
+function previewEntry(el,delay=0){
+  if(el.hidden||reduced.matches||!el.animate||!window.onPortfolioEntry)return
+  previewQueue.push(window.onPortfolioEntry(el,()=>{
+    if(el.matches('.arrive,.revealed')&&el.getAnimations().length)return
+    el.animate([{opacity:.42,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+      {id:'layout-preview',duration:500,easing:enterEase,fill:'backwards'})
+  },()=>delay))
 }
 function render(){
   $('#top').dataset.layout=mix[15]
@@ -225,10 +230,13 @@ function showSection(i,scroll=true,fullName=isWordmark(logo)){
       b.prepend(thumb)
     }
   })
+  previewQueue.forEach(cancel=>cancel())
+  previewQueue=[]
   if(scroll){
     const dest=target(i)
     dest.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
-    animate(dest)
+    // A long archive can exceed the viewport many times over.
+    previewEntry(dest.matches('.posts,.cards,.prose')?dest.firstElementChild||dest:dest)
   }
 }
 active.forEach(i=>{
@@ -259,8 +267,7 @@ for(const key of variants){
     syncURL(true)
     if(i>=16)history.replaceState(null,'','#'+target(i).id)
     if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.social a,.profile>div').forEach((el,j)=>{
-      if(j<6&&!el.hidden)el.animate([{opacity:.3,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
-        {duration:540,delay:50*j,easing:enterEase,fill:'backwards'})
+      if(j<6)previewEntry(el,50*j)
     })
   }
   choices.append(button)
@@ -393,19 +400,13 @@ window.addEventListener('popstate',()=>{
   edit(params.get('edit')==='1',false)
   alignToLink()
 })
-if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting)continue
-      target.classList.add('arrive')
-      observer.unobserve(target)
-    }
-  })
-  all('#experience li,.story,footer,.case-journey,section:not(#journey,#type,#explore) h2,.profile,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
-}
 // Keep native summary semantics and ease both directions, including reversals.
 for(const details of all('details.step')){
   const summary=details.querySelector('summary')
+  // A note gets one entrance. Reopening its disclosure must not replay it offscreen.
+  details.addEventListener('toggle',()=>{
+    if(!details.open)details.querySelectorAll('p.revealed').forEach(note=>note.classList.remove('revealed'))
+  })
   let tween,closing=false
   summary.addEventListener('click',event=>{
     if(reduced.matches||!details.animate)return

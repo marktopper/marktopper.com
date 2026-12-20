@@ -82,14 +82,6 @@
     },{threshold:[0,.18]})
     observer.observe(card)
     // A slow scroll may expose the frame long before the lettering.
-    const reveal=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.intersectionRatio>=.7))return
-      reveal.disconnect()
-      enter()
-    },{threshold:.7})
-    reveal.observe(word)
-  }else{
-    visibility(true)
-    enter()
-  }
+    window.onPortfolioEntry?.(word,enter)
+  }else visibility(true)
 })()

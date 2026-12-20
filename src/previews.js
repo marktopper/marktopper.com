@@ -75,17 +75,8 @@
     })
     schedule()
   }
-  const visible='IntersectionObserver' in window?new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(entry.isIntersecting){
-        entry.target.classList.add('present')
-        visible.unobserve(entry.target)
-      }
-    }
-  },{threshold:.12}):null
   still.addEventListener('change',reset)
   touch.addEventListener('change',reset)
-  for(const card of cards)visible?.observe(card)
   for(const event of ['scroll','resize'])window.addEventListener(event,schedule,{passive:true})
   schedule()
 })()

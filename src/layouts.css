@@ -1,3 +1,9 @@
+@media screen and (prefers-reduced-motion:no-preference){
+  /* Keep archive rows readable even during a fling that skips their entrances. */
+  :is(.entry,.line,.package,.passing){--entry-opacity:.8}
+  .preparing :is(header img,header nav a,header .tools,.mast>h1,.mast>p,.reader>h1,footer h2,footer .email,.intro>*,.scene img,.portrait,.profile h3,.profile p,.profile .external,.preview-frame,.preview-window,.preview-copy,.app-fan,.computer,.ride-label,.ride-actions,.social a,.more a,.related a,.next a,.base,.cph-copy>*,.hero-product .handset,.case-stages>div,.entry,.line,.package,.choices button):not(:focus-within,:target),
+  :is(.before-entry,.entry-wait):not(:focus-within,:target){opacity:var(--entry-opacity,0)}
+}
 html:not(.ready) .theme{visibility:hidden}
 [hidden],.moon+.sun,[data-theme=dark] .moon{display:none!important}
 :root{color-scheme:light;--peach:#ffdfbf;--rust:#622513;--surface:white;--tint:#e7edff;--shadow:0 10px 40px #111e3526;--ease:cubic-bezier(.16,1,.3,1);--change:cubic-bezier(.37,0,.18,1);--soft:cubic-bezier(.33,0,.2,1);scroll-padding-top:22px;scroll-padding-bottom:100px}
@@ -73,16 +79,15 @@ button:active{transform:scale(.94)}
 nav a{position:relative}
 nav a:after{content:'';position:absolute;inset:auto 0 7px;height:2px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
 nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
-.intro{animation:none}
-.intro>*,.portrait,details[open] p{animation:lift .7s var(--ease) backwards}
+.intro>:where(.revealed),.portrait.revealed,details[open] p.revealed{animation:lift .7s var(--ease) backwards}
 #mixer,.launch{animation:lift .28s var(--ease) backwards}
-.intro h1{animation-delay:80ms}
-.intro p{animation-delay:150ms}
-.intro .actions{animation-delay:220ms}
-.scene img{animation:ink-in 1.15s var(--ease)}
+.intro h1{--entry-ms:80}
+.intro p{--entry-ms:150}
+.intro .actions{--entry-ms:220}
+.scene img.revealed{animation:ink-in 1.15s var(--ease)}
 .story:hover{transform:translateX(6px)}
 .social a:hover{transform:translateY(-5px)}
-@keyframes lift{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lift{from{opacity:var(--entry-opacity,0);transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes ink-in{from{opacity:.15;clip-path:inset(0 90% 0 0)}to{opacity:1;clip-path:inset(0)}}
 @keyframes rotate-word{0%{opacity:0;transform:translateY(.4em)}15%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.4em)}}
 }
@@ -90,7 +95,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 .cover svg{width:clamp(74px,10vw,160px);height:auto;stroke-width:.7;transform:rotate(-12deg)}
 @media(prefers-reduced-motion:no-preference){
 .cover svg{transition:transform .65s var(--ease)}
-.choices button[aria-pressed=true] b{animation:lift .32s var(--ease)}
+.choices button.revealed[aria-pressed=true] b{animation:lift .32s var(--ease)}
 .plate img{will-change:auto}
 #work article.arrive .plate img{animation:unfold 1.15s var(--ease)}
 @keyframes unfold{from{transform:scale(.74) rotate(14deg);opacity:.2}}
@@ -156,16 +161,17 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
  ::view-transition-new(root){animation:open-sky .55s var(--ease)}
  @keyframes open-sky{from{clip-path:circle(0 at var(--origin,90% 4%))}to{clip-path:circle(145vmax at var(--origin,90% 4%))}}
- .theme svg{animation:turn-in .42s var(--ease)}
+ header .tools.revealed .theme svg,aside .theme svg{animation:turn-in .42s var(--ease)}
  .theme:is(:hover,:focus-visible) svg{transform:rotate(32deg) scale(1.13)}
  @keyframes turn-in{from{transform:rotate(-60deg) scale(.5)}}
- header img{animation:fold-in .7s var(--ease)}
+ header img.revealed{animation:fold-in .7s var(--ease)}
  @keyframes fold-in{from{opacity:.4;transform:perspective(120px) rotateY(-78deg)}}
- header nav a,.tools{animation:lift .46s var(--ease) backwards}
- header nav a:nth-child(2){animation-delay:.06s}
- header nav a:nth-child(3){animation-delay:.12s}
- .tools{animation-delay:.18s}
- .intro h1 span{display:inline-block;animation:land .82s .32s var(--ease) backwards}
+ header nav a:where(.revealed),.tools.revealed{animation:lift .46s var(--ease) backwards}
+ header nav a:nth-child(2){--entry-ms:60}
+ header nav a:nth-child(3){--entry-ms:120}
+ .tools{--entry-ms:180}
+ .intro h1 span{display:inline-block;--entry-ms:400}
+ .intro h1 span.revealed{animation:land .82s var(--ease) backwards}
  @keyframes land{0%{opacity:.2;transform:translateY(-.8em)}55%{transform:translateY(0)}74%{transform:translateY(-.13em)}}
  .actions .dark:hover span{animation:drop .45s var(--ease)}
  @keyframes drop{42%{transform:translateY(6px);opacity:0}43%{transform:translateY(-7px);opacity:0}}
@@ -174,19 +180,19 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  .pill,.arrow,.email,.plate,#experience li,.choices button,.package,.entry,.postmark svg{transition:transform .45s var(--ease),color .18s,background .18s,box-shadow .45s var(--ease)}
  .pill:hover,.choices button:hover{transform:translateY(-3px)}
  .pill:active,.choices button:active{transform:scale(.97)}
- .choices button{animation:lift .32s var(--ease) backwards}
- .choices button:nth-child(2){animation-delay:40ms}
- .choices button:nth-child(3){animation-delay:80ms}
- .choices button:nth-child(4){animation-delay:120ms}
- .choices button:nth-child(5){animation-delay:160ms}
- #work article:nth-child(2).arrive{animation-delay:.07s}
- #work article:nth-child(3).arrive{animation-delay:.14s}
+ .choices button:where(.revealed){animation:lift .32s var(--ease) backwards}
+ .choices button:nth-child(2){--entry-ms:40}
+ .choices button:nth-child(3){--entry-ms:80}
+ .choices button:nth-child(4){--entry-ms:120}
+ .choices button:nth-child(5){--entry-ms:160}
+ #work article:nth-child(2){--entry-ms:70}
+ #work article:nth-child(3){--entry-ms:140}
  #experience li,.story,.line,.package{position:relative}
  #experience li:after,.story:after,.line:after,.package:after{content:'';position:absolute;inset:-1px 0 auto;height:1px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .62s var(--ease);pointer-events:none}
  #experience li:hover:after,:is(.story,.line,.package):is(:hover,:focus-within):after{transform:scaleX(1)}
- #experience li.arrive :is(.mono,div,p),.story.arrive .arrow,.profile.arrive>div,footer.arrive .base{animation:lift .63s var(--ease) backwards}
- #experience li.arrive div{animation-delay:70ms}
- #experience li.arrive p,.story.arrive .arrow,.profile.arrive>div,footer.arrive .base{animation-delay:140ms}
+ #experience li .revealed,.story .arrow.revealed,footer .base.revealed{animation:lift .63s var(--ease) backwards}
+ #experience li div{--entry-ms:70}
+ #experience li p,.story .arrow,footer .base{--entry-ms:140}
  #experience li h3,.email .arrow,.story .cover svg{transition:transform .45s var(--ease),color .2s}
  #experience li:hover h3{transform:translateX(6px);color:var(--blue)}
  #writing[data-layout=d] .story:is(:hover,:focus-visible) .cover svg{transform:rotate(8deg) scale(1.15)}
@@ -196,10 +202,10 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  .email{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease),color .3s}
  .email:hover{background-size:100% 2px}
  .cards .entry:is(:hover,:focus-visible){transform:translateY(-5px)}
- .gallery .arrive img,.reader .panorama.arrive{animation:develop .75s var(--ease)}
+ .gallery img.revealed,.reader .panorama.revealed{animation:develop .75s var(--ease)}
  @keyframes develop{from{clip-path:inset(0 0 24% 0);opacity:.5}}
- .line.arrive:nth-child(3n+2){animation-delay:45ms}
- .line.arrive:nth-child(3n){animation-delay:90ms}
+ .line:nth-child(3n+2){--entry-ms:45}
+ .line:nth-child(3n){--entry-ms:90}
  @supports(animation-timeline:scroll()){
    .library:before{content:'';position:fixed;inset:0 0 auto;background:var(--blue);height:3px;z-index:4;transform-origin:left;animation:read-page linear both;animation-timeline:scroll(root)}
    @keyframes read-page{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -293,21 +299,21 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference){
   .more a,.external,.base a,.related a,.next a{transition:color .24s var(--soft),transform .46s var(--ease),background-color .3s var(--soft)}
   .intro h1{animation-duration:.78s}
-  footer.arrive .social a,.profile.arrive .external,.more.arrive a,.related.arrive a,.next.arrive a{animation:lift .58s var(--ease) backwards}
-  footer.arrive .social a:nth-child(2),.more.arrive a:nth-child(2),.related.arrive a:nth-child(2){animation-delay:60ms}
-  footer.arrive .social a:nth-child(3),.more.arrive a:nth-child(3),.related.arrive a:nth-child(3){animation-delay:120ms}
-  footer.arrive .social a:nth-child(4),.related.arrive a:nth-child(4){animation-delay:180ms}
-  footer.arrive .social a:nth-child(5){animation-delay:240ms}
-  .profile.arrive .portrait img{animation:focus-in .88s var(--ease) backwards}
+  footer .social a.revealed,.profile .external.revealed,.more a.revealed,.related a.revealed,.next a.revealed{animation:lift .58s var(--ease) backwards}
+  footer .social a:nth-child(2),.more a:nth-child(2),.related a:nth-child(2){--entry-ms:60}
+  footer .social a:nth-child(3),.more a:nth-child(3),.related a:nth-child(3){--entry-ms:120}
+  footer .social a:nth-child(4),.related a:nth-child(4){--entry-ms:180}
+  footer .social a:nth-child(5){--entry-ms:240}
+  .profile .portrait.revealed img{animation:focus-in .88s var(--ease) backwards}
   @keyframes focus-in{from{transform:scale(1.13);opacity:.45}}
-  .profile.arrive :is(h3,p){animation:lift .65s var(--ease) backwards}
-  .profile.arrive p:first-of-type{animation-delay:65ms}
-  .profile.arrive p+p{animation-delay:130ms}
-  .profile.arrive .external{animation-delay:195ms}
+  .profile :is(h3,p).revealed{animation:lift .65s var(--ease) backwards}
+  .profile p:first-of-type{--entry-ms:65}
+  .profile p+p{--entry-ms:130}
+  .profile .external{--entry-ms:195}
   summary span:before{display:inline-block;transition:transform .3s var(--change)}
   details[open] summary span:before{transform:rotate(180deg)}
   .choices button{transition:transform .35s var(--ease),background-color .24s var(--soft),color .2s var(--soft),border-color .25s var(--soft)}
-  .choices button:nth-child(n+6){animation-delay:180ms}
+  .choices button:nth-child(n+6){--entry-ms:180}
   input,textarea,select{transition:border-color .25s var(--soft),background-color .25s var(--soft)}
   .filters output{transition:color .24s var(--soft)}
 }

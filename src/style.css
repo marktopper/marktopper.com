@@ -91,9 +91,9 @@ h1{font-size:15vw;margin:19px 0 16px}
 .base span{width:100%}
 }
 @media(prefers-reduced-motion:no-preference){
-html{scroll-behavior:smooth}
-.intro,.arrive{animation:appear .68s var(--ease) backwards}
-@keyframes appear{from{transform:translateY(18px);opacity:.38}}
+html.scroll-ready{scroll-behavior:smooth}
+.arrive{animation:appear .68s var(--ease) backwards}
+@keyframes appear{from{transform:translateY(18px);opacity:var(--entry-opacity,.38)}}
 }
 @media(prefers-reduced-motion:reduce){
 *{transition:color .12s,background-color .12s!important;transform:none!important}

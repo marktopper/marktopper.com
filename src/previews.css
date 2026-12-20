@@ -56,11 +56,13 @@
   .preview-track{right:8px;bottom:10px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .work-preview.present{animation:lift .62s var(--ease) backwards}
-  #work[data-layout=g] .work-preview:nth-child(even){--wait:75ms;animation-delay:var(--wait)}
-  .work-preview.present .preview-brand{animation:brand-rise .85s cubic-bezier(.27,.04,.16,1) var(--wait,0ms) backwards}
-  .work-preview.present .preview-window{animation:screen-rise .93s cubic-bezier(.32,.02,.15,1) calc(.09s + var(--wait,0ms)) backwards}
-  .work-preview.present .preview-copy{animation:lift .65s var(--ease) calc(.12s + var(--wait,0ms)) backwards}
+  .preview-frame.revealed{animation:lift .62s var(--ease) backwards}
+  #work[data-layout=g] .work-preview:nth-child(even){--row-ms:75}
+  .work-preview .preview-window{--entry-ms:90}
+  .work-preview .preview-copy{--entry-ms:120}
+  .work-preview .preview-brand.revealed{animation:brand-rise .85s cubic-bezier(.27,.04,.16,1) backwards}
+  .work-preview .preview-window.revealed{animation:screen-rise .93s cubic-bezier(.32,.02,.15,1) backwards}
+  .work-preview .preview-copy.revealed{animation:lift .65s var(--ease) backwards}
   @keyframes brand-rise{from{transform:translateY(20%) scale(.84);opacity:.5}}
   @keyframes screen-rise{from{transform:translateY(78%) scale(.93)}}
   @keyframes screen-slide{from{transform:translateX(90%) scale(.95)}}
