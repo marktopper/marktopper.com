@@ -17,9 +17,11 @@ function emblem(index){
     case 5: return '<path d="M15 5H85Q95 5 95 15V37Q95 47 84 47H62V67H85Q95 67 95 77V85Q95 95 85 95H15Q5 95 5 85V63Q5 53 15 53H38V33H15Q5 33 5 23V15Q5 5 15 5Z"/>'
   }
 }
-export function journey({intro=false}={}){
-  const marks=Array.from({length:18},(_,i)=>{
-    const a=Math.PI+(i-3)*Math.PI/9
+export function journey({intro}={}){
+  const open=intro==='open'
+  const count=open?12:18
+  const marks=Array.from({length:count},(_,i)=>{
+    const a=Math.PI+(i-3)*Math.PI/(count/2)
     const x=(50+45*Math.cos(a)).toFixed(2)
     const y=(50+45*Math.sin(a)).toFixed(2)
     return `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;color:var(--tone${i%6})">${emblem(i)}</svg>`
@@ -37,16 +39,17 @@ export function journey({intro=false}={}){
             <a href="https://journey-marktopper-com.vercel.app/">Take the ride @arrow</a>
             <a href="/career/">Career chapters <span aria-hidden="true">→</span></a>
           </div>`
-  const section=intro?'id="intro" data-layout="h" class="motion-hero"':'id="journey" data-layout="a"'
+  const section=open?'id="intro" data-layout="i" class="motion-hero open-hero"'
+    :intro?'id="intro" data-layout="h" class="motion-hero"':'id="journey" data-layout="a"'
   return `<section ${section} aria-labelledby="journey-heading">
     <div class="coast">
-      <svg class="shore" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
+      ${open?'':`<svg class="shore" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
         <path fill="var(--sea)" d="M0 55Q240 79 560 45T1200 10V230H0Z"/>
         <path fill="var(--bank)" d="M0 26C212 50 287 98 502 101S999 59 1200 93V230H0Z"/>
         <path fill="var(--sand)" d="M0 135Q215 77 474 115T908 122Q1132 73 1200 64V230H0Z"/>
         <path fill="var(--bank)" opacity=".55" d="M0 196Q118 137 344 127T745 152Q322 123 0 220Z"/>
         <path fill="var(--sea)" opacity=".17" d="M1200 113Q1051 115 922 168T666 230H1200Z"/>
-      </svg>
+      </svg>`}
       <div class="kinetic">
         <div class="orbit" aria-hidden="true">${marks}</div>
         <div class="ride-copy">

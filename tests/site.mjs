@@ -22,14 +22,18 @@ test('the name in motion preview merges only the introduction and journey and st
   const sample=read('components/examples/home-portrait-hero.html')
   const intro=page=>page.split('<div id="intro"')[1].split('</main>')[0].split('<section id="about"')[0]
   const card=read('components/examples/home-motion-hero.html')
-  for(const page of [preview,card]){
-    assert.match(page,/id="intro" data-layout="h" class="motion-hero"/)
+  const open=read('components/examples/home-open-hero.html')
+  assert.match(card,/id="intro" data-layout="h" class="motion-hero"/)
+  assert.match(card,/class="shore"/)
+  for(const page of [preview,open]){
+    assert.match(page,/id="intro" data-layout="i" class="motion-hero open-hero"/)
+    assert.doesNotMatch(page,/class="shore"/)
     assert.match(page,/Software engineer <span>\/ Denmark<\/span>/)
     assert.match(page,/aria-label="Mark Topper Diderichsen">Mark Topper/)
-    assert.equal(page.match(/<svg viewBox="0 0 100 100" style="left:/g)?.length,18)
+    assert.equal(page.match(/<svg viewBox="0 0 100 100" style="left:/g)?.length,12)
     assert.doesNotMatch(page,/portrait-hero|mark-at-work|Copenhagen by bike|Take the ride/)
   }
-  assert.doesNotMatch(card,/id="about"|id="journey"/)
+  for(const page of [card,open])assert.doesNotMatch(page,/id="about"|id="journey"/)
   assert.match(preview,/name="robots" content="noindex"/)
   assert.equal(preview.match(/<h1/g)?.length,1)
   assert.doesNotMatch(preview,/id="journey"|Take the ride|Copenhagen by bike|class="scene"/)

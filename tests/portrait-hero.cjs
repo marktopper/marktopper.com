@@ -13,7 +13,7 @@ async function verify(browser){
     const result=await page.goto(url)
     assert.equal(result.status(),200)
     await page.waitForSelector('.motion-hero .coast.entered .orbit-control')
-    assert.equal(await page.locator('#intro .orbit svg').count(),18)
+    assert.equal(await page.locator('#intro .orbit svg').count(),12)
     assert.equal(await page.locator('#journey,.scene,.portrait-hero').count(),0)
     assert.equal(await page.getByRole('heading',{level:1,name:'Mark Topper Diderichsen'}).count(),1)
     const word=page.locator('.kinetic-word')
@@ -46,14 +46,19 @@ async function verify(browser){
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
     await page.waitForSelector('.motion-hero .coast:not(.still)')
     await page.emulateMedia({reducedMotion:'reduce'})
-    for(const width of mobile?[320,360,390,430,568]:[710,755,780,800,820,1024,1440,1920]){
+    for(const width of mobile?[320,360,390,430,568]:[680,689,690,691,710,755,780,800,820,1024,1440,1920]){
       await page.setViewportSize({width,height:844})
       const fits=await page.evaluate(()=>{
         const bounds=selector=>document.querySelector(selector).getBoundingClientRect()
         const frame=bounds('#intro .kinetic'),arc=bounds('#intro .orbit')
-        const boxes=['h1','.ride-label','.ride-actions'].map(selector=>bounds('#intro '+selector))
-        return document.documentElement.scrollWidth<=innerWidth&&arc.left<frame.right&&
-          boxes.every(box=>box.left>=frame.left&&box.right<=arc.left&&box.top>=frame.top&&box.bottom<=frame.bottom)
+        const boxes=['h1','.ride-label','.ride-actions a:first-child','.ride-actions a:last-child'].map(selector=>bounds('#intro '+selector))
+        const clear=['.coast','.kinetic'].every(selector=>{
+          const style=getComputedStyle(document.querySelector('#intro '+selector))
+          return style.backgroundImage==='none'&&style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.boxShadow==='none'
+        })
+        return clear&&document.documentElement.scrollWidth<=innerWidth&&arc.right<=frame.right&&
+          boxes.every(box=>box.left>=0&&box.right<=innerWidth&&box.top>=frame.top&&box.bottom<=frame.bottom&&
+            (box.right<=arc.left||box.bottom<=arc.top))
       })
       assert.ok(fits,'hero at '+width)
     }
@@ -87,7 +92,7 @@ async function verify(browser){
   const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:740}})
   await staticPage.goto(url)
   assert.ok(await staticPage.isVisible('#intro h1'))
-  assert.equal(await staticPage.locator('#intro .orbit svg').count(),18)
+  assert.equal(await staticPage.locator('#intro .orbit svg').count(),12)
   assert.ok(await staticPage.isHidden('.orbit-control'))
   await staticPage.close()
   const page=await browser.newPage({reducedMotion:'reduce'})
@@ -96,8 +101,14 @@ async function verify(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const picks=await page.inputValue('#link')
-  assert.match(picks,/P01 01H · Introduction/)
+  assert.match(picks,/P01 01I · Introduction/)
   assert.doesNotMatch(picks,/P01 01F|P01 11A/)
+  await page.goto(base+'/components/#P01-01I')
+  const openOrbit=()=>page.waitForSelector('iframe[data-ready="P01 01I"]')
+  await openOrbit()
+  await page.click('#replay')
+  await openOrbit()
+  assert.equal(await page.frameLocator('iframe').locator('.open-hero .kinetic-word').textContent(),'Diderichsen.')
   await page.goto(base+'/components/#P01-01H')
   const nameCard=()=>page.waitForSelector('iframe[data-ready="P01 01H"]')
   await nameCard()

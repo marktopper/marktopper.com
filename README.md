@@ -54,11 +54,11 @@ On phones, tap **Browse components** to open the full-screen list. The current r
 
 Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
 
-## Name in motion preview
+## Open orbit preview
 
-[View the alternate homepage](https://marktopper-com-2027.vercel.app/hero-test/) or [open P01 01H in the library](https://marktopper-com-2027.vercel.app/components/#P01-01H). The original Code in motion card introduces Mark and his role at the top. The remaining sections follow the homepage order. The preview has a noindex directive and stays outside the sitemap and page directory.
+[View the alternate homepage](https://marktopper-com-2027.vercel.app/hero-test/) or [open P01 01I in the library](https://marktopper-com-2027.vercel.app/components/#P01-01I). Mark’s name and the full orbit sit on the page background. On narrow screens the orbit sits beside the links below the name. The remaining sections follow the homepage order. The preview has a noindex directive and stays outside the sitemap and page directory.
 
-Hover over the surname to lift the letters and tilt the card. Click, tap or press Enter to replay the wave. The pause button stops the orbit. Reduced motion keeps the shapes and lettering still.
+Hover over the surname to lift the letters. Click, tap or press Enter to replay the wave. The button in the center pauses the orbit. Reduced motion keeps the shapes and lettering still. [Name in motion (P01 01H)](https://marktopper-com-2027.vercel.app/components/#P01-01H) keeps the original tilted card and coastal background.
 
 [Portrait orbit (P01 01G)](https://marktopper-com-2027.vercel.app/components/#P01-01G) remains in the library. Its illustration in `public/work/mark-at-work.webp` was generated with ImageGen from Mark’s existing portfolio portrait. Run `node tests/portrait-hero.cjs` with the preview server running to check both routes and the independent examples.
 

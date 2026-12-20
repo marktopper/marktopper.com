@@ -29,9 +29,9 @@ function frontPage(ids){
 }
 await writeFile('dist/index.html',frontPage(homeSections).replace('@metadata',()=>metadata('/')))
 // The experiment is deliberately outside the public directory and sitemap.
-const previewIds=['motion-hero',...homeSections.filter(id=>id!=='intro'&&id!=='journey')]
+const previewIds=['open-hero',...homeSections.filter(id=>id!=='intro'&&id!=='journey')]
 const preview=frontPage(previewIds)
-const previewMeta=`<title>Mark Topper Diderichsen · Name in motion</title>
+const previewMeta=`<title>Mark Topper Diderichsen · Open orbit</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${origin}/">`
 await mkdir('dist/hero-test',{recursive:true})

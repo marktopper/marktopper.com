@@ -22,7 +22,8 @@ export function homeComponents({projectCount,articleCount}){
 <div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub ${arrow}</a></div>`
   const parts={
     'portrait-hero':portraitHero(bio),
-    'motion-hero':journey({intro:true}),
+    'motion-hero':journey({intro:'card'}),
+    'open-hero':journey({intro:'open'}),
     intro:`<div class="hero" id="intro" data-layout="f">
 <div class="scene"><noscript><picture><source srcset="/studio-night-still.svg" media="(prefers-color-scheme: dark)"><img src="/studio-still.svg" alt="A smiling desktop computer, plant and steaming coffee." width="880" height="560" fetchpriority="high"></picture></noscript></div>
 <button hidden class="play icon" aria-label="Pause scene" title="Pause scene"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg></button>
@@ -70,7 +71,7 @@ export function homePage(shell,parts,ids,directory=''){
     return parts[id].replace('@contactBase',contactBase)
   })
   if(ids.includes('portrait-hero'))shell=shell.replace('/journey.css','/portrait-hero.css')
-  const scripts={'motion-hero':'journey','portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
+  const scripts={'open-hero':'journey','motion-hero':'journey','portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
   const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
   return shell.replace('@sections',()=>main.join('\n'))
     .replace('@directory',()=>directory)

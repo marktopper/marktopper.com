@@ -476,7 +476,7 @@ async function loadPages(){
   loading=true
   try{
     await portfolioReview.populate(pages)
-    if($('.motion-hero'))pages.add(new Option('P01 01H · Name in motion',portfolioReview.currentPath,true,true))
+    if($('.open-hero'))pages.add(new Option('P01 01I · Open orbit',portfolioReview.currentPath,true,true))
   }catch{ $('#mixer [role=status]').textContent='Page list unavailable. Reopen to retry.' }
   loading=false
 }
@@ -547,9 +547,9 @@ async function copySelection(button,includePicks){
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
-    const nameHero=$('.motion-hero')
+    const nameHero=$('.open-hero')
     const codes=sections.map((entry,i)=>{
-      if(nameHero&&i===0)return 'P01 01H · Introduction — Name in motion'
+      if(nameHero&&i===0)return 'P01 01I · Introduction — Open orbit'
       if(nameHero&&i===10)return ''
       if(i===12&&!orbit)return ''
       if(i===12&&picked(i)==='a'&&validFall(fall))return 'P01 13A'+fall+' · Orbit — '+portfolioReview.orbitEffects[Number(fall)-1][0]

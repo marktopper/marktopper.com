@@ -121,3 +121,39 @@
     .kinetic.is-live{transform:rotate(-1.6deg) scale(1.03)}
   }
 }
+
+/* 01I lets the type and the entire orbit sit directly on the page. */
+#intro.open-hero{
+  margin:0;--type:var(--ink);--sub:var(--muted);--card:var(--paper)
+}
+:root:not([data-theme=dark]) #intro.open-hero{
+  --tone0:#1573cb;--tone1:#c34a06;--tone2:#09845c;
+  --tone3:#d33760;--tone4:#a36a00;--tone5:#7551ce
+}
+.open-hero .coast,.open-hero .kinetic{
+  background:none;border-radius:0;box-shadow:none;padding:0;overflow:visible
+}
+/* Bound the rotating square's corners while leaving space for lifted letters and focus rings. */
+.open-hero .coast{overflow:clip;overflow-clip-margin:3.5cqw}
+.open-hero .kinetic{
+  transform:none;min-height:0;padding:6cqw 0 7cqw;
+  grid-template-columns:63% 37%;grid-template-areas:"copy shapes"
+}
+.open-hero .ride-copy{grid-area:copy;max-width:100%}
+.open-hero h1{font-size:10cqw}
+.open-hero .orbit,.open-hero .orbit-control{
+  position:static;grid-area:shapes;place-self:center;margin:0
+}
+.open-hero .orbit{position:relative;inset:auto;width:96%}
+.open-hero .orbit svg{width:14%;height:14%;margin:-7% 0 0 -7%}
+.open-hero .kinetic :focus-visible{outline-color:var(--blue)}
+@container(max-width:600px){
+  .open-hero .kinetic{
+    grid-template-columns:56% 44%;grid-template-areas:"label label" "name name" "links shapes";
+    padding:11cqw 0 10cqw
+  }
+  .open-hero .ride-copy{display:contents}
+  .open-hero .ride-label{grid-area:label;margin-bottom:6cqw}
+  .open-hero h1{grid-area:name;font-size:15.7cqw;margin-bottom:7cqw}
+  .open-hero .ride-actions{grid-area:links;flex-direction:column;align-items:start;gap:6px;margin:0}
+}
