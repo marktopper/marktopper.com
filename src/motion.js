@@ -4,33 +4,7 @@ const library = document.body.classList.contains('library')
 const reader = $('.reader')
 // Preserve the original section numbers and letter positions in shared links.
 // Flight (16) uses a separate URL setting. The final mix letter controls header 17.
-const sections = [
-  ['intro','Introduction','Studio'],
-  ['about','About','Profile'],
-  ['work','Projects','Grid'],
-  ['experience','Experience','Rows'],
-  ['writing','Writing','Sketch'],
-  ['contact','Contact','Postcard'],
-  ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
-  ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
-  ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
-  ['directory','Footer','Classic','Columns','Center','Panel','Index'],
-  ['journey','Journey','Orbit'],
-  ['source','Open source','Alpine'],
-  ['apps','App screens','Orbit','Dawn','Stack','Stage','Split','Laptop','Studio','Layers'],
-  ['type','Lettering','Alpine'],
-  ['explore','Explorer','Orbit'],
-  ['top','Header','Classic','Capsule','Index','Ribbon','Masthead'],
-  ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original',
-    'Swiss','Editorial','Autograph','Terminal','Groove','Sprint','Pen','Pixel','Contrast','Poster',
-    'Rook','Kiln','Beacon','Hare','Keys','Sprout','Spool','Scout','Dock','Tide'],
-  ['role','Engineering','Badges','Board','Notes','Drift','Drop','Flip'],
-  ['screens','App tour','Fan','Stage','Strip'],
-  ['systems','Systems','Orbit','Grid','Rail','Dial','Radar','Pulse'],
-  ['journey','Journey','Poster','Pass','Steps'],
-  ['articles','Related articles','Sketch','Cards','Index']
-]
-const defaults='fegaddaaaaaaaaab'
+const {sections,defaults,caseDefaults}=portfolioReview
 const mixPreference='mix.17b'
 const fixed=i=>sections[i].length===3
 function normalizeMix(value){
@@ -52,7 +26,6 @@ const projectPage=!!$('[data-project-sections]')
 const projectIndices=[17,18,19,20,21].filter(i=>projectPage&&target(i))
 const defaultLogo='w'
 const logoPath=key=>key==='k'?'/mark.svg':'/logos/'+key+'.webp'
-const caseDefaults='aaaba'
 let logo,projectMix
 function readExtras(params){
   logo=validLogo(params.get('logo'))?params.get('logo'):defaultLogo
@@ -96,7 +69,7 @@ function flightChoice(params){
 flightChoice(preferences)
 const sectionLabel=i=>sections[i][1]
 function choiceCode(i){
-  const number=['17','18','12','13','15','11','05'][i-15]||portfolioReview.number(i)
+  const number=portfolioReview.sectionNumber(i)
   return number+picked(i).toUpperCase()+' · '+sectionLabel(i)
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -116,6 +89,7 @@ if(active.length===1){
 }
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
+  if(portfolioReview.inLibrary)return
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
 }
 function mixURL(path=location.href){
@@ -131,7 +105,7 @@ function mixURL(path=location.href){
   else url.searchParams.delete('fly')
   return url
 }
-const internalLinks=all('a[href^="/"]').filter(link=>link.origin===location.origin && link.pathname.endsWith('/'))
+const internalLinks=all('a[href^="/"]').filter(link=>link.origin===location.origin && link.pathname.endsWith('/') && link.pathname!=='/components/')
 function syncLinks(params){
   for(const link of internalLinks){
     const query=new URLSearchParams(link.search)
@@ -433,7 +407,7 @@ syncLinks(preferences)
 root.classList.add('ready')
 const startEditing=preferences.get('edit')==='1'
 const compactFlight=startEditing&&!library&&fly.value&&matchMedia('(max-height:600px)').matches
-edit(startEditing,startEditing&&!compactFlight)
+edit(startEditing,startEditing&&!compactFlight&&!portfolioReview.inLibrary)
 if(compactFlight)edit(false,false)
 function alignToLink(){
   const id=location.hash.slice(1)

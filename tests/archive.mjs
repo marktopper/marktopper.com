@@ -58,7 +58,7 @@ test('links, page anchors, assets and sitemap resolve throughout the build',()=>
   for(const filename of pages){
     const html=read('dist/'+filename)
     const listed=sitemap.includes('/'+filename.replace('index.html','')+'</loc>')
-    if(filename==='flight/index.html'){
+    if(['flight/index.html','components/index.html'].includes(filename)){
       assert.equal(listed,false)
       assert.ok(html.includes('<meta name="robots" content="noindex">'))
     }else assert.ok(listed,filename)

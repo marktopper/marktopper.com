@@ -298,3 +298,7 @@ html:has(aside:not([hidden])){scroll-padding-bottom:calc(124px + env(safe-area-i
   body:has(aside:not([hidden])) h1{font-size:13svh}
   body:has(aside:not([hidden])) .plane{width:50px}
 }
+
+@media(max-width:480px){
+  .links:has(a[data-component-library]){width:calc(100% - 24px);gap:0;justify-content:space-evenly;padding-inline:4px;font-size:clamp(11px,3.2vw,14px)}
+}

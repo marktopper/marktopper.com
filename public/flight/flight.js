@@ -274,7 +274,7 @@
   theme.onclick=()=>{
     night=!root.hasAttribute('data-night')
     palette()
-    if(reviewing){
+    if(reviewing||params.has('theme')){
       const url=new URL(location.href)
       url.searchParams.set('theme',night?'dark':'light')
       history.replaceState(null,'',url)
@@ -306,7 +306,7 @@
   $('nav').hidden=false
   function restoreFlight(){
     params=new URLSearchParams(location.search)
-    if(reviewing){
+    if(reviewing||params.has('theme')){
       const themeName=params.get('theme')
       night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
     }

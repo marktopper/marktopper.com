@@ -419,3 +419,6 @@ header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
   #top:has([data-wordmark]) .pill :is(span,.arrow){display:none}
   #top:has([data-wordmark]) .mail-icon{display:block}
 }
+
+.pagebar a{font-size:13px;font-weight:600;color:var(--blue);padding-block:8px}
+#contact .base:has(a[data-component-library]){flex-wrap:wrap}

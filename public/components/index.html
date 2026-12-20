@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Component library · Mark Topper Diderichsen</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/kiln.png">
+<link rel="stylesheet" href="/transitions.css">
+<link rel="stylesheet" href="/components/library.css">
+<script defer src="/review.js"></script>
+<script defer src="/components/catalog.js"></script>
+<script defer src="/components/library.js"></script>
+</head>
+<body hidden>
+<header id="top" data-layout="b">
+  <a href="/" aria-label="Portfolio"><img src="/logos/w.webp" width="46" height="32" alt=""></a>
+  <h1>Component library</h1>
+  <a href="/" class="home">Portfolio ↗</a>
+  <button id="theme" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+  </button>
+</header>
+<div id="workspace">
+  <aside>
+    <button id="browse" aria-controls="browser" aria-expanded="false">Browse components <span>⌄</span></button>
+    <div id="browser">
+      <input id="search" type="search" placeholder="Search styles or IDs" aria-label="Search styles or IDs">
+      <select id="group" aria-label="Filter by group"></select>
+      <nav aria-label="Components"></nav>
+      <p id="empty" hidden>No matches. Try another style or ID.</p>
+    </div>
+  </aside>
+  <main>
+    <div class="summary">
+      <div>
+        <div class="context"><span id="code"></span><span id="section"></span></div>
+        <h2 tabindex="-1"></h2>
+      </div>
+      <div class="actions">
+        <button id="copy">Copy reference</button>
+        <button id="link">Copy link</button>
+      </div>
+    </div>
+    <input id="manual" hidden readonly aria-label="Copy manually">
+    <span id="notice" role="status"></span>
+    <p id="hint"></p>
+    <div class="toolbar">
+      <button id="prev" title="Previous style" aria-label="Previous style">←</button>
+      <span id="count"></span>
+      <button id="next" title="Next style" aria-label="Next style">→</button>
+      <button id="phone" aria-pressed="false" title="Phone width" aria-label="Phone width">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
+      </button>
+      <button id="replay">↻ Replay</button>
+      <a id="open" target="_blank" rel="noopener">Open page ↗</a>
+    </div>
+    <button id="enter" disabled>Focus example ↓</button>
+    <div id="stage"></div>
+  </main>
+</div>
+</body>
+</html>

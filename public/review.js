@@ -4,6 +4,7 @@ const portfolioReview=(()=>{
   const currentPath=location.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/')
   const routes=['glide','weave','loop']
   const number=i=>String(i+1).padStart(2,'0')
+  const sectionNumber=i=>['17','18','12','13','15','11','05'][i-15]||number(i)
   async function populate(select){
     const entries=await (await fetch('/pages.json')).json()
     const names=new Map(entries)
@@ -91,5 +92,46 @@ const portfolioReview=(()=>{
     }
     return {select,write,get label(){return current.button.title}}
   }
-  return {populate,routes,number,currentPath,flyerPicker}
+  // The mixer and component library use the same style names and URL positions.
+  const sections = [
+    ['intro','Introduction','Studio'],
+    ['about','About','Profile'],
+    ['work','Projects','Grid'],
+    ['experience','Experience','Rows'],
+    ['writing','Writing','Sketch'],
+    ['contact','Contact','Postcard'],
+    ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
+    ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
+    ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
+    ['directory','Footer','Classic','Columns','Center','Panel','Index'],
+    ['journey','Journey','Orbit'],
+    ['source','Open source','Alpine'],
+    ['apps','App screens','Orbit','Dawn','Stack','Stage','Split','Laptop','Studio','Layers'],
+    ['type','Lettering','Alpine'],
+    ['explore','Explorer','Orbit'],
+    ['top','Header','Classic','Capsule','Index','Ribbon','Masthead'],
+    ['logo','Logo','Ligature','Fold','Pixel','Loop','Stamp','Cursor','Signature','Peak','Serif','Orbit','Original',
+      'Swiss','Editorial','Autograph','Terminal','Groove','Sprint','Pen','Pixel','Contrast','Poster',
+      'Rook','Kiln','Beacon','Hare','Keys','Sprout','Spool','Scout','Dock','Tide'],
+    ['role','Engineering','Badges','Board','Notes','Drift','Drop','Flip'],
+    ['screens','App tour','Fan','Stage','Strip'],
+    ['systems','Systems','Orbit','Grid','Rail','Dial','Radar','Pulse'],
+    ['journey','Journey','Poster','Pass','Steps'],
+    ['articles','Related articles','Sketch','Cards','Index']
+  ]
+  const defaults='fegaddaaaaaaaaab'
+  const caseDefaults='aaaba'
+  const inLibrary=window.frameElement?.hasAttribute('data-component-preview')
+  const showLibrary=location.hostname.toLowerCase().replace(/\.$/,'')!=='marktopper.com'
+  if(showLibrary&&!inLibrary){
+    for(const slot of document.querySelectorAll('#contact .base,#directory .more,.pagebar,footer .links')){
+      const link=document.createElement('a')
+      link.href='/components/'
+      link.textContent=slot.matches('.pagebar')?'Library':'Components'
+      link.dataset.componentLibrary=''
+      if(slot.matches('.pagebar'))slot.append(link)
+      else slot.lastElementChild.before(link)
+    }
+  }
+  return {populate,routes,number,sectionNumber,currentPath,flyerPicker,flyers,sections,defaults,caseDefaults,inLibrary,showLibrary}
 })()

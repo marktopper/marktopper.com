@@ -24,6 +24,16 @@ Import this repository into a dedicated Vercel project. Use main for production.
 
 Page content animates once per visit as each element comes into view. The shared observer in public/entrances.js waits for the destination on direct links and skips content passed during fast scrolling. Use the same observer for new page entrances. Without JavaScript, Intersection Observer or motion enabled, the content stays readable. Explicit replay, hover and playback controls remain independent. Run `node tests/entrances.cjs` against the preview with the browser setup below.
 
+## Component library
+
+[Browse the live library](https://marktopper-com-2027.vercel.app/components/) or open `/components/` on the local preview. The footer and layout mixer link to it on every hostname except `marktopper.com`. It has no public page number, is excluded from discovery feeds and uses `noindex`.
+
+Search by name or code, filter by group, or step through the matches with the arrows. Each example loads the real page in a single interactive preview. Replay restarts it. Use the phone button to narrow the frame on desktop. Use **Copy reference** to insert the ID and name into a request like “Add P03 13B · App tour — Stage below the hero on Meal4U.” **Copy link** opens that exact example, such as [P03 13B](https://marktopper-com-2027.vercel.app/components/#P03-13B). The same number can identify different designs on different pages, so include the prefix.
+
+Home, Paper Flight and Copenhagen Airport retain P01, P02 and P03. Shared archive layouts, headers and logos keep their mixer numbers. AR identifies archive components and M identifies motion and controls. Combined references select a layout in context. For example, [AR04 08E](https://marktopper-com-2027.vercel.app/components/#AR04-08E) shows the wide package list. The library includes settled choices without adding them back to the mixer.
+
+Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
+
 ## Layout mixer
 
 [Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.

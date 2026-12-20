@@ -1,0 +1,157 @@
+// Pass a deployment origin for a short smoke test. The complete sweep runs locally.
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+const base=process.argv[2]||'http://127.0.0.1:4173'
+async function check(browser){
+  const page=await browser.newPage({viewport:{width:1366,height:900},colorScheme:'light'})
+  const errors=[]
+  page.on('pageerror',err=>errors.push(err.message))
+  page.setDefaultTimeout(15000)
+  const ready=code=>page.waitForFunction(code=>document.querySelector('iframe')?.dataset.ready===code,code)
+  await page.goto(base+'/')
+  await page.locator('#contact a[href^="/components/"]').click()
+  await ready('P01 01F')
+  const entries=await page.evaluate(()=>componentCatalog(portfolioReview))
+  assert.equal(await page.locator('nav a').count(),entries.length)
+  assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
+  for(const entry of entries){
+    const {code,target,params}=entry
+    if(process.argv[2]&&!['P01 13G','P03 13C','P03 15E','09D','P02 19B','18W','M02'].includes(code))continue
+    await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
+    await ready(code)
+    const result=await page.locator('iframe').evaluate((frame,target)=>{
+      const doc=frame.contentDocument
+      const el=doc.querySelector(target)
+      const rect=el.getBoundingClientRect()
+      const main=doc.querySelector('main')
+      return {
+        visible:rect.height>0&&rect.top<frame.clientHeight&&rect.bottom>0,
+        top:rect.top,layout:el.dataset.layout,heading:main.dataset.heading,reading:main.dataset.layout,
+        route:doc.documentElement.dataset.route,flyer:doc.querySelector('.plane')?.dataset.flyer,
+        logo:doc.querySelector('#logo img')?.getAttribute('src')
+      }
+    },target)
+    if(!result.visible)errors.push(code+' target out of view at '+result.top)
+    if(params.logo)assert.equal(result.logo,params.logo==='k'?'/mark.svg':'/logos/'+params.logo+'.webp',code)
+    if(params.flyer)assert.equal(result.flyer,params.flyer,code)
+    if(params.route)assert.equal(result.route,params.route,code)
+    if(params.mix||params.case){
+      const actual=target==='#heading'?result.heading:
+        ['#reading','#catalog'].includes(target)||code.startsWith('AR')?result.reading:result.layout
+      assert.equal(actual,code.at(-1).toLowerCase(),code)
+    }
+  }
+  assert.deepEqual(errors,[])
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}}))
+  for(const [query,code] of [['P3 13B','P03 13B'],['09A','09A'],['P03 13B · App tour — Stage','P03 13B']]){
+    await page.fill('#search',query)
+    await page.press('#search','Enter')
+    await ready(code)
+  }
+  await page.keyboard.press('Tab')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'copy')
+  await page.click('#copy')
+  assert.equal(await page.evaluate(()=>window.copied),'P03 13B · App tour — Stage')
+  await page.click('#link')
+  assert.equal(await page.evaluate(()=>window.copied),base+'/components/#P03-13B')
+  await page.focus('#open')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  assert.ok(await page.locator('iframe').evaluate(frame=>{
+    const active=frame.contentDocument.activeElement
+    const box=active.getBoundingClientRect()
+    return active.id==='screens-b'&&box.bottom>0&&box.top<frame.clientHeight
+  }))
+  await page.click('#theme')
+  await ready('P03 13B')
+  assert.equal(await page.frameLocator('iframe').locator('html').getAttribute('data-theme'),'dark')
+  await page.click('#phone')
+  await ready('P03 13B')
+  assert.ok(await page.locator('iframe').evaluate(el=>el.clientWidth<=390))
+  await page.fill('#search','')
+  await page.click('#next')
+  await ready('P03 13C')
+  await page.goBack()
+  await ready('P03 13B')
+  await page.locator('nav a[href="#AR02"]').click()
+  await ready('AR02')
+  await page.click('#next')
+  await ready('AR03')
+  await page.fill('#search','M08')
+  await page.press('#search','Enter')
+  await ready('M08')
+  await page.keyboard.press('Tab')
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'copy')
+  await page.fill('#search','')
+  await page.locator('nav a[href="#M03"]').click()
+  await ready('M03')
+  const preview=page.frameLocator('iframe')
+  await preview.locator('.cards .entry').first().click()
+  await preview.locator('article.reader').waitFor()
+  await page.evaluate(()=>history.back())
+  await preview.locator('.cards').waitFor()
+  await page.focus('#enter')
+  await page.keyboard.press('Enter')
+  assert.ok(await preview.locator('.cards').evaluate(el=>el===el.ownerDocument.activeElement))
+  await page.locator('nav a[href="#P02-16B"]').click()
+  await ready('P02 16B')
+  const [flight]=await Promise.all([page.waitForEvent('popup'),page.click('#open')])
+  await flight.waitForLoadState()
+  assert.equal(await flight.getAttribute('#theme','aria-pressed'),'true')
+  await flight.click('#theme')
+  assert.equal(new URL(flight.url()).searchParams.get('theme'),'light')
+  await flight.close()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  for(const entry of entries.filter(e=>e.params.flyer)){
+    await page.locator('nav a[href="#'+entry.code.replace(' ','-')+'"]').click()
+    await ready(entry.code)
+    const visible=await page.locator('iframe').evaluate(frame=>{
+      const rect=frame.contentDocument.querySelector('.plane').getBoundingClientRect()
+      return rect.width>0&&rect.top>=0&&rect.bottom<=frame.clientHeight&&rect.left>=0&&rect.right<=frame.clientWidth
+    })
+    assert.ok(visible,entry.code+' visible with reduced motion')
+  }
+  // A fragment change alone would retain the desktop document's zoom and scroll.
+  await page.goto('about:blank')
+  await page.setViewportSize({width:320,height:680})
+  await page.goto(base+'/components/#P03-09E')
+  await ready('P03 09E')
+  assert.ok(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollWidth===320))
+  await page.click('#browse')
+  await page.selectOption('#group','Home')
+  await page.click('nav a[href="#P01-13H"]')
+  await ready('P01 13H')
+  assert.equal(await page.locator('#browse').getAttribute('aria-expanded'),'false')
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log('Component previews, search, history, mobile and theme passed')
+}
+
+async function hosts(browser){
+  const page=await browser.newPage()
+  // Serve local files under test hostnames. No traffic goes to the existing site.
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url())
+    return route.fulfill({path:'dist'+url.pathname+(url.pathname.endsWith('/')?'index.html':'')})
+  })
+  for(const host of ['marktopper.com','www.marktopper.com','preview.test']){
+    const blocked=host==='marktopper.com'
+    await page.goto('https://'+host+'/components/')
+    if(blocked)await page.waitForURL('https://marktopper.com/')
+    else{
+      await page.waitForSelector('iframe[data-ready]')
+      await page.goto('https://'+host+'/')
+    }
+    assert.equal(await page.locator('#contact a[href^="/components/"]').count(),blocked?0:1)
+  }
+  await page.close()
+  console.log('Hostname fallback and link visibility passed')
+}
+
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    await check(browser)
+    if(!process.argv[2])await hosts(browser)
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})
