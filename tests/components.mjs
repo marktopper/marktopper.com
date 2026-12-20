@@ -73,6 +73,12 @@ test('library references are unique and have independent noindex examples',()=>{
     assert.equal(entry?.example,'airport-film')
     assert.equal(entry.params.case[5],letter.toLowerCase())
   }
+  for(const letter of 'ABCDEFGHIJ'){
+    const entry=entries.find(e=>e.code==='10'+letter)
+    assert.equal(entry?.example,'archive-directory')
+    assert.equal(entry.params.mix[9],letter.toLowerCase())
+  }
+  for(const file of ['harbour.webp','post.svg','star.svg','orbit.svg'])assert.ok(existsSync('dist/footer/'+file))
   for(const letter of 'FGHIJKLMNO'){
     const entry=entries.find(e=>e.code==='P04 08'+letter)
     assert.equal(entry?.example,'archive-projects')

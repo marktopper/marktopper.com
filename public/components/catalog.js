@@ -95,7 +95,18 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   variants(6,archive,'','archive-heading','Archive title, summary and optional action.')
   variants(7,archive,'','archive-catalog','Browse the project cards and compare spacing and typography.')
   variants(8,archive,'','archive-reading','Article typography, line length and reading surface.')
-  variants(9,archive,'','archive-directory','Directory links at the foot of an archive page.')
+  const footerHints={
+    f:'Follow the Copenhagen skyline and use Back to top.',
+    g:'Follow the oversized wordmark home. Compare the two colour schemes.',
+    h:'Hover or focus Get in touch to tilt the bicycle stamp.',
+    i:'Hover or focus a numbered link to turn the star.',
+    j:'Hover or focus the links to tilt the wireframe globe.'
+  }
+  sections[9].slice(2).forEach((style,i)=>{
+    const letter=key(i)
+    add(archive,'10'+letter.toUpperCase(),'Footer',style,'archive-directory','#directory',
+      footerHints[letter]||'Directory links at the foot of an archive page.',{mix:replace(defaults,9,letter)})
+  })
   for(const [id,name,style,example,target,hint] of [
     ['01','Search','Filters','archive-filters','.filters','Search, combine filters and reset the project list.'],
     ['02','Writing','Dated rows','archive-posts','.posts','Compact dated links with a reading arrow.'],

@@ -101,7 +101,7 @@ const portfolioReview=(()=>{
     ['heading','Heading','Classic','Serif','Center','Inset','Compact'],
     ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
     ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
-    ['directory','Footer','Classic','Columns','Center','Panel','Index'],
+    ['directory','Footer','Classic','Columns','Center','Panel','Index','Harbour','Colophon','Postcard','Ledger','Orbit'],
     ['journey','Journey','Orbit'],
     ['source','Open source','Alpine'],
     ['apps','App screens','Orbit','Dawn','Stack','Stage','Split','Laptop','Studio','Layers'],

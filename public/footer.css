@@ -1,0 +1,166 @@
+/* The shared directory keeps its original links and fallback for 10A–E. */
+#directory :is(.post-contact,.footer-art){display:none}
+@media screen{
+  #directory:is([data-layout=f],[data-layout=g],[data-layout=h],[data-layout=i],[data-layout=j]){
+    --pad:clamp(20px,3.8vw,60px);
+    display:grid;position:relative;isolation:isolate;align-items:start;
+    gap:25px 4%;padding:var(--pad);border:0;border-radius:clamp(18px,2vw,32px);
+    background:var(--field);color:var(--letter);font-size:clamp(16px,1.42vw,22px);
+    line-height:1.2;
+    & .brand{display:block;width:fit-content;font-weight:700;letter-spacing:-.036em;line-height:1.04}
+    & a{color:inherit;outline-color:currentColor;outline-offset:3px}
+    & a:is(:hover,:focus-visible){color:var(--highlight)}
+    & .more{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+      gap:0 6%;margin:0
+    }
+    & .more a{
+      display:flex;align-items:center;width:fit-content;min-height:44px;
+      padding:6px 0;text-underline-offset:.2em;overflow-wrap:anywhere
+    }
+    & .more .return-top,& .more [data-component-library]{font-size:max(14px,.87em)}
+    & .more :last-child{grid-column:2}
+    & .footer-art{display:block;pointer-events:none}
+  }
+
+  /* Reserve the bottom of the page for the picker while comparing footers. */
+  #mixer:has(.choices[data-count="10"]){max-height:min(42dvh,360px);overscroll-behavior:contain}
+  /* 10F — the waterfront occupies the lower part of the concept art. */
+  #directory[data-layout=f]{
+    --field:#0d1927;--letter:#f5fbff;--highlight:#88d3ff;
+    grid-template-columns:43% 1fr;padding-bottom:0;
+  }
+  #directory[data-layout=f] .brand{font-size:clamp(32px,3.85vw,62px)}
+  #directory[data-layout=f] .brand span{display:block}
+  #directory[data-layout=g]::before,
+  #directory[data-layout=f] .brand::before{
+    content:'';display:block;width:clamp(42px,4.6vw,72px);aspect-ratio:1.45;
+    background:currentColor;mask:url('/logos/w.webp') center/contain no-repeat
+  }
+  #directory[data-layout=f] .brand::before{margin-bottom:14px;color:#b8e4ff}
+  #directory[data-layout=f] .more{color:#c0e8ff}
+  #directory[data-layout=f] .footer-art{
+    grid-column:1/-1;margin-inline:calc(-1 * var(--pad));aspect-ratio:5.25;
+    background:url('/footer/harbour.webp') center bottom/100% auto no-repeat;
+    border-radius:0 0 clamp(18px,2vw,32px) clamp(18px,2vw,32px);
+    mask:linear-gradient(transparent,#000 10%)
+  }
+
+  /* 10G — printer's mark and oversized signature. */
+  #directory[data-layout=g]{
+    --field:#faf9f4;--letter:#1019b7;--highlight:#06105d;
+    grid-template-columns:auto 1fr;align-items:center;padding:2.4% 2%;
+    border-top:1px solid currentColor;border-radius:0
+  }
+  [data-theme=dark] #directory[data-layout=g]{--field:#101929;--letter:#a9c5ff;--highlight:white}
+  #directory[data-layout=g] .more{
+    grid-column:2;grid-row:1;grid-template-columns:1fr 1.24fr 1.3fr 1.15fr auto;
+    font-weight:650;gap:0 2.4%;font-size:clamp(15px,1.54vw,24px)
+  }
+  #directory[data-layout=g] .more :last-child{grid-column:5;grid-row:1}
+  #directory[data-layout=g] .more [data-component-library]{grid-column:5;grid-row:2}
+  #directory[data-layout=g] .brand{
+    grid-column:1/-1;grid-row:2;width:100%;border-top:2px solid currentColor;
+    padding-top:3%;text-align:center;white-space:nowrap;letter-spacing:-.058em;
+    font-size:min(14.55vw,221px);line-height:1.05
+  }
+  #directory[data-layout=g] .brand span{display:none}
+  #directory[data-layout=g] .brand::after{content:'✱';display:inline-block;font-size:.23em;vertical-align:top;letter-spacing:0;margin:.23em 0 0 .22em}
+  #directory[data-layout=g] .footer-art{display:none}
+
+  /* 10H — Copenhagen postcard. */
+  #directory[data-layout=h]{
+    --field:#dcecff;--letter:#0c1b42;--highlight:#183ec7;
+    grid-template-columns:46% 46%;column-gap:8%;align-items:center
+  }
+  [data-theme=dark] #directory[data-layout=h]{--field:#bdd6f6;--letter:#081c45}
+  #directory[data-layout=h]::before{
+    content:'';position:absolute;inset:7% 50% 7% auto;border-right:3px dotted currentColor;opacity:.5
+  }
+  #directory[data-layout=h] .brand{grid-area:2/1;align-self:start;font-size:clamp(18px,2vw,31px);font-weight:500;letter-spacing:-.03em}
+  #directory[data-layout=h] .post-contact{
+    display:block;grid-area:1/1;align-self:end;
+    font:italic clamp(40px,5.75vw,90px)/1 Georgia,serif;letter-spacing:-.06em;white-space:nowrap
+  }
+  #directory[data-layout=h] .post-contact::before{content:'Denmark';display:block;font:600 clamp(12px,1.3vw,19px)/1 Helvetica,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;margin-bottom:1.35em}
+  #directory[data-layout=h] .arrow{width:.56em;height:.56em;vertical-align:.07em}
+  #directory[data-layout=h] .footer-art{grid-area:1/2;width:100%;aspect-ratio:540/192;background:url('/footer/post.svg') center/contain no-repeat}
+  #directory[data-layout=h] .more{grid-area:2/2}
+  #directory[data-layout=h] .more .return-top{grid-column:auto;position:absolute;left:var(--pad);bottom:var(--pad)}
+
+  /* 10I — numbered directory. */
+  #directory[data-layout=i]{
+    --field:#0c1625;--letter:#fcfdff;--highlight:#c1fa29;
+    grid-template-columns:26% 1fr;align-items:start
+  }
+  #directory[data-layout=i] .brand{font-size:clamp(16px,1.52vw,24px);letter-spacing:-.035em;line-height:1.25;margin-bottom:52px}
+  #directory[data-layout=i] .brand::before{
+    content:'';display:block;width:min(78%,205px);aspect-ratio:1;margin-bottom:26px;
+    background:url('/footer/star.svg') center/contain no-repeat
+  }
+  #directory[data-layout=i] .more{counter-reset:entry;gap:0 5%}
+  #directory[data-layout=i] .more a:not(.return-top,[data-component-library]){
+    width:100%;padding-block:clamp(13px,1.6vw,25px);border-bottom:1px solid #728096;
+    font-size:clamp(18px,2.25vw,35px);font-weight:550;letter-spacing:-.028em;
+    counter-increment:entry;gap:.56em;text-decoration:none
+  }
+  #directory[data-layout=i] .more a:nth-child(-n+8)::before{content:counter(entry,decimal-leading-zero);color:var(--highlight);font:500 .56em monospace;letter-spacing:0}
+  #directory[data-layout=i] .more a:nth-child(-n+8)::after{content:'↗';margin-left:auto;font-size:.72em}
+  #directory[data-layout=i] .more .return-top{grid-column:auto;position:absolute;bottom:var(--pad);left:var(--pad);color:#c5d2e7}
+  #directory[data-layout=i] .more [data-component-library]{margin-top:10px}
+  #directory[data-layout=i] .footer-art{display:none}
+
+  /* 10J — an orbital diagram beside the links. */
+  #directory[data-layout=j]{
+    --field:#2144bf;--letter:white;--highlight:#ffdf65;
+    grid-template-columns:51% 45%;align-content:center
+  }
+  #directory[data-layout=j] .brand{font-size:clamp(24px,3vw,47px)}
+  #directory[data-layout=j] .more{grid-area:2/1;font-size:clamp(17px,1.92vw,29px);font-weight:600;letter-spacing:-.016em}
+  #directory[data-layout=j] .more a{padding-block:.27em}
+  #directory[data-layout=j] .footer-art{grid-area:1/2/3/3;width:100%;aspect-ratio:520/356;align-self:center;background:url('/footer/orbit.svg') center/contain no-repeat}
+
+  @media(max-width:980px){
+    #directory[data-layout=g] .more{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #directory[data-layout=g] .more .return-top{grid-area:3/3}
+    #directory[data-layout=g] .more [data-component-library]{grid-area:4/3}
+    #directory[data-layout=i] .brand::before{width:min(70%,122px)}
+    #directory[data-layout=i] .more a:nth-child(-n+8){font-size:18px}
+  }
+  @media(max-width:800px){
+    #directory:is([data-layout=f],[data-layout=g],[data-layout=h],[data-layout=i],[data-layout=j]){
+      grid-template-columns:minmax(0,1fr);row-gap:20px;
+      & .more{grid-area:auto;gap:0 4%}
+      & .more a{font-size:clamp(14px,3.8vw,17px)}
+      & .more .return-top{position:static}
+    }
+    #directory[data-layout=f] .brand{font-size:clamp(32px,8.5vw,56px)}
+    #directory[data-layout=f] .footer-art{aspect-ratio:3.3;background-size:160% auto;background-position:76% bottom}
+    #directory[data-layout=g] .more{grid-template-columns:1fr 1fr}
+    #directory[data-layout=g] .more .return-top,#directory[data-layout=g] .more [data-component-library]{grid-area:auto}
+    #directory[data-layout=g] .brand{grid-area:auto;order:1;font-size:14.5vw}
+    #directory[data-layout=h]::before{display:none}
+    #directory[data-layout=h] .footer-art{grid-area:1/1;max-width:330px;justify-self:end}
+    #directory[data-layout=h] .post-contact{grid-area:2/1;font-size:clamp(35px,10.3vw,62px)}
+    #directory[data-layout=h] .post-contact::before{margin-bottom:1em}
+    #directory[data-layout=h] .brand{grid-area:3/1}
+    #directory[data-layout=h] .more{padding-top:12px;border-top:2px dotted #687da6}
+    #directory[data-layout=i] .brand{margin:0;padding-left:56px;position:relative;min-height:44px;align-content:center}
+    #directory[data-layout=i] .brand::before{position:absolute;left:0;top:0;width:44px;margin:0}
+    #directory[data-layout=i] .more{grid-template-columns:1fr}
+    #directory[data-layout=i] .more .return-top{grid-column:1}
+    #directory[data-layout=h] .more .return-top{grid-column:2}
+    #directory[data-layout=i] .more a:nth-child(-n+8){padding-block:11px}
+    #directory[data-layout=j] .footer-art{grid-area:2/1;max-width:360px;justify-self:center}
+    #directory[data-layout=j] .more{grid-area:3/1}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  #directory .footer-art.revealed{animation:lift .82s var(--ease) backwards}
+  #directory .footer-art,#directory .brand::after,#directory .brand::before,#directory .more a::after{transition:rotate .7s var(--ease),translate .5s var(--ease)}
+  #directory[data-layout=g] .brand:is(:hover,:focus-visible)::after{rotate:90deg}
+  #directory[data-layout=h] .post-contact:is(:hover,:focus-visible)~.footer-art{rotate:-5deg}
+  #directory[data-layout=i]:has(a:is(:hover,:focus-visible)) .brand::before{rotate:45deg}
+  #directory[data-layout=i] .more a:is(:hover,:focus-visible)::after{translate:2px -2px}
+  #directory[data-layout=j]:has(a:is(:hover,:focus-visible)) .footer-art{rotate:8deg}
+}

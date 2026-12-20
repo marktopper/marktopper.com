@@ -192,7 +192,7 @@
       .profile .portrait,.profile h3,.profile p,.profile .external,
       .preview-frame,.preview-window,.preview-copy,.computer,
       #experience li :is(.mono,div,p),.ride-label,.ride-actions,.story .arrow,
-      footer .base,footer .social a,.more a,.related a,.next a,
+      footer .base,footer .social a,#directory .footer-art,.more a,.related a,.next a,
       details p,.mast>h1,.mast>p,.reader>h1,.gallery img,.reader .panorama,
       .hero-product .handset,.cph-hero .runway,.cph-copy>*,
       .case-journey h2 svg,.case-stages>div

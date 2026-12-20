@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 192" fill="none">
+  <defs>
+    <path id="ring" d="M253 104a59 59 0 0 1 118 0"/>
+    <path id="wave" d="M3 0q42-16 84 0t84 0t84 0"/>
+    <g id="wheel" stroke="white" fill="none">
+      <circle r="26" stroke-width="2.6"/>
+      <path d="M0-26V26M-26 0H26M-18-18 18 18M-18 18 18-18M-10-24 10 24M10-24-10 24M-24-10 24 10M-24 10 24-10" opacity=".6"/>
+    </g>
+  </defs>
+  <g transform="translate(431 96) rotate(12)">
+    <path d="M-83-70H83V70H-83Z" fill="white" stroke="white" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="round"/>
+    <path d="M-78-65H78V65H-78Z" fill="#2044ee"/>
+    <use href="#wheel" x="-40" y="12"/><use href="#wheel" x="40" y="12"/>
+    <g stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-40 12-13-24H25L-1 12H-40M-1 12-18-39M40 12 20-40H33Q44-40 39-30L35-29M-26-39H-9M-1 12 3 21H9"/>
+      <circle cx="-1" cy="12" r="6"/>
+    </g>
+  </g>
+  <g stroke="#0a2357" stroke-width="1.5">
+    <use href="#wave" y="72"/><use href="#wave" y="90"/><use href="#wave" y="108"/><use href="#wave" y="126"/>
+    <circle cx="312" cy="104" r="70" stroke-width="2.6"/><circle cx="312" cy="104" r="51"/>
+    <path d="M245 110H379M251 131H373"/>
+  </g>
+  <g fill="#0a2357" font-family="Helvetica,Arial,sans-serif" font-weight="bold" text-anchor="middle">
+    <text font-size="16" letter-spacing="2"><textPath href="#ring" startOffset="50%">COPENHAGEN</textPath></text>
+    <text x="312" y="125" font-size="13" letter-spacing="2">DENMARK</text>
+    <path d="M263 109V99L269 91 275 99V102H280V90L284 67 288 90V101H292V94H297Q297 80 310 78L312 65 314 78Q327 80 327 94H332V101H336V89L340 68 344 89V102H349V97L355 90 361 97V109Z"/>
+    <path d="m312 135 2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>
+  </g>
+</svg>

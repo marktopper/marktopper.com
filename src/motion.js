@@ -368,7 +368,15 @@ function render(replayFilm=false){
     $('#main').dataset.heading=projectPage?'a':mix[6]
     $('#main').dataset.layout=projectPage?'a':picked(reader?8:7)
     if(projectList)projectList.showLayout?.(picked(7))
-    if($('#directory'))$('#directory').dataset.layout=mix[9]
+    const footer=$('#directory')
+    if(footer&&footer.dataset.layout!==mix[9]){
+      footer.dataset.layout=mix[9]
+      // Keep reading and keyboard order aligned with the signature's position.
+      const signature=footer.querySelector('.brand')
+      if(mix[9]==='g')footer.append(signature)
+      else if(mix[9]==='h')footer.querySelector('.post-contact').after(signature)
+      else if(footer.firstElementChild!==signature)footer.prepend(signature)
+    }
     return
   }
   if(orbit)renderOrbit()
@@ -451,7 +459,7 @@ for(const key of variants.slice(0,buttonCount)){
     render(i===22)
     showSection(i)
     syncURL(true)
-    if(i>=17)history.replaceState(null,'','#'+target(i).id)
+    if(i===9||i>=17)history.replaceState(null,'','#'+target(i).id)
     if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.social a,.profile>div').forEach((el,j)=>{
       if(j<6)previewEntry(el,50*j)
     })

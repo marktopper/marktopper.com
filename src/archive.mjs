@@ -224,14 +224,19 @@ function archiveFrame(home){
     .replace('<link rel="stylesheet" href="/features.css">','')
     .replace('<link rel="stylesheet" href="/previews.css">','')
     .replace('<body>','<body class="library">')
-    .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
+    .replace('</head>','<link rel="stylesheet" href="/archive.css"><link rel="stylesheet" href="/footer.css"></head>')
     .replace('href="#top"','href="/"')
   const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
-  const directory=`<footer id="directory"><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
+  const directory=`<footer id="directory">
+    <a class="brand" href="/" aria-label="Mark Topper Diderichsen">Mark Topper<span> Diderichsen</span></a>
+    <a class="post-contact" href="mailto:mark@diderichsen.com">Get in touch ${arrow}</a>
+    <div class="more">
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
-    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>`
+    <a href="/feed.xml">RSS</a><a class="return-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-art" aria-hidden="true"></div>
+  </footer>`
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
   return (body,{airport=false,footer=true}={})=>{
     const pageHead=airport?
