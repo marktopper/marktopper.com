@@ -31,7 +31,7 @@
     pause.title=paused?'Play gallery motion':'Pause gallery motion'
     pause.setAttribute('aria-label',pause.title)
     pause.querySelectorAll('path').forEach((el,i)=>el.toggleAttribute('hidden',i!==Number(paused)))
-    if(active&&!pointing&&!fan.contains(document.activeElement)){
+    if(active&&!pointing&&!fan.contains(document.activeElement)&&!fan.hasAttribute('data-passing')){
       timer=setTimeout(()=>{rotate(1);playback()},2800)
     }
   }
@@ -89,6 +89,7 @@
   pause.onclick=()=>{paused=!paused;playback()}
   fan.onpointerenter=e=>{if(e.pointerType==='mouse'){pointing=true;playback()}}
   fan.onpointerleave=()=>{pointing=false;playback()}
+  new MutationObserver(playback).observe(fan,{attributes:true,attributeFilter:['data-passing']})
   fan.onfocusin=playback
   fan.onfocusout=()=>queueMicrotask(playback)
   reduced.addEventListener('change',playback)

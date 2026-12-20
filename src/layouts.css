@@ -451,3 +451,18 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
   input,textarea,select{transition:border-color .25s var(--soft),background-color .25s var(--soft)}
   .filters output{transition:color .24s var(--soft)}
 }
+
+/* The review controls stay outside the portfolio's regular navigation. */
+.flightbar{display:flex;align-items:center;gap:8px;margin-top:8px;border-block:1px solid var(--line);font-size:13px}
+.flightbar select,.flightbar button{min-height:42px}
+.flightbar select{background:var(--surface);min-width:0;font-weight:600;flex:1}
+.flightbar button{color:var(--blue)}
+.flightbar button:hover{text-decoration:underline}
+#link{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:8px}
+.editing body{padding-bottom:calc(394px + env(safe-area-inset-bottom,0px))}
+.editing{scroll-padding-bottom:min(370px,45dvh)}
+@media(max-width:440px){
+  .flightbar{font-size:12px;gap:4px}
+  .flightbar select{font-size:16px}
+  .bottom{font-size:13px}
+}

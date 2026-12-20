@@ -32,6 +32,16 @@ const mixer = $('#mixer')
 const launch = $('.launch')
 const select = $('#sections')
 const pages = $('#pages')
+const fly=$('#fly')
+function flightChoice(params){
+  const key=params.get('fly')
+  fly.value=portfolioReview.routes.includes(key)?key:''
+  root.dataset.fly=fly.value
+}
+flightChoice(preferences)
+function choiceCode(i){
+  return portfolioReview.number(i)+mix[i].toUpperCase()+' · '+sections[i][1]
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = 'abcdefgh'
 const choices = $('.choices')
@@ -45,6 +55,8 @@ function mixURL(path=location.href){
   url.searchParams.set('mix',mix)
   url.searchParams.set('theme',root.dataset.theme)
   url.searchParams.delete('edit')
+  if(fly.value)url.searchParams.set('fly',fly.value)
+  else url.searchParams.delete('fly')
   return url
 }
 const internalLinks=all('a[href^="/"]').filter(link=>link.origin===location.origin && link.pathname.endsWith('/'))
@@ -126,7 +138,7 @@ function followPreference(){
 }
 systemTheme.onchange=followPreference
 window.addEventListener('pageshow',()=>{
-  pages.value=location.pathname
+  pages.value=portfolioReview.currentPath
   followPreference()
 })
 reduced.onchange=()=>{
@@ -210,7 +222,9 @@ function target(i){
   return $('#'+sections[i][0])
 }
 function showSection(i,scroll=true){
+  active.forEach((index,j)=>select.options[j].textContent=choiceCode(index))
   select.selectedIndex=active.indexOf(i)
+  $('#link').hidden=true
   const [,label,...names]=sections[i]
   choices.setAttribute('aria-label',label+' layout')
   choices.dataset.count=names.length
@@ -225,7 +239,13 @@ function showSection(i,scroll=true){
     animate(dest)
   }
 }
-active.forEach(i=>select.add(new Option(String(i+1).padStart(2,'0')+' · '+sections[i][1],sections[i][1])))
+active.forEach(i=>{
+  if(library){
+    const dest=target(i)
+    if(dest&&!dest.id)dest.id=sections[i][0]
+  }
+  select.add(new Option(choiceCode(i),sections[i][1]))
+})
 for(const key of variants){
   const button=document.createElement('button')
   button.innerHTML='<b>'+key.toUpperCase()+'</b><span></span>'
@@ -252,29 +272,28 @@ async function loadPages(){
   if(loading||pages.length>1)return
   loading=true
   try{
-    const directory=await (await fetch('/pages.json')).json()
-    const groups=new Map()
-    for(const [url,name] of directory){
-      const parts=url.split('/').filter(Boolean)
-      const group=parts.length<2?'Portfolio':parts[0]
-      if(!groups.has(group)){
-        const list=document.createElement('optgroup')
-        list.label=group[0].toUpperCase()+group.slice(1)
-        groups.set(group,list)
-      }
-      groups.get(group).append(new Option(name,url))
-    }
-    pages.replaceChildren(...groups.values())
-    pages.value=location.pathname
+    await portfolioReview.populate(pages)
   }catch{ $('#mixer [role=status]').textContent='Page list unavailable. Reopen to retry.' }
   loading=false
 }
-pages.add(new Option(document.title,location.pathname))
-pages.onchange=()=>{
-  const url=mixURL(pages.value)
+pages.add(new Option(document.title,portfolioReview.currentPath))
+function openPage(path){
+  const url=mixURL(path)
+  if(path==='/flight/'&&fly.value)url.searchParams.set('route',fly.value)
   if(!themeChoice(new URLSearchParams(location.search)))url.searchParams.delete('theme')
   url.searchParams.set('edit','1')
   location.assign(url)
+}
+pages.onchange=()=>openPage(pages.value)
+$('#flight-page').onclick=()=>openPage('/flight/')
+if(library){
+  $('.flightbar label').textContent='16 · On home'
+  fly.title='Paper flight on the homepage'
+}
+fly.onchange=()=>{
+  root.dataset.fly=fly.value
+  syncURL()
+  if(library)openPage('/')
 }
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
@@ -305,6 +324,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && !mixer.hidden && !document.querySelector('dialog[open]'))$('#close').click()
 })
 $('#reset').onclick=()=>{
+  flightChoice(new URLSearchParams())
   mix=defaults
   save('mix',mix)
   render()
@@ -312,17 +332,24 @@ $('#reset').onclick=()=>{
   syncURL(true)
   $('#mixer [role=status]').textContent='Layouts reset. About uses E and all other sections use A.'
 }
-let copiedTimer
-$('#copy').onclick=async()=>{
+async function copySelection(button,includePicks){
+  button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
   url.hash=target(selected()).id
-  const text=url.href
+  let text=url.href
+  if(includePicks){
+    url.searchParams.set('edit','1')
+    const codes=sections.map((entry,i)=>choiceCode(i)+' — '+entry[2+variants.indexOf(mix[i])])
+    const flight=fly.selectedOptions[0].textContent
+    codes.push('16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
+    const pageName=pages.selectedOptions[0]?.textContent||document.title
+    text=[pageName+' · '+root.dataset.theme,...codes,url.href].join('\n')
+  }
   try{
     await navigator.clipboard.writeText(text)
-    $('#copy').firstChild.textContent='Copied! '
-    $('#mixer [role=status]').textContent='Mix link copied'
-    clearTimeout(copiedTimer)
-    copiedTimer=setTimeout(()=>$('#copy').firstChild.textContent='Copy mix link ',1700)
+    button.firstChild.textContent='Copied! '
+    $('#mixer [role=status]').textContent=includePicks?'Picks copied':'Mix link copied'
+    setTimeout(()=>button.firstChild.textContent=button.dataset.label,1700)
   }catch{
     const input=$('#link')
     input.hidden=false
@@ -330,21 +357,26 @@ $('#copy').onclick=async()=>{
     input.select()
   }
 }
+$('#copy').onclick=()=>copySelection($('#copy'),false)
+$('#picks').onclick=()=>copySelection($('#picks'),true)
 themeUI()
 render()
 syncLinks(preferences)
 root.classList.add('ready')
 const startEditing=preferences.get('edit')==='1'
-edit(startEditing,startEditing)
+const compactFlight=startEditing&&!library&&fly.value&&matchMedia('(max-height:600px)').matches
+edit(startEditing,startEditing&&!compactFlight)
+if(compactFlight)edit(false,false)
 function alignToLink(){
   const id=location.hash.slice(1)
-  const index=id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id)
+  const index=id==='top'||id==='main'?active[0]:active.find(i=>sections[i][0]===id||(id&&target(i)?.id===id))
   if(!mixer.hidden && index!==undefined)showSection(index,false)
 }
 alignToLink()
 window.addEventListener('hashchange',alignToLink)
 window.addEventListener('popstate',()=>{
   const params=new URLSearchParams(location.search)
+  flightChoice(params)
   syncLinks(params)
   const next=readMix(params)
   if(next!==mix){

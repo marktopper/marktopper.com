@@ -22,6 +22,8 @@ Import this repository into a dedicated Vercel project. Use main for production.
 
 ## Layout mixer
 
+[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=aefaaaaaaaaaaaa#apps). P01 is Home, P02 is Paper Flight and P03 is Copenhagen Airport. Page numbers follow the grouped directory, so include the page name when sending feedback. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
+
 Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The mixer and its launcher are hidden on ordinary visits. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Introduction also has F (Studio), G (Index) and H (Wave). Projects adds F (Stack), G (Grid) and H (Spread). Escape or × collapses it for this page. Settings are saved in this browser when you change a layout. New visitors and Reset layouts use About E and A everywhere else. Reset keeps the theme.
 
 | Number | Applies to | A | B | C | D | E |
@@ -41,6 +43,9 @@ Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The
 | 13 | App screens | Orbit | Dawn | Stack | Stage | Split |
 | 14 | Lettering | Alpine | Print | Center | Blue | Wide |
 | 15 | Explorer | Orbit | Ink | Halo | Dial | Strip |
+| 16 | Home paper flight | Glide | Weave | Loop | — | — |
+
+Flight is off by default. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button to keep the phones visible. The URL carries the optional `fly=glide`, `fly=weave` or `fly=loop` setting separately from the layout letters. Try 03F–H for expanding project previews and 13A–E to see the phones part during the flyby. On P02, F01–F05 jump between stops. **Fly on home** applies the active route to P01. Run `node tests/review.cjs` with the Chrome setup above.
 
 Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all fifteen choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older mixes with ten through fourteen letters retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
 
@@ -94,6 +99,6 @@ Use the film slider or arrow keys to seek, and Escape to close. In the walkthrou
 
 ## Paper flight
 
-[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The existing public/ copy step serves public/flight/ directly. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page stays outside the page picker and sitemap.
+[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The existing public/ copy step serves public/flight/ directly. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page is listed in the review picker and excluded from the sitemap.
 
 The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.

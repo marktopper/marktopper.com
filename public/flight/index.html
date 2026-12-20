@@ -8,6 +8,7 @@
 <meta name="description" content="Fly through three mobile projects from Mark Topper’s portfolio, from the airport to the dinner table.">
 <link rel="icon" href="/mark.svg">
 <link rel="stylesheet" href="/flight/flight.css">
+<script defer src="/review.js"></script>
 <script defer src="/flight/flight.js"></script>
 </head>
 <body>
@@ -74,7 +75,7 @@
   </section>
   <footer>
     <div class="coast" aria-hidden="true"></div>
-    <div class="arrival">
+    <div class="arrival" id="arrival">
       <h2>Get in touch</h2>
       <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com <span>↗</span></a>
     </div>
@@ -102,4 +103,16 @@
     </svg>
   </div>
 </div>
+<aside hidden aria-label="Flight review">
+  <select id="pages" aria-label="Choose page"><option value="/flight/">P02 · Paper Flight</option></select>
+  <select id="stops" aria-label="Choose flight section">
+    <option value="top">F01 · Takeoff</option>
+    <option value="airport">F02 · Airport</option>
+    <option value="food">F03 · Meal4U</option>
+    <option value="grocery">F04 · Vigo</option>
+    <option value="arrival">F05 · Arrival</option>
+  </select>
+  <a id="apply" href="/">Fly on home</a>
+  <button id="collapse" aria-expanded="true" aria-label="Toggle flight review">×</button>
+</aside>
 </body></html>

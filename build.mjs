@@ -39,11 +39,14 @@ for(const scene of ['harbor','bridge','mill','studio','wave'])for(const night of
   await writeFile('dist/'+palette+'.svg',svg)
   await writeFile('dist/'+palette+'-still.svg',svg.replace(/<style>.*?<\/style>/s,'').replaceAll(/ style="animation-delay:[^"]*"/g,''))
 }
+const flight=await readFile('public/flight/index.html','utf8')
+const plane=flight.match(/<div class="plane">[\s\S]*?<\/div>/)[0]
 const html=(await readFile('src/index.html','utf8'))
 .replace('@previews',previews(arrow))
 .replace('@typeFilm',typeFilm())
 .replace('@explorer',explorer())
 .replace('@apps',apps())
+.replace('@paperPlane','<div id="paper-plane" aria-hidden="true" hidden><svg class="trail"><path/></svg>'+plane+'</div>')
 .replace('@source',source())
 .replace('@journey',journey())
 .replaceAll('@arrow',arrow)
@@ -66,6 +69,6 @@ ${i===0?`<p class="context" hidden>${note}</p><a class="external" hidden href="h
 .replace('@roles',jobs.map(([date,place,title,description],i)=>`
 <li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join(''))
 await writeFile('dist/index.html',html)
-for(const file of ['previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
+for(const file of ['fly.js','previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 await buildArchive(html)

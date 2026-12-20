@@ -24,9 +24,11 @@
   }
   // Propagate explicit previews only. Never copy archive searches to unrelated pages.
   function previewQuery(target,source) {
-    for(const field of ['theme','mix']){
+    for(const field of ['theme','mix','fly','edit']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,12})$/.test(value)
+      const valid=field==='edit'?value==='1':
+        field==='fly'?['glide','weave','loop'].includes(value):
+        field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e][a-h][a-e]{7,12})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -40,6 +42,7 @@
 <link rel="stylesheet" href="/apps.css">
 <link rel="stylesheet" href="/features.css">
 <link rel="stylesheet" href="/previews.css">
+<script defer src="/review.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -123,8 +126,13 @@
 <button id="close" class="icon" aria-label="Close mixer">×</button></div>
 </div>
 <div class="choices" role="group" aria-label="Layout"></div>
-<div class="bottom"><button id="reset">Reset layouts</button><button id="copy">Copy mix link @arrow</button></div>
-<input aria-label="Link to your mix" id="link" readonly hidden>
+<div class="flightbar">
+<label for="fly">16 · Paper flight</label>
+<select id="fly"><option value="">Off</option><option value="glide">A · Glide</option><option value="weave">B · Weave</option><option value="loop">C · Loop</option></select>
+<button id="flight-page">P02 · Full flight ↗</button>
+</div>
+<div class="bottom"><button id="reset">Reset</button><button id="picks">Copy picks</button><button id="copy">Copy mix link @arrow</button></div>
+<textarea aria-label="Copy selection" id="link" readonly hidden></textarea>
 <span class="sr" role="status"></span>
 </div>
 </aside>
@@ -142,4 +150,6 @@
 <script defer src="/source.js"></script>
 <script defer src="/apps.js"></script>
 <script defer src="/features.js"></script>
+@paperPlane
+<script defer src="/fly.js"></script>
 </body></html>

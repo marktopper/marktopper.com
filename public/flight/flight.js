@@ -195,13 +195,77 @@
     choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.choice===route)))
     schedule()
   }
+  let params=new URLSearchParams(location.search)
+  const reviewing=params.get('edit')==='1'
+  const reviewLinks=document.querySelectorAll('a[href^="/"]:not(#apply)')
+  function reviewLink(path){
+    const url=new URL(path,location.origin)
+    url.searchParams.set('edit','1')
+    for(const field of ['mix','fly']){
+      if(params.has(field))url.searchParams.set(field,params.get(field))
+    }
+    if(night!==undefined)url.searchParams.set('theme',night?'dark':'light')
+    return url
+  }
+  function updateReview(){
+    if(!reviewing)return
+    for(const link of reviewLinks)link.href=reviewLink(link.pathname)
+    const home=reviewLink('/')
+    home.searchParams.set('fly',route)
+    home.hash='apps'
+    $('#apply').href=home
+    $('#apply').textContent='16'+'ABC'[portfolioReview.routes.indexOf(route)]+' · Fly on home'
+  }
+  if(reviewing){
+    $('aside').hidden=false
+    const pages=$('#pages')
+    portfolioReview.populate(pages).catch(()=>pages.add(new Option('P01 · Home','/')))
+    addEventListener('pageshow',()=>{pages.value=portfolioReview.currentPath})
+    pages.onchange=()=>location.assign(reviewLink(pages.value))
+    const stops=$('#stops')
+    const stopIds=[...stops.options].map(option=>option.value)
+    const selectStop=()=>{
+      stops.value=stopIds.findLast(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.54)||'top'
+    }
+    stops.onchange=()=>{
+      const dest=$('#'+stops.value)
+      const link=dest.querySelector(':scope > .copy a')
+      const style=getComputedStyle(root)
+      const available=innerHeight-parseFloat(style.scrollPaddingTop)-parseFloat(style.scrollPaddingBottom)
+      const alignLink=link&&dest.offsetHeight>available
+      const block=alignLink?'end':stops.value==='top'?'start':'center'
+      const anchor=alignLink?link:dest
+      anchor.scrollIntoView({block,behavior:reduced.matches?'instant':'smooth'})
+    }
+    addEventListener('scroll',selectStop,{passive:true})
+    selectStop()
+    function collapse(closed){
+      $('aside').classList.toggle('collapsed',closed)
+      $('#collapse').setAttribute('aria-expanded',String(!closed))
+      $('#collapse').textContent=closed?'P02 · Pages':'×'
+    }
+    $('#collapse').onclick=()=>collapse(!$('aside').classList.contains('collapsed'))
+    const short=matchMedia('(max-height:560px)')
+    collapse(short.matches)
+    short.addEventListener('change',()=>collapse(short.matches))
+  }
   choices.forEach(button=>button.onclick=()=>{
     choose(button.dataset.choice)
     const url=new URL(location.href)
     url.searchParams.set('route',route)
     history.replaceState(null,'',url)
+    updateReview()
   })
-  theme.onclick=()=>{night=!root.hasAttribute('data-night');palette()}
+  theme.onclick=()=>{
+    night=!root.hasAttribute('data-night')
+    palette()
+    if(reviewing){
+      const url=new URL(location.href)
+      url.searchParams.set('theme',night?'dark':'light')
+      history.replaceState(null,'',url)
+      updateReview()
+    }
+  }
   play.onclick=()=>{
     if(!auto&&scrollY>=max-1){scrollTo({top:0,behavior:'instant'});directionOrigin=position=0;heading=-12;reverse=false}
     playing(!auto)
@@ -223,7 +287,17 @@
   dark.addEventListener('change',palette)
   $('.tools').hidden=false
   $('nav').hidden=false
-  choose(new URL(location.href).searchParams.get('route'))
-  palette()
+  function restoreFlight(){
+    params=new URLSearchParams(location.search)
+    if(reviewing){
+      const themeName=params.get('theme')
+      night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
+    }
+    choose(params.get('route'))
+    palette()
+    updateReview()
+  }
+  addEventListener('popstate',restoreFlight)
+  restoreFlight()
   motion()
 })()
