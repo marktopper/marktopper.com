@@ -12,7 +12,7 @@ test('internal links and static assets resolve',()=>{
   }
 })
 test('content and projects work without script rendering',()=>{
-  for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','AutoAgents','AutoSkills','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
+  for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
@@ -68,13 +68,18 @@ test('About defaults to the local profile and contact lists all original profile
 
 test('the homepage offers both the animated journey and text chapters without scripts',()=>{
   const journey=html.split('<section id="journey"')[1].split('</section>')[0]
+  assert.doesNotMatch(readFileSync('dist/ride/index.html','utf8'),/journey\.(css|js)/)
   assert.match(journey,/aria-label="Code in motion\."/)
   assert.match(journey,/href="https:\/\/journey-marktopper-com\.vercel\.app\/"/)
   assert.match(journey,/href="\/ride\/"/)
   assert.equal((journey.match(/class="kinetic-word"/g)||[]).length,1)
-  assert.ok(html.indexOf('id="experience"')<html.indexOf('id="journey"'))
-  assert.ok(html.indexOf('id="journey"')<html.indexOf('id="writing"'))
-  assert.doesNotMatch(readFileSync('dist/ride/index.html','utf8'),/journey\.(css|js)/)
+})
+
+test('the project explorer follows Selected Work and the writing intro precedes Writing',()=>{
+  const ids=[...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','journey'])
+  assert.doesNotMatch(html,/id="apps"|src="\/apps\.js"/)
+  assert.match(html,/src="\/fly\.js"/)
 })
 
 test('Open source is readable without scripts and all badges point to project pages',()=>{
@@ -90,9 +95,9 @@ test('Open source is readable without scripts and all badges point to project pa
 })
 
 test('the app gallery keeps original images, captions and project links together',()=>{
-  const section=html.split('<section id="apps"')[1].split('</section>')[0]
-  assert.ok(html.indexOf('id="work"')<html.indexOf('id="apps"'))
-  assert.ok(html.indexOf('id="apps"')<html.indexOf('id="experience"'))
+  const gallery=readFileSync('dist/components/examples/home-apps.html','utf8')
+  const section=gallery.split('<section id="apps"')[1].split('</section>')[0]
+  for(const name of ['AutoAgents','AutoSkills'])assert.ok(section.includes(name))
   const examples=JSON.parse(readFileSync('content/examples.json','utf8'))
   const images=new Set()
   for(const [,view] of section.matchAll(/<figure hidden>(.*?)<\/figure>/gs)){

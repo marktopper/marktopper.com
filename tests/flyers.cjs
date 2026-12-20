@@ -45,7 +45,7 @@ async function verify(browser){
   await page.waitForSelector('.plane[data-moving] .part-wing',{state:'attached'})
   await page.keyboard.press('Escape')
   assert.equal(await page.innerText('#play span'),'Play flight')
-  await page.goto(base+'/?edit=1&fly=loop&flyer=bird#apps')
+  await page.goto(base+'/?edit=1&fly=loop&flyer=bird#work')
   await page.waitForSelector('#mixer')
   assert.equal(await page.inputValue('#fly'),'loop')
   await check('bird')
@@ -82,12 +82,11 @@ async function verify(browser){
   touch.on('pageerror',e=>errors.push(e.message))
   for(const [width,height,query] of [[320,640,'&fly=glide&flyer=koi'],[320,601,''],[375,667,''],[640,640,'&fly=glide&flyer=bird'],[600,640,'']]){
     await touch.setViewportSize({width,height})
-    await touch.goto(base+'/?edit=1'+query+'#apps')
+    await touch.goto(base+'/?edit=1'+query+'#work')
     if(!query)await touch.tap('#flyers button[data-flyer="koi"]')
     await touch.waitForFunction(()=>{
       const plane=document.querySelector('.plane').getBoundingClientRect()
       return !document.querySelector('.plane').hasAttribute('data-moving')&&
-        !document.querySelector('.app-fan').getAnimations().length&&
         plane.top>0&&plane.bottom<document.querySelector('#mixer').getBoundingClientRect().top
     },null,{timeout:5000})
   }

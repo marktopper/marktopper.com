@@ -275,7 +275,7 @@ async function hosts(browser){
       await page.goto('https://'+host+'/')
     }
     assert.equal(await page.locator('.pagebar a[data-component-library]').count(),blocked?0:1)
-    assert.equal(await page.isVisible('.launch'),!blocked&&await page.isVisible('#apps'))
+    assert.equal(await page.isVisible('.launch'),!blocked)
     if(await page.locator('#contact').count()){
       const link=page.locator('#contact a[data-component-library]')
       assert.equal(await link.count(),blocked?0:1)

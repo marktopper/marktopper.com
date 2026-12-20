@@ -11,7 +11,7 @@ async function run(browser){
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(base+'/?edit=1&logo=b#logo')
-  assert.equal(await page.inputValue('#sections'),'App screens')
+  assert.ok(await page.isVisible('#header-position'))
   const buttons=page.locator('.choices button:visible')
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('.cph-tour.enhanced')

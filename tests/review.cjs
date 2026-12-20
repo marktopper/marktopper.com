@@ -15,7 +15,7 @@ async function verify(browser){
   const fresh=await browser.newPage({viewport:{width:375,height:720},hasTouch:true,reducedMotion:'reduce'})
   fresh.on('pageerror',error=>errors.push(error.message))
   for(const [path,variants] of [
-    ['/',['App screens']],
+    ['/',[]],
     ['/projects/copenhagen-airport/',['Engineering','Systems','Footer']],
     ['/projects/',['Heading','Collection','Footer']],
     ['/blog/smartcrop/',['Heading','Reading','Footer']]
@@ -31,9 +31,14 @@ async function verify(browser){
     assert.deepEqual(await fresh.locator('#pages option').evaluateAll(options=>options.slice(0,2).map(o=>o.textContent)),
       ['P01 · Home','P03 · Copenhagen Airport'])
     assert.equal(new URL(fresh.url()).searchParams.get('edit'),'1')
-    assert.deepEqual(await fresh.locator('#sections option').evaluateAll(options=>options.map(o=>o.value)),variants)
-    await fresh.tap('.choices button:nth-child(2)')
-    assert.equal(await fresh.getAttribute('.choices button:nth-child(2)','aria-pressed'),'true')
+    if(variants.length){
+      assert.deepEqual(await fresh.locator('#sections option').evaluateAll(options=>options.map(o=>o.value)),variants)
+      await fresh.tap('.choices button:nth-child(2)')
+      assert.equal(await fresh.getAttribute('.choices button:nth-child(2)','aria-pressed'),'true')
+    }else{
+      assert.ok(await fresh.isVisible('#header-position'))
+      assert.ok(await fresh.isHidden('.choices'))
+    }
     await fresh.keyboard.press('Escape')
     assert.ok(await fresh.isVisible('.launch'))
     assert.ok(await fresh.evaluate(()=>document.activeElement.matches('.launch')))
@@ -44,11 +49,7 @@ async function verify(browser){
     page.setDefaultTimeout(10000)
     page.on('pageerror',error=>errors.push(error.message))
     const mix='aefaaaaaaaaaaaa'
-    await page.goto(base+'/?edit=1&fly=glide&mix='+mix+'&theme=dark#apps')
-    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
-    assert.equal(await page.locator('#sections option:checked').innerText(),'13A · App screens')
-    assert.equal(await page.locator('#pages option:checked').innerText(),'P01 · Home')
-    assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollWidth<=el.clientWidth))
+    await page.goto(base+'/components/examples/clearance.html?edit=1&fly=glide#apps')
     const waitForPassage=()=>page.waitForFunction(()=>{
       const plane=document.querySelector('#paper-plane .plane').getBoundingClientRect()
       const fan=document.querySelector('.app-fan')
@@ -57,28 +58,37 @@ async function verify(browser){
         plane.top+plane.height/2>row.top && Number(fan.style.getPropertyValue('--clearance'))>.65
     })
     await waitForPassage()
+    await page.selectOption('#fly','weave')
+    await page.click('.choices button:nth-child(5)')
+    await waitForPassage()
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.waitForSelector('#paper-plane[hidden]',{state:'attached'})
+    assert.equal(await page.locator('.app-fan').evaluate(el=>el.style.getPropertyValue('--clearance')),'')
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.goto(base+'/?edit=1&fly=glide&mix='+mix+'&theme=dark#work')
+    await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
+    assert.equal(await page.locator('#apps').count(),0)
+    assert.equal(await page.locator('#pages option:checked').innerText(),'P01 · Home')
+    assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollWidth<=el.clientWidth))
     await page.locator('.preview-frame').first().evaluate(frame=>{
       const r=frame.getBoundingClientRect()
       scrollBy({top:r.top+r.height/2-innerHeight*.32,behavior:'instant'})
     })
     await page.waitForSelector('.work-preview.flyover')
     await page.selectOption('#fly','weave')
-    await page.click('.choices button:nth-child(5)')
-    await waitForPassage()
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await page.click('#picks')
     const list=await page.locator('#link').inputValue()
-    for(const entry of ['P01 · Home','02E · About','03G · Projects','13E · App screens','16B · Paper flight'])assert.ok(list.includes(entry),entry)
+    for(const entry of ['P01 · Home','02E · About','03G · Projects','16B · Paper flight'])assert.ok(list.includes(entry),entry)
+    assert.doesNotMatch(list,/App screens/)
     const shared=new URL(list.split('\n').at(-1))
     assert.equal(shared.searchParams.get('edit'),'1')
-    assert.equal(shared.hash,'#apps')
+    assert.equal(shared.hash,'#work')
     assert.equal(shared.searchParams.get('fly'),'weave')
     await page.selectOption('#fly','loop')
     assert.equal(await page.inputValue('#fly'),'loop')
-    assert.equal(await page.getAttribute('#apps','data-layout'),'e')
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.waitForSelector('#paper-plane[hidden]',{state:'attached'})
-    assert.equal(await page.locator('.app-fan').evaluate(el=>el.style.getPropertyValue('--clearance')),'')
     await page.waitForFunction(n=>document.querySelector('#pages').length===n,count)
     await page.selectOption('#pages','/projects/copenhagen-airport/')
     await page.waitForSelector('#screens')
@@ -95,17 +105,16 @@ async function verify(browser){
   }
   for(const [width,height] of [[568,320],[320,568]]){
     const small=await browser.newPage({viewport:{width,height}})
-    await small.goto(base+'/?edit=1&fly=glide#apps')
+    await small.goto(base+'/?edit=1&fly=glide#work')
     await small.waitForSelector('.launch')
     await small.waitForFunction(()=>{
       const plane=document.querySelector('#paper-plane .plane').getBoundingClientRect()
-      const phones=document.querySelector('.app-fan').getBoundingClientRect()
       const button=document.querySelector('.launch').getBoundingClientRect()
-      return plane.top>0&&plane.bottom<innerHeight&&plane.bottom>phones.top&&
+      return plane.top>0&&plane.bottom<innerHeight&&
         (plane.bottom<button.top||plane.right<button.left)
     },null,{timeout:6000})
     await small.click('.launch')
-    assert.equal(await small.inputValue('#sections'),'App screens')
+    assert.ok(await small.isVisible('#header-position'))
     await small.close()
   }
   const review=await browser.newPage({reducedMotion:'reduce'})

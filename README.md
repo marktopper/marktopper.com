@@ -58,11 +58,11 @@ Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or 
 
 Assign each new public route the next unused P number in `content/page-codes.json`. Keep retired numbers reserved and preserve codes across menu reorders. P02 is retired from the page selector.
 
-[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&mix=fegaddaaaaaafaab#apps). P01 is Home and P03 is Copenhagen Airport. Use the P number to identify a page in feedback, even if its menu position changes. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
+[Review every page](https://marktopper-com-2027.vercel.app/?edit=1) or [start between the phones](https://marktopper-com-2027.vercel.app/components/#M07). P01 is Home and P03 is Copenhagen Airport. Use the P number to identify a page in feedback, even if its menu position changes. **Copy picks** gives you a checklist of codes, variant names and a link that reopens the mixer. **Copy mix link** hides the controls for a clean preview.
 
 On preview hosts, choose **Mix layouts** on any page with undecided styles. The launcher stays visible when the panel is collapsed. Regular visits to `marktopper.com` and standalone library examples omit the launcher. Use `?edit=1` to open the panel directly, or `?edit=0` for a clean preview without the launcher. The selector and arrows skip settled sections. Where only one section remains, its numbered button jumps directly to it. Pick a letter to preview a variation and use × or Escape to collapse the mixer. The page directory loads when you open the panel.
 
-P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. Only **13 · App screens** is still in the home section selector. **16 · Paper flight** has its own control.
+P01 keeps Mark's selections in both static HTML and shared previews. These sections remain on the page and in the full **Copy picks** summary. The homepage mixer keeps header position, paper flight and flying object controls. **13 · App screens** and all its variations remain in the library.
 
 | Code | Section | Selection |
 | --- | --- | --- |
@@ -70,47 +70,47 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 | 02E | About | Profile |
 | 12A | Open source | Alpine |
 | 03G | Projects | Grid |
-| 04A | Experience | Rows |
 | 15A | Explorer | Orbit |
-| 11A | Journey | Orbit |
-| 05D | Writing | Sketch |
+| 04A | Experience | Rows |
 | 14A | Lettering | Alpine |
+| 05D | Writing | Sketch |
+| 11A | Journey | Orbit |
 | 06D | Contact | Postcard |
 
 In [Mix layouts](https://marktopper-com-2027.vercel.app/?edit=1&header=fixed), choose **Header position** next to Paper flight. **HP1 · Current** scrolls away with the page (default). **HP2 · Fixed** keeps the full header visible. **HP3 · Scroll up** hides it on the way down and returns it on the way up. [HP4 · Floating](https://marktopper-com-2027.vercel.app/components/#HP4) keeps only the navigation links in view after scrolling. The choice is saved across pages, included in copied picks and links, and restored to HP1 by Reset. Run `node tests/header-position.cjs` to check the four behaviors and library previews.
 
 **17B · Capsule** and **18W · Kiln** are settled across the portfolio. Earlier links with explicit header or logo variants still work. Regular visits and Reset use Capsule and Kiln. [M11 · Contact beam](https://marktopper-com-2027.vercel.app/components/#M11) shows the Get in touch link with the same animated border as Play film on the airport page.
 
-[13 · App screens](https://marktopper-com-2027.vercel.app/?edit=1#apps) defaults to A Orbit, which moves desktop screenshots and phones around the same globe. Use the arrows or swipe to watch one device dip behind the globe as another rises on the opposite side. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
+[13 · App screens](https://marktopper-com-2027.vercel.app/components/#M08) defaults to A Orbit, which moves desktop screenshots and phones around the same globe. Use the arrows or swipe to watch one device dip behind the globe as another rises on the opposite side. Compare B Dawn, C Stack, D Stage and E Split, or pair desktop and phone screenshots with F Laptop, G Studio and H Layers. Copenhagen Airport has independent project choices, even for section numbers already decided on Home.
 
 [P04 Projects · 08F Tilt](https://marktopper-com-2027.vercel.app/projects/?edit=1&mix=fegaddafaaaaaaab#catalog) starts at the first new **08 Collection** layout. Choose **F** Tilt, **G** Trio, **H** Zigzag, **I** Index, **J** Mosaic, **K** Posters, **L** Pairs, **M** Journal, **N** Icons or **O** Cinema. Hover or focus the preview to expand a screenshot. Use ↑ and ↓ to pan tall screenshots. On touchscreens scroll through the list. Projects without Selected Work media use the existing panorama and initials. The component library lists these standalone samples under **Project lists**. Their letters apply only to Projects. Other collections show Classic when a project-only letter is present.
 
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
-**19 · Flying object** is independent of route 16. Use the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
+**19 · Flying object** is independent of route 16. Use the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#work). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
 
 | Code | Object | Preview |
 | --- | --- | --- |
-| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps) |
-| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=rocket#apps) |
-| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=bird#apps) |
-| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=star#apps) |
-| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=koi#apps) |
-| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=cursor#apps) |
+| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#work) |
+| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=rocket#work) |
+| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=bird#work) |
+| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=star#work) |
+| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=koi#work) |
+| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide&flyer=cursor#work) |
 
 Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. Run `node tests/review.cjs` and `node tests/flyers.cjs` with the Chrome setup below.
 
 ## Lettering and Explorer
 
-Use `/?edit=1#type` for the [kinetic lettering study](https://x.com/javiiarchive/status/2129575896399196289) after Writing. The poster links to the full writing archive. Use `/?edit=1#explore` for the [project explorer](https://x.com/bogdan_qclay/status/2133890758469939503) after Experience. Its cover tiles link to seven projects. The final ring links to the project index in the center.
+Use `/?edit=1#type` for the [kinetic lettering study](https://x.com/javiiarchive/status/2129575896399196289) before Writing. The poster links to the full writing archive. Use `/?edit=1#explore` for the [project explorer](https://x.com/bogdan_qclay/status/2133890758469939503) after Selected Work. Its cover tiles link to seven projects. The final ring links to the project index in the center.
 
 The intros play once when visible. The final project ring orbits continuously while visible. Hover, focus or pause to hold it still. Pause, skip or replay from the controls. Reduced motion and keyboard navigation expose the settled layouts. The links are ordinary HTML and the canvases are decorative. Project slugs and inline icons are in src/features.mjs. The thumbnails reuse the archive panoramas. No footage from either reference is served.
 
 ## App screens
 
-Open `/?edit=1#apps` to compare eight layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a device to open its image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
+Open `/components/#M08` to compare eight layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a device to open its image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
 
-[P01 13A1 · Snow](https://marktopper-com-2027.vercel.app/?edit=1&mix=fegaddaaaaaaaaab&fall=1#apps) is the default Orbit background. Choose **A Orbit** in Mix layouts, then select **13A1 Snow**, **13A2 Confetti**, **13A3 Icons**, **13A4 Stars** or **13A5 Meteors**. Copy mix link preserves the effect with `fall=1` through `fall=5`. The gallery pause button also stops the falling effect. Reduced motion keeps a static arrangement. Each choice has a standalone component example. [13A0 Original cards](https://marktopper-com-2027.vercel.app/components/#P01-13A0) is archived in the library only.
+[P01 13A1 · Snow](https://marktopper-com-2027.vercel.app/components/#P01-13A1) is the default Orbit background. Choose **A Orbit** in Mix layouts, then select **13A1 Snow**, **13A2 Confetti**, **13A3 Icons**, **13A4 Stars** or **13A5 Meteors**. Copy mix link preserves the effect with `fall=1` through `fall=5`. The gallery pause button also stops the falling effect. Reduced motion keeps a static arrangement. Each choice has a standalone component example. [13A0 Original cards](https://marktopper-com-2027.vercel.app/components/#P01-13A0) is archived in the library only.
 
 The gallery uses the existing public images, captions and project links. Orbit and layouts F–H extend the viewer from 12 to 15 screenshots with Outcall, AutoAgents and AutoSkills. In src/apps.mjs, features selects each project's image indexes from content/examples.json and supplies the work context. The devices list interleaves three desktop previews with six phones for Orbit. The other layouts use the same six phones and F–H keep a separate desktop display. Keep the original frames intact in the viewer, distinguish backend work from screen design and run the gallery checks after changing the selection.
 
@@ -128,7 +128,7 @@ Selected work includes 13 cards. AutoAgents and AutoSkills remain in the full Pr
 
 ## Code in motion
 
-The Journey section follows Experience on the homepage. Open `/?edit=1#journey` to review the selected layout. Move across the lettering or activate the word by touch, Enter or Space to replay it. The shapes stop when the section is offscreen. The pause button controls the orbit. With reduced motion, only the letter colors change on activation. The ride links to its separate public Vercel deployment. Career chapters open the local archive.
+The Journey section follows Writing on the homepage. Open `/?edit=1#journey` to review the selected layout. Move across the lettering or activate the word by touch, Enter or Space to replay it. The shapes stop when the section is offscreen. The pause button controls the orbit. With reduced motion, only the letter colors change on activation. The ride links to its separate public Vercel deployment. Career chapters open the local archive.
 
 The lettering and orbit take inspiration from [Javi’s motion study](https://x.com/javiiarchive/status/2046879893980365197). The artwork and interactions are generated here. No video or external animation library is required.
 

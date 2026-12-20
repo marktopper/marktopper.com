@@ -78,7 +78,7 @@ const flyer=portfolioReview.flyerPicker(()=>{
     applyFlightRoute()
   }
   syncURL()
-  if(library&&!portfolioReview.inLibrary)openPage('/#apps')
+  if(library&&!portfolioReview.inLibrary)openPage('/#work')
 })
 function flightChoice(params){
   flyer.select(params.get('flyer'))
@@ -174,12 +174,11 @@ function renderOrbit(){
 const active=projectPage
   ?[22,17,19,9].filter(i=>target(i))
   :library?[6,reader?8:7,9].filter(i=>target(i)):$('#apps')?[12]:[]
-// An explicit review of a standalone sample still needs a copy-link anchor.
+// Header position and flight options remain available without a section picker.
 const hasVariations=active.length>0
-if(!hasVariations)active.push(15)
 const initial=active[0]
 const jump=$('#jump-section')
-if(active.length===1){
+if(active.length<=1){
   select.hidden=$('#prev').hidden=$('#next').hidden=true
   jump.hidden=!hasVariations
   choices.hidden=!hasVariations
@@ -383,6 +382,7 @@ function target(i){
   return $('#'+sections[i][0])
 }
 function showSection(i,scroll=true){
+  if(!hasVariations)return
   active.forEach((index,j)=>select.options[j].textContent=choiceCode(index))
   select.selectedIndex=active.indexOf(i)
   $('#link').hidden=true
@@ -434,7 +434,7 @@ active.forEach(i=>{
   }
   select.add(new Option(choiceCode(i),sections[i][1]))
 })
-const buttonCount=Math.max(...active.map(i=>sections[i].length-2))
+const buttonCount=Math.max(0,...active.map(i=>sections[i].length-2))
 for(const key of variants.slice(0,buttonCount)){
   const button=document.createElement('button')
   button.innerHTML='<b>'+key.toUpperCase()+'</b><span></span>'
@@ -543,11 +543,13 @@ function projectGroup(number,label,variants){
 async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
-  url.hash=target(selected()).id
+  if(hasVariations)url.hash=target(selected()).id
+  else if(!document.getElementById(url.hash.slice(1)))url.hash=fly.value?'work':''
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
     const codes=sections.map((entry,i)=>{
+      if(i===12&&!orbit)return ''
       if(i===12&&picked(i)==='a'&&validFall(fall))return 'P01 13A'+fall+' · Orbit — '+portfolioReview.orbitEffects[Number(fall)-1][0]
       if(i===18)return projectGroup('13',entry[1],[
         ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
@@ -566,7 +568,7 @@ async function copySelection(button,includePicks){
     codes.push(flyer.label)
     codes.push(positionChoice.selectedOptions[0].text.replace(' · ',' · Header position — '))
     const pageName=pages.selectedOptions[0]?.textContent||document.title
-    text=[pageName+' · '+root.dataset.theme,...codes,url.href].join('\n')
+    text=[pageName+' · '+root.dataset.theme,...codes.filter(Boolean),url.href].join('\n')
   }
   try{
     await navigator.clipboard.writeText(text)
@@ -587,7 +589,7 @@ render()
 syncLinks(preferences)
 root.classList.add('ready')
 function restoreSelector(params,initialLoad=false){
-  const available=portfolioReview.showSelector(params)&&(hasVariations||params.get('edit')==='1')
+  const available=portfolioReview.showSelector(params)&&(hasVariations||portfolioReview.currentPath==='/'||params.get('edit')==='1')
   $('aside').hidden=!available
   root.classList.toggle('can-mix',available)
   const compactFlight=initialLoad&&!library&&fly.value&&matchMedia('(max-height:600px)').matches

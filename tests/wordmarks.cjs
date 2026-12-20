@@ -15,21 +15,19 @@ async function check(browser){
     await page.goto(base+'/?edit=1'+hash)
     assert.equal(await page.getAttribute('#top','data-layout'),'b')
     assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
-    assert.equal(await page.getAttribute('#apps','data-layout'),'f')
-    assert.deepEqual(await page.locator('#sections option').allTextContents(),['13F · App screens'])
-    assert.equal(await page.locator('#jump-section').innerText(),'13F · App screens ↗')
+    assert.equal(await page.locator('#apps').count(),0)
+    assert.ok(await page.isHidden('#jump-section'))
     await page.keyboard.press('Escape')
     await page.keyboard.press('Enter')
-    assert.equal(await page.evaluate(()=>document.activeElement.id),'jump-section')
-    await page.keyboard.press('Enter')
-    assert.ok(await page.locator('#apps').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<80))
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'close')
+    assert.ok(await page.isVisible('#header-position'))
   }
   await page.setViewportSize({width:568,height:320})
   await page.locator('#copy').focus()
   assert.ok(await page.locator('#mixer').evaluate(el=>el.scrollTop>0))
   await page.keyboard.press('Escape')
   await page.keyboard.press('Enter')
-  assert.ok(await page.locator('#jump-section').evaluate(el=>{
+  assert.ok(await page.locator('#close').evaluate(el=>{
     const button=el.getBoundingClientRect()
     const mixer=el.closest('#mixer').getBoundingClientRect()
     return document.activeElement===el && button.top>=mixer.top && button.bottom<=mixer.bottom

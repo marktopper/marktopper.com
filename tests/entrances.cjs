@@ -25,7 +25,7 @@ async function verify(browser){
   await page.goto(base+'/')
   await started('.intro h1','lift')
   await started('#logo img','kiln-write')
-  await untouched('.portrait,.preview-window,.preview-copy,.app-fan,footer .social a')
+  await untouched('.portrait,.preview-window,.preview-copy,footer .social a')
   await scroll('.portrait',490)
   await started('.portrait','lift')
   await untouched('.profile .external')
@@ -40,18 +40,16 @@ async function verify(browser){
   await scroll('.preview-copy')
   await page.waitForTimeout(300)
   assert.equal(await page.evaluate(()=>starts.filter(e=>e.target===document.querySelector('.preview-copy')).length),1)
-  await scroll('.app-fan')
-  await started('.app-fan','launch-phones')
   await untouched('footer .social a')
   await scroll('.ride-actions')
   await page.waitForFunction(()=>document.querySelector('.ride-actions.entry-wait'))
-  await scroll('footer')
-  await started('footer .social a','lift')
-
+  await scroll('#writing')
   await page.waitForTimeout(300)
   await untouched('.ride-actions')
   await scroll('.ride-actions')
   await started('.ride-actions','lift')
+  await scroll('footer')
+  await started('footer .social a','lift')
 
   await page.goto(base+'/?mix=fegaddaaaaaafaaa')
   const readable=await page.evaluate(async()=>{
@@ -73,6 +71,7 @@ async function verify(browser){
     return visible>0
   })
   assert.ok(readable,'Project grid blank during a fling')
+  await page.goto(base+'/components/examples/clearance.html?mix=fegaddaaaaaafaaa')
   await scroll('.app-fan',517)
   await page.waitForTimeout(300)
   await untouched('.app-fan')

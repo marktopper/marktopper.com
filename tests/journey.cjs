@@ -44,9 +44,9 @@ async function verify(browser){
   // Ten-letter links published before this section still resolve to their original choices.
   await page.goto(base+'/?edit=1&mix=heaaaeddda#journey',{waitUntil:'domcontentloaded'})
   await page.waitForSelector('#intro[data-layout=f]')
-  assert.equal(await page.locator('#sections').inputValue(),'App screens')
+  assert.ok(await page.isVisible('#header-position'))
   assert.equal(await page.locator('#journey').getAttribute('data-layout'),'a')
-  assert.equal(await page.locator('.choices button:visible').count(),8)
+  assert.equal(await page.locator('.choices button:visible').count(),0)
   assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaeddda')
   assert.ok((await page.locator('.ride-actions a').last().getAttribute('href')).includes('mix=heaaaeddda'))
   assert.equal(await page.locator('.ride-actions a').first().getAttribute('href'),'https://journey-marktopper-com.vercel.app/')

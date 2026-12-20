@@ -2,6 +2,8 @@ const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const base=process.argv[2]||'http://127.0.0.1:4173'
 
+const gallery=base+'/components/examples/clearance.html'
+
 // Inspect the actual CSS transitions at a fixed point, independent of frame rate.
 async function checkOrbit(page){
   const fan=page.locator('.app-fan')
@@ -42,9 +44,9 @@ async function verify(browser){
   const page=await browser.newPage({viewport:{width:1440,height:910}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(base+'/#apps')
+  await page.goto(gallery+'#apps')
   await page.waitForSelector('.app-stage.running')
-  assert.equal(await page.isVisible('.launch'),true)
+  assert.equal(await page.isVisible('.launch'),false)
   assert.equal(await page.isVisible('#mixer'),false)
   const leading=page.locator('.device[data-slot="1"]')
   const field=page.locator('.orbit-sky')
@@ -79,12 +81,12 @@ async function verify(browser){
   await page.keyboard.press('Escape')
   assert.ok(await leading.evaluate(el=>document.activeElement===el))
   await page.click('.app-pause')
-  await page.locator('#writing').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+  await page.locator('#work').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
   await page.waitForSelector('.app-stage.running',{state:'detached'})
   await page.emulateMedia({reducedMotion:'reduce'})
-  await page.goto(base+'/?edit=1&mix=heaaaedddade#apps')
+  await page.goto(gallery+'?edit=1&mix=heaaaedddade#apps')
   assert.equal(await page.locator('#sections').inputValue(),'App screens')
-  assert.equal(await page.locator('#source').getAttribute('data-layout'),'a')
+  assert.equal(await page.locator('#work').getAttribute('data-layout'),'g')
   assert.equal(await page.locator('#apps').getAttribute('data-layout'),'a')
   assert.equal(await page.isVisible('.app-pause'),false)
   assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationName),'none')
@@ -162,7 +164,7 @@ async function verify(browser){
   assert.ok(await page.locator('.browse-apps').evaluate(el=>document.activeElement===el))
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
   phone.on('pageerror',e=>errors.push(e.message))
-  await phone.goto(base+'/#apps')
+  await phone.goto(gallery+'#apps')
   await phone.tap('.app-pause')
   await checkOrbit(phone)
   const controls=phone.locator('.app-controls [data-step="1"]')
@@ -184,7 +186,7 @@ async function verify(browser){
   await phone.waitForFunction(()=>document.querySelector('figure:not([hidden]) small').textContent==='02 / 15')
   await phone.tap('.app-close')
   await phone.emulateMedia({reducedMotion:'reduce'})
-  await phone.goto(base+'/?edit=1#apps')
+  await phone.goto(gallery+'?edit=1#apps')
   assert.equal(await phone.locator('.choices button:visible').count(),8)
   await phone.tap('.orbit-effects button:nth-child(3)')
   assert.equal(await phone.getAttribute('.orbit-sky','data-mode'),'3')
@@ -217,7 +219,7 @@ async function verify(browser){
   }
   for(const [width,height] of [[812,375],[844,390],[667,320],[390,844]]){
     await phone.setViewportSize({width,height})
-    await phone.goto(base+'/#apps')
+    await phone.goto(gallery+'#apps')
     await phone.tap('.browse-apps')
     for(let i=0;i<15;i++){
       const clear=await phone.evaluate(()=>{
@@ -233,7 +235,7 @@ async function verify(browser){
     await phone.tap('.app-close')
   }
   await page.setViewportSize({width:568,height:320})
-  await page.goto(base+'/#apps')
+  await page.goto(gallery+'#apps')
   await page.click('.browse-apps')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
@@ -244,7 +246,7 @@ async function verify(browser){
     return link.target==='_blank'&&box.top>=frame.top&&box.bottom<=frame.bottom
   }),'Original image link stays in view after advancing')
   const staticPage=await browser.newPage({javaScriptEnabled:false})
-  await staticPage.goto(base+'/#apps')
+  await staticPage.goto(gallery+'#apps')
   assert.equal(await staticPage.locator('.app-fallback a:visible').count(),7)
   assert.deepEqual(errors,[])
   console.log('App screenshots, carousel, viewer, touch swipe, keyboard, reduced motion and responsive layouts passed')

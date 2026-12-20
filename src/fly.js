@@ -17,13 +17,17 @@
     const width=root.clientWidth
     const route=root.dataset.fly
     const weave=route==='weave',loop=route==='loop'
-    const box=fan.getBoundingClientRect()
-    const center=box.left+box.width/2
     const level=innerHeight*(root.classList.contains('editing') ? .32 : .44)
-    const span=Math.max(150,box.height*.85)
-    const gate=box.top+box.height*.34
-    const offset=(level-gate)/span
-    const approach=smooth(1.55-Math.abs(offset))
+    // Only the standalone gallery examples need to steer through the phone row.
+    const box=fan?.getBoundingClientRect()
+    let lane=0,gate=0,span=0,approach=0
+    if(box){
+      span=Math.max(150,box.height*.85)
+      gate=box.top+box.height*.34
+      const offset=(level-gate)/span
+      approach=smooth(1.55-Math.abs(offset))
+      lane=box.left+box.width*(.5+(weave ? .046 : .018)*Math.sin(Math.PI*offset))
+    }
     const progress=scrollY/Math.max(620,innerHeight)
     const phase=progress*turn*(weave ? .69 : .36)
     const margin=Math.max(34,width*.055)
@@ -34,7 +38,6 @@
     const radius=loop ? amplitude : 0
     const sweep=width/2+(width/2-margin-radius)*bend+radius*Math.cos(roll)
     const arc=level+(loop ? radius*Math.sin(roll) : -.6*amplitude*Math.cos(phase))
-    const lane=center+box.width*(weave ? .046 : .018)*Math.sin(Math.PI*offset)
     const frames=cards.map(card=>card.getBoundingClientRect())
     // Draw the route into each visible row, including asymmetric F and H.
     let waypoint=sweep,closest=Infinity
@@ -66,9 +69,9 @@
     const delta=Math.atan2(Math.sin(aim-angle),Math.cos(aim-angle))
     angle+=delta*response
     // Open only as the nose enters the phone row. Superimpose on carousel motion.
-    const gap=smooth(1.18-Math.abs((y-gate)/span))
-    fan.toggleAttribute('data-passing',gap>.01)
-    fan.style.setProperty('--clearance',gap.toFixed(3))
+    const gap=box?smooth(1.18-Math.abs((y-gate)/span)):0
+    fan?.toggleAttribute('data-passing',gap>.01)
+    fan?.style.setProperty('--clearance',gap.toFixed(3))
     cards.forEach((card,i)=>{
       const r=frames[i]
       const near=r.width>0 && y>r.top-36 && y<r.bottom+20 && x>r.left-80 && x<r.right+80
@@ -81,7 +84,7 @@
     if(Math.hypot(dx,dy)>1)wake.push({time:now,x,y})
     trail.setAttribute('d',wake.length>1?'M'+wake.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L'):'')
     const moving=Math.hypot(dx,dy)>.25||Math.abs(delta)>.008||wake.length>0
-    layer.classList.toggle('resting',!moving&&(gap<.15||y<box.top+18))
+    layer.classList.toggle('resting',!moving&&(!box||gap<.15||y<box.top+18))
     plane.toggleAttribute('data-moving',moving)
     if(moving)schedule()
   }
@@ -97,8 +100,8 @@
     previousScroll=scrollY
     reverse=false
     x=y=undefined
-    fan.removeAttribute('data-passing')
-    fan.style.removeProperty('--clearance')
+    fan?.removeAttribute('data-passing')
+    fan?.style.removeProperty('--clearance')
     cards.forEach(card=>(card.closest('.work-preview')||card).classList.remove('flyover'))
     schedule()
   }
@@ -107,6 +110,6 @@
   reduced.addEventListener('change',reset)
   addEventListener('scroll',schedule,{passive:true})
   addEventListener('resize',schedule)
-  fan.addEventListener('animationend',schedule)
+  fan?.addEventListener('animationend',schedule)
   reset()
 })()
