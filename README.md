@@ -167,7 +167,7 @@ Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-se
 
 [Compare P03 20A–K](https://marktopper-com-2027.vercel.app/components/#P03-20A) in the component library. 20A keeps the original inline film. The ten alternatives are Board, Route, Ticket, Radar, Poster, Window, Strip, Runway, Signs and Studio. Select an example or scrub to 0:05 for the titles and 0:08 for the five app screens. The optional sixth letter of `case` selects the film in the standalone example. Run `node tests/film.cjs` to verify the ten alternatives.
 
-The project opens with the app hero. Select Play film to start the 18-second film in full screen. Use the slider or arrow keys to seek and Escape to close the full-screen view. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
+The project opens with the [P03 07A app hero](https://marktopper-com-2027.vercel.app/components/#P03-07A). A CSS border glow inspired by [Border Beam](https://libraries.dev/beam) follows Play film while the button is in view. It pauses during playback and stays still with reduced motion. Select Play film to start the 18-second film in full screen. Use the slider or arrow keys to seek and Escape to close the full-screen view. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
 
 ## Paper Flight examples
 

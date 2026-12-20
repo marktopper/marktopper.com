@@ -56,7 +56,9 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
         <h1>${esc(p.title)}</h1>
         <p>I ran the APIs, servers and admin tools behind flight updates and security wait times.</p>
         <div class="cph-actions">
-          <button type="button" class="watch" hidden><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
+          <button type="button" class="watch" hidden>
+            <span class="watch-beam" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
           ${firstTour?`<a href="#${firstTour}">Explore the app ↓</a>`:''}
         </div>
       </div>

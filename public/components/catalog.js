@@ -57,7 +57,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     add(cph,'P03 20'+letter.toUpperCase(),'Product film',style,'airport-film','#film',
       filmHints[i]+' Play or scrub to 0:08 to compare the screens.',{case:caseDefaults+letter})
   })
-  add(cph,'P03 07A','Heading','Classic','airport-hero','.cph-hero','Select Play film to open the full-screen player. Press Escape to return to the hero.')
+  add(cph,'P03 07A','Heading','Classic','airport-hero','.cph-hero','A rainbow beam follows the Play film button. Hover or focus to brighten it. Select it to watch the film and press Escape to return.')
   function project(i,hint){
     const [id,name,...styles]=sections[i]
     styles.forEach((style,j)=>{
