@@ -8,6 +8,13 @@ async function check(browser){
   page.on('pageerror',err=>errors.push(err.message))
   page.setDefaultTimeout(15000)
   const ready=code=>page.waitForFunction(code=>document.querySelector('iframe')?.dataset.ready===code,code)
+  if(!process.argv[2]){
+    // A cold library script must not leave the incoming view transition with a hidden body.
+    await page.route('**/components/library.js',async route=>{
+      await new Promise(resolve=>setTimeout(resolve,200))
+      await route.continue()
+    },{times:1})
+  }
   await page.goto(base+'/')
   await page.locator('#contact a[href^="/components/"]').click()
   await ready('P01 01F')
