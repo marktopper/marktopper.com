@@ -119,7 +119,7 @@ test('selected work cards use local media and link to project pages or the Brawl
   const gallery=html.split('<div class="work-previews">')[1].split('</div>')[0]
   const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
   const expected=[
-    'outcall','autoagents','copenhagen-airport','autoskills','rema-1000-med-vigo-online-shop',
+    'outcall','copenhagen-airport','rema-1000-med-vigo-online-shop',
     'shipper','sir','getpatched','hackeros','testparity','vulns-cc','dots-to','brawl-dots-to','mathphp','laravel-voyager'
   ]
   assert.deepEqual([...gallery.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]),expected)
@@ -128,10 +128,14 @@ test('selected work cards use local media and link to project pages or the Brawl
   assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
-  assert.equal(screenshots.length,20)
+  assert.equal(screenshots.length,18)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   const directory=readFileSync('dist/projects/index.html','utf8')
   assert.match(directory,/data-project-list/)
+  for(const slug of ['autoagents','autoskills']){
+    assert.ok(directory.includes('href="/projects/'+slug+'/"'))
+    assert.ok(directory.includes('src="/previews/'+slug+'.webp"'))
+  }
   assert.match(directory,/src="\/previews.js"/)
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/previews\.(css|js)/)
 })

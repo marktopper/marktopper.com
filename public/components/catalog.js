@@ -20,7 +20,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     intro:'Animated desktop illustration with a still version and a pause button.',
     about:'Portrait, short biography and external profile links.',
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
-    work:'Explore 15 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews.',
+    work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews.',
     apps:'Select a device or choose Browse to inspect the original screenshots.',
     experience:'Scroll through the staggered company marks, roles and dates.',
     explore:'Watch the tiles form a ring. Hover to pause or use the playback controls.',

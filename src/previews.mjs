@@ -18,12 +18,14 @@ const marks={
 }
 const image=(src,width,height)=>`<img loading="lazy" src="${src}" width="${width}" height="${height}" alt="">`
 const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
-const projects=[
+const directoryMedia=new Map([
+  ['autoagents',screen('autoagents',2476)],
+  ['autoskills',screen('autoskills',2356)]
+])
+const selectedWork=[
   ['outcall','Outcall','Agent infrastructure','Choose which files and network destinations a coding agent can reach.',screen('outcall',3110)],
-  ['autoagents','AutoAgents','Developer tools','Find specialist agents for the stack in your repository.',screen('autoagents',2476)],
   ['copenhagen-airport','Copenhagen Airport','Mobile APIs','The services behind flight updates and security wait times.',
     '<span class="window-phones">'+[0,2,1].map(n=>image('/showcase/cph/'+n+'.webp',460,1000)).join('')+'</span>'],
-  ['autoskills','AutoSkills','Developer tools','Match reusable skills, rules and tools to a project.',screen('autoskills',2356)],
   ['rema-1000-med-vigo-online-shop','REMA 1000 with Vigo','Grocery delivery','APIs for grocery orders, local deliveries and customer support.',
     image('/showcase/rema-home.webp',990,688)+image('/showcase/rema-web.webp',1076,786)],
   ['shipper','Shipper CLI','Developer tools','Preview a Laravel deployment from a YAML file before making changes.',screen('shipper',2803)],
@@ -42,7 +44,7 @@ const projects=[
 ]
 // The project directory can also supply a panorama and initials for older work.
 export function previewFrame(slug,name,arrow,panorama='',initials=''){
-  const media=projects.find(project=>project[0]===slug)?.[4]
+  const media=directoryMedia.get(slug)??selectedWork.find(project=>project[0]===slug)?.[4]
   const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)
   const mark=marks[slug]?`<svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg>`:initials
   return `<span class="preview-frame" aria-hidden="true">
@@ -52,7 +54,7 @@ export function previewFrame(slug,name,arrow,panorama='',initials=''){
       </span>`
 }
 export function previews(arrow){
-  const cards=projects.map(([slug,name,category,summary,,href='/projects/'+slug+'/'],i)=>{
+  const cards=selectedWork.map(([slug,name,category,summary,,href='/projects/'+slug+'/'],i)=>{
     return `<a class="work-preview" data-project="${slug}" href="${href}">
       ${previewFrame(slug,name,arrow)}
       <span class="preview-copy">
