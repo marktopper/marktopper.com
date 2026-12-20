@@ -1,0 +1,88 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const base=process.argv[2]||'http://127.0.0.1:4173'
+async function verify(browser){
+  const errors=[]
+  const page=await browser.newPage({viewport:{width:1440,height:940}})
+  page.on('pageerror',e=>errors.push(e.message))
+  for(const id of ['type','explore']){
+    const section=page.locator('#'+id)
+    const stage=section.locator('[data-playback]')
+    await page.goto(base+'/#'+id)
+    await section.locator('[data-playback=playing]').waitFor()
+    await page.waitForTimeout(720)
+    await section.locator('.film-toggle').click()
+    assert.equal(await stage.getAttribute('data-playback'),'paused')
+    const state=()=>section.evaluate(el=>[...el.querySelectorAll('[style]')].map(e=>e.style.cssText))
+    const snapshot=await state()
+    await page.waitForTimeout(280)
+    assert.deepEqual(await state(),snapshot)
+    await section.locator('.film-toggle').click()
+    await page.waitForFunction(selector=>{
+      const c=document.querySelector(selector+' canvas')
+      return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)
+    },'#'+id,{polling:250,timeout:14000})
+    await section.locator('[data-playback=finished]').waitFor({timeout:11000})
+    await section.locator('.film-replay').click()
+    await section.locator('[data-playback=playing]').waitFor()
+    await section.locator('.film-skip').click()
+    assert.equal(await stage.getAttribute('data-playback'),'finished')
+    await section.locator('.film-replay').click()
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Shift+Tab')
+    assert.ok(await section.locator('a:focus').count())
+    assert.equal(await stage.getAttribute('data-playback'),'finished')
+  }
+  await page.goto(base+'/?edit=1&mix=heaaaedddaded#explore')
+  assert.equal(await page.locator('#sections').inputValue(),'Explorer')
+  assert.equal(await page.locator('#apps').getAttribute('data-layout'),'d')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.click('.choices button:nth-child(3)')
+  await page.selectOption('#sections','Lettering')
+  await page.click('.choices button:nth-child(4)')
+  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddadeddc')
+  assert.match(await page.locator('.project-tiles a').first().getAttribute('href'),/mix=heaaaedddadeddc/)
+  const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
+  phone.on('pageerror',e=>errors.push(e.message))
+  await phone.goto(base+'/#explore')
+  await phone.tap('#explore .film-skip')
+  await phone.tap('.project-tiles a:first-child')
+  await phone.waitForURL('**/projects/laravel-voyager/')
+  await phone.emulateMedia({reducedMotion:'reduce'})
+  for(const id of ['type','explore']){
+    await phone.goto(base+'/?edit=1#'+id)
+    assert.equal(await phone.locator('#'+id+' .film-tools:visible').count(),0)
+    assert.equal(await phone.locator('.choices button:visible').count(),5)
+    for(const width of [320,390,540,768,1024,1440]){
+      await phone.setViewportSize({width,height:960})
+      for(const choice of await phone.locator('.choices button:visible').all()){
+        await choice.click()
+        const bad=await phone.locator('#'+id).evaluate(el=>{
+          const frame=el.querySelector('[data-playback]').getBoundingClientRect()
+          const fail=[]
+          if(document.documentElement.scrollWidth>innerWidth)fail.push('overflow')
+          for(const node of el.querySelectorAll('a,.type-line')){
+            const r=node.getBoundingClientRect()
+            if(r.left<frame.left||r.right>frame.right||r.top<frame.top||r.bottom>frame.bottom)fail.push('bounds '+node.outerHTML.slice(0,60))
+            if(node.tagName==='A'&&!node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))fail.push(node.href)
+          }
+          const labels=[...el.querySelectorAll('small')].map(node=>node.getBoundingClientRect())
+          for(const [i,r] of labels.entries()){
+            if(!r.width||r.left<frame.left||r.right>frame.right||r.bottom>frame.bottom)fail.push('label '+i)
+            for(const b of [...labels.slice(i+1),...[...el.querySelectorAll('a')].map(a=>a.getBoundingClientRect())]){
+              if(r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top)fail.push('label overlap '+i)
+            }
+          }
+          return fail
+        })
+        assert.deepEqual(bad,[],id+' '+width+' '+await choice.textContent()+' '+bad.join())
+      }
+    }
+  }
+  assert.deepEqual(errors,[])
+  console.log('Lettering, Explorer, pause, replay, keyboard, touch, shared layouts and reduced motion passed')
+}
+chromium.launch({channel:'chrome'}).then(async browser=>{
+  try{await verify(browser)}finally{await browser.close()}
+})

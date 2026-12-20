@@ -1,3 +1,4 @@
+import {typeFilm,explorer} from './src/features.mjs'
 import {apps} from './src/apps.mjs'
 import {source} from './src/source.mjs'
 import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises'
@@ -38,6 +39,8 @@ for(const scene of ['harbor','bridge','mill','studio','wave'])for(const night of
   await writeFile('dist/'+palette+'-still.svg',svg.replace(/<style>.*?<\/style>/s,'').replaceAll(/ style="animation-delay:[^"]*"/g,''))
 }
 const html=(await readFile('src/index.html','utf8'))
+.replace('@typeFilm',typeFilm())
+.replace('@explorer',explorer())
 .replace('@apps',apps())
 .replace('@source',source())
 .replace('@journey',journey())
@@ -61,6 +64,6 @@ ${i===0?`<p class="context" hidden>${note}</p><a class="external" hidden href="h
 .replace('@roles',jobs.map(([date,place,title,description],i)=>`
 <li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join(''))
 await writeFile('dist/index.html',html)
-for(const file of ['style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
+for(const file of ['style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 await buildArchive(html)

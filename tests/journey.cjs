@@ -49,8 +49,8 @@ async function verify(browser){
   assert.equal(await page.locator('#sections').inputValue(),'Writing')
   await page.locator('#prev').click()
   await page.locator('.choices button').nth(3).click()
-  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddadaa')
-  assert.ok((await page.locator('.ride-actions a').last().getAttribute('href')).includes('mix=heaaaedddadaa'))
+  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddadaaaa')
+  assert.ok((await page.locator('.ride-actions a').last().getAttribute('href')).includes('mix=heaaaedddadaaaa'))
   assert.equal(await page.locator('.ride-actions a').first().getAttribute('href'),'https://journey-marktopper-com.vercel.app/')
 
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})

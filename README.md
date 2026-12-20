@@ -39,8 +39,16 @@ Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The
 | 11 | Journey | Orbit | Paper | Parade | Serif | Wide |
 | 12 | Open source | Alpine | Print | Poster | Dusk | Wide |
 | 13 | App screens | Orbit | Dawn | Stack | Stage | Split |
+| 14 | Lettering | Alpine | Print | Center | Blue | Wide |
+| 15 | Explorer | Orbit | Ink | Halo | Dial | Strip |
 
-Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all thirteen choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older mixes with ten through twelve letters retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
+Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all fifteen choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older mixes with ten through fourteen letters retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
+
+## Lettering and Explorer
+
+Use `/?edit=1#type` for the [kinetic lettering study](https://x.com/javiiarchive/status/2129575896399196289) after Writing. The poster links to the full writing archive. Use `/?edit=1#explore` for the [project explorer](https://x.com/bogdan_qclay/status/2133890758469939503) after Experience. Its cover tiles link to seven projects. The final ring links to the project index in the center. Strip arranges the projects in rows.
+
+The sequences play once when visible. Pause, skip or replay from the controls. Reduced motion and keyboard navigation expose the settled layouts. The links are ordinary HTML and the canvases are decorative. Project slugs and inline icons are in src/features.mjs. The thumbnails reuse the archive panoramas. No footage from either reference is served.
 
 ## App screens
 
@@ -60,7 +68,7 @@ The lettering and orbit take inspiration from [Javi’s motion study](https://x.
 
 About A keeps the introduction inline. About E also displays the profile using the public portrait from marktopper.com. All Contact layouts include GitHub, LinkedIn, Toptal and X. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, Bridge, Mill, Studio and Wave have day, night and still versions generated in src/art.mjs and src/intro-art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
 
-For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs, node tests/journey.cjs, node tests/source.cjs and node tests/apps.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
+For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs, node tests/journey.cjs, node tests/source.cjs, node tests/apps.cjs and node tests/features.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
 
 ## Portfolio archive
 

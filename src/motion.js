@@ -15,12 +15,14 @@ const sections = [
   ['directory','Footer','Classic','Columns','Center','Panel','Index'],
   ['journey','Journey','Orbit','Paper','Parade','Serif','Wide'],
   ['source','Open source','Alpine','Print','Poster','Dusk','Wide'],
-  ['apps','App screens','Orbit','Dawn','Stack','Stage','Split']
+  ['apps','App screens','Orbit','Dawn','Stack','Stage','Split'],
+  ['type','Lettering','Alpine','Print','Center','Blue','Wide'],
+  ['explore','Explorer','Orbit','Ink','Halo','Dial','Strip']
 ]
-const defaults = 'aeaaaaaaaaaaa'
+const defaults = 'aeaaaaaaaaaaaaa'
 function normalizeMix(value){
   if(/^[abc]{7}$/.test(value))return (value.slice(0,3)+value.slice(4)).padEnd(defaults.length,'a')
-  if(/^[a-h][a-e]{9,12}$/.test(value))return value.padEnd(defaults.length,'a')
+  if(/^[a-h][a-e]{9,14}$/.test(value))return value.padEnd(defaults.length,'a')
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -33,7 +35,7 @@ const pages = $('#pages')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = 'abcdefgh'
 const choices = $('.choices')
-const active=library?[6,reader?8:7,9]:[0,1,11,2,12,3,10,4,5]
+const active=library?[6,reader?8:7,9]:[0,1,11,2,12,3,14,10,4,13,5]
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
@@ -361,7 +363,7 @@ if('IntersectionObserver' in window){
       observer.unobserve(target)
     }
   })
-  all('.work article,#experience li,.story,footer,section:not(#journey) h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
+  all('.work article,#experience li,.story,footer,section:not(#journey,#type,#explore) h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
 }
 // Keep the illustration attached to its card while the pointer moves.
 for(const plate of all('.plate')){

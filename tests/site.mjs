@@ -96,3 +96,15 @@ test('the app gallery keeps original images, captions and project links together
   assert.equal((section.match(/data-shot="/g)||[]).length,6)
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/apps\.(css|js)/)
 })
+
+test('Lettering and Explorer provide real links before scripts run',()=>{
+  const section=id=>html.split('<section id="'+id+'"')[1].split('</section>')[0]
+  assert.match(section('type'),/href="\/blog\/">Read all 223 posts/)
+  assert.match(section('type'),/aria-label="I write about software, from PHP to AI\."/)
+  const projects=JSON.parse(readFileSync('content/projects.json','utf8'))
+  const targets=[...section('explore').matchAll(/href="\/projects\/([^/]+)\/" aria-label="([^"]+)"/g)]
+  assert.equal(new Set(targets.map(m=>m[1])).size,7)
+  for(const [,slug,title] of targets)assert.equal(projects.find(p=>p.slug===slug).title,title)
+  assert.match(section('explore'),/href="\/projects\/" class="explore-all">All 48 projects/)
+  assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
+})
