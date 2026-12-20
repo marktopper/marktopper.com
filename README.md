@@ -19,3 +19,13 @@ Edit the introduction, articles and contact links in src/index.html. Edit projec
 ## Deployment
 
 Import this repository into a dedicated Vercel project. Use main for production. vercel.json specifies the build and dist output. No environment variables or custom domain are required.
+
+## Layout mixer
+
+Choose Mix layouts, select a section and compare A, B and C. Use the arrows to move between sections. Close with Escape or ×. The browser remembers selections on this device. Reset layouts restores all A choices and keeps the theme.
+
+Copy mix link shares the seven choices and current light or dark theme. For example, /?mix=abcabca&theme=dark&edit=1 opens the controls. The letters correspond to Introduction, About, Projects, AI approach, Experience, Writing and Contact. A shared URL overrides saved settings for that view. No account or database is required.
+
+About A lives inside the introduction. AI approach A puts notes underneath each project. Portrait layouts load Mark’s public GitHub avatar with a monogram fallback. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript.
+
+For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.

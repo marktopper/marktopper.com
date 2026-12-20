@@ -13,9 +13,21 @@ test('internal links and static assets resolve',()=>{
 })
 test('content and disclosures work without script rendering',()=>{
   for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','AutoAgents','AutoSkills','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
-  assert.equal(html.match(/<details>/g).length,3)
+  assert.equal(html.match(/<details><summary aria-label="Engineering note/g).length,3)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
 test('motion respects visitor preferences',()=>{
   for(const file of ['style.css','harbor.svg'])assert.match(readFileSync('dist/'+file,'utf8'),/prefers-reduced-motion:no-preference/)
+})
+test('the mixer and both harbor palettes are in the build',()=>{
+  assert.match(html,/id="mixer"/)
+  for(const id of ['intro','about','work','approach','experience','writing','contact']){
+    assert.ok(html.includes('id="'+id+'"'))
+  }
+  for(const name of ['harbor','night']){
+    assert.doesNotMatch(readFileSync('dist/'+name+'-still.svg','utf8'),/animation|keyframes/)
+  }
+  assert.match(readFileSync('dist/night.svg','utf8'),/#ffda91/)
+  assert.match(readFileSync('dist/harbor.svg','utf8'),/#ff6842/)
+  assert.doesNotMatch(html,/@(moon|controls|portrait|sliders)/)
 })

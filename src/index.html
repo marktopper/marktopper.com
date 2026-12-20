@@ -8,7 +8,18 @@
 <meta property="og:title" content="Mark Topper Diderichsen · Software Engineer">
 <meta property="og:description" content="AI developer tools, backend systems and engineering notes from Denmark.">
 <link rel="icon" href="/mark.svg">
+<script>
+  const preferences = new URLSearchParams(location.search)
+  function saved(key) {
+    try { return localStorage.getItem('mt27.' + key) } catch { return null }
+  }
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+  const theme = preferences.get('theme') || saved('theme')
+  const root = document.documentElement
+  root.dataset.theme = ['light','dark'].includes(theme) ? theme : systemTheme.matches ? 'dark' : 'light'
+</script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/layouts.css">
 <script defer src="/motion.js"></script>
 </head>
 <body>
@@ -16,28 +27,79 @@
 <header id="top">
 <a href="#top" aria-label="Mark Topper home"><img width="46" height="32" src="/mark.svg" alt=""></a>
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#writing">Writing</a></nav>
-<a href="mailto:mark@diderichsen.com" class="pill">Get in touch @arrow</a>
+<div class="tools"><button class="icon theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">@moon</button>
+<a href="mailto:mark@diderichsen.com" class="pill">Get in touch @arrow</a></div>
 </header>
 <main id="main">
-<div class="hero">
-<img class="scene" src="/harbor.svg" alt="A blue ink drawing of Copenhagen’s waterfront, a sailboat and a coral sun." width="880" height="560" fetchpriority="high">
+<div class="hero" id="intro" data-layout="a">
+<picture class="scene"><source class="still" srcset="/harbor-still.svg" media="(prefers-reduced-motion: reduce)"><source class="night" srcset="/night.svg" media="not all"><img src="/harbor.svg" alt="Copenhagen’s waterfront and a sailboat." width="880" height="560" fetchpriority="high"></picture>
 <div class="intro">
+<div data-hero="b" hidden>@portrait</div>
 <div class="mono country"><i aria-hidden="true"></i>Software engineer &nbsp; / &nbsp; Denmark</div>
 <h1>Mark Topper<span>.</span></h1>
-<p>I build tools for AI coding agents. At <a href="#experience">Eupry</a>, I work on backend systems.</p>
+<div data-hero="c" hidden class="roles"><span>AI developer tools</span><span>Backend systems</span><span>Infrastructure</span></div>
+<p id="bio">I build tools for AI coding agents. At <a href="#experience">Eupry</a>, I work on backend systems.</p>
 <div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub @arrow</a></div>
 </div>
 </div>
-<section id="work"><h2>Selected work</h2>
+<section id="about" data-layout="a" hidden>
+<h2>About me</h2>
+<div class="essay" hidden>@portrait<div><p>I’m Mark, a software engineer in Denmark. I build developer tools and work on backend systems at Eupry.</p>
+<p>At Novasa, I built services for Copenhagen Airport’s mobile app and for grocery deliveries. These days I work with temperature data. In both cases, the timing matters just as much as the reading itself.</p>
+<p>When I build tools for coding agents, I keep coming back to one question. Which decisions should still be mine?</p></div></div>
+<div class="principles" hidden>
+<details open><summary><span aria-hidden="true"></span>Choose the boundaries first</summary><p>When I let an agent work on a project, I want to choose which files and network destinations it can reach before it starts.</p></details>
+<details><summary><span aria-hidden="true"></span>Start with the repository</summary><p>I look at the stack and the assistant a team uses before suggesting agents or instructions.</p></details>
+<details><summary><span aria-hidden="true"></span>Follow the data into production</summary><p>At Eupry, I work on the services behind temperature monitoring and the infrastructure that keeps them running.</p></details>
+</div></section>
+<section id="work" data-layout="a"><h2>Selected work</h2>
 <div class="work">@projects</div></section>
-<section id="experience"><h2>Experience</h2><ol>@roles</ol></section>
-<section id="writing"><h2>Writing</h2>
-<a class="story" href="https://marktopper.com/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time>Turning My Portfolio Into an Interactive Bicycle Ride @arrow</a>
-<a class="story" href="https://marktopper.com/blog/codex-vaultwarden-local-credential-approvals/"><time class="mono" datetime="2026-12-10">10 Dec 2026</time>Letting Codex Request a Login Without Seeing the Password @arrow</a>
-</section>
+<section id="approach" data-layout="a" hidden><h2>How I build for agents</h2>
+<div class="workflow" hidden>
+<p>Here’s how I can give a coding agent a task in Outcall.</p>
+<ol><li><h3>Choose a folder</h3>Share the repository with the container.</li>
+<li><h3>Set network access</h3>Allow GitHub and block other outbound connections.</li>
+<li><h3>Review the work</h3>Inspect the requests the agent made and read the diff.</li></ol>
+</div>
+<div class="matrix" hidden>
+<table><thead><tr><th>Tool</th><th>What I choose</th><th>What the tool does</th></tr></thead>
+<tbody><tr><th>Outcall</th><td>Files and network access</td><td>Limits what an agent can reach</td></tr>
+<tr><th>AutoAgents</th><td>Stack and coding assistant</td><td>Recommends specialist agents</td></tr>
+<tr><th>AutoSkills</th><td>Project conventions and tasks</td><td>Finds reusable instructions and tools</td></tr></tbody></table>
+</div></section>
+<section id="experience" data-layout="a"><h2>Experience</h2>@controls<ol>@roles</ol></section>
+<section id="writing" data-layout="a"><h2>Writing</h2>@controls
+<div class="stories">
+<a class="story" href="https://marktopper.com/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time><span class="cover" aria-hidden="true">@bike</span>Turning My Portfolio Into an Interactive Bicycle Ride @arrow</a>
+<a class="story" href="https://marktopper.com/blog/codex-vaultwarden-local-credential-approvals/"><time class="mono" datetime="2026-12-10">10 Dec 2026</time><span class="cover" aria-hidden="true">@key</span>Letting Codex Request a Login Without Seeing the Password @arrow</a>
+</div></section>
 </main>
-<footer><h2>Get in touch</h2>
+<footer id="contact" data-layout="a"><h2>Get in touch</h2>
 <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com @arrow</a>
+<form hidden>
+<label>Subject<input name="subject" required maxlength="120"></label>
+<label>Message<textarea name="message" rows="4" required maxlength="1200"></textarea></label>
+<button class="pill dark">Open email draft @arrow</button>
+<p>Review and send from your email app, or write to <a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a>.</p>
+</form>
+<div class="social" hidden><a href="mailto:mark@diderichsen.com">Email @arrow</a><a href="https://github.com/marktopper">GitHub @arrow</a><a href="https://dk.linkedin.com/in/mark-topper-diderichsen-00754070">LinkedIn @arrow</a></div>
 <div class="base"><span>Mark Topper Diderichsen</span><a href="https://github.com/marktopper">GitHub @arrow</a><a href="#top">Back to top ↑</a></div>
 </footer>
+<aside aria-label="Layout mixer" hidden>
+<button class="launch pill dark" aria-expanded="false" aria-controls="mixer">@sliders Mix layouts</button>
+<div id="mixer" hidden>
+<div class="bar">
+<button class="icon" id="prev" aria-label="Previous section">←</button>
+<select aria-label="Choose section"></select>
+<button class="icon" id="next" aria-label="Next section">→</button>
+<div class="utilities">
+<button class="theme icon" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">@moon</button>
+<button id="close" class="icon" aria-label="Close mixer">×</button></div>
+</div>
+<div class="choices" role="group" aria-label="Layout"></div>
+<div class="bottom"><button id="reset">Reset layouts</button><button id="copy">Copy mix link @arrow</button></div>
+<input aria-label="Link to your mix" id="link" readonly hidden>
+<span class="sr" role="status"></span>
+</div>
+</aside>
 </body></html>

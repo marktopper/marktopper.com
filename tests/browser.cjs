@@ -1,0 +1,50 @@
+// Optional integration test. Run with the preview server already running.
+const {chromium} = require('playwright')
+const assert = require('node:assert/strict')
+const url = process.argv[2] || 'http://127.0.0.1:4173'
+
+async function verify(browser) {
+  const page = await browser.newPage({viewport:{width:1200,height:880},reducedMotion:'reduce'})
+  page.setDefaultTimeout(5000)
+  await page.goto(url+'/?mix=aaaaaaa&theme=light')
+  await page.click('nav a[href="#experience"]')
+  await page.click('.launch')
+  await page.selectOption('select',{index:4})
+  await page.click('.choices button:nth-child(2)')
+  await page.click('#mixer .theme')
+  await page.click('#close')
+  async function check(layout,theme){
+    assert.equal(await page.locator('#experience').getAttribute('data-layout'),layout)
+    assert.equal(await page.locator('html').getAttribute('data-theme'),theme)
+    assert.ok(await page.isVisible('.launch'))
+  }
+  await check('b','dark')
+  await page.goBack()
+  await check('a','light')
+  await page.goForward()
+  await check('b','dark')
+  await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
+  await page.click('.launch')
+  assert.equal(await page.locator('select').inputValue(),'Contact')
+  const auto=await browser.newPage({colorScheme:'light',reducedMotion:'reduce'})
+  await auto.goto(url)
+  await auto.click('.launch')
+  await auto.emulateMedia({colorScheme:'dark'})
+  await auto.waitForSelector('html[data-theme=dark]',{timeout:3000})
+  await auto.click('nav a[href="#experience"]')
+  await auto.waitForFunction(()=>document.querySelector('select').value==='Experience',null,{timeout:3000})
+  await auto.click('#close')
+  await auto.setViewportSize({width:1440,height:950})
+  await auto.click('nav a[href="#writing"]')
+  await auto.click('.launch')
+  assert.equal(await auto.locator('select').inputValue(),'Writing')
+  const plain=await browser.newPage({javaScriptEnabled:false,colorScheme:'dark'})
+  await plain.goto(url)
+  assert.ok(await plain.locator('.scene img').evaluate(img=>img.currentSrc.endsWith('/harbor.svg')))
+  assert.equal(await plain.locator('#work').getAttribute('data-layout'),'a')
+  assert.equal(await plain.locator('#writing').getAttribute('data-layout'),'a')
+  console.log('History, footer selection and static defaults passed')
+}
+chromium.launch({channel:'chrome'}).then(async browser=>{
+  try { await verify(browser) } finally { await browser.close() }
+})

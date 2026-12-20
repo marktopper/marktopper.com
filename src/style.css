@@ -92,7 +92,7 @@ h1{font-size:15vw;margin:19px 0 16px}
 }
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-.intro,.arrive{animation:appear .55s cubic-bezier(.22,1,.36,1)}
+.intro,.arrive{animation:appear .55s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes appear{from{transform:translateY(12px);opacity:.4}}
 }
 @media(prefers-reduced-motion:reduce){

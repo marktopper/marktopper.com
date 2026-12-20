@@ -1,6 +1,6 @@
 // Original line drawings. Coordinates use a fixed print scale.
-const paper='#faf9f4', ink='#1c45b1'
-function drawing(){
+
+function drawing(ink='#1c45b1'){
  let out=''
  const add=s=>{out+=s}
  const line=(x,y,u,v,w=1,c=ink)=>add(`<path d="M${x} ${y}L${u} ${v}" stroke="${c}" stroke-width="${w}"/>`)
@@ -8,25 +8,47 @@ function drawing(){
  const shape=(d,c=ink,s='none',w=1)=>add(`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`)
  return {add,line,rect,shape,get:()=>out}
 }
-export function harbor(){
- const {add,line,rect,shape,get}=drawing()
+export function harbor(night=false){
+ const ink=night?'#89aeff':'#1c45b1'
+ const paper=night?'#101929':'#faf9f4'
+ const {add,line,rect,shape,get}=drawing(ink)
  let seed=127
  const rnd=()=> (seed=seed*16807%2147483647)/2147483647
- add(`<svg class="harbor" aria-hidden="true" viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg"><defs>
+ add(`<svg class="harbor" aria-hidden="true" viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg"><style>
+ @media(prefers-reduced-motion:no-preference){
+ .boat{animation:sail 4.8s ease-out both}
+ .sky{animation:rise 1.6s cubic-bezier(.22,1,.36,1) both}
+ .birds{animation:fly 4.5s ease-out both}
+ .light{animation:light 3.2s ease-out both}
+ @keyframes light{0%,30%{opacity:0}55%{opacity:.7}100%{opacity:1}}
+ .waves{animation:ripple 2.2s ease-in-out 2 alternate}
+ @keyframes sail{from{transform:translate(78px,2px)}35%{transform:translate(30px,-5px)}70%{transform:translate(9px,2px)}}
+ @keyframes fly{from{transform:translate(-65px,18px)}}
+ @keyframes rise{from{opacity:0;transform:translateY(100px)}}
+ @keyframes ripple{to{transform:translateX(-11px);opacity:.62}}
+ }
+ </style><defs>
  <pattern id="etch" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 3L3 0" stroke="${ink}" stroke-width="1"/></pattern>
  <linearGradient id="wash"><stop stop-color="white" stop-opacity="0"/><stop offset=".29" stop-color="white"/></linearGradient>
  <mask id="edge"><rect width="880" height="560" fill="url(#wash)"/></mask></defs><g mask="url(#edge)">
- <circle cx="595" cy="205" r="104" fill="#ff6842"/>`)
+ <g class="sky"><circle cx="595" cy="205" r="104" fill="${night?'#ffda91':'#ff6842'}"/>`)
  for(let i=0;i<30;i++) {
  const y=228+i*2.7,x=Math.sqrt(104**2-(y-205)**2)
  line(595-x,y,595+x,y,.2+i*.065,paper)
  }
+ if(night)for(let j=0;j<52;j++){
+   const x=160+Math.abs(Math.sin(j*137.1))*700,y=18+Math.abs(Math.sin(j*9.38))*230
+   if(Math.hypot(x-595,y-205)>110)add(`<circle cx="${x}" cy="${y}" r="${j%3===0?2:1}" fill="#ffecbe"/>`)
+ }
+ add('</g>')
  for(const [x,y,w] of [[150,255,190],[305,190,115],[666,140,130],[734,213,185],[345,274,100]]){
  for(let j=0;j<7;j++)line(x+rnd()*w*.45,y-j*3,x+w*(.5+rnd()*.5),y-j*3,.7)
  }
+ add('<g class="birds">')
  for(const [x,y,k] of [[390,118,1],[440,96,.65],[464,130,.48],[275,235,.4]]){
  add(`<path transform="translate(${x} ${y}) scale(${k})" d="M-21 -5Q-5 -5 0 2Q7 -10 23 -10Q8 -6 1 7Q-8 -2 -21 -5" fill="${ink}"/>`)
  }
+ add('</g>')
  function tower(x,y,k){
  add(`<g transform="translate(${x} ${y}) scale(${k})">`)
  rect(-14,148,28,(370-y)/k-148)
@@ -62,7 +84,8 @@ export function harbor(){
  const cols=Math.floor(w/11),rows=Math.floor(h/16)
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
  const a=x+(i+.5)*(w-3)/cols-2.6,b=y+9+j*(h-5)/rows
- rect(a-1,b-1,7,11,paper);rect(a,b,5,9)
+ rect(a-1,b-1,7,11,paper);if(night && (i+j)%3===0)add(`<rect class="light" x="${a}" y="${b}" width="5" height="9" fill="#ffce79"/>`)
+ else rect(a,b,5,9)
  line(a+2.5,b,a+2.5,b+9,.7,paper);line(a,b+3,a+5,b+3,.8,paper)
  line(a-2,b+10,a+6,b+10,1.4)
  }
@@ -75,6 +98,7 @@ export function harbor(){
  }
  rect(85,384,795,6)
  for(let i=0;i<46;i++){const a=213+15*i;rect(a,377,3,17);line(a,380,a+13,380)}
+ add('<g class="waves">')
  for(let i=0;i<710;i++){
  const x=rnd()*900,y=392+Math.pow(rnd(),2)*163
  if(y>540 && rnd()>.2)continue
@@ -84,7 +108,7 @@ export function harbor(){
  const x=272+i*53
  for(let j=0;j<26;j++){const a=x+rnd()*22,y=391+rnd()*65;line(a,y,a+4+rnd()*15,y,1.6)}
  }
- add('<g class="boat">')
+ add('</g><g class="boat">')
  line(408,237,408,432,3)
  shape('M403 250Q342 330 302 399L403 410Z',paper,ink,2)
  shape('M414 269L417 408L488 403Q447 363 414 269Z',paper,ink,2)
