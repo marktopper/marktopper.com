@@ -91,3 +91,9 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) has a custom project page. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
 Use the film slider or arrow keys to seek, and Escape to close. In the walkthrough, swipe, choose a dot or use the arrow keys to change screens. Reduced motion uses stills with cuts. All five images and captions remain available without JavaScript. Run node tests/cph.cjs against the preview with the browser setup above.
+
+## Paper flight
+
+[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The existing public/ copy step serves public/flight/ directly. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page stays outside the page picker and sitemap.
+
+The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.

@@ -40,7 +40,11 @@ test('links, page anchors, assets and sitemap resolve throughout the build',()=>
   const problems=[]
   for(const filename of pages){
     const html=read('dist/'+filename)
-    assert.ok(sitemap.includes('/'+filename.replace('index.html','')+'</loc>'),filename)
+    const listed=sitemap.includes('/'+filename.replace('index.html','')+'</loc>')
+    if(filename==='flight/index.html'){
+      assert.equal(listed,false)
+      assert.ok(html.includes('<meta name="robots" content="noindex">'))
+    }else assert.ok(listed,filename)
     for(const [,value] of html.matchAll(/ (?:href|src|srcset)="([^"]+)"/g)){
       const u=new URL(value,'https://example.org/'+filename)
       if(u.origin!=='https://example.org')continue
