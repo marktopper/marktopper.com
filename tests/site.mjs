@@ -24,7 +24,7 @@ test('the mixer and both harbor palettes are in the build',()=>{
   for(const id of ['intro','about','work','experience','writing','contact']){
     assert.ok(html.includes('id="'+id+'"'))
   }
-  for(const name of ['harbor','night','bridge','bridge-night','mill','mill-night']){
+  for(const name of ['harbor','night','bridge','bridge-night','mill','mill-night','studio','studio-night','wave','wave-night']){
     assert.doesNotMatch(readFileSync('dist/'+name+'-still.svg','utf8'),/animation|keyframes/)
   }
   assert.match(readFileSync('dist/night.svg','utf8'),/#ffda91/)
@@ -43,5 +43,14 @@ test('every page is selectable and has one shared mixer',()=>{
       assert.equal(page.split('id="'+id+'"').length,2,path+' '+id)
     }
     assert.ok(page.includes('src="/motion.js"'))
+  }
+})
+
+test('About defaults to the local profile and contact lists all original profiles',()=>{
+  assert.match(html,/<section id="about" data-layout="e">/)
+  assert.match(html,/<div class="profile"><span class="portrait"><img src="\/work\/mark-topper-avatar.jpg"/)
+  const contact=html.split('<footer id="contact"')[1].split('</footer>')[0]
+  for(const path of ['github.com/marktopper','dk.linkedin.com/in/mark-topper-diderichsen-00754070','www.toptal.com/developers/resume/mark-topper-diderichsen','x.com/marktopper']){
+    assert.ok(contact.includes('href="https://'+path+'"'),path)
   }
 })

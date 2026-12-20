@@ -92,7 +92,7 @@
 .prose video{width:100%;max-height:460px}
 .step{border-block-start:1px solid var(--line)}
 .step summary{font-size:1em}
-.library{padding-bottom:72px}
+
 .library .reader>h1,.library .mast{overflow-wrap:anywhere}
 #main[data-heading=b] :is(.mast h1,.reader>h1){font-family:Georgia,serif;font-weight:400;letter-spacing:-.048em}
 #main[data-heading=c] :is(.mast,.reader>h1,.reader>.mono){text-align:center;text-wrap:balance}
@@ -130,3 +130,21 @@
 #main .prose{max-width:min(100%,74ch)}
 #main .line>span{min-width:0}
 @media print{.library{padding-bottom:0}#main[data-heading] .mast,#main[data-layout]>.prose{padding:0!important;background:white!important;border:0!important;font-size:11pt!important}}
+@media screen and (max-width:660px){
+  .library main{padding-block:32px 48px}
+  .library .mast h1{font-size:clamp(38px,11.2vw,56px);margin-bottom:12px;line-height:1.05}
+  .library .reader>h1{font-size:clamp(30px,8.35vw,44px);margin:10px 0 24px;line-height:1.1;text-wrap:pretty}
+  .mast p,.lead{font-size:18px;line-height:1.42}
+  .library .more{gap:4px 18px}
+  .back{margin-bottom:16px;min-height:44px}
+  .cards{gap:32px}
+  .line{padding-block:18px}
+  .prose pre{padding:14px;max-width:100%;font-size:15px}
+  .prose blockquote{margin-inline:0;padding-left:14px}
+  .prose .related a,.package a{padding-block:9px;display:inline-block;min-height:44px}
+  .related,.next,.package{gap:6px 14px}
+  .prose img{margin-block:1.1em}
+  .prose table{overscroll-behavior-inline:contain}
+  .filters{padding-bottom:16px}
+  .library footer{padding-bottom:26px}
+}

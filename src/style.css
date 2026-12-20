@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0 auto;width:min(87%,1320px);background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none}
-a,summary{transition:color .2s,background .2s}
+a,summary{transition:color .22s var(--soft),background-color .22s var(--soft)}
 a:hover,summary:hover,article a:hover{color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:5px}
 .skip{position:absolute;top:-150px;background:white;padding:10px;z-index:3}
@@ -15,7 +15,7 @@ nav a,.actions>a,.base a{padding-block:12px}
 .pill{display:inline-flex;gap:15px;border:1px solid;border-radius:32px;padding:10px 20px;font-size:15px;font-weight:500}
 .pill:hover,.dark{background:var(--ink);color:white;border-color:var(--ink)}
 .dark:hover{background:var(--blue);border-color:var(--blue)}
-.arrow{width:.9em;height:.9em;vertical-align:-.05em;transition:transform .28s}
+.arrow{width:.9em;height:.9em;vertical-align:-.05em;transition:transform .38s var(--ease)}
 a:hover .arrow{transform:translate(2px,-2px)}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(490px,42vw,650px)}
 .scene{position:absolute;width:64%;height:auto;right:-5%;bottom:3%;pointer-events:none}
@@ -92,8 +92,8 @@ h1{font-size:15vw;margin:19px 0 16px}
 }
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-.intro,.arrive{animation:appear .55s cubic-bezier(.22,1,.36,1) backwards}
-@keyframes appear{from{transform:translateY(12px);opacity:.4}}
+.intro,.arrive{animation:appear .68s var(--ease) backwards}
+@keyframes appear{from{transform:translateY(18px);opacity:.38}}
 }
 @media(prefers-reduced-motion:reduce){
 *{transition:color .12s,background-color .12s!important;transform:none!important}

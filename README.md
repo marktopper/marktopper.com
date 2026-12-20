@@ -22,7 +22,7 @@ Import this repository into a dedicated Vercel project. Use main for production.
 
 ## Layout mixer
 
-Open **Mix layouts** on any page. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Escape or × closes the mixer. Settings are saved in this browser when you change a layout. Reset layouts restores all ten choices to A and keeps the theme.
+Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The mixer and its launcher are hidden on ordinary visits. Pick a page, then use the numbered selector or arrows to choose a section. A through E change that section. Introduction also has F (Studio), G (Index) and H (Wave). Escape or × collapses it for this page. Settings are saved in this browser when you change a layout. New visitors and Reset layouts use About E and A everywhere else. Reset keeps the theme.
 
 | Number | Applies to | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Open **Mix layouts** on any page. Pick a page, then use the numbered selector or
 
 The last four choices are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all ten choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. A shared mix overrides saved settings for that view.
 
-About A puts the introduction in the hero. The portraits use Mark’s public GitHub avatar with a monogram fallback. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, bridge and mill illustrations have day, night and still versions generated in src/art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
+About A keeps the introduction inline. About E also displays the profile using the public portrait from marktopper.com. All Contact layouts include GitHub, LinkedIn, Toptal and X. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, Bridge, Mill, Studio and Wave have day, night and still versions generated in src/art.mjs and src/intro-art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
 
 For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
 

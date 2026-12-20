@@ -14,7 +14,8 @@ if(form){
   const fields=['q','category','filter'].map(name=>form.elements.namedItem(name))
   const normalize=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
   const labels=entries.map(e=>normalize(e.textContent+' '+(e.dataset.extra||'')))
-  function filter(){
+  let feedback
+  function filter(event){
     const [query,category,type]=fields.map(field=>field.value.trim())
     const words=normalize(query).split(/\s+/)
     let count=0
@@ -34,6 +35,11 @@ if(form){
     for(const entry of entries)entry.search=archiveSearch
     history.replaceState(null,'',url)
     document.querySelector('#link').hidden=true
+    const results=form.nextElementSibling
+    if(event&&results?.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      feedback?.cancel()
+      feedback=results.animate([{opacity:.7},{opacity:1}],{duration:270,easing:'cubic-bezier(.33,0,.2,1)'})
+    }
   }
   function restoreFilters(){
     const params=new URLSearchParams(location.search)
@@ -47,7 +53,7 @@ if(form){
   form.onreset=event=>{
     event.preventDefault()
     for(const field of fields)field.value=''
-    filter()
+    filter(event)
   }
   form.hidden=false
   restoreFilters()

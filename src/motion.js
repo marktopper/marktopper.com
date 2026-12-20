@@ -3,7 +3,7 @@ const all = selector => [...document.querySelectorAll(selector)]
 const library = document.body.classList.contains('library')
 const reader = $('.reader')
 const sections = [
-  ['intro','Introduction','Harbor','Portrait','Type','Bridge','Mill'],
+  ['intro','Introduction','Harbor','Portrait','Type','Bridge','Mill','Studio','Index','Wave'],
   ['about','About','Inline','Essay','Principles','Letter','Profile'],
   ['work','Projects','Gallery','Index','Cases','Prints','Feature'],
   ['experience','Experience','Rows','Carousel','Timeline','Badges','Ledger'],
@@ -14,10 +14,10 @@ const sections = [
   ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
   ['directory','Footer','Classic','Columns','Center','Panel','Index']
 ]
-const defaults = 'a'.repeat(sections.length)
+const defaults = 'aeaaaaaaaa'
 function normalizeMix(value){
   if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaa'
-  if(/^[a-e]{10}$/.test(value))return value
+  if(/^[a-h][a-e]{9}$/.test(value))return value
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -28,7 +28,7 @@ const launch = $('.launch')
 const select = $('#sections')
 const pages = $('#pages')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const variants = 'abcde'
+const variants = 'abcdefgh'
 const choices = $('.choices')
 const active=library?[6,reader?8:7,9]:[0,1,2,3,4,5]
 const selected=()=>active[select.selectedIndex]
@@ -64,7 +64,15 @@ let paused=saved('pause')==='yes'
 const scenes={
   a:['harbor','night','Copenhagen’s waterfront and a sailboat.'],
   d:['bridge','bridge-night','A train crosses the sound above a sailboat.'],
-  e:['mill','mill-night','A windmill on the Danish coast.']
+  e:['mill','mill-night','A windmill on the Danish coast.'],
+  f:['studio','studio-night','A smiling desktop computer, plant and steaming coffee.'],
+  h:['wave','wave-night','']
+}
+// Request only the active scene, even for a saved layout or theme.
+if(!library){
+  const image=new Image(880,560)
+  image.fetchPriority='high'
+  $('.scene').append(image)
 }
 function setScene(){
   if(library)return
@@ -78,7 +86,6 @@ function setScene(){
   const file='/'+stem+(paused||reduced.matches?'-still':'')+'.svg'
   image.alt=scene[2]
   if(image.getAttribute('src')!==file)image.src=file
-  $('.scene source')?.remove()
   play.title=paused?'Play scene':'Pause scene'
   play.setAttribute('aria-label',play.title)
   all('.play path').forEach((path,i)=>path.toggleAttribute('hidden',i!==Number(paused)))
@@ -121,20 +128,30 @@ reduced.onchange=()=>{
   setScene()
   if(reduced.matches)document.getAnimations().forEach(a=>a.cancel())
 }
-function animate(el,carousel=false){
+const enterEase='cubic-bezier(.16,1,.3,1)'
+const changeEase='cubic-bezier(.37,0,.18,1)'
+function animate(el,direction=0){
   if(!el||reduced.matches||!el.animate)return
-  el.animate([{opacity:.42,transform:carousel?'translateX(26px)':'translateY(12px)'},{opacity:1,transform:'none'}],
-    {duration:380,easing:'cubic-bezier(.22,1,.36,1)'})
+  el.animate([{opacity:.42,transform:direction?'translateX('+direction*Math.min(innerWidth*.04,28)+'px)':'translateY(16px)'},{opacity:1,transform:'none'}],
+    {duration:500,easing:enterEase})
 }
 function carousel(section,slides,enabled){
   const turn=$(section+' .turn')
   turn.hidden=!enabled
   let current=0
+  const track=slides[0].parentElement
   function move(delta){
+    const from=delta?track.getBoundingClientRect().height:0
+    track.getAnimations?.().forEach(animation=>animation.cancel())
     current=(current+delta+slides.length)%slides.length
     slides.forEach((s,i)=>s.hidden=enabled && current!==i)
     turn.querySelector('span').textContent=(current+1)+' / '+slides.length
-    if(delta)animate(slides[current],true)
+    if(delta&&!reduced.matches&&track.animate){
+      const to=track.getBoundingClientRect().height
+      if(from!==to)track.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],
+        {duration:420,easing:changeEase})
+      animate(slides[current],delta)
+    }
   }
   turn.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
   move(0)
@@ -150,23 +167,17 @@ function render(changed=-1){
   const [hero,about,work,jobs,writing,contact]=mix
   setScene()
   all('[data-hero]').forEach(el=>el.hidden=el.dataset.hero!==hero)
-  $('#bio').hidden=about!=='a'
+  $('#bio').hidden=about!=='a' && about!=='e'
   $('#about').hidden=about==='a'
   for(const [j,name] of ['essay','principles','dispatch','profile'].entries())$('.'+name).hidden=about!==variants[j+1]
   all('#about .portrait').forEach(el=>el.hidden=hero==='b')
-  for(const portrait of all('[data-photo]')){
-    if(!portrait.closest('[hidden]') && !portrait.src){
-      portrait.onerror=()=>portrait.hidden=true
-      portrait.src=portrait.dataset.photo
-    }
-  }
   all('.case').forEach(el=>el.hidden=work!=='c')
   all('.work article:first-child :is(.context,.external)').forEach(el=>el.hidden=work!=='e')
   if(changed===-1 || changed===3)carousel('#experience',all('#experience li'),jobs==='b')
   if(changed===-1 || changed===4)carousel('#writing',all('.story'),writing==='c')
   $('.email').hidden=!'ade'.includes(contact)
   $('#contact form').hidden=contact!=='b'
-  $('.social').hidden=!'ce'.includes(contact)
+  $('.social a:first-child').hidden=contact!=='c'
   $('.copyEmail').hidden=contact!=='e'
   $('.postmark').hidden=contact!=='d'
 }
@@ -196,8 +207,10 @@ function showSection(i,scroll=true){
   select.selectedIndex=active.indexOf(i)
   const [,label,...names]=sections[i]
   choices.setAttribute('aria-label',label+' layout')
+  choices.dataset.count=names.length
   Array.from(choices.children).forEach((b,j)=>{
-    b.querySelector('span').textContent=names[j]
+    b.hidden=j>=names.length
+    b.querySelector('span').textContent=names[j]||''
     b.setAttribute('aria-pressed',String(variants[j]===mix[i]))
   })
   if(scroll){
@@ -212,14 +225,15 @@ for(const key of variants){
   button.innerHTML='<b>'+key.toUpperCase()+'</b><span></span>'
   button.onclick=()=>{
     const i=selected()
+    if(button.hidden)return
     mix=mix.slice(0,i)+key+mix.slice(i+1)
     save('mix',mix)
     render(i)
     showSection(i)
     syncURL(true)
-    if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package').forEach((el,j)=>{
+    if(!reduced.matches)target(i).querySelectorAll('article,li,.story,.entry,.package,.index-links a,.social a,.profile>div').forEach((el,j)=>{
       if(j<6&&!el.hidden)el.animate([{opacity:.3,transform:'translateY(19px)'},{opacity:1,transform:'none'}],
-        {duration:440,delay:55*j,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})
+        {duration:540,delay:50*j,easing:enterEase,fill:'backwards'})
     })
   }
   choices.append(button)
@@ -258,6 +272,10 @@ pages.onchange=()=>{
 }
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
+  if(open){
+    $('aside').hidden=false
+    root.classList.add('can-mix')
+  }
   launch.hidden=open
   mixer.hidden=!open
   root.classList.toggle('editing',open)
@@ -286,7 +304,7 @@ $('#reset').onclick=()=>{
   render()
   showSection(active[0])
   syncURL(true)
-  $('#mixer [role=status]').textContent='All sections reset to A'
+  $('#mixer [role=status]').textContent='Layouts reset. About uses E and all other sections use A.'
 }
 let copiedTimer
 $('#copy').onclick=async()=>{
@@ -310,7 +328,6 @@ themeUI()
 render()
 syncLinks(preferences)
 root.classList.add('ready')
-$('aside').hidden=false
 const startEditing=preferences.get('edit')==='1'
 edit(startEditing,startEditing)
 function alignToLink(){
@@ -341,7 +358,7 @@ if('IntersectionObserver' in window){
       observer.unobserve(target)
     }
   })
-  all('.work article,#experience li,.story,footer,section h2,.essay,.dispatch,.profile,.entry,.package,.prose h2,.gallery a,.next,#main>.line,.reader .panorama').forEach(el=>observer.observe(el))
+  all('.work article,#experience li,.story,footer,section h2,.essay,.dispatch,.profile,.principles details,.entry,.package,.prose h2,.prose h3,.step,.gallery a,.next,#main>.line,.reader .panorama,.more,.related,.index-links a').forEach(el=>observer.observe(el))
 }
 // Keep the illustration attached to its card while the pointer moves.
 for(const plate of all('.plate')){
@@ -355,4 +372,29 @@ for(const plate of all('.plate')){
     plate.style.removeProperty('--pitch')
     plate.style.removeProperty('--yaw')
   }
+}
+
+// Keep native summary semantics and ease both directions, including reversals.
+for(const details of all('.principles details,details.step')){
+  const summary=details.querySelector('summary')
+  let tween,closing=false
+  summary.addEventListener('click',event=>{
+    if(reduced.matches||!details.animate)return
+    event.preventDefault()
+    const from=details.getBoundingClientRect().height
+    const expand=!details.open||closing
+    tween?.cancel()
+    details.open=expand
+    const to=details.getBoundingClientRect().height
+    details.open=true
+    closing=!expand
+    tween=details.animate([{height:from+'px',overflow:'clip'},{height:to+'px',overflow:'clip'}],
+      {duration:expand?440:320,easing:changeEase})
+    const current=tween
+    tween.onfinish=tween.oncancel=()=>{
+      if(current!==tween)return
+      details.open=expand
+      closing=false
+    }
+  })
 }

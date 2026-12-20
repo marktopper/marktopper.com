@@ -167,7 +167,7 @@ export function buildArchive(home){
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
-    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>${mixer}<script>${archiveScript}</script></body></html>`
+    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
   function page(path,title,body,description=title){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)

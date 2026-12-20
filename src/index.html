@@ -26,7 +26,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-e]{10})$/.test(value)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -35,7 +35,6 @@
 </script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/layouts.css">
-<script defer src="/motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +46,7 @@
 </header>
 <main id="main">
 <div class="hero" id="intro" data-layout="a">
-<picture class="scene"><source srcset="/night-still.svg" media="(prefers-color-scheme: dark)"><img src="/harbor-still.svg" alt="Copenhagen’s waterfront and a sailboat." width="880" height="560" fetchpriority="high"></picture>
+<div class="scene"><noscript><picture><source srcset="/night-still.svg" media="(prefers-color-scheme: dark)"><img src="/harbor-still.svg" alt="Copenhagen’s waterfront and a sailboat." width="880" height="560" fetchpriority="high"></picture></noscript></div>
 <button hidden class="play icon" aria-label="Pause scene" title="Pause scene"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2h3v12H4zm5 0h3v12H9z"/><path hidden d="M4 2l10 6-10 6z"/></svg></button>
 <div class="intro">
 <div data-hero="b" hidden>@portrait</div>
@@ -57,8 +56,13 @@
 <p id="bio">I build tools for AI coding agents. At <a href="#experience">Eupry</a>, I work on backend systems.</p>
 <div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub @arrow</a></div>
 </div>
+<div data-hero="g" hidden class="index-links">
+<a href="/projects/"><span>Projects</span><small class="mono">@projectCount</small> @arrow</a>
+<a href="/blog/"><span>Writing</span><small class="mono">@articleCount</small> @arrow</a>
+<a href="/resume/"><span>Résumé</span> @arrow</a>
 </div>
-<section id="about" data-layout="a" hidden>
+</div>
+<section id="about" data-layout="e">
 <h2>About me</h2>
 <div class="essay" hidden>@portrait<div><p>I’m Mark, a software engineer in Denmark. I build developer tools and work on backend systems at Eupry.</p>
 <p>At Novasa, I built services for Copenhagen Airport’s mobile app and for grocery deliveries. These days I work with temperature data. In both cases, the timing matters just as much as the reading itself.</p>
@@ -70,7 +74,7 @@
 </div>
 <div class="dispatch" hidden><p>From flight times at Copenhagen Airport to temperature readings at Eupry, I’ve worked on the services behind the numbers people rely on.</p>
 <div><p>In my own projects, I build tools that let developers choose what their coding agents can access.</p><a class="external" href="/ride/">Read my career story @arrow</a></div></div>
-<div class="profile" hidden>@portrait<div><h3>Mark Topper Diderichsen</h3><p>Senior Software Developer at Eupry · Denmark</p><p>I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.</p><a class="external" href="/resume/">View résumé @arrow</a></div></div>
+<div class="profile">@portrait<div><h3>Mark Topper Diderichsen</h3><p>Senior Software Developer at Eupry · Denmark</p><p>I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.</p><a class="external" href="/resume/">View résumé @arrow</a></div></div>
 </section>
 <section id="work" data-layout="a"><h2>Selected work</h2>
 <div class="work">@projects</div>
@@ -93,8 +97,8 @@
 <button class="pill dark">Open email draft @arrow</button>
 <p>Review and send from your email app, or write to <a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a>.</p>
 </form>
-<div class="social" hidden><a href="mailto:mark@diderichsen.com">Email @arrow</a><a href="https://github.com/marktopper">GitHub @arrow</a><a href="https://dk.linkedin.com/in/mark-topper-diderichsen-00754070">LinkedIn @arrow</a></div>
-<div class="base"><span>Mark Topper Diderichsen</span><a href="https://github.com/marktopper">GitHub @arrow</a><a href="#top">Back to top ↑</a></div>
+<div class="social"><a hidden href="mailto:mark@diderichsen.com">Email @arrow</a><a href="https://github.com/marktopper">GitHub @arrow</a><a href="https://dk.linkedin.com/in/mark-topper-diderichsen-00754070">LinkedIn @arrow</a><a href="https://www.toptal.com/developers/resume/mark-topper-diderichsen">Toptal @arrow</a><a href="https://x.com/marktopper">X @arrow</a></div>
+<div class="base"><span>Mark Topper Diderichsen</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <aside aria-label="Layout mixer" hidden>
 <button class="launch pill dark" aria-expanded="false" aria-controls="mixer">@sliders Mix layouts</button>
@@ -114,4 +118,13 @@
 <span class="sr" role="status"></span>
 </div>
 </aside>
+<script>
+  function stillScene(){
+    const image=new Image(880,560)
+    image.alt='Copenhagen’s waterfront and a sailboat.'
+    image.src=root.dataset.theme==='dark'?'/night-still.svg':'/harbor-still.svg'
+    document.querySelector('.scene').append(image)
+  }
+</script>
+<script defer src="/motion.js" onerror="stillScene()"></script>
 </body></html>

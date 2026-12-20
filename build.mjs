@@ -1,5 +1,6 @@
 import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises'
 import {buildArchive, projectCount, articleCount} from './src/archive.mjs'
+import {introArt} from './src/intro-art.mjs'
 import {harbor, plates} from './src/art.mjs'
 await mkdir('dist',{recursive:true})
 const projects = [
@@ -25,17 +26,18 @@ const art=plates()
 for (const [i,svg] of art.entries()) await writeFile('dist/'+i+'.svg',svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
 const icon = path => `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`
 const controls = '<div class="turn" hidden><button class="icon" aria-label="Previous slide">←</button><span class="mono" aria-live="polite"></span><button class="icon" aria-label="Next slide">→</button></div>'
-const portrait = '<span class="portrait"><img data-photo="https://avatars.githubusercontent.com/u/2232539?s=320" width="160" height="160" alt="" referrerpolicy="no-referrer"></span>'
-for(const scene of ['harbor','bridge','mill'])for(const night of [true,false]){
+const portrait = '<span class="portrait"><img src="/work/mark-topper-avatar.jpg" loading="lazy" width="160" height="160" alt="" referrerpolicy="no-referrer"></span>'
+for(const scene of ['harbor','bridge','mill','studio','wave'])for(const night of [true,false]){
   const palette=scene==='harbor'?(night?'night':'harbor'):scene+(night?'-night':'')
-  const svg=harbor(night,scene)
+  const drawing=['studio','wave'].includes(scene)?introArt(scene,night):harbor(night,scene)
+  const svg=drawing.replace(/\d+\.\d{4,}/g,value=>String(Number(Number(value).toFixed(2))))
   await writeFile('dist/'+palette+'.svg',svg)
   await writeFile('dist/'+palette+'-still.svg',svg.replace(/<style>.*?<\/style>/s,'').replaceAll(/ style="animation-delay:[^"]*"/g,''))
 }
 const html=(await readFile('src/index.html','utf8'))
 .replaceAll('@arrow',arrow)
-.replace('@projectCount',projectCount)
-.replace('@articleCount',articleCount)
+.replaceAll('@projectCount',projectCount)
+.replaceAll('@articleCount',articleCount)
 .replaceAll('@controls',controls)
 .replace('@bike',icon('<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16 9 8l4 8H5m8 0 4-8H9L8 5m-2 0h4m9 11L16 4h3"/>'))
 .replace('@key',icon('<circle cx="16" cy="8" r="6"/><path d="M10 9 2 17v5h5v-3h3v-3l3-3M17 7l1-1"/>'))
@@ -44,7 +46,7 @@ const html=(await readFile('src/index.html','utf8'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))
 .replace('@projects',projects.map(([name,domain,summary,note],i)=>`
 <article>
-<a href="/projects/${name.toLowerCase()}/"><span class="plate"><img src="/${i}.svg" alt="" width="360" height="200"></span>
+<a href="/projects/${name.toLowerCase()}/"><span class="plate"><img src="/${i}.svg" alt="" width="360" height="200" loading="lazy" decoding="async"></span>
 <h3>${name} ${arrow}</h3></a>
 <p>${summary}</p>
 <p class="case" hidden>${cases[i]}</p>

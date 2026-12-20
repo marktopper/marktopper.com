@@ -1,5 +1,6 @@
-[hidden],html:not(.ready) .theme,.moon+.sun,[data-theme=dark] .moon{display:none!important}
-:root{color-scheme:light;--peach:#ffdfbf;--rust:#622513;--surface:white;--tint:#e7edff;--shadow:0 10px 40px #111e3526;--ease:cubic-bezier(.22,1,.36,1);scroll-padding-top:22px;scroll-padding-bottom:100px}
+html:not(.ready) .theme{visibility:hidden}
+[hidden],.moon+.sun,[data-theme=dark] .moon{display:none!important}
+:root{color-scheme:light;--peach:#ffdfbf;--rust:#622513;--surface:white;--tint:#e7edff;--shadow:0 10px 40px #111e3526;--ease:cubic-bezier(.16,1,.3,1);--change:cubic-bezier(.37,0,.18,1);--soft:cubic-bezier(.33,0,.2,1);scroll-padding-top:22px;scroll-padding-bottom:100px}
 :root[data-theme=dark]{color-scheme:dark;--peach:#442b2a;--rust:#ffbe96;--paper:#101929;--ink:#f4f4ed;--blue:#a8c4ff;--line:#364459;--muted:#c0ccdf;--surface:#1d293e;--tint:#273d60;--shadow:0 12px 40px #02071188}
 [data-theme=dark] .sun{display:block!important}
 [data-theme=dark] header img,[data-theme=dark] .plate img{filter:invert(1) hue-rotate(180deg)}
@@ -16,11 +17,13 @@ header nav{margin-left:120px}
 .tools{gap:16px}
 .icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:20px}
 .icon:hover{background:var(--tint)}
+.hero:not([data-layout=h]) .scene{aspect-ratio:880/560}
 .scene img{display:block;width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body{padding-bottom:80px}
-.editing body{padding-bottom:270px}
-.editing{scroll-padding-bottom:250px}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+.can-mix:not(.editing) body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.editing body{padding-bottom:calc(330px + env(safe-area-inset-bottom,0px))}
+.editing{scroll-padding-bottom:310px}
 aside{position:fixed;z-index:5;right:clamp(12px,2.4vw,36px);bottom:max(15px,env(safe-area-inset-bottom));letter-spacing:-.02em}
 .launch{box-shadow:var(--shadow);gap:10px;padding-block:12px}
 #mixer{width:min(424px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:10px 14px;font-size:14px;font-weight:500;max-height:85dvh;overflow:auto}
@@ -88,9 +91,10 @@ form{max-width:660px}
 input,textarea{display:block;width:100%;background:var(--surface);border-radius:10px;border:1px solid var(--muted);padding:12px;margin:6px 0 18px;font-size:16px}
 form p{margin-top:16px}
 form a{text-decoration:underline}
-.social{width:fit-content;max-width:100%;gap:clamp(14px,4vw,60px);padding:20px 6%;background:var(--surface);box-shadow:var(--shadow);border-radius:80px;font-size:clamp(14px,2.6vw,38px);margin:56px auto;flex-wrap:wrap;justify-content:center}
+.social{gap:16px 3vw;margin-top:28px;flex-wrap:wrap;font-size:clamp(17px,1.6vw,24px)}
+.social a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}
+#contact[data-layout=c] .social{width:fit-content;max-width:100%;gap:clamp(14px,4vw,60px);padding:20px 6%;background:var(--surface);box-shadow:var(--shadow);border-radius:80px;font-size:clamp(16px,2.2vw,34px);margin:56px auto;flex-wrap:wrap;justify-content:center}
 #contact[data-layout=c] h2{text-align:center}
-#contact[data-layout=c] .base a:first-of-type{display:none}
 @media(max-width:950px){
 header nav{margin-left:0;gap:16px}
 .tools{gap:6px}
@@ -122,7 +126,7 @@ nav a{position:relative}
 nav a:after{content:'';position:absolute;inset:auto 0 7px;height:2px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
 nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 .intro{animation:none}
-.intro>*,.portrait,details[open] p{animation:lift .62s var(--ease) backwards}
+.intro>*,.portrait,details[open] p{animation:lift .7s var(--ease) backwards}
 #mixer,.launch{animation:lift .28s var(--ease) backwards}
 .intro h1{animation-delay:80ms}
 .intro p{animation-delay:150ms}
@@ -208,7 +212,6 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 .postmark{position:absolute;top:8%;right:5%;color:var(--blue);display:flex;align-items:center;gap:10px;font:12px monospace;text-transform:uppercase;letter-spacing:.14em}
 #contact[data-layout=e] .email{font:clamp(22px,6.1vw,94px)/1.18 Georgia,serif;letter-spacing:-.055em}
 #contact[data-layout=e] .social{padding:0;background:none;box-shadow:none;font-size:20px;margin:32px 0;gap:28px}
-#contact[data-layout=e] .base a:first-of-type,#contact[data-layout=e] .social a:first-child{display:none}
 .copyEmail{margin-top:20px}
 @media(max-width:800px){
  .play{bottom:2%}
@@ -232,7 +235,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 @media(max-width:420px){
  #mixer{padding:9px}
  .bar .icon{width:36px}
- .bar select{font-size:15px;max-width:calc(100% - 144px)}
+ .bar select{font-size:16px;max-width:calc(100% - 144px)}
  .choices{gap:3px}
  #pages{font-size:16px}
  .email{font-size:7vw}
@@ -299,4 +302,152 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
    .library:before{content:'';position:fixed;inset:0 0 auto;background:var(--blue);height:3px;z-index:4;transform-origin:left;animation:read-page linear both;animation-timeline:scroll(root)}
    @keyframes read-page{from{transform:scaleX(0)}to{transform:scaleX(1)}}
  }
+}
+
+/* The index reads like a contents page. Each count comes from the archive. */
+.hero[data-layout=g]{display:grid;grid-template-columns:52% 1fr;gap:8%;padding-block:clamp(56px,6vw,92px)}
+.hero[data-layout=g] .intro{padding:0}
+.hero[data-layout=g] h1{max-width:5ch;font:400 clamp(108px,11.8vw,178px)/.87 Georgia,serif;letter-spacing:-.08em;margin:28px 0}
+.index-links a{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);font-size:clamp(28px,3vw,54px);line-height:1.15;letter-spacing:-.055em;padding-block:28px}
+.index-links a:last-child{border-bottom:1px solid var(--line)}
+.index-links a span{margin-right:auto}
+.index-links .arrow{color:var(--blue);width:.7em}
+.index-links small{font-size:15px}
+.hero[data-layout=f] .scene{width:58%;right:-2%;bottom:6%}
+.hero[data-layout=f] h1{font-size:clamp(62px,7.9vw,122px)}
+.hero[data-layout=f] .intro p{max-width:16em}
+.hero[data-layout=h]{display:grid;text-align:center;justify-items:center;align-items:start;min-height:0}
+.hero[data-layout=h] .intro{padding:clamp(58px,6vw,105px) 0 0}
+.hero[data-layout=h] :is(.country,.actions){justify-content:center}
+.hero[data-layout=h] h1{font-size:min(12vw,180px);letter-spacing:-.078em}
+.hero[data-layout=h] p{max-width:25em;margin-inline:auto}
+.hero[data-layout=h] .scene{position:relative;grid-row:2;width:100%;right:auto;bottom:auto;margin:0}
+.hero[data-layout=h] .scene img{height:auto;aspect-ratio:880/350}
+.choices[data-count="8"]{display:grid;grid-template-columns:repeat(4,1fr)}
+.choices[data-count="8"] button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+#about[data-layout=e] .profile p:first-of-type{margin-top:5px}
+.profile .portrait{overflow:hidden}
+.profile .portrait img{display:block}
+@media(max-width:1000px){
+  .hero[data-layout=f] .scene{width:55%;bottom:10%}
+  .hero[data-layout=g]{gap:6%}
+}
+@media(max-width:800px){
+  .hero[data-layout=f] .scene{width:94%;right:auto;bottom:auto;margin-inline:auto}
+  .hero[data-layout=f] h1{font-size:14vw}
+  .hero[data-layout=f] .intro p{max-width:21em}
+  .hero[data-layout=g]{display:block;padding-block:46px}
+  .hero[data-layout=g] h1{max-width:none;font-size:15vw;line-height:1;margin:20px 0}
+  .index-links{margin-top:36px}
+  .index-links a{font-size:27px;padding-block:15px}
+  .hero[data-layout=h] .intro{padding:54px 0 0}
+  .hero[data-layout=h] h1{font-size:14.5vw}
+  .hero[data-layout=h] .intro p{max-width:20em}
+  .hero[data-layout=h]{padding:0}
+  #about[data-layout=e] .profile:not(:has(.portrait[hidden])){display:grid;grid-template-columns:82px 1fr;gap:0 20px;align-items:center}
+  .profile:not(:has(.portrait[hidden]))>div{display:contents}
+  .profile .portrait{width:100%;margin:0;grid-row:span 2}
+  .profile h3{font-size:clamp(23px,4.6vw,34px);line-height:1.1;align-self:end}
+  .profile p:first-of-type{font-size:16px;line-height:1.36;align-self:start}
+  .profile p+p,.profile .external{grid-column:1/-1}
+  .profile p+p{margin-top:22px;max-width:55ch}
+  #about .external{width:fit-content;min-height:44px;margin-top:8px}
+  #contact[data-layout=c] .social{border-radius:24px;padding:14px 6%;gap:8px 26px;margin-block:30px}
+  .play{width:44px;height:44px}
+}
+@media(max-width:620px){
+  body{width:calc(100% - clamp(32px,10.4vw,56px));-webkit-text-size-adjust:100%}
+  header{padding-top:10px}
+  header .pill{min-height:42px}
+  header .icon,.turn .icon{min-width:44px;min-height:44px}
+  header nav{padding-top:3px;gap:4px}
+  header nav a,.actions>a,.base a,.more a{min-height:44px;display:inline-flex;align-items:center}
+  header nav a{padding:9px 5px}
+  header nav a:first-child{padding-left:0}
+  header nav a:last-child{padding-right:0}
+  .intro{padding-top:32px}
+  .hero:not([data-layout=h],[data-layout=g]){padding-bottom:20px}
+  .hero[data-layout=f] .scene{width:100%;margin:0 auto}
+  .hero[data-layout=c] h1{font-size:15.5vw}
+  .hero[data-layout=c] .intro{padding-block:48px}
+  .hero[data-layout=g]{padding-block:34px}
+  .hero[data-layout=h] .intro{padding:40px 0 0}
+  .hero[data-layout=h] .scene{width:106%;margin-block:12px 30px}
+  .hero[data-layout=h] .play{bottom:0}
+  .hero[data-layout=h]{margin-bottom:20px}
+  .intro p{font-size:clamp(18px,5.1vw,22px);line-height:1.4;text-wrap:pretty}
+  .country{font-size:clamp(10px,2.75vw,12px);letter-spacing:.04em}
+  .actions{margin-top:22px;gap:24px}
+  .actions>a{gap:10px}
+  .intro h1{margin-top:16px}
+  .play{bottom:10px;right:0}
+  section,footer{padding-block:30px 40px}
+  .work{gap:32px}
+  article h3{margin-block:14px 6px}
+  .more{gap:4px 18px;margin-top:20px}
+  .more a{font-size:15px}
+  .more .pill{padding-inline:16px}
+  #experience li,.story{padding-block:20px}
+  #experience[data-layout=b] li{display:flex;flex-direction:column;align-items:start}
+  #experience[data-layout=b] .stamp{width:54px}
+  #experience[data-layout=d] li{gap:8px 14px}
+  #writing[data-layout=b] .stories{gap:14px}
+  #writing:is([data-layout=b],[data-layout=c]) .story{gap:18px;min-height:230px}
+  #about[data-layout=e] .profile:not(:has(.portrait[hidden])){grid-template-columns:clamp(58px,18vw,84px) minmax(0,1fr);column-gap:15px}
+  .profile p:first-of-type{font-size:15px}
+  .profile h3{font-size:clamp(21px,5.35vw,27px);text-wrap:balance}
+  .profile p+p{font-size:17px}
+  .base{margin-top:30px;flex-wrap:nowrap;gap:14px;font-size:13px}
+  .base a{flex-shrink:0}
+  .base span{width:auto}
+  #contact .social{display:grid;grid-template-columns:repeat(2,1fr);width:100%;margin-block:22px 0;gap:0 18px;font-size:17px}
+  #contact .social a{justify-content:space-between;border-top:1px solid var(--line);padding-block:12px}
+  #contact[data-layout=c] .social a:first-child{grid-column:1/-1;border:0}
+  #contact[data-layout=d] .email{font-size:6.7vw}
+  #contact[data-layout=d]{margin-bottom:20px}
+  #contact[data-layout=d] h2{margin-bottom:30px}
+  #contact[data-layout=d] .base{font-size:12px}
+  #mixer{max-height:min(80dvh,410px);overscroll-behavior:contain}
+  .bar .icon{height:44px}
+  .bottom button{min-height:44px}
+  .editing body{padding-bottom:calc(346px + env(safe-area-inset-bottom,0px))}
+  .choices[data-count="8"] button{gap:4px;min-height:44px;padding:6px 0}
+  .choices[data-count="8"] b{font-size:14px}
+  #pages{height:36px}
+  .pagebar{padding-block:0 4px}
+}
+@media(max-width:359px){
+  .choices[data-count="8"] button{display:grid;gap:0;padding:2px 0}
+  .bar select{font-size:15px}
+  .actions{gap:16px}
+  .actions .pill{padding-inline:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #mixer{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 26px)}
+  .editing body{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .index-links a,.more a,.external,.base a,.related a,.next a{transition:color .24s var(--soft),transform .46s var(--ease),background-color .3s var(--soft)}
+  .index-links a:nth-child(2).arrive{animation-delay:65ms}
+  .index-links a:nth-child(3).arrive{animation-delay:130ms}
+  .index-links a:is(:hover,:focus-visible){transform:translateX(6px)}
+  .intro h1{animation-duration:.78s}
+  .hero[data-layout=h] .scene img{animation:lift .95s var(--ease) backwards}
+  footer.arrive .social a,.profile.arrive .external,.more.arrive a,.related.arrive a,.next.arrive a{animation:lift .58s var(--ease) backwards}
+  footer.arrive .social a:nth-child(2),.more.arrive a:nth-child(2),.related.arrive a:nth-child(2){animation-delay:60ms}
+  footer.arrive .social a:nth-child(3),.more.arrive a:nth-child(3),.related.arrive a:nth-child(3){animation-delay:120ms}
+  footer.arrive .social a:nth-child(4),.related.arrive a:nth-child(4){animation-delay:180ms}
+  footer.arrive .social a:nth-child(5){animation-delay:240ms}
+  .profile.arrive .portrait img{animation:focus-in .88s var(--ease) backwards}
+  @keyframes focus-in{from{transform:scale(1.13);opacity:.45}}
+  .profile.arrive :is(h3,p){animation:lift .65s var(--ease) backwards}
+  .profile.arrive p:first-of-type{animation-delay:65ms}
+  .profile.arrive p+p{animation-delay:130ms}
+  .profile.arrive .external{animation-delay:195ms}
+  summary span:before{display:inline-block;transition:transform .3s var(--change)}
+  details[open] summary span:before{transform:rotate(180deg)}
+  .choices button{transition:transform .35s var(--ease),background-color .24s var(--soft),color .2s var(--soft),border-color .25s var(--soft)}
+  .choices button:nth-child(n+6){animation-delay:180ms}
+  input,textarea,select{transition:border-color .25s var(--soft),background-color .25s var(--soft)}
+  .filters output{transition:color .24s var(--soft)}
 }
