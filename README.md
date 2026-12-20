@@ -110,19 +110,16 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 
 Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) has a custom project page. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
-[Compare P03 sections](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&case=aaaaa#role). The five letters of `case` correspond to these rows in order. Settings stay independent of P01.
+[Compare P03 sections](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&case=daeba#role). The mixer offers 12 Engineering, 15 Systems and the shared footer. P03 keeps 07A Classic, 11B Pass and 05A Sketch even when another page uses a different heading. The five characters of `case` still represent 12, 13, 15, 11 and 05 in order. Only the first and third letters are editable. A fresh visit uses `aaaba`.
 
-| Section | A | B | C |
-| --- | --- | --- | --- |
-| 12 Engineering | Badges | Board | Notes |
-| 13 App tour | Fan | Stage | Strip |
-| 15 Systems | Orbit | Grid | Rail |
-| 11 Journey | Poster | Pass | Steps |
-| 05 Related articles | Sketch | Cards | Index |
+| Section | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| 12 Engineering | Badges | Board | Notes | Drift | Drop | Flip |
+| 15 Systems | Orbit | Grid | Rail | Dial | Radar | Pulse |
 
-[P03 09 · Project story](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/?edit=1&brief=a#reading) replaces the long reading section on this project. The `brief` parameter selects A Board, B Trace, C Window, D Lens or E Files. The choice is independent of the archive reading style and the five existing `case` settings. Technical details and milestones are available below every layout.
+12D–F animate the panorama and individual badges as they enter the viewport. In 15A and 15D–F, the highlighted topic and description advance together every 5.5 seconds while the section is visible. Selecting a topic or focusing a tile pauses playback until Resume orbit. Reduced motion leaves the controls manual.
 
-The board and magnifier refer to `public/showcase/cph/2.webp`. The times are an example from the app screenshot. The magnifier uses coordinates in the original 460 × 1000 image. If the image changes, check all three positions. The window view is an original ImageGen illustration. Run `node tests/brief.cjs` against the preview to verify interaction and sharing.
+The three 13 walkthroughs render together. `#screens`, `#screens-b` and `#screens-c` open Fan, Stage and Strip. Change the layout list in `src/cph.mjs` to omit individual tours. Each tour has its own controls. Print and script-free views show one complete screenshot gallery. The two 09 stories, Board (`#reading`) and Files (`#reading-e`), also render together above one technical disclosure. The times come from `public/showcase/cph/2.webp`. Older `brief` parameters no longer hide either story. Run `node tests/brief.cjs` to verify their controls and links.
 
 Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
 

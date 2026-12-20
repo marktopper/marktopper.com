@@ -35,15 +35,17 @@
   function validLogo(value) {
     return logoKeys.includes(value)
   }
+  function validCase(value) {
+    return /^[a-f][abc][a-f][abc]{2}$/.test(value)
+  }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','flyer','edit','logo','case','brief']){
+    for(const field of ['theme','mix','fly','flyer','edit','logo','case']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1':
         field==='fly'?['glide','weave','loop'].includes(value):
         field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
         field==='logo'?validLogo(value):
-        field==='brief'?/^[a-e]$/.test(value):
-        field==='case'?/^[abc]{5}$/.test(value):
+        field==='case'?validCase(value):
         field==='theme'?['dark','light'].includes(value):validMix(value)
       if(valid)target.set(field,value)
       else target.delete(field)

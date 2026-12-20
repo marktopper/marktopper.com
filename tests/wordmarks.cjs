@@ -53,7 +53,7 @@ async function check(browser){
   assert.equal(new URL(await page.getAttribute('#logo','href'),base).searchParams.get('logo'),'ae')
   await page.click('#reset')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
-  assert.equal(await page.inputValue('#sections'),'Heading')
+  assert.equal(await page.inputValue('#sections'),'Engineering')
   await page.goto(base+'/?edit=1&logo=af#logo')
   assert.equal(await brand.getAttribute('src'),'/logos/w.webp')
 

@@ -34,6 +34,47 @@
   .case-badges svg{width:17px}
 }
 
+/* 12D–F keep the panorama and the same four responsibilities. */
+.case-code{display:none}
+.editing .case-code{display:inline-block;font:600 12px/1.5 monospace;padding:1px 6px;border:1px solid currentColor;border-radius:6px;margin-right:6px}
+@media(max-width:620px){
+  .choices[data-count="6"]{display:grid;grid-template-columns:repeat(3,1fr)}
+  .choices[data-count="6"] button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px}
+}
+.case-role[data-layout=e] .case-badges{justify-content:flex-end}
+.case-role[data-layout=e] .case-badges span{box-shadow:0 6px 12px #0816304d;border:2px solid #ffffffa6}
+.case-role[data-layout=f] .case-badges{gap:6px}
+.case-role[data-layout=f] .case-badges span{
+  position:relative;rotate:none;border-radius:9px;background:#101b32;color:#ffda8b;
+  box-shadow:inset 0 1px #ffffff42,0 4px 0 #020914;font-family:monospace
+}
+.case-role[data-layout=f] .case-badges span:after{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid #0006}
+@keyframes taxi-in{
+  from{opacity:0;transform:translate3d(27cqw,5cqw,0) rotate(14deg)}
+  74%{transform:translateX(-1cqw) rotate(-2deg)}
+}
+@keyframes land-badge{
+  0%{opacity:0;transform:translateY(-28cqw) rotate(-48deg) scale(.72)}
+  55%{opacity:1;transform:translateY(0) rotate(6deg) scale(1.09,.9)}
+  74%{transform:translateY(-1.7cqw) rotate(-5deg)}
+  88%{transform:translateY(0) rotate(2deg)}
+}
+@keyframes flip-badge{
+  from{opacity:.15;transform:perspective(380px) rotateX(-100deg)}
+  72%{transform:perspective(380px) rotateX(10deg)}
+}
+@keyframes panorama-drift{from{transform:scale(1.22) translateX(-8%)}}
+@keyframes panorama-rise{from{transform:scale(1.2) translateY(8%)}}
+@keyframes panorama-focus{from{filter:blur(8px);transform:scale(1.12)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .case-role[data-layout=d] img.in-view{animation:panorama-drift 2.8s var(--ease)}
+  .case-role[data-layout=e] img.in-view{animation:panorama-rise 1.8s var(--ease)}
+  .case-role[data-layout=f] img.in-view{animation:panorama-focus 1.3s var(--ease)}
+  .case-role[data-layout=d] span.in-view{animation:taxi-in .92s var(--ease) backwards}
+  .case-role[data-layout=e] span.in-view{animation:land-badge .86s cubic-bezier(.33,.02,.56,1) backwards}
+  .case-role[data-layout=f] span.in-view{animation:flip-badge .7s var(--change) backwards}
+}
+
 /* 13 · Retain the same five accessible figures, controls and touch gestures. */
 @media screen{
   .cph-tour.enhanced[data-layout=b]{background:radial-gradient(ellipse at 30% 65%,#2157a2,#071633 54%);--ink:white;--muted:#d4e4ff;--paper:#0e1e3c;--blue:#8fdfff;--line:#58759d;color:white;border:0;border-radius:24px}
@@ -65,12 +106,13 @@
   }
 }
 
+.cph-tour~.cph-tour:not(.enhanced){display:none}
+
 /* 15 · The static list stays available without script and in print. */
 .case-systems,.case-reading{padding:5cqw 0}
 .case-head{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:28px}
 .case-head h2{margin:0;text-wrap:balance}
 .spin-toggle{border:1px solid var(--line);border-radius:24px;padding:11px 16px;white-space:nowrap;font-size:14px}
-.case-systems:not([data-layout=a]) .spin-toggle{display:none}
 .case-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .case-tiles button{display:flex;gap:10px;justify-content:center;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:17px;width:100%;padding:18px 4px;font-weight:550}
 .case-tiles button:disabled{cursor:default}
@@ -93,15 +135,15 @@
   .interactive[data-layout=c] .case-tiles{grid-template-columns:1fr;gap:4px}
   .interactive[data-layout=c] button{justify-content:start;padding:12px 18px;border:0;border-radius:8px}
   .interactive[data-layout=c] .case-caption strong{font-size:clamp(34px,6cqw,92px)}
-  .interactive[data-layout=a] .case-console{position:relative;grid-template-columns:100%;justify-items:center;overflow-x:clip}
-  .interactive[data-layout=a] .case-tiles{width:min(580px,75cqw);aspect-ratio:1;position:relative;display:block}
-  .interactive[data-layout=a] .case-tiles:before{content:'';position:absolute;inset:9%;border:2px dashed var(--line);border-radius:50%}
-  .interactive[data-layout=a] .case-tiles>div{position:absolute;left:50%;top:50%;height:41%;width:0;transform-origin:top;rotate:var(--angle)}
-  .interactive[data-layout=a] .case-tiles button{position:absolute;bottom:0;translate:-50% 50%;rotate:calc(-1 * var(--angle));flex-direction:column;width:clamp(92px,10cqw,112px);gap:4px;aspect-ratio:1;font-size:14px;color:#0f2039;background:var(--chip);border:0;border-radius:24%;box-shadow:0 8px 16px #05153517}
-  .interactive[data-layout=a] button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
-  .interactive[data-layout=a] button:focus-visible{outline:4px solid var(--blue);outline-offset:5px}
-  .interactive[data-layout=a] .case-caption{position:absolute;text-align:center;width:min(300px,38cqw)}
-  .interactive[data-layout=a] .case-caption p{font-size:clamp(16px,1.5cqw,19px);text-wrap:balance}
+  .interactive.is-orbit .case-console{position:relative;grid-template-columns:100%;justify-items:center;overflow-x:clip}
+  .interactive.is-orbit .case-tiles{width:min(580px,75cqw);aspect-ratio:1;position:relative;display:block}
+  .interactive.is-orbit .case-tiles:before{content:'';position:absolute;inset:9%;border:2px dashed var(--line);border-radius:50%}
+  .interactive.is-orbit .case-tiles>div{position:absolute;left:50%;top:50%;height:41%;width:0;transform-origin:top;rotate:var(--angle)}
+  .interactive.is-orbit .case-tiles button{position:absolute;bottom:0;translate:-50% 50%;rotate:calc(-1 * var(--angle));flex-direction:column;width:clamp(92px,10cqw,112px);gap:4px;aspect-ratio:1;font-size:14px;color:#0f2039;background:var(--chip);border:0;border-radius:24%;box-shadow:0 8px 16px #05153517}
+  .interactive.is-orbit button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+  .interactive.is-orbit button:focus-visible{outline:4px solid var(--blue);outline-offset:5px}
+  .interactive.is-orbit .case-caption{position:absolute;text-align:center;width:min(300px,38cqw)}
+  .interactive.is-orbit .case-caption p{font-size:clamp(16px,1.5cqw,19px);text-wrap:balance}
 }
 @container(max-width:690px){
   .case-head{flex-wrap:wrap}
@@ -111,21 +153,51 @@
   .case-systems.interactive .case-caption{position:static;width:auto;text-align:left;min-height:164px}
   .interactive[data-layout=c] .case-tiles{grid-template-columns:1fr 1fr}
   .interactive[data-layout=c] button{padding:12px 5px}
-  .interactive[data-layout=a] .case-tiles{width:min(89cqw,410px)}
-  .interactive[data-layout=a] .case-tiles button{width:clamp(57px,19cqw,80px);gap:2px;font-size:clamp(10px,3.6cqw,13px);padding:0}
-  .interactive[data-layout=a] .case-tiles svg{width:clamp(20px,7cqw,30px)}
+  .interactive.is-orbit .case-tiles{width:min(89cqw,410px)}
+  .interactive.is-orbit .case-tiles button{width:clamp(57px,19cqw,80px);gap:2px;font-size:clamp(10px,3.6cqw,13px);padding:0}
+  .interactive.is-orbit .case-tiles svg{width:clamp(20px,7cqw,30px)}
 }
 @keyframes case-spin{to{transform:rotate(1turn)}}
 @media screen and (prefers-reduced-motion:no-preference){
-  .interactive:where(.orbit-started)[data-layout=a] :is(.case-tiles,.case-tiles button){animation:case-spin 65s linear infinite}
-  .interactive[data-layout=a] .case-tiles button{animation-direction:reverse;transition:scale .45s var(--ease)}
-  .interactive[data-layout=a]:is(:not(.orbit-visible),.paused,:has(.case-tiles:is(:hover,:focus-within))) :is(.case-tiles,.case-tiles button){animation-play-state:paused}
+  .interactive.orbit-started:is([data-layout=a],[data-layout=f]) :is(.case-tiles,.case-tiles button){animation:case-spin 65s linear infinite paused}
+  .interactive.orbit-started[data-layout=a] .case-tiles button,
+  .interactive.orbit-started.is-orbit[data-layout=f] .case-tiles{animation-direction:reverse}
+  .interactive.orbit-started.orbit-visible :is(.case-tiles,.case-tiles button){animation-play-state:running}
+  .interactive :is(.case-tiles,.case-tiles button){transition:scale .45s var(--ease),background .25s var(--soft),box-shadow .3s var(--soft)}
   .case-tiles button:hover{scale:1.06}
+  @media(hover:hover){
+    .interactive.is-orbit:has(.case-tiles button:hover) :is(.case-tiles,.case-tiles button){animation-play-state:paused}
+  }
   .case-badges span{transition:translate .55s var(--ease),rotate .55s var(--ease)}
   .case-badges span:hover{translate:0 -8px;rotate:0deg}
 }
 @media(prefers-reduced-motion:reduce),print{
   .spin-toggle{display:none}
+}
+
+/* 15D–F share one selected topic and the same pause control. */
+@media screen{
+  .interactive[data-layout=d] .case-tiles:before{border-style:solid;box-shadow:inset 0 0 0 9px var(--paper),inset 0 0 0 10px var(--line)}
+  .interactive[data-layout=d] .case-tiles button{border-radius:50%}
+  .interactive[data-layout=e] .case-caption{background:radial-gradient(ellipse closest-side,var(--paper) 75%,transparent 150%)}
+  .interactive[data-layout=e] .case-tiles:before{
+    background:repeating-radial-gradient(circle,transparent 0 16%,var(--line) 16.3% 16.5%),
+      conic-gradient(from 180deg,transparent 0 285deg,color-mix(in srgb,var(--blue) 22%,transparent) 359deg,var(--blue));
+    border-style:solid;rotate:calc(-1 * var(--turn));transition:none
+  }
+  .interactive[data-layout=f] .case-tiles:before{border-style:dotted}
+  .interactive[data-layout=f] .case-tiles button[aria-pressed=true]{box-shadow:0 0 0 9px color-mix(in srgb,var(--chip) 32%,transparent)}
+}
+@keyframes case-wave{from{opacity:.9;scale:.96}to{opacity:0;scale:1.55}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .interactive[data-layout=d] .case-tiles{rotate:var(--turn)}
+  .interactive[data-layout=d] .case-tiles button{rotate:calc(-1 * (var(--angle) + var(--turn)))}
+  .track-visible.stepping[data-layout=d] :is(.case-tiles,.case-tiles button),
+  .track-visible.stepping[data-layout=e] .case-tiles:before{transition:rotate 1.15s var(--change),scale .4s var(--ease)}
+  .interactive[data-layout=f].orbit-visible .case-tiles [aria-pressed=true]:after{
+    content:'';position:absolute;inset:0;pointer-events:none;border:3px solid var(--chip);
+    border-radius:inherit;animation:case-wave 1.15s var(--soft) 2 forwards
+  }
 }
 
 /* 11 · Example passenger itinerary. */
@@ -210,5 +282,53 @@
   .case-tiles button{border:1px solid #bbb}
   .case-tiles p{display:block}
   .case-systems,.case-role,.case-journey,.case-reading a{break-inside:avoid}
-  body.library aside{display:none}
+  body.library aside,.case-code,.cph-tour~.cph-tour{display:none!important}
+}
+
+/* Leave the orbit and its caption visible when comparing layouts on a phone. */
+@media screen and (max-width:960px){
+  #mixer.systems-preview{max-height:clamp(164px,100svh - 600px,370px);overscroll-behavior:contain}
+  .editing:has(#mixer.systems-preview) .case-systems.is-orbit{scroll-margin-top:-22px;padding-top:8px}
+  .editing:has(#mixer.systems-preview) .is-orbit .case-head{flex-wrap:nowrap;gap:6px;margin-bottom:12px}
+  .editing:has(#mixer.systems-preview) .is-orbit h2{font-size:clamp(21px,5.5cqw,30px)}
+  .editing:has(#mixer.systems-preview) .spin-toggle{font-size:13px;padding:10px 12px;min-height:44px}
+  .editing:has(#mixer.systems-preview) .case-systems.is-orbit .case-console{gap:16px}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-tiles{width:min(82cqw,38svh,376px);min-width:208px}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-tiles button{width:clamp(54px,8.5svh,78px);padding:0;font-size:clamp(10px,1.56svh,13px)}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-caption{position:static;width:auto;text-align:left}
+  .editing:has(#mixer.systems-preview) .case-systems .case-caption{min-height:120px}
+  .editing:has(#mixer.systems-preview) .case-systems .case-caption p{margin-top:5px;font-size:16px}
+}
+
+
+@media screen and (max-width:960px) and (max-height:635px){
+  #mixer.systems-preview{max-height:118px}
+  #mixer.systems-preview .choices{grid-template-columns:repeat(6,1fr);gap:3px}
+  #mixer.systems-preview .choices button span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+}
+
+@media screen and (min-width:480px) and (max-width:960px) and (max-height:520px){
+  #mixer.systems-preview{width:clamp(242px,52vw,360px);padding-inline:7px}
+  .editing:has(#mixer.systems-preview) .case-systems.is-orbit .case-console{
+    grid-template-columns:auto 1fr;align-items:start;gap:3cqw
+  }
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-tiles{
+    min-width:0;width:min(38vw,67svh,290px)
+  }
+  .editing:has(#mixer.systems-preview) .case-systems .case-caption p{font-size:15px;line-height:1.28}
+  .editing:has(#mixer.systems-preview) .case-systems .case-caption strong{font-size:24px}
+}
+
+@media screen and (min-width:961px){
+  /* The editor sits at the right edge, outside the remaining preview column. */
+  .editing:has(#mixer.systems-preview) .case-systems.is-orbit{
+    --diameter:clamp(410px,min(580px,100svh - 150px,50cqw + 50vw - 476px),580px);
+    margin-right:max(0px,50cqw - 50vw + 468px);padding-top:12px
+  }
+  .editing:has(#mixer.systems-preview) .is-orbit h2{font-size:clamp(30px,3.4cqw,48px)}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-tiles{width:var(--diameter)}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-tiles button{width:min(96px,var(--diameter) * .19);padding:0;font-size:13px}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-caption{width:calc(var(--diameter) * .51)}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-caption strong{font-size:32px}
+  .editing:has(#mixer.systems-preview) .interactive.is-orbit .case-caption p{font-size:16px}
 }

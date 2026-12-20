@@ -63,7 +63,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
       summary:'The app shows one departure time. My job was to keep it current, from the scheduled update to the API response.',
       badges:[['clock','Flight times'],['pulse','Security waits'],['api','Mobile APIs'],['server','Servers']]
     })}
-    ${blocks.tour({steps,item,symbol:plane})}
+    ${['a','b','c'].map((layout,index)=>blocks.tour({steps,item,symbol:plane,layout,primary:index===0})).join('')}
     ${blocks.systems({
       title:'What I worked on',
       topics:[
@@ -79,7 +79,7 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
       eyebrow:'Example flight from the app · SK1585',start:'CPH',end:'BCN',transport:plane,
       stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
     })}
-    ${cphBrief({plane,details,shot:esc(item.images[2][0])})}
+    ${cphBrief({plane,details})}
     ${blocks.reading([
       ['interactive-bicycle-ride','bike','Portfolio'],
       ['redis-laravel-locking','lock','Data consistency'],

@@ -90,11 +90,11 @@ async function verify(browser){
   await started('.case-journey h2 svg','depart')
   await scroll('.case-stages')
   await started('.case-stages>div','lift')
-  await scroll('.cph-deck figcaption')
-  const activeCaption='.cph-deck [aria-current=true]+figcaption'
+  await scroll('#screens .cph-deck figcaption')
+  const activeCaption='#screens .cph-deck [aria-current=true]+figcaption'
   await started(activeCaption,'lift')
-  await scroll('.tour-controls',490)
-  const next=await page.locator('.tour-controls>button:last-child').boundingBox()
+  await scroll('#screens .tour-controls',490)
+  const next=await page.locator('#screens .tour-controls>button:last-child').boundingBox()
   assert.ok(next.y>=0&&next.y+next.height<=540,JSON.stringify(next))
   await page.mouse.click(next.x+next.width/2,next.y+next.height/2)
   await page.waitForTimeout(140)

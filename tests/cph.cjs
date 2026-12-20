@@ -58,8 +58,8 @@ async function verify(browser){
   assert.ok(await watch.evaluate(el=>document.activeElement===el))
 
   await page.click('a[href="#screens"]')
-  const current=page.locator('.capture[aria-current=true]')
-  const caption=page.locator('figcaption:visible .original-shot')
+  const current=page.locator('#screens .capture[aria-current=true]')
+  const caption=page.locator('#screens figcaption:visible .original-shot')
   await current.focus()
   for(const n of [0,4,2,3,1]){
     assert.equal(await current.getAttribute('href'),'/showcase/cph/'+n+'.webp')
@@ -67,11 +67,11 @@ async function verify(browser){
     await current.locator('img').evaluate(img=>img.decode())
     await page.keyboard.press('ArrowRight')
   }
-  await page.click('[aria-label="Previous app screen"]')
+  await page.click('#screens [aria-label="Previous app screen"]')
   assert.equal(await current.getAttribute('href'),'/showcase/cph/1.webp')
-  await page.click('[aria-label="Next app screen"]')
+  await page.click('#screens [aria-label="Next app screen"]')
   assert.equal(await current.getAttribute('href'),'/showcase/cph/0.webp')
-  const next=page.locator('[aria-label="Next app screen"]')
+  const next=page.locator('#screens [aria-label="Next app screen"]')
   await next.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   const box=await next.boundingBox()
   for(const n of [4,2,3,1,0]){
@@ -98,8 +98,8 @@ async function verify(browser){
       touchPoints:i===6?[]:[{x:x+width*.8-i*20,y:y+height/2}]
     })
   }
-  await page.waitForSelector('figure[data-step="1"] [aria-current=true]')
-  await page.click('.tour-dots button:nth-child(3)')
+  await page.waitForSelector('#screens figure[data-step="1"] [aria-current=true]')
+  await page.click('#screens .tour-dots button:nth-child(3)')
   assert.equal(await current.getAttribute('href'),'/showcase/cph/2.webp')
   await watch.click()
   await play.click()
@@ -121,14 +121,9 @@ async function verify(browser){
   await page.goto(url+'?edit=1')
   for(const [w,h] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900],[568,320]]){
     await page.setViewportSize({width:w,height:h})
-    const sizes={}
-    for(const [i,key] of [...'abcde'].entries()){
-      await page.locator('.choices button').nth(i).click()
-      assert.equal(await page.locator('main').getAttribute('data-heading'),key)
-      sizes[key]=await page.locator('h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+'px '+key)
-    }
-    assert.ok(sizes.e<sizes.a,w+'px compact heading')
+    assert.equal(await page.locator('main').getAttribute('data-heading'),'a')
+    assert.equal(await page.locator('#sections option[value=Heading]').count(),0)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+'px')
   }
   const blocked=await browser.newPage({viewport:{width:320,height:568},hasTouch:true})
   await blocked.addInitScript(()=>Object.defineProperty(navigator,'getAutoplayPolicy',{value:()=> 'disallowed'}))

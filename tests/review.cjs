@@ -91,7 +91,7 @@ async function verify(browser){
   const review=await browser.newPage({reducedMotion:'reduce'})
   review.setDefaultTimeout(12000)
   review.on('pageerror',error=>errors.push(error.message))
-  for(const [path,name] of [['/projects/','Collection'],['/projects/copenhagen-airport/','Reading']]){
+  for(const [path,name] of [['/projects/','Collection'],['/projects/copenhagen-airport/','Systems']]){
     await review.goto(base+path+'?edit=1')
     await review.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await review.selectOption('#sections',name)

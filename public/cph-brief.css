@@ -1,13 +1,11 @@
 /* P03 09 — the surrounding project and the archive have independent layouts. */
 .cph-brief{border:0;padding:0;scroll-margin-top:12px}
 .brief-scene{
-  display:none;position:relative;isolation:isolate;overflow:clip;align-items:center;
+  display:grid;position:relative;isolation:isolate;overflow:clip;align-items:center;
   gap:5cqw;padding:5.5cqw;border-radius:24px;line-height:1.35;
   --accent:var(--blue);--edge:var(--line);--fill:var(--surface);
 }
-.cph-brief[data-brief=a] .brief-board,.cph-brief[data-brief=b] .brief-trace,
-.cph-brief[data-brief=c] .brief-window,.cph-brief[data-brief=d] .brief-lens,
-.cph-brief[data-brief=e] .brief-files{display:grid}
+.brief-scene+.brief-scene{margin-top:clamp(24px,5cqw,76px)}
 .brief-scene>*{min-width:0}
 .brief-label,.split-bottom,.split-top b,.file-nav span{
   font:550 clamp(11px,1.05cqw,15px)/1.4 "SFMono-Regular",Consolas,monospace;
@@ -57,67 +55,6 @@
 .split-digits span:nth-child(3){font-size:19cqw;background:none;box-shadow:none;padding-bottom:4cqw}
 .split-digits span:not(:nth-child(3)):after{content:'';position:absolute;inset:49% 0 auto;height:1.8%;background:#050607}
 
-/* B — a scrubber for the route from the job scheduler to the passenger */
-.brief-trace{
-  gap:0;border:1px solid var(--edge);background-color:#e2f1e7;color:#103830;--accent:#096149;--fill:#edfff3;--edge:#98bfb0;
-  background-image:radial-gradient(#85ae9e66 .85px,transparent 1px);background-size:16px 16px
-}
-[data-theme=dark] .brief-trace{background-color:#0a2828;color:#e6fff6;--accent:#a0f1cc;--fill:#102624;--edge:#477b69}
-.brief-track{position:relative;margin:1cqw 0 3cqw;--progress:0%;padding-top:34px}
-.brief-track .track-help{position:absolute;top:0;left:0;font-size:clamp(13px,1.3cqw,17px)}
-
-.brief-rail{position:relative;height:60px;margin-inline:8%}
-.brief-rail:before,.brief-rail:after{content:'';position:absolute;left:0;top:50%;width:100%;border-top:2px dashed var(--edge)}
-.brief-rail:after{width:var(--progress);border-top:3px solid var(--accent)}
-.brief-rail div{position:absolute;top:50%;left:var(--progress);translate:-50% -50%;width:52px;height:52px;background:var(--accent);color:var(--fill);border-radius:50%;display:grid;place-items:center;z-index:1}
-.brief-rail svg{width:28px;height:28px}
-.brief-track input{position:absolute;inset:34px auto auto calc(8% - 13px);width:calc(84% + 26px);height:60px;opacity:0;z-index:2;margin:0;padding:0;cursor:grab;touch-action:pan-y}
-.brief-track input:active{cursor:grabbing}
-.brief-track:has(input:focus-visible) .brief-rail div{outline:3px solid var(--accent);outline-offset:5px}
-.brief-track .brief-switch{display:grid;grid-template-columns:repeat(3,1fr);margin:7px -13% 0}
-.brief-track .brief-switch button{justify-self:center;min-width:9ch;border-color:transparent}
-.brief-track .brief-switch button:hover{text-decoration:underline;text-underline-offset:4px}
-.trace-caption{border-top:1px solid var(--edge);padding-top:3cqw;display:grid;grid-template-columns:24% 1fr;align-items:center;gap:3cqw}
-.trace-caption>span{font-size:14cqw;letter-spacing:-.09em;font-weight:500;color:var(--accent);line-height:.95}
-.trace-caption .brief-panels{margin:0}
-.trace-caption p{max-width:55ch}
-
-/* C — a passenger window and an editorial note */
-.brief-window{
-  grid-template-columns:53fr 47fr;background:#173454;color:#fffbef;--accent:#ffbd92;
-  background-image:linear-gradient(112deg,#0d2542 25%,#204c75 72%,#496b83)
-}
-.brief-window h2{font:400 8cqw/.92 Georgia,serif;letter-spacing:-.065em}
-.brief-window em{color:var(--accent);font-weight:400}
-.window-copy p{max-width:37ch;color:#e2ecf6}
-.cabin{padding:2cqw 4cqw}
-.porthole{
-  position:relative;border-radius:48% / 34%;aspect-ratio:3/4;overflow:hidden;background:#d3d9d9;
-  box-shadow:0 0 0 .65cqw #07172b,0 0 0 1.4cqw #617b91,0 1cqw 0 2.5cqw #28496b,0 -.6cqw 0 2.5cqw #7894a6,0 2.6cqw 5cqw 2cqw #061a35b3
-}
-.porthole img{width:100%;height:100%;display:block;object-fit:cover}
-.window-shade{position:absolute;inset:0 0 auto;height:100%;width:100%;translate:0 calc(-100% + max(50px,17%));border-radius:0 0 50% 50% / 0 0 8% 8%;background:linear-gradient(110deg,#8fa4b8,#e8ebea 45%,#91adbe);box-shadow:0 6px 12px #11213d77}
-.window-shade[aria-expanded=false]{translate:0 0}
-.window-shade span{position:absolute;bottom:15px;left:39%;width:22%;height:8px;background:#8397a7;border-radius:12px;box-shadow:0 2px 0 #fff8,inset 0 3px 4px #0e254599}
-.brief-window .window-shade:focus-visible{outline:none}
-.porthole:has(:focus-visible){outline:4px solid #ffc787;outline-offset:-4px}
-
-/* D — annotations line up with the original 460 × 1000 screenshot. */
-.brief-lens{grid-template-columns:1fr .88fr;background:var(--tint);gap:7cqw}
-.brief-lens a{color:var(--blue);display:inline-flex;align-items:center;min-height:44px;margin-top:1em;font-weight:550}
-.brief-lens a:hover{text-decoration:underline}
-.brief-lens strong{color:var(--accent);font-size:clamp(42px,5.2cqw,78px)}
-.lens-crop{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:460/520;border-radius:20px;box-shadow:0 17px 30px #172f5525}
-.lens-crop>img{position:absolute;width:100%;height:auto;bottom:0;left:0}
-.lens-ring{
-  --x:42.3%;--y:62%;
-  position:absolute;overflow:hidden;left:42.3%;top:26.9%;translate:-50% -50%;width:29%;height:13%;
-  border:3px solid #ffc741;border-radius:12px;box-shadow:0 0 0 90cqw #050f2866,0 6px 12px #080f2b66
-}
-.lens-ring img{position:absolute;width:180cqw;height:auto;left:50%;top:50%;translate:calc(-1 * var(--x)) calc(-1 * var(--y))}
-.brief-lens[data-focus="1"] .lens-ring{--x:50%;--y:72.6%;left:50%;width:86%;top:47.3%;height:12%}
-.brief-lens[data-focus="2"] .lens-ring{--x:73%;--y:95.2%;left:73%;width:33%;top:90.8%;height:14%;border-color:#1756af}
-
 /* E — four hand-sized file cards */
 .brief-files{grid-template-columns:44fr 56fr;gap:5cqw;background:var(--tint)}
 .file-nav{gap:16px;margin-top:28px}
@@ -137,10 +74,6 @@
 
 @media(prefers-reduced-motion:no-preference){
   .brief-switch button,.file-nav button{transition:background .28s var(--soft),color .28s var(--soft),border-color .28s var(--soft)}
-  .window-shade{transition:translate .86s var(--ease)}
-  .brief-rail div{transition:left .6s var(--ease)}
-  .brief-rail:after{transition:width .6s var(--ease)}
-  .lens-ring{transition:top .62s var(--ease),left .62s var(--ease),width .62s var(--ease),height .62s var(--ease),border-color .5s}
 }
 @container(max-width:750px){
   .brief-scene{grid-template-columns:100%;gap:30px;padding:clamp(16px,6cqw,36px);border-radius:18px}
@@ -151,24 +84,14 @@
   .brief-switch{gap:4px}
   .brief-switch button{flex:1;padding:8px 4px;font-size:clamp(12px,2.8cqw,16px)}
   .split-board{padding:5cqw;rotate:0deg}
-  .brief-trace{gap:0}
-  .trace-caption{grid-template-columns:1fr;gap:15px;margin-top:10px;padding-top:18px}
-  .trace-caption>span{font-size:46px}
-  .brief-track .brief-switch{margin-inline:-6%}
-  .brief-rail{margin-inline:12.67%}
-  .brief-track input{left:calc(12.67% - 13px);width:calc(74.66% + 26px)}
-  .brief-track .brief-switch button{min-width:0;padding-inline:7px}
-  .brief-window h2{font-size:clamp(49px,12cqw,68px)}
-  .cabin{width:min(80%,340px);justify-self:center;margin:15px 0 24px}
-  .lens-crop{width:min(100%,400px);justify-self:center}
-  .brief-lens,.brief-files{gap:16px}
+  .brief-files{gap:16px}
   .file-note{padding:20px;min-height:295px}
   .file-note .brief-label:first-child{margin-bottom:20px}
   .file-note .brief-label:last-child{padding-top:22px}
   .note-stack{margin:20px 2cqw 30px}
 }
 @media print{
-  .cph-brief[data-brief] .brief-scene,.brief-details summary{display:none}
+  .cph-brief .brief-scene,.brief-details summary{display:none}
   .cph-brief .brief-details:not([open])::details-content{content-visibility:visible;display:block}
   .brief-details>.prose{display:block}
 }

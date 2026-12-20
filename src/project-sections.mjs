@@ -14,7 +14,7 @@ const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke
 
 export function projectSections({esc,articles,date,route}){
   return {
-    tour:({steps,item,symbol})=>{
+    tour:({steps,item,symbol,layout,primary})=>{
       const shots=steps.map(([i,title,description],index)=>{
         const [url,caption]=item.images[i]
         return `<figure data-step="${index}">
@@ -24,8 +24,8 @@ export function projectSections({esc,articles,date,route}){
             <p>${esc(description)}</p><a class="original-shot" href="${esc(url)}">View full screenshot ↗</a></figcaption>
         </figure>`
       }).join('')
-      return `    <section class="cph-tour" id="screens" aria-label="App walkthrough">
-          <div class="tour-head"><div class="cph-label">${symbol} App walkthrough</div>
+      return `    <section class="cph-tour" id="screens${primary?'':'-'+layout}" data-layout="${layout}" aria-label="App walkthrough · ${{a:'Fan',b:'Stage',c:'Strip'}[layout]}">
+          <div class="tour-head"><div class="cph-label"><span class="case-code">13${layout.toUpperCase()}</span>${symbol} App walkthrough</div>
             <h2>${esc(item.heading)}</h2>
           </div>
           <div class="cph-deck">${shots}
@@ -39,34 +39,34 @@ export function projectSections({esc,articles,date,route}){
         </section>`
     },
     role:({art,title,summary,badges})=>`
-      <section id="role" class="case-role" aria-labelledby="role-title">
+      <section id="role" class="case-role" data-layout="a" aria-labelledby="role-title">
         <img src="${esc(art)}" width="1024" height="376" alt="" loading="lazy">
         <div><h2 id="role-title">${esc(title)}</h2><p>${esc(summary)}</p></div>
-        <div class="case-badges">${badges.map(([symbol,text])=>`<span>${icon(symbol)}${esc(text)}</span>`).join('')}</div>
+        <div class="case-badges">${badges.map(([symbol,text],i)=>`<span style="--entry-ms:${75*i}">${icon(symbol)}${esc(text)}</span>`).join('')}</div>
       </section>`,
     systems:({title,topics})=>`
-      <section id="systems" class="case-systems" aria-labelledby="systems-title">
+      <section id="systems" class="case-systems" data-layout="a" aria-labelledby="systems-title">
         <div class="case-head"><h2 id="systems-title">${esc(title)}</h2>
           <button type="button" class="spin-toggle" hidden aria-pressed="false">Pause orbit</button>
         </div>
         <div class="case-console">
-          <div class="case-tiles">${topics.map(([symbol,label,text],i)=>`
+          <div class="case-track"><div class="case-tiles">${topics.map(([symbol,label,text],i)=>`
             <div style="--angle:${i/topics.length}turn">
               <button type="button" disabled aria-pressed="${i===0}">${icon(symbol)}<span>${esc(label)}</span></button>
               <p>${esc(text)}</p>
             </div>`).join('')}
-          </div>
-          <div class="case-caption" aria-live="polite" aria-atomic="true" hidden><strong></strong><p></p></div>
+          </div></div>
+          <div class="case-caption" aria-live="off" aria-atomic="true" hidden><strong></strong><p></p></div>
         </div>
       </section>`,
     journey:({eyebrow,start,end,transport,stages})=>`
-      <section id="journey" class="case-journey" aria-labelledby="journey-title">
+      <section id="journey" class="case-journey" data-layout="b" aria-labelledby="journey-title">
         <span class="mono">${esc(eyebrow)}</span>
         <h2 id="journey-title">${esc(start)} <span aria-hidden="true">${transport}</span> <span class="sr">to</span> ${esc(end)}</h2>
         <div class="case-stages">${stages.map(([label,value])=>`<div><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join('')}</div>
       </section>`,
     reading:links=>`
-      <section id="articles" class="case-reading" aria-labelledby="articles-title">
+      <section id="articles" class="case-reading" data-layout="a" aria-labelledby="articles-title">
         <h2 id="articles-title">Related articles</h2>
         <div>${links.map(([slug,symbol,topic])=>{
           const post=articles.find(a=>a.slug===slug)

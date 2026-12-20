@@ -3,7 +3,7 @@
   if(!root)return
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const scene=key=>root.querySelector('[data-scene="'+key+'"]')
-  const board=scene('a'),trace=scene('b'),lens=scene('d'),files=scene('e')
+  const board=scene('a'),files=scene('e')
   const runs=new Set()
   const pending=new Map()
   function stop(){
@@ -38,8 +38,6 @@
       if(i!==2)animate(tile,[{transform:'rotateX(-86deg)'},{transform:'rotateX(8deg)',offset:.7},{transform:'rotateX(0)'}],630,i*55)
     }))
   }
-  const slider=trace.querySelector('input')
-  slider.parentElement.hidden=false
   function select(panel,change){
     const group=panel.querySelector('.brief-switch')
     const buttons=[...group.children]
@@ -62,23 +60,6 @@
     board.querySelector('.split-bottom span').textContent=label
     flip()
   })
-  const follow=select(trace,(i,label)=>{
-    slider.value=i
-    slider.setAttribute('aria-valuetext',label)
-    slider.parentElement.style.setProperty('--progress',i*50+'%')
-    trace.querySelector('.trace-caption>span').textContent='0'+(i+1)
-  })
-  slider.oninput=()=>follow(slider.valueAsNumber)
-  select(lens,i=>lens.dataset.focus=i)
-  const shade=scene('c').querySelector('.window-shade')
-  shade.hidden=false
-  shade.setAttribute('aria-expanded','true')
-  shade.onclick=()=>{
-    const open=shade.getAttribute('aria-expanded')!=='true'
-    shade.setAttribute('aria-expanded',String(open))
-    shade.setAttribute('aria-label',open?'Close window shade':'Open window shade')
-  }
-
   const nav=files.querySelector('.file-nav')
   const cards=[...files.querySelectorAll('.file-note')]
   let card=0
@@ -100,16 +81,6 @@
   nav.firstElementChild.onclick=()=>move(-1)
   nav.lastElementChild.onclick=()=>move(1)
 
-  function entrance(){
-    stop()
-    switch(root.dataset.brief){
-      case 'a':flip();break
-      case 'b':lift(trace.querySelector('.brief-track'));break
-      case 'c':lift(scene('c').querySelector('.cabin'));break
-      case 'd':lift(lens.querySelector('.lens-crop'));break
-      case 'e':turn();break
-    }
-  }
-  new MutationObserver(entrance).observe(root,{attributeFilter:['data-brief']})
-  document.addEventListener('DOMContentLoaded',entrance)
+  flip()
+  turn()
 })()

@@ -1,6 +1,4 @@
-;(() => {
-  const tour=document.querySelector('.cph-tour')
-  if(!tour)return
+document.querySelectorAll('.cph-tour').forEach(tour=>{
   const get=selector=>tour.querySelector(selector)
   const deck=get('.cph-deck')
   const shots=[...deck.querySelectorAll('.capture')]
@@ -51,9 +49,36 @@
     if(Math.abs(x)>46&&Math.abs(x)>1.5*Math.abs(y))select(current+(x<0?1:-1))
     touch=null
   },{passive:true})
-  select(0,false)
+  const first={a:0,b:2,c:4}[tour.dataset.layout]
+  select(Math.min(first,shots.length-1),false)
   controls.hidden=false
   tour.classList.add('enhanced')
+})
+
+// Animate the artwork and each badge only when its own entrance is visible.
+;(() => {
+  const role=document.querySelector('.case-role')
+  if(!role||!window.onPortfolioEntry)return
+  const elements=role.querySelectorAll('img,.case-badges span')
+  let pending=[]
+  function prepare(){
+    pending.forEach(cancel=>cancel())
+    pending=[]
+    for(const element of elements){
+      element.classList.remove('in-view')
+      if(!['d','e','f'].includes(role.dataset.layout))continue
+      const observe=()=>pending.push(window.onPortfolioEntry(element,node=>node.classList.add('in-view')))
+      if(element.matches('img')&&!element.complete){
+        element.addEventListener('load',observe,{once:true})
+        pending.push(()=>element.removeEventListener('load',observe))
+      }else observe()
+    }
+  }
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{
+    if(event.matches)elements.forEach(element=>element.classList.remove('in-view'))
+  })
+  new MutationObserver(prepare).observe(role,{attributeFilter:['data-layout']})
+  prepare()
 })()
 
 ;(() => {
@@ -62,41 +87,81 @@
   const topics=[...panel.querySelectorAll('.case-tiles button')]
   const caption=panel.querySelector('.case-caption')
   const pause=panel.querySelector('.spin-toggle')
-  let cancelCaption
-  function choose(topic){
-    for(const button of topics)button.setAttribute('aria-pressed',String(button===topic))
+  const tiles=panel.querySelector('.case-tiles')
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  const orbit=()=>['a','d','e','f'].includes(panel.dataset.layout)
+  let current=0,step=0,timer,paused=false,visible=false,cancelCaption
+
+  function choose(index){
+    const count=topics.length
+    const distance=(index-current+count)%count
+    step+=distance>count/2?distance-count:distance
+    if(distance)panel.classList.add('stepping')
+    current=index
+    tiles.style.setProperty('--turn',-step/topics.length+'turn')
+    topics.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+    const topic=topics[index]
     caption.querySelector('strong').textContent=topic.textContent
     caption.querySelector('p').textContent=topic.nextElementSibling.textContent
     cancelCaption?.()
-    cancelCaption=window.onPortfolioEntry?.(caption.querySelector('p'),text=>text.animate(
-      [{opacity:.4,translate:'0 8px'},{opacity:1,translate:'none'}],
-      {duration:380,easing:'cubic-bezier(.16,1,.3,1)'}))
+    cancelCaption=window.onPortfolioEntry?.(caption,el=>{
+      const layout=panel.dataset.layout
+      const start=layout==='d'?{translate:'0 -16px'}:layout==='e'?{translate:'18px 0'}:
+        layout==='f'?{scale:.86}:{translate:'0 9px'}
+      el.animate([{opacity:.3,...start},{opacity:1,translate:'none',scale:1}],
+        {duration:420,easing:'cubic-bezier(.16,1,.3,1)'})
+    })
   }
-  topics.forEach(button=>{
-    button.disabled=false
-    button.onclick=()=>choose(button)
-  })
-  choose(topics[0])
-  caption.hidden=false
-  pause.hidden=false
-  pause.onclick=()=>{
-    const paused=panel.classList.toggle('paused')
-    pause.setAttribute('aria-pressed',String(paused))
+  function playback(){
+    clearTimeout(timer)
+    panel.classList.toggle('is-orbit',orbit())
+    const enabled=orbit()&&!reduce.matches&&!!window.IntersectionObserver
+    const running=enabled&&visible&&!document.hidden&&!paused
+    pause.hidden=!enabled
     pause.textContent=paused?'Resume orbit':'Pause orbit'
-  }
-  panel.classList.add('interactive')
-  if(window.IntersectionObserver){
-    const tiles=panel.querySelector('.case-tiles')
-    let visible=false
-    function playback(){
-      const playing=visible&&!document.hidden
-      if(playing)panel.classList.add('orbit-started')
-      panel.classList.toggle('orbit-visible',playing)
-    }
-    document.addEventListener('visibilitychange',playback)
-    new IntersectionObserver(entries=>{
-      visible=entries.at(-1).isIntersecting
+    pause.setAttribute('aria-pressed',String(paused))
+    caption.setAttribute('aria-live',running?'off':'polite')
+    panel.classList.toggle('track-visible',visible&&!document.hidden)
+    panel.classList.toggle('orbit-visible',running)
+    if(!running)return
+    panel.classList.add('orbit-started')
+    timer=setTimeout(()=>{
+      choose((current+1)%topics.length)
       playback()
-    }).observe(tiles)
+    },5500)
   }
+  topics.forEach((button,i)=>{
+    button.disabled=false
+    button.onclick=()=>{
+      if(orbit())paused=true
+      playback()
+      choose(i)
+    }
+  })
+  // Stop moving keyboard targets. An explicit Resume starts from the chosen topic.
+  tiles.addEventListener('focusin',()=>{
+    if(orbit()){paused=true;playback()}
+  })
+  pause.onclick=()=>{paused=!paused;playback()}
+  choose(0)
+  caption.hidden=false
+  panel.classList.add('interactive')
+  document.addEventListener('visibilitychange',playback)
+  reduce.addEventListener('change',playback)
+  new MutationObserver(()=>{
+    // A new dial starts at the selected topic, without replaying previous turns.
+    panel.classList.remove('stepping')
+    step=current
+    tiles.style.setProperty('--turn',-step/topics.length+'turn')
+    playback()
+  }).observe(panel,{attributeFilter:['data-layout']})
+  if(window.IntersectionObserver){
+    // Observe the stationary footprint, excluding the mobile caption below it.
+    new IntersectionObserver(entries=>{
+      const entry=entries.at(-1)
+      visible=entry.isIntersecting&&entry.intersectionRatio>=.25
+      playback()
+    },{threshold:.25}).observe(panel.querySelector('.case-track'))
+  }
+  playback()
 })()
