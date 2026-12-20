@@ -1,4 +1,63 @@
-<!doctype html>
+export const plane=`<div class="plane">
+    <svg viewBox="0 0 150 88" width="150" height="88">
+      <defs>
+        <linearGradient id="topWing" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
+        <linearGradient id="bottomWing" x2=".14" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#fff7df"/></linearGradient>
+        <linearGradient id="fold" x2="1" y2=".16"><stop stop-color="#5a7db4"/><stop offset="1" stop-color="#c1dffe"/></linearGradient>
+      </defs>
+      <g stroke-width=".8" stroke-linejoin="round">
+        <path d="M6 4 146 41 35 44Z" fill="url(#topWing)" stroke="#bed2ee"/>
+        <path d="m35 44 111-3L30 71Z" fill="url(#fold)" stroke="#7e9bc6"/>
+        <path d="m30 71 20-19 96-11Z" fill="#355990" stroke="#7096c4"/>
+        <path d="M50 52 146 41 9 84Z" fill="url(#bottomWing)" stroke="#cdddf6"/>
+        <path d="M35 44 146 41 50 52" fill="none" stroke="white" stroke-width="1.3"/>
+        <path d="m28 10 25 33-9 .7L20 8z" fill="#ff613b"/>
+        <path d="m32 66 8-6 7 12-9 3z" fill="#ff613b"/>
+      </g>
+    </svg>
+  </div>`
+const labels={airport:'F02 · Airport',food:'F03 · Meal4U',grocery:'F04 · Vigo'}
+const stops={
+  airport:`<article id="airport">
+      <div class="stage" aria-hidden="true">
+        <div class="device cph"><img src="/showcase/cph/2.webp" alt=""></div>
+        <div class="device cph"><img src="/showcase/cph/4.webp" alt=""></div>
+      </div>
+      <div class="copy">
+        <small>01 &nbsp; / &nbsp; Aviation</small>
+        <h3>Copenhagen<br>Airport</h3>
+        <p>I ran the APIs and infrastructure that kept passengers up to date on flight changes and security wait times.</p>
+        <a href="/projects/copenhagen-airport/">Explore the app <span>↗</span></a>
+      </div>
+    </article>`,
+  food:`<article id="food">
+      <div class="stage" aria-hidden="true">
+        <div class="device menu"><img src="/studio/meal4u/nearby.webp" alt=""></div>
+        <div class="device menu"><img src="/studio/meal4u/menu.webp" alt=""></div>
+      </div>
+      <div class="copy">
+        <small>02 &nbsp; / &nbsp; Food delivery</small>
+        <h3>Meal4U</h3>
+        <p>A postcode brings up nearby restaurants. Diners can compare delivery times, pick a pizza and choose the toppings.</p>
+        <a href="/projects/meal4u/">See the ordering flow <span>↗</span></a>
+      </div>
+    </article>`,
+  grocery:`<article id="grocery">
+      <div class="stage" aria-hidden="true">
+        <div class="device grocery"><img src="/showcase/rema-phone.webp" alt=""></div>
+        <div class="device list"><img src="/showcase/rema-shared.webp" alt=""><img src="/showcase/rema-offers.webp" alt=""></div>
+      </div>
+      <div class="copy">
+        <small>03 &nbsp; / &nbsp; Groceries</small>
+        <h3>REMA 1000<br>with Vigo</h3>
+        <p>I built services for grocery orders, in-store purchase checks and customer support across Denmark.</p>
+        <a href="/projects/rema-1000-med-vigo-online-shop/">View the project <span>↗</span></a>
+      </div>
+    </article>`,
+}
+// The path is calculated from the included gates. Library examples choose their own stops.
+export function flightPage(ids){
+  return `<!doctype html>
 <html lang="en" data-route="glide">
 <head>
 <meta charset="utf-8">
@@ -49,42 +108,7 @@
   </div>
   <section id="work" aria-labelledby="selected">
     <h2 id="selected">Selected work</h2>
-    <article id="airport">
-      <div class="stage" aria-hidden="true">
-        <div class="device cph"><img src="/showcase/cph/2.webp" alt=""></div>
-        <div class="device cph"><img src="/showcase/cph/4.webp" alt=""></div>
-      </div>
-      <div class="copy">
-        <small>01 &nbsp; / &nbsp; Aviation</small>
-        <h3>Copenhagen<br>Airport</h3>
-        <p>I ran the APIs and infrastructure that kept passengers up to date on flight changes and security wait times.</p>
-        <a href="/projects/copenhagen-airport/">Explore the app <span>↗</span></a>
-      </div>
-    </article>
-    <article id="food">
-      <div class="stage" aria-hidden="true">
-        <div class="device menu"><img src="/studio/meal4u/nearby.webp" alt=""></div>
-        <div class="device menu"><img src="/studio/meal4u/menu.webp" alt=""></div>
-      </div>
-      <div class="copy">
-        <small>02 &nbsp; / &nbsp; Food delivery</small>
-        <h3>Meal4U</h3>
-        <p>A postcode brings up nearby restaurants. Diners can compare delivery times, pick a pizza and choose the toppings.</p>
-        <a href="/projects/meal4u/">See the ordering flow <span>↗</span></a>
-      </div>
-    </article>
-    <article id="grocery">
-      <div class="stage" aria-hidden="true">
-        <div class="device grocery"><img src="/showcase/rema-phone.webp" alt=""></div>
-        <div class="device list"><img src="/showcase/rema-shared.webp" alt=""><img src="/showcase/rema-offers.webp" alt=""></div>
-      </div>
-      <div class="copy">
-        <small>03 &nbsp; / &nbsp; Groceries</small>
-        <h3>REMA 1000<br>with Vigo</h3>
-        <p>I built services for grocery orders, in-store purchase checks and customer support across Denmark.</p>
-        <a href="/projects/rema-1000-med-vigo-online-shop/">View the project <span>↗</span></a>
-      </div>
-    </article>
+${ids.map(id=>stops[id]).join('\n')}
   </section>
   <footer>
     <div class="coast" aria-hidden="true"></div>
@@ -97,35 +121,18 @@
 </main>
 <div class="flight" aria-hidden="true">
   <svg class="wake"><path class="shade"/><path class="dashes"/></svg>
-  <div class="plane">
-    <svg viewBox="0 0 150 88" width="150" height="88">
-      <defs>
-        <linearGradient id="topWing" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#deeaff"/></linearGradient>
-        <linearGradient id="bottomWing" x2=".14" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#fff7df"/></linearGradient>
-        <linearGradient id="fold" x2="1" y2=".16"><stop stop-color="#5a7db4"/><stop offset="1" stop-color="#c1dffe"/></linearGradient>
-      </defs>
-      <g stroke-width=".8" stroke-linejoin="round">
-        <path d="M6 4 146 41 35 44Z" fill="url(#topWing)" stroke="#bed2ee"/>
-        <path d="m35 44 111-3L30 71Z" fill="url(#fold)" stroke="#7e9bc6"/>
-        <path d="m30 71 20-19 96-11Z" fill="#355990" stroke="#7096c4"/>
-        <path d="M50 52 146 41 9 84Z" fill="url(#bottomWing)" stroke="#cdddf6"/>
-        <path d="M35 44 146 41 50 52" fill="none" stroke="white" stroke-width="1.3"/>
-        <path d="m28 10 25 33-9 .7L20 8z" fill="#ff613b"/>
-        <path d="m32 66 8-6 7 12-9 3z" fill="#ff613b"/>
-      </g>
-    </svg>
-  </div>
+  ${plane}
 </div>
 <aside hidden aria-label="Flight review">
   <select id="pages" aria-label="Choose page"><option value="/flight/">P02 · Paper Flight</option></select>
   <select id="stops" aria-label="Choose flight section">
     <option value="top">F01 · Takeoff</option>
-    <option value="airport">F02 · Airport</option>
-    <option value="food">F03 · Meal4U</option>
-    <option value="grocery">F04 · Vigo</option>
+    ${ids.map(id=>`<option value="${id}">${labels[id]}</option>`).join('\n')}
     <option value="arrival">F05 · Arrival</option>
   </select>
   <a id="apply" href="/">Fly on home</a>
   <button id="collapse" aria-expanded="true" aria-label="Toggle flight review">×</button>
 </aside>
 </body></html>
+`
+}

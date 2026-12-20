@@ -24,13 +24,14 @@ const steps=[
   [3,'Find a stop nearby','The airport directory pairs opening hours with a location, so passengers can find food or shops near their gate.'],
   [1,'Follow updates','The lock screen shows that check-in is open, the wait at security and the scheduled departure. Passengers can check all three without opening the app.']
 ]
-export function cphPage({p,item,esc,back,details,articles,date,route,next}){
+export function cphPage({p,item,esc,back,details,articles,date,route,next},ids){
   const blocks=projectSections({esc,articles,date,route})
   const store=`<a class="cph-store" href="${esc(item.links[0][0])}">${esc(item.links[0][1])} ↗</a>`
-  return `<article class="reader cph-reader" data-project-sections>
-    ${back}
-    <section class="reel-hero" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
-      <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times. All screens are also available in the walkthrough.</p>
+  const tour=layout=>blocks.tour({steps,item,symbol:plane,layout,primary:layout==='a'})
+  const firstTour=ids.find(id=>id.startsWith('screens'))
+  const parts={
+    film:()=>`<section class="reel-hero" hidden aria-label="CPH Airport product film" aria-describedby="film-description">
+      <p class="sr" id="film-description">An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.${firstTour?' All screens are also available in the walkthrough.':''}</p>
       <div class="reel-player">
         <div class="film-set">
           ${glow}
@@ -42,8 +43,8 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
         </div>
         ${controls}
       </div>
-    </section>
-    <div class="cph-hero">
+    </section>`,
+    hero:()=>`<div class="cph-hero">
       ${glow}
       <div class="cph-copy">
         <div class="cph-label">${plane} CPH &nbsp; / &nbsp; Mobile app</div>
@@ -51,20 +52,22 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
         <p>I ran the APIs, servers and admin tools behind flight updates and security wait times.</p>
         <div class="cph-actions">
           <button type="button" class="watch" hidden><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
-          <a href="#screens">Explore the app ↓</a>
+          ${firstTour?`<a href="#${firstTour}">Explore the app ↓</a>`:''}
         </div>
       </div>
       <div class="hero-product">${phone}</div>
     </div>
-    <div class="cph-credit"><span>${esc(p.role)} · Novasa Interactive</span>${store}</div>
-    ${blocks.role({
+    <div class="cph-credit"><span>${esc(p.role)} · Novasa Interactive</span>${store}</div>`,
+    role:()=>blocks.role({
       art:'/panoramas/copenhagen-airport.webp',
       title:'Behind the departures board',
       summary:'The app shows one departure time. My job was to keep it current, from the scheduled update to the API response.',
       badges:[['clock','Flight times'],['pulse','Security waits'],['api','Mobile APIs'],['server','Servers']]
-    })}
-    ${['a','b','c'].map((layout,index)=>blocks.tour({steps,item,symbol:plane,layout,primary:index===0})).join('')}
-    ${blocks.systems({
+    }),
+    screens:()=>tour('a'),
+    'screens-b':()=>tour('b'),
+    'screens-c':()=>tour('c'),
+    systems:()=>blocks.systems({
       title:'What I worked on',
       topics:[
         ['api','APIs','I maintained the services the mobile app called for flight information and security wait times.'],
@@ -74,20 +77,28 @@ export function cphPage({p,item,esc,back,details,articles,date,route,next}){
         ['tools','Admin','I owned the administration backend as well as the APIs used by the app.'],
         ['ship','Releases','I updated the platform while keeping the public service running.']
       ]
-    })}
-    ${blocks.journey({
+    }),
+    journey:()=>blocks.journey({
       eyebrow:'Example flight from the app · SK1585',start:'CPH',end:'BCN',transport:plane,
       stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
-    })}
-    ${cphBrief({plane,details})}
-    ${blocks.reading([
+    }),
+    articles:()=>blocks.reading([
       ['interactive-bicycle-ride','bike','Portfolio'],
       ['redis-laravel-locking','lock','Data consistency'],
       ['laravel-10','box','Frameworks']
-    ])}
-    <div class="prose">${next}</div>
-    <dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
+    ])
+  }
+  const stories=ids.filter(id=>['board','files','details'].includes(id))
+  const content=ids.map(id=>{
+    if(stories.includes(id))return id===stories[0]?cphBrief({plane,details},stories):''
+    return parts[id]()
+  })
+  return `<article class="reader cph-reader" data-project-sections>
+    ${back}
+    ${content.join('\n    ')}
+    ${next?`<div class="prose">${next}</div>`:''}
+    ${ids.includes('film')?`<dialog class="cph-reel" aria-label="CPH Airport product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
-    </dialog>
+    </dialog>`:''}
   </article>`
 }

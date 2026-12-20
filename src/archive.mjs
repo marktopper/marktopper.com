@@ -1,4 +1,5 @@
 import {metadata,origin} from './seo.mjs'
+import {airportSections,omittedProjectBlocks} from './placements.mjs'
 import {cphPage} from './cph.mjs'
 import {readFileSync, mkdirSync, writeFileSync, cpSync} from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -56,14 +57,14 @@ function filters(isBlog){
 function picture(p,primary=false){
   return `<img class="panorama" src="/panoramas/${p.slug}.webp" width="1024" height="376" alt="" ${primary?'fetchpriority="high"':'loading="lazy"'}>`
 }
-function cards(records,section){
-  return '<div class="cards">'+records.map(p=>`<a class="entry" href="${route(section,p)}"
+function cards(records,section,href=p=>route(section,p)){
+  return '<div class="cards">'+records.map(p=>`<a class="entry" href="${href(p)}"
     data-category="${esc(p.category||'')}" data-filter="${esc(p.tags?.join(' ')||'')}"
     data-extra="${esc([p.role,p.tech?.join(' '),p.description].join(' '))}">
     <div class="crop">${picture(p)}</div><span class="mono">${esc(p.category||p.date)}</span>
     <h2>${esc(p.title)}</h2><p>${esc(captions[p.slug]||p.description)}</p></a>`).join('')+'</div>'
 }
-const writing = articles.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
+const writing = records=>records.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
   <time class="mono" datetime="${p.date}">${date(p)}</time><span>${esc(p.title)}</span><span aria-hidden="true">→</span></a>`).join('')
 // Restore the return URL as soon as the browser parses the link, even if
 // a long article is still arriving. The plain href remains usable without JS.
@@ -83,10 +84,9 @@ function nextLink(records,i,section){
   const next=records[(i+1)%records.length]
   return `<div class="next"><span class="mono">Next ${section==='blog'?'post':section==='ride'?'chapter':'project'}</span>${link(route(section,next),next.title+' →')}</div>`
 }
-function example(slug){
-  const item=examples[slug]
+function example(item){
   if(!item)return ''
-  const {heading,text,images,links,table,steps,video}=item
+  const {heading,text,images=[],links=[],table,steps,video}=item
   const cells=(row,tag)=>'<tr>'+row.map(x=>`<${tag}>${esc(x)}</${tag}>`).join('')+'</tr>'
   return `<h2>${esc(heading)}</h2>${para(text)}
     ${images.length?`<div class="gallery">${images.map(([file,caption])=>`
@@ -95,6 +95,19 @@ function example(slug){
     ${table?`<table><thead>${cells(table[0],'th')}</thead><tbody>${table.slice(1).map(row=>cells(row,'td')).join('')}</tbody></table>`:''}
     ${steps?steps.map(([name,command,label,sample,note])=>`<details class="step"><summary><span aria-hidden="true"></span>${esc(name)} · ${esc(label)}</summary><pre><code>${esc(command?command+'\n'+sample:sample)}</code></pre>${para(note)}</details>`).join(''):''}
     ${links.length?'<div class="related">'+links.map(([href,label])=>link(href,label+' ↗')).join('')+'</div>':''}`
+}
+function projectExample(slug){
+  const item=examples[slug]
+  const omit=omittedProjectBlocks[slug]||[]
+  if(!item||omit.includes('example'))return ''
+  const visible={...item}
+  for(const field of omit)delete visible[field]
+  return example(visible)
+}
+function projectLead(p){
+  const intro=p.description.replace('Pick a task below to explore examples from the registry.','Explore tasks in the AutoSkills registry.')
+  return `<p class="lead">${inline(intro)}</p>${picture(p,true)}
+    <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>`
 }
 function projectBody(p){
   const screen=p.image && !['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug)
@@ -105,7 +118,6 @@ function projectBody(p){
     p.link && p.link!==github && link(p.link,'Visit '+p.title+' ↗'),
     p.video && link(p.video.url,p.video.title+' · '+p.video.duration+' ↗')
   ].filter(Boolean)
-  const intro=p.description.replace('Pick a task below to explore examples from the registry.','Explore tasks in the AutoSkills registry.')
   const details=`${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
     ${para(p.context)}${list(p.details.map(x=>x.replace('For the checkout example above','For a checkout issue')))}
     ${(p.sections||[]).map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(para).join('')+(s.href?link(s.href,s.action):'')).join('')}
@@ -114,51 +126,66 @@ function projectBody(p){
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
     <p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`
   if(p.slug==='copenhagen-airport')return details
-  return `<p class="lead">${inline(intro)}</p>${picture(p,true)}
-    <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>
+  return `${projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
     ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
-    ${example(p.slug)}
+    ${projectExample(p.slug)}
     ${details}`
 }
-function achievementBody(m){
+function certificate(m){
   const c=m.certificate
   const base=c && '/certificates/'+c.name.toLowerCase()
+  return c?`<img src="${base}-${m.date}.webp" alt="${esc(c.title+', '+c.issued)}">${link(base+'-mark-topper-diderichsen-'+m.date+'.pdf','View certificate (PDF)')}`:''
+}
+function achievementBody(m){
   return `<p class="lead">${esc(m.description)}</p>${picture(m,true)}
     ${m.story.split('\n\n').map(para).join('')}
-    ${c?`<img src="${base}-${m.date}.webp" alt="${esc(c.title+', '+c.issued)}">${link(base+'-mark-topper-diderichsen-'+m.date+'.pdf','View certificate (PDF)')}`:''}
+    ${certificate(m)}
     ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile ↗'):''}
     ${['open-source','package-downloads'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
     ${related(m.projects.map(slug=>'/projects/'+slug+'/'),'Related work')}`
 }
-function packagePage(){
-  const registry=(name,id,groups,url)=>`<h2 id="${id}">${name}</h2>`+groups.map(g=>`<h3>${esc(g.title)}</h3>`+g.entries.map(([pkg,info,slug])=>
+const registry=(name,id,groups,url)=>`<h2 id="${id}">${name}</h2>`+groups.map(g=>`<h3>${esc(g.title)}</h3>`+g.entries.map(([pkg,info,slug])=>
     `<div class="package">${link(url+pkg,pkg+' ↗')}<span>${esc(info)} ${slug?link('/projects/'+slug+'/','Project →'):''}</span></div>`).join('')).join('')
+function packagePage(){
   return heading('Open source',packages.length+' PHP and JavaScript packages I’ve published or helped maintain.')+
     '<div class="prose"><p>As a '+link('/projects/laravel-voyager/','Laravel Voyager maintainer')+', I wanted developers to extend the admin panel without maintaining a private copy. That’s where the first two packages come in.</p>'+
     registry('Packagist','composer',composer,'https://packagist.org/packages/')+
     registry('npm','npm',javascript,'https://www.npmjs.com/package/')+
     link('/achievements/package-downloads/','The 1.8 million download milestone →')+'</div>'
 }
+const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub ↗</a></div>'
+const employment=jobs.map(j=>`
+    <h3 id="${j.chapter.split('-')[0]==='eupry'?'eupry':j.chapter==='building-for-denmark'?'novasa':'scayle'}">${esc(j.position)} · ${link('/ride/'+j.chapter+'/',j.company)}</h3>
+    <div class="mono">${esc(j.start+' – '+j.end)}</div>${list(j.details)}`).join('')
 function resume(){
   return heading('Mark Topper Diderichsen','Senior software developer in Denmark. I work on backend systems, infrastructure and application security.',
-  '<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub ↗</a></div>')+
-  '<div class="prose"><h2>Experience</h2>'+jobs.map(j=>`
-    <h3 id="${j.chapter.split('-')[0]==='eupry'?'eupry':j.chapter==='building-for-denmark'?'novasa':'scayle'}">${esc(j.position)} · ${link('/ride/'+j.chapter+'/',j.company)}</h3>
-    <div class="mono">${esc(j.start+' – '+j.end)}</div>${list(j.details)}`).join('')+
+  resumeActions)+
+  '<div class="prose"><h2>Experience</h2>'+employment+
   `<h2>Tools &amp; practice</h2><p>I build backend services with PHP, Laravel, MySQL and Redis, and work across the stack with TypeScript and React. I lead engineering teams and run production services using Docker, AWS, automated tests and CI/CD. I also integrate language models into developer tools and use AI agents for research, implementation, testing and code review.</p>
   <h2>Selected projects</h2>${read('selected').map(p=>'<p>'+link('/projects/'+p.slug+'/',p.label)+' · '+esc(p.caption)+'</p>').join('')}
   ${related(['laravel-certification','toptal','voyager','capture-the-flag'].map(s=>'/achievements/'+s+'/'),'Selected milestones')}
   <h2>Education</h2><p><a href="/achievements/web-integration/">Web integration</a>, Copenhagen Technical School and Roskilde Technical School, 2011–2013. <a href="/achievements/assistant-teaching/">Assistant teacher in Roskilde</a>, 2013–2014.</p></div>`
 }
 
-export function buildArchive(home){
-  cpSync('public','dist',{recursive:true})
-  cpSync('src/archive.css','dist/archive.css')
-  for(const name of ['cph.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
+const featured=['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to']
+const rank=p=>featured.includes(p.slug)?featured.indexOf(p.slug):featured.length
+const sorted=projects.toSorted((a,b)=>rank(a)-rank(b))
+const legacy='<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>'
+const chapterRows=records=>records.map((ch,i)=>`<a class="line" href="${route('ride',ch)}"><span class="mono">Chapter ${i+1}</span><span>${esc(ch.title)}</span><span>→</span></a>`).join('')
+const articleText=post=>md.render(post.content.replace(/^# [^\n]+\n+/,''))
+  .replaceAll('href="/"','href="https://marktopper.com/"')
+  .replaceAll('href="/#city"','href="https://marktopper.com/#city"')
+function reader(section,p,meta,body,back=''){
+  const byline=section==='blog'?`<time datetime="${esc(p.date)}">${esc(meta)}</time> · ${link('/','Mark Topper Diderichsen')}`:esc(meta)
+  return `<article class="reader">
+      ${back}
+      <div class="mono">${byline}</div><h1>${esc(p.title)}</h1>
+      <div class="prose">${body}</div></article>`
+}
+
+function archiveFrame(home){
   const archiveScript=readFileSync('src/archive.js','utf8')
-  const paths=['/']
-  const directory=[['/','Home']]
   const shell=home.split('<main id="main">')[0]
     .replace('<link rel="stylesheet" href="/journey.css">','')
     .replace('<link rel="stylesheet" href="/source.css">','')
@@ -172,48 +199,51 @@ export function buildArchive(home){
     .replace('href="#experience">Experience','href="/resume/">Résumé')
     .replace('href="#writing"','href="/blog/"')
   const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
-  const footer=`<footer id="directory"><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
+  const directory=`<footer id="directory"><a class="brand" href="/">Mark Topper Diderichsen</a><div class="more">
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
     <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
-    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
+    <a href="/feed.xml">RSS</a><a href="#top">Back to top ↑</a></div></footer>`
+  const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
+  return (body,{airport=false,footer=true}={})=>{
+    const pageHead=airport?
+      shell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
+    return pageHead+'<main id="main">'+body+'</main>'+(footer?directory:'')+scripts
+  }
+}
+
+export function buildArchive(home){
+  cpSync('public','dist',{recursive:true})
+  cpSync('src/archive.css','dist/archive.css')
+  for(const name of ['cph.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
+  const frame=archiveFrame(home)
+  const paths=['/']
+  const directory=[['/','Home']]
   function page(path,title,body,record){
     if(paths.includes(path))throw Error('Duplicate route '+path)
     paths.push(path)
     directory.push([path,title])
-    const head=shell.replace('@metadata',()=>metadata(path,{
-      title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined
-    }))
+    const html=frame(body,{airport:path==='/projects/copenhagen-airport/'})
+    const head=metadata(path,{title,record,caption:path.startsWith('/projects/')?captions[record?.slug]:undefined})
     mkdirSync('dist'+path,{recursive:true})
-    const pageHead=path==='/projects/copenhagen-airport/'?
-      head.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):head
-    writeFileSync('dist'+path+'index.html',pageHead+'<main id="main">'+body+'</main>'+footer)
+    writeFileSync('dist'+path+'index.html',html.replace('@metadata',()=>head))
   }
   function detail(section,label,p,meta,body,next=''){
     if(section==='projects'&&p.slug==='copenhagen-airport'){
-      const airport=cphPage({p,articles,date,route,next,item:examples[p.slug],esc,back:backLink(section,label),details:body})
+      const airport=cphPage({p,articles,date,route,next,item:examples[p.slug],esc,back:backLink(section,label),details:body},airportSections)
       return page(route(section,p),p.title,airport,p)
     }
-    const byline=section==='blog'?`<time datetime="${esc(p.date)}">${esc(meta)}</time> · ${link('/','Mark Topper Diderichsen')}`:esc(meta)
-    page(route(section,p),p.title,`<article class="reader">
-      ${backLink(section,label)}
-      <div class="mono">${byline}</div><h1>${esc(p.title)}</h1>
-      <div class="prose">${body}${next}</div></article>`,p)
+    page(route(section,p),p.title,reader(section,p,meta,body+next,backLink(section,label)),p)
   }
-  const featured=['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to']
-  const rank=p=>featured.includes(p.slug)?featured.indexOf(p.slug):featured.length
-  const sorted=projects.toSorted((a,b)=>rank(a)-rank(b))
   page('/projects/','Projects',heading('Projects',projectCount+' projects across developer tools, open source, security, platforms and apps.')+
     filters(false)+cards(sorted,'projects')+
-    '<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>')
+    legacy)
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p),nextLink(sorted,i,'projects')))
   page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
-    filters(true)+'<div class="posts">'+writing+'</div>')
+    filters(true)+'<div class="posts">'+writing(articles)+'</div>')
   articles.forEach((post,i)=>{
-    const body=md.render(post.content.replace(/^# [^\n]+\n+/,''))
-      .replaceAll('href="/"','href="https://marktopper.com/"')
-      .replaceAll('href="/#city"','href="https://marktopper.com/#city"')
+    const body=articleText(post)
     detail('blog','Writing',post,date(post),body+nextLink(articles,i,'blog'))
   })
   page('/achievements/','Achievements',heading('Achievements','Certifications, open-source milestones, education and community events.')+cards(milestones,'achievements'))
@@ -225,7 +255,7 @@ export function buildArchive(home){
     related(milestones.filter(m=>m.slug==='cybersecurity'||m.issuer.startsWith('Security')).map(m=>route('achievements',m)),'Milestones')+
     '<div class="more"><a href="/blog/">Read the engineering archive →</a></div>')
   page('/ride/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride ↗</a>')+
-    chapters.map((ch,i)=>`<a class="line" href="${route('ride',ch)}"><span class="mono">Chapter ${i+1}</span><span>${esc(ch.title)}</span><span>→</span></a>`).join(''))
+    chapterRows(chapters))
   chapters.forEach((ch,i)=>{
     const job=jobs.find(j=>j.chapter===ch.slug)
     detail('ride','Career chapters',ch,'Chapter '+(i+1)+' of '+chapters.length,
@@ -242,4 +272,61 @@ export function buildArchive(home){
   writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>')
   writeFileSync('dist/pages.json',JSON.stringify(directory))
   console.log('Generated',paths.length,'pages')
+}
+
+// These compositions deliberately don't call page(), detail() or read the published HTML.
+// Use the same renderers with small, explicit selections of public sample data.
+export function archiveExamples(shell){
+  const frame=archiveFrame(shell)
+  const project=slug=>projects.find(p=>p.slug===slug)
+  const post=articles.find(p=>p.slug==='redis-laravel-locking')
+  const prose=content=>`<div class="prose">${content}</div>`
+  const sample=(slug,field)=>{
+    const {heading,text,[field]:content}=examples[slug]
+    return prose(example({heading,text,[field]:content}))
+  }
+  const samples={
+    heading:heading('Projects','Selected software projects and development tools.'),
+    catalog:cards(sorted.slice(0,6),'projects'),
+    reading:reader('blog',post,date(post),articleText(post)),
+    directory:'',
+    filters:filters(false)+cards(sorted,'projects'),
+    posts:'<div class="posts">'+writing(articles.slice(0,6))+'</div>',
+    chapters:chapterRows(chapters.slice(0,5)),
+    packages:prose(registry('Packagist','composer',composer.slice(0,2),'https://packagist.org/packages/')),
+    employment:prose(employment),
+    panorama:'<article class="reader">'+prose(projectLead(project('shipper')))+'</article>',
+    gallery:sample('meal4u','images'),
+    steps:sample('shipper','steps'),
+    byline:reader('blog',post,date(post),''),
+    next:prose(nextLink(articles,0,'blog')),
+    certificate:prose(certificate(milestones.find(m=>m.slug==='laravel-certification'))),
+    related:prose(related(['/projects/laravel-voyager/','/open-source/'],'Related work')),
+    video:sample('fuzetea','video'),
+    table:sample('testparity','table'),
+    single:sample('eventcloud','images'),
+    code:prose(articleText(post)),
+    legacy,
+    download:resumeActions
+  }
+  const docs={}
+  for(const [name,body] of Object.entries(samples)){
+    docs['archive-'+name]=frame(body,{footer:name==='directory'})
+  }
+  // Forward and Back must work even when none of these projects has a public route.
+  const cardsForMotion=sorted.slice(0,3)
+  docs.transition=frame(cards(cardsForMotion,'projects',p=>'/components/examples/transition-'+p.slug+'.html'),{footer:false})
+  for(const p of cardsForMotion){
+    docs['transition-'+p.slug]=frame(reader('projects',p,p.category,projectLead(p),
+      link('/components/examples/transition.html','← Projects')),{footer:false})
+  }
+
+  const p=project('copenhagen-airport')
+  const props={p,articles,date,route,esc,item:examples[p.slug],back:'',next:'',details:projectBody(p)}
+  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','board','files','details','articles']){
+    // The full-screen hero player reuses the inline film's timeline.
+    const ids=id==='hero'?['hero','film']:[id]
+    docs['airport-'+id]=frame(cphPage(props,ids),{airport:true,footer:false})
+  }
+  return docs
 }

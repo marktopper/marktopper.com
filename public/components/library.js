@@ -102,12 +102,13 @@ if(!portfolioReview.showLibrary){
     if(box.top<bounds.top||box.bottom>bounds.bottom)nav.scrollTop+=box.top-bounds.top-nav.clientHeight/2
   }
   function preview(){
-    const {path,target,params,code,name,style}=current
+    const {example,target,params,code,name,style}=current
+    const path='/components/examples/'+example+'.html'
     const url=new URL(path,location.origin)
     const {defaults,caseDefaults}=portfolioReview
-    const initial=path==='/flight/'?{}:{mix:defaults,case:caseDefaults}
+    const initial=example.startsWith('flight')?{}:{mix:defaults,case:caseDefaults}
     url.search=new URLSearchParams({...initial,...params,theme})
-    if(target.startsWith('#'))url.hash=target
+    if(target.startsWith('#')&&target!=='#top')url.hash=target
     $('#open').href=url.href
     // A fresh frame avoids adding a nested history entry on each variant change.
     const frame=document.createElement('iframe')
@@ -116,7 +117,7 @@ if(!portfolioReview.showLibrary){
     frame.title=code+' · '+name+' · '+style
     frame.setAttribute('data-component-preview','')
     frame.addEventListener('load',()=>{
-      if(frame.contentWindow?.location.pathname!==path)return
+      if(frame.contentDocument?.documentElement.dataset.example!==example){message('Example unavailable');return}
       const el=frame.contentDocument.querySelector(target)
       if(!el){message('Preview target unavailable');return}
       if(target!=='#top'){

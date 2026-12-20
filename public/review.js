@@ -121,7 +121,7 @@ const portfolioReview=(()=>{
   ]
   const defaults='fegaddaaaaaaaaab'
   const caseDefaults='aaaba'
-  const inLibrary=window.frameElement?.hasAttribute('data-component-preview')
+  const inLibrary=location.pathname.startsWith('/components/examples/')||window.frameElement?.hasAttribute('data-component-preview')
   const showLibrary=location.hostname.toLowerCase().replace(/\.$/,'')!=='marktopper.com'
   if(showLibrary&&!inLibrary){
     for(const slot of document.querySelectorAll('#contact .base,#directory .more,.pagebar,footer .links')){

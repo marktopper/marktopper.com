@@ -44,7 +44,7 @@ function applyFlightRoute(){
   const starting=!root.dataset.fly&&fly.value
   root.dataset.fly=fly.value
   // Only reframe a gallery that was already aligned above the open mixer.
-  if(starting&&!library){
+  if(starting&&!library&&$('#apps')){
     const apps=$('#apps')
     if(parseFloat(getComputedStyle(apps).scrollMarginTop)<0&&
         Math.abs(apps.getBoundingClientRect().top-parseFloat(getComputedStyle(root).scrollPaddingTop))<4){
@@ -58,7 +58,7 @@ const flyer=portfolioReview.flyerPicker(()=>{
     applyFlightRoute()
   }
   syncURL()
-  if(library)openPage('/#apps')
+  if(library&&!portfolioReview.inLibrary)openPage('/#apps')
 })
 function flightChoice(params){
   flyer.select(params.get('flyer'))
@@ -78,8 +78,9 @@ const choices = $('.choices')
 // Only undecided sections appear in the mixer. Project sections have their own
 // indices even when they share a display number with a final homepage design.
 const active=projectPage
-  ?[17,19,9].filter(i=>i<17||projectIndices.includes(i))
-  :library?[6,reader?8:7,9]:[12]
+  ?[17,19,9].filter(i=>target(i))
+  :library?[6,reader?8:7,9].filter(i=>target(i)):[$('#apps')?12:15]
+if(!active.length)active.push(15)
 const initial=active[0]
 const jump=$('#jump-section')
 if(active.length===1){
@@ -105,7 +106,10 @@ function mixURL(path=location.href){
   else url.searchParams.delete('fly')
   return url
 }
-const internalLinks=all('a[href^="/"]').filter(link=>link.origin===location.origin && link.pathname.endsWith('/') && link.pathname!=='/components/')
+const internalLinks=all('a[href^="/"]').filter(link=>{
+  if(link.origin!==location.origin||link.pathname==='/components/')return false
+  return link.pathname.endsWith('/')||link.pathname.startsWith('/components/examples/')
+})
 function syncLinks(params){
   for(const link of internalLinks){
     const query=new URLSearchParams(link.search)
@@ -125,13 +129,13 @@ function syncURL(clearHash=false,themePicked=false){
 }
 let paused=saved('pause')==='yes'
 const scene=['studio','studio-night','A smiling desktop computer, plant and steaming coffee.']
-if(!library){
+if($('.scene')){
   const image=new Image(880,560)
   image.fetchPriority='high'
   $('.scene').append(image)
 }
 function setScene(){
-  if(library)return
+  if(!$('.scene'))return
   const play=$('.play')
   play.hidden=reduced.matches
   const image=$('.scene img')
@@ -143,7 +147,7 @@ function setScene(){
   play.setAttribute('aria-label',play.title)
   all('.play path').forEach((path,i)=>path.toggleAttribute('hidden',i!==Number(paused)))
 }
-if(!library)$('.play').onclick=()=>{
+if($('.play'))$('.play').onclick=()=>{
   paused=!paused
   save('pause',paused?'yes':'no')
   setScene()
@@ -215,13 +219,14 @@ function render(){
   if(library){
     $('#main').dataset.heading=projectPage?'a':mix[6]
     $('#main').dataset.layout=projectPage?'a':mix[reader?8:7]
-    $('#directory').dataset.layout=mix[9]
+    if($('#directory'))$('#directory').dataset.layout=mix[9]
     return
   }
-  $('#apps').dataset.layout=mix[12]
+  if($('#apps'))$('#apps').dataset.layout=mix[12]
   setScene()
 }
 function target(i){
+  if(i===18)return $('.cph-tour')
   if(i===6)return $('.mast')||$('.reader h1')
   if(i===7)return $('.cards,.posts,#main>.prose,#main>.line')
   if(i===8)return $('.reader .prose')
@@ -298,7 +303,7 @@ $('#prev').onclick=()=>showSection(active[(select.selectedIndex+active.length-1)
 $('#next').onclick=()=>showSection(active[(select.selectedIndex+1)%active.length])
 let loading=false
 async function loadPages(){
-  if(loading||pages.length>1)return
+  if(portfolioReview.inLibrary||loading||pages.length>1)return
   loading=true
   try{
     await portfolioReview.populate(pages)
@@ -313,8 +318,13 @@ function openPage(path){
   url.searchParams.set('edit','1')
   location.assign(url)
 }
-pages.onchange=()=>openPage(pages.value)
-$('#flight-page').onclick=()=>openPage('/flight/')
+if(portfolioReview.inLibrary){
+  $('.pagebar').hidden=true
+  $('#flight-page').hidden=true
+}else{
+  pages.onchange=()=>openPage(pages.value)
+  $('#flight-page').onclick=()=>openPage('/flight/')
+}
 if(library){
   $('.flightbar label').textContent='16 · On home'
   fly.title='Paper flight on the homepage'
@@ -322,7 +332,7 @@ if(library){
 fly.onchange=()=>{
   applyFlightRoute()
   syncURL()
-  if(library)openPage('/')
+  if(library&&!portfolioReview.inLibrary)openPage('/')
 }
 function edit(open,focus=true){
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-4
@@ -367,6 +377,13 @@ $('#reset').onclick=()=>{
   syncURL(true)
   $('#mixer [role=status]').textContent='Layouts and paper flight reset.'
 }
+// Other pages export the full set of picks. On a project, report its mounted variants.
+function projectGroup(number,label,variants){
+  const shown=variants.filter(([,selector])=>!projectPage||$(selector))
+  if(!shown.length)return ''
+  return shown.map(([letter])=>'P03 '+number+letter).join(' + ')+
+    ' · '+label+' — '+shown.map(([,,name])=>name).join(', ')
+}
 async function copySelection(button,includePicks){
   button.dataset.label ||= button.firstChild.textContent
   const url=mixURL()
@@ -375,12 +392,16 @@ async function copySelection(button,includePicks){
   if(includePicks){
     url.searchParams.set('edit','1')
     const codes=sections.map((entry,i)=>{
-      if(i===18)return 'P03 13A + P03 13B + P03 13C · App tour — Fan, Stage, Strip'
+      if(i===18)return projectGroup('13',entry[1],[
+        ['A','#screens',entry[2]],['B','#screens-b',entry[3]],['C','#screens-c',entry[4]]
+      ])
       if(i===8)return '09'+mix[i].toUpperCase()+' · Reading — '+entry[2+variants.indexOf(mix[i])]
       const prefix=i>=17?'P03 ':i<6||i>=10&&i<15?'P01 ':''
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
-    codes.push('P03 07A · Heading — Classic','P03 09A + P03 09E · Project story — Board, Files')
+    if(!projectPage||$('.cph-hero'))codes.push('P03 07A · Heading — Classic')
+    const story=projectGroup('09','Project story',[['A','.brief-board','Board'],['E','.brief-files','Files']])
+    if(story)codes.push(story)
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
     codes.push(flyer.label)

@@ -26,12 +26,16 @@ test('library visibility is gated only on the portfolio hostname',()=>{
   for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read('dist/'+file),/\/components\//)
 })
 
-test('library references are unique and track the mixer and published sections',()=>{
+test('library references are unique and have independent noindex examples',()=>{
   const {entries,sections,flyers,routes}=library('localhost')
   const codes=new Set(entries.map(e=>e.code))
   assert.equal(codes.size,entries.length)
-  for(const {path,code,target,hint,style,params} of entries){
-    assert.ok(path.startsWith('/')&&existsSync('dist'+path+'index.html'),code)
+  for(const {example,code,target,hint,style,params} of entries){
+    assert.match(example,/^[a-z0-9-]+$/,code)
+    const html=read('dist/components/examples/'+example+'.html')
+    assert.ok(html.includes('data-example="'+example+'"'),code)
+    assert.match(html,/<meta name="robots" content="noindex">/,code)
+    assert.doesNotMatch(html,/@(metadata|roles|arrow|projectCount|articleCount|sections|scripts)\b|rel="canonical"/,code)
     assert.ok(target&&hint&&style,code)
     if(params.logo&&params.logo!=='k')assert.ok(existsSync('dist/logos/'+params.logo+'.webp'),code)
   }
@@ -39,7 +43,7 @@ test('library references are unique and track the mixer and published sections',
     if(i===20||i===21)continue // Only Pass and Sketch are mounted on the airport page.
     for(const style of styles){
       assert.ok(entries.some(e=>e.name===name&&e.style===style&&
-        (i>=17?e.path==='/projects/copenhagen-airport/':e.path!=='/projects/copenhagen-airport/')),id+' '+style)
+        (i>=17)===e.example.startsWith('airport-')),id+' '+style)
     }
   }
   // Cover the optional media and interaction blocks in the archive example renderer.
@@ -54,7 +58,7 @@ test('library references are unique and track the mixer and published sections',
   for(const [path,prefix] of [['/','P01'],['/projects/copenhagen-airport/','P03']]){
     const html=read('dist'+path+'index.html')
     for(const [,id] of html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)){
-      assert.ok(entries.some(e=>e.path===path&&e.target==='#'+id),prefix+' '+id)
+      assert.ok(entries.some(e=>e.code.startsWith(prefix+' ')&&e.target==='#'+id),prefix+' '+id)
     }
   }
   for(const code of ['P01 01F','P01 13H','P03 13C','P03 09E','P03 11B','P03 05A','17B','18W','M03'])assert.ok(codes.has(code),code)

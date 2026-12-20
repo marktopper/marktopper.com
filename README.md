@@ -14,7 +14,7 @@ Use Node.js 22 or newer and Python 3 for the local server.
 
 Open http://127.0.0.1:4173 and rebuild after edits. The lint command checks JavaScript syntax. Tests inspect the built page.
 
-Edit the introduction, featured article links and contact links in src/index.html. The home project grid lives in src/previews.mjs and employment summaries live in build.mjs. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
+Edit the introduction, featured articles, employment summaries and contact links in `src/home.mjs`. The home project grid lives in `src/previews.mjs`. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
 
 ## Deployment
 
@@ -28,9 +28,15 @@ Page content animates once per visit as each element comes into view. The shared
 
 [Browse the live library](https://marktopper-com-2027.vercel.app/components/) or open `/components/` on the local preview. The footer and layout mixer link to it on every hostname except `marktopper.com`. It has no public page number, is excluded from discovery feeds and uses `noindex`.
 
-Search by name or code, filter by group, or step through the matches with the arrows. Each example loads the real page in a single interactive preview. Replay restarts it. Use the phone button to narrow the frame on desktop. Use **Copy reference** to insert the ID and name into a request like “Add P03 13B · App tour — Stage below the hero on Meal4U.” **Copy link** opens that exact example, such as [P03 13B](https://marktopper-com-2027.vercel.app/components/#P03-13B). The same number can identify different designs on different pages, so include the prefix.
+Search by name or code, filter by group, or step through the matches with the arrows. Each preview runs a standalone example built from the same renderer as the portfolio. **Open example** loads it directly in a new tab. Replay restarts it. Use the phone button to narrow the frame on desktop. Use **Copy reference** to insert the ID and name into a request like “Add P03 13B · App tour — Stage below the hero on Meal4U.” **Copy link** opens that exact example, such as [P03 13B](https://marktopper-com-2027.vercel.app/components/#P03-13B). The same number can identify different designs on different pages, so include the prefix.
 
 Home, Paper Flight and Copenhagen Airport retain P01, P02 and P03. Shared archive layouts, headers and logos keep their mixer numbers. AR identifies archive components and M identifies motion and controls. Combined references select a layout in context. For example, [AR04 08E](https://marktopper-com-2027.vercel.app/components/#AR04-08E) shows the wide package list. The library includes settled choices without adding them back to the mixer.
+
+Public pages and the library choose their components independently. To remove the Stage app tour from Copenhagen Airport, remove `screens-b` from `airportSections` in `src/placements.mjs`. Keep the renderer, assets and [standalone example](https://marktopper-com-2027.vercel.app/components/examples/airport-screens-b.html) available as `P03 13B`. The iframe provides a resizable viewport for the example. It never needs the airport page to be published.
+
+To hide an archive block, set `omittedProjectBlocks` in `src/placements.mjs`. For example, `{fuzetea:['video'],meal4u:['example']}` hides the campaign clip and the entire Meal4U example section on their project pages. Keep the underlying samples in `content/examples.json` for library use.
+
+`src/examples.mjs` and `archiveExamples` in `src/archive.mjs` generate `/components/examples/*.html`. The catalog maps stable IDs to those examples. The build test omits public placements in a temporary project and compares the resulting examples byte for byte.
 
 Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
 
@@ -135,7 +141,7 @@ Only [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenh
 
 12D–F animate the panorama and individual badges as they enter the viewport. In 15A and 15D–F, the highlighted topic and description advance together every 5.5 seconds while the section is visible. Selecting a topic or focusing a tile pauses playback until Resume orbit. Reduced motion leaves the controls manual.
 
-The three 13 walkthroughs render together. `#screens`, `#screens-b` and `#screens-c` open Fan, Stage and Strip. Change the layout list in `src/cph.mjs` to omit individual tours. Each tour has its own controls. Print and script-free views show one complete screenshot gallery. The two 09 stories, Board (`#reading`) and Files (`#reading-e`), also render together above one technical disclosure. The times come from `public/showcase/cph/2.webp`. Older `brief` parameters no longer hide either story. Run `node tests/brief.cjs` to verify their controls and links.
+The three 13 walkthroughs render together. `#screens`, `#screens-b` and `#screens-c` open Fan, Stage and Strip. Change `airportSections` in `src/placements.mjs` to omit individual tours. Each tour has its own controls. Print and script-free views show one complete screenshot gallery. The two 09 stories, Board (`#reading`) and Files (`#reading-e`), also render together above one technical disclosure. The times come from `public/showcase/cph/2.webp`. Older `brief` parameters no longer hide either story. Run `node tests/brief.cjs` to verify their controls and links.
 
 Use `src/cph.mjs` as a sample composition. The five renderers in `src/project-sections.mjs` accept project copy, local artwork, ordered screenshots with captions, system topics, example stages and article slugs. The article renderer resolves published titles and dates at build time. For another full template, reuse the container and section IDs, include the project styles and script, and supply that project's own content. The film is specific to CPH. Run `node tests/project.cjs` with the browser setup above.
 
@@ -143,6 +149,6 @@ The inline film plays once on a normal page load. Reduced motion, data saving, a
 
 ## Paper flight
 
-[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The existing public/ copy step serves public/flight/ directly. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page is listed in the review picker and excluded from the sitemap.
+[Paper flight](https://marktopper-com-2027.vercel.app/flight/) is an unlisted, standalone experiment. The build renders `src/flight.mjs` with the public stop list and serves its styles and scripts from `public/flight/`. It shares the portfolio’s app screenshots and monogram. It has its own styling, scripts, theme and route selector, with no writes to portfolio preferences. The page is listed in the review picker and excluded from the sitemap.
 
 The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.

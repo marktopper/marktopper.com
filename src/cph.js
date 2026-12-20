@@ -4,15 +4,16 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const hero=get('.cph-hero')
   const shell=get('.hero-product .shell')
-  hero.onpointermove=e=>{
+  if(hero)hero.onpointermove=e=>{
     if(e.pointerType!=='mouse'||reduced.matches)return
     const r=hero.getBoundingClientRect()
     const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
     shell.style.transform='rotateX('+(15-15*y)+'deg) rotateY('+(-37+22*x)+'deg) rotateZ('+(10+6*x)+'deg)'
   }
-  hero.onpointerleave=()=>shell.style.transform=''
+  if(hero)hero.onpointerleave=()=>shell.style.transform=''
 
   const dialog=get('.cph-reel')
+  if(!dialog)return
   const watch=get('.watch')
   const inline=get('.reel-hero')
   const player=get('.reel-player')
@@ -109,7 +110,7 @@
     render()
   }
   // Share one timeline between the inline hero and the original full-screen film.
-  if(dialog.showModal){
+  if(watch&&dialog.showModal){
     watch.hidden=false
     watch.onclick=()=>{
       setPlaying(false)
@@ -144,7 +145,7 @@
     render()
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-  reduced.addEventListener('change',()=>{shell.style.transform='';pause()})
+  reduced.addEventListener('change',()=>{if(shell)shell.style.transform='';pause()})
   window.addEventListener('resize',resize)
   inline.hidden=false
   resize()

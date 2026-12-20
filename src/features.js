@@ -12,6 +12,7 @@
   // One clock per scene. A scene runs once, sleeps outside the viewport and
   // immediately settles into its normal HTML layout when a link gets focus.
   function film(section,selector,title,length,makeScene){
+    if(!section)return
     const box=section.querySelector(selector)
     const canvas=box.querySelector('canvas')
     const ctx=canvas.getContext('2d')

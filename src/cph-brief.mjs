@@ -11,9 +11,9 @@ const notes=[
   ['04','Releases','Updates between departures.','Part of my job was changing the platform while keeping the public service available to passengers.']
 ]
 const buttons=(rows,label)=>`<div class="brief-switch" role="group" aria-label="${label}" hidden>${rows.map(([name],i)=>`<button type="button" aria-pressed="${i===0}">${name}</button>`).join('')}</div>`
-export function cphBrief({plane,details}){
+export function cphBrief({plane,details},ids){
   return `<section class="cph-brief" id="reading" aria-label="Engineering story">
-    <div class="brief-scene brief-board" data-scene="a">
+    ${ids.includes('board')?`<div class="brief-scene brief-board" data-scene="a">
       <div>
         <span class="brief-label"><span class="case-code">09A</span>CPH &nbsp; / &nbsp; App example</span>
         <h2>Three times. <br>One flight.</h2>
@@ -25,9 +25,9 @@ export function cphBrief({plane,details}){
         <div class="split-digits">${Array.from(times[0][1],d=>`<span>${d}</span>`).join('')}</div>
         <div class="split-bottom"><span>${times[0][0]}</span><span>Gate &nbsp; A20</span></div>
       </div>
-    </div>
+    </div>`:''}
 
-    <div class="brief-scene brief-files" id="reading-e" data-scene="e">
+    ${ids.includes('files')?`<div class="brief-scene brief-files" id="reading-e" data-scene="e">
       <div class="files-title"><span class="brief-label"><span class="case-code">09E</span>Novasa Interactive &nbsp; / &nbsp; CPH</span>
         <h2>Notes from <br>the backend.</h2>
         <div class="file-nav" hidden><button type="button" aria-label="Previous note">←</button><span>01 / 04</span><button type="button" aria-label="Next note">→</button></div>
@@ -39,10 +39,10 @@ export function cphBrief({plane,details}){
           <span class="brief-label">Mark Topper Diderichsen</span>
         </div>`).join('')}
       </div>
-    </div>
+    </div>`:''}
 
-    <details class="brief-details"><summary>Technical details &amp; milestones <span aria-hidden="true"></span></summary>
+    ${ids.includes('details')?`<details class="brief-details"><summary>Technical details &amp; milestones <span aria-hidden="true"></span></summary>
       <div class="prose">${details}</div>
-    </details>
+    </details>`:''}
   </section>`
 }

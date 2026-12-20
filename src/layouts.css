@@ -422,3 +422,9 @@ header[data-layout=e] .top-brand img[data-wordmark]+span{display:none}
 
 .pagebar a{font-size:13px;font-weight:600;color:var(--blue);padding-block:8px}
 #contact .base:has(a[data-component-library]){flex-wrap:wrap}
+/* Keep the gallery's lower devices clear of the picker on wide displays. */
+@media(min-width:1200px) and (min-height:720px){
+  #mixer:has(.choices[data-count="8"]){width:640px;padding-block:6px}
+  .choices[data-count="8"]{grid-template-columns:repeat(8,1fr)}
+  .choices[data-count="8"] button{gap:4px}
+}

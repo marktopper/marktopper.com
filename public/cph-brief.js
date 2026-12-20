@@ -32,7 +32,7 @@
   function lift(el){
     visible(el,()=>animate(el,[{opacity:.45,translate:'0 13px'},{opacity:1,translate:'0 0'}],550))
   }
-  const digits=board.querySelector('.split-digits')
+  const digits=board?.querySelector('.split-digits')
   function flip(){
     visible(digits,()=>Array.from(digits.children).forEach((tile,i)=>{
       if(i!==2)animate(tile,[{transform:'rotateX(-86deg)'},{transform:'rotateX(8deg)',offset:.7},{transform:'rotateX(0)'}],630,i*55)
@@ -54,12 +54,14 @@
     buttons.forEach((button,i)=>button.onclick=()=>activate(i))
     return activate
   }
-  select(board,(_,label,panel)=>{
+  if(board)select(board,(_,label,panel)=>{
     const value=panel.dataset.time
     Array.from(digits.children).forEach((tile,i)=>tile.textContent=value[i])
     board.querySelector('.split-bottom span').textContent=label
     flip()
   })
+  if(board)flip()
+  if(!files)return
   const nav=files.querySelector('.file-nav')
   const cards=[...files.querySelectorAll('.file-note')]
   let card=0
@@ -81,6 +83,5 @@
   nav.firstElementChild.onclick=()=>move(-1)
   nav.lastElementChild.onclick=()=>move(1)
 
-  flip()
   turn()
 })()

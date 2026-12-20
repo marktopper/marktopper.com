@@ -3,7 +3,8 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
 async function check(browser){
-  const page=await browser.newPage({viewport:{width:1366,height:900},colorScheme:'light'})
+  const context=await browser.newContext({viewport:{width:1366,height:900},colorScheme:'light',reducedMotion:'no-preference'})
+  const page=await context.newPage()
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.setDefaultTimeout(15000)
@@ -15,29 +16,48 @@ async function check(browser){
       await route.continue()
     },{times:1})
   }
-  await page.goto(base+'/')
-  await page.locator('#contact a[href^="/components/"]').click()
+  await page.goto(base+'/components/')
   await ready('P01 01F')
+  // Refuse all portfolio documents, including navigation inside the frame.
+  // Shared CSS, JS, artwork and content files remain available.
+  await page.context().route('**/*',route=>{
+    const req=route.request()
+    const {pathname}=new URL(req.url())
+    if(req.resourceType()==='document'&&!pathname.startsWith('/components/')){
+      errors.push('Preview used a public page: '+pathname)
+      return route.abort()
+    }
+    return route.continue()
+  })
   const entries=await page.evaluate(()=>componentCatalog(portfolioReview))
   assert.equal(await page.locator('nav a').count(),entries.length)
   assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
   for(const entry of entries){
     const {code,target,params}=entry
-    if(process.argv[2]&&!['P01 13G','P03 13C','P03 15E','09D','P02 19B','18W','M02'].includes(code))continue
+    if(process.argv[2]&&!['AR06','P01 13G','P03 13C','P03 15E','09D','P02 19B','18W','M02'].includes(code))continue
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
+    assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
+    if(code==='AR06'){
+      const panorama=page.frameLocator('iframe').locator('.reader .panorama.revealed')
+      await panorama.waitFor()
+      await page.click('#replay')
+      await ready(code)
+      await panorama.waitFor()
+    }
     const result=await page.locator('iframe').evaluate((frame,target)=>{
       const doc=frame.contentDocument
       const el=doc.querySelector(target)
       const rect=el.getBoundingClientRect()
       const main=doc.querySelector('main')
       return {
-        visible:rect.height>0&&rect.top<frame.clientHeight&&rect.bottom>0,
+        example:doc.documentElement.dataset.example,visible:rect.height>0&&rect.top<frame.clientHeight&&rect.bottom>0,
         top:rect.top,layout:el.dataset.layout,heading:main.dataset.heading,reading:main.dataset.layout,
         route:doc.documentElement.dataset.route,flyer:doc.querySelector('.plane')?.dataset.flyer,
         logo:doc.querySelector('#logo img')?.getAttribute('src')
       }
     },target)
+    assert.equal(result.example,entry.example,code)
     if(!result.visible)errors.push(code+' target out of view at '+result.top)
     if(params.logo)assert.equal(result.logo,params.logo==='k'?'/mark.svg':'/logos/'+params.logo+'.webp',code)
     if(params.flyer)assert.equal(result.flyer,params.flyer,code)
@@ -89,12 +109,20 @@ async function check(browser){
   await ready('M08')
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(()=>document.activeElement.id),'copy')
+  const mixer=page.frameLocator('iframe')
+  assert.equal(await mixer.locator('#pages').isVisible(),false)
+  assert.equal(await mixer.locator('#flight-page').isVisible(),false)
+  await mixer.locator('.choices button').nth(3).click()
+  assert.equal(await mixer.locator('#apps').getAttribute('data-layout'),'d')
+  await mixer.locator('[data-flyer="bird"]').click()
+  assert.equal(await mixer.locator('.plane').getAttribute('data-flyer'),'bird')
   await page.fill('#search','')
   await page.locator('nav a[href="#M03"]').click()
   await ready('M03')
   const preview=page.frameLocator('iframe')
   await preview.locator('.cards .entry').first().click()
   await preview.locator('article.reader').waitFor()
+  assert.equal(await preview.locator('html').getAttribute('data-theme'),'dark')
   await page.evaluate(()=>history.back())
   await preview.locator('.cards').waitFor()
   await page.focus('#enter')
@@ -108,6 +136,14 @@ async function check(browser){
   await flight.click('#theme')
   assert.equal(new URL(flight.url()).searchParams.get('theme'),'light')
   await flight.close()
+  const strip=await context.newPage()
+  await strip.goto(base+'/components/examples/airport-screens-c.html?edit=1')
+  await strip.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+  await strip.click('#picks')
+  const picks=await strip.inputValue('#link')
+  assert.match(picks,/P03 13C · App tour — Strip/)
+  assert.doesNotMatch(picks,/P03 (13A|13B|09A|09E|07A)/)
+  await strip.close()
   await page.emulateMedia({reducedMotion:'reduce'})
   for(const entry of entries.filter(e=>e.params.flyer)){
     await page.locator('nav a[href="#'+entry.code.replace(' ','-')+'"]').click()
@@ -121,6 +157,16 @@ async function check(browser){
   // A fragment change alone would retain the desktop document's zoom and scroll.
   await page.goto('about:blank')
   await page.setViewportSize({width:320,height:680})
+  await page.goto(base+'/components/#AR12')
+  await ready('AR12')
+  const heights=await preview.locator('.prose .related a').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().height))
+  assert.ok(heights.length>0&&heights.every(height=>height>=44))
+  await page.goto('about:blank')
+  await page.goto(base+'/components/#10B')
+  await ready('10B')
+  await preview.locator('#directory a[href="#"]').click()
+  await page.waitForFunction(()=>document.querySelector('iframe').contentWindow.scrollY===0)
+  await page.goto('about:blank')
   await page.goto(base+'/components/#P03-09E')
   await ready('P03 09E')
   assert.ok(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollWidth===320))
@@ -130,7 +176,7 @@ async function check(browser){
   await ready('P01 13H')
   assert.equal(await page.locator('#browse').getAttribute('aria-expanded'),'false')
   assert.deepEqual(errors,[])
-  await page.close()
+  await context.close()
   console.log('Component previews, search, history, mobile and theme passed')
 }
 
@@ -149,7 +195,18 @@ async function hosts(browser){
       await page.waitForSelector('iframe[data-ready]')
       await page.goto('https://'+host+'/')
     }
-    assert.equal(await page.locator('#contact a[href^="/components/"]').count(),blocked?0:1)
+    assert.equal(await page.locator('.pagebar a[data-component-library]').count(),blocked?0:1)
+    if(await page.locator('#contact').count()){
+      const link=page.locator('#contact a[data-component-library]')
+      assert.equal(await link.count(),blocked?0:1)
+      if(!blocked){
+        await link.click()
+        await page.waitForSelector('iframe[data-ready]')
+      }
+    }
+    await page.goto('https://'+host+'/components/examples/airport-screens-b.html')
+    if(blocked)await page.waitForURL('https://marktopper.com/')
+    else await page.locator('#screens-b.enhanced').waitFor()
   }
   await page.close()
   console.log('Hostname fallback and link visibility passed')

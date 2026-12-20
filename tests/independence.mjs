@@ -1,0 +1,52 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {cpSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
+
+test('removing public placements leaves every library example unchanged',t=>{
+  // Rebuild in a disposable tree. No portfolio files, dependencies or media are modified.
+  const cwd=mkdtempSync(join(tmpdir(),'portfolio-examples-'))
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}))
+  cpSync('src',join(cwd,'src'),{recursive:true})
+  cpSync('build.mjs',join(cwd,'build.mjs'))
+  for(const dir of ['node_modules','content'])symlinkSync(resolve(dir),join(cwd,dir),'dir')
+  mkdirSync(join(cwd,'public/flight'),{recursive:true})
+  writeFileSync(join(cwd,'src/placements.mjs'),`
+    export const homeSections=['about']
+    export const airportSections=['hero','screens-c']
+    export const flightStops=['grocery']
+    export const omittedProjectBlocks={fuzetea:['video'],meal4u:['example']}
+  `)
+  execFileSync(process.execPath,['build.mjs'],{cwd})
+  const read=path=>readFileSync(join(cwd,'dist',path),'utf8')
+  const home=read('index.html')
+  const airport=read('projects/copenhagen-airport/index.html')
+  const flight=read('flight/index.html')
+  assert.match(home,/id="about"/)
+  assert.doesNotMatch(home,/id="(?:intro|apps|experience|journey|type|source)"/)
+  assert.match(airport,/id="screens-c"/)
+  assert.doesNotMatch(airport,/id="(?:screens-b|role|systems|reading-e)"/)
+  assert.match(flight,/id="grocery"/)
+  assert.doesNotMatch(flight,/id="(?:airport|food)"/)
+
+  const campaign=read('projects/fuzetea/index.html')
+  assert.match(campaign,/class="gallery"/)
+  assert.doesNotMatch(campaign,/<video/)
+  assert.doesNotMatch(read('projects/meal4u/index.html'),/class="gallery"/)
+  assert.match(read('components/examples/archive-video.html'),/<video/)
+  assert.match(read('components/examples/archive-gallery.html'),/class="gallery"/)
+  const examples='components/examples'
+  const files=readdirSync('dist/'+examples).sort()
+  assert.deepEqual(readdirSync(join(cwd,'dist',examples)).sort(),files)
+  for(const name of files){
+    const path=join(examples,name)
+    assert.ok(read(path)===readFileSync(join('dist',path),'utf8'),name+' depends on public placements')
+  }
+  assert.match(read(examples+'/home-apps.html'),/id="apps"/)
+  const tour=read(examples+'/airport-screens-b.html')
+  assert.match(tour,/id="screens-b"/)
+  assert.doesNotMatch(tour,/id="(?:screens|screens-c|systems)"/)
+  assert.match(read(examples+'/flight-food.html'),/id="food"/)
+})
