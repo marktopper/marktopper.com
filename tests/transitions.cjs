@@ -23,22 +23,31 @@ async function verify(browser){
         }
         if(animation.effect.getTiming().direction==='reverse')offsets.reverse()
       }
-      window.effects.push([name,event.pseudoElement,...offsets])
+      const {delay,duration}=animation?.effect.getTiming()||{}
+      window.effects.push({name,pseudo:event.pseudoElement,offsets,delay,duration})
     })
   })
 
   async function check(direction=1){
     // A cached page can deliver both animationstart events in the same frame.
-    await page.waitForFunction(()=>effects.filter(([name])=>name.startsWith('page-')).length>=2,null,{timeout:5000})
-    const frames=await page.evaluate(()=>effects.filter(([name])=>name.startsWith('page-')))
-    assert.deepEqual(frames.sort(),[
-      ['page-in','::view-transition-new(root)',direction,0],
-      ['page-out','::view-transition-old(root)',0,-direction]
-    ])
+    await page.waitForFunction(()=>window.effects.filter(({name})=>name.startsWith('page-')).length>=2,null,{timeout:5000})
+    const frames=await page.evaluate(()=>window.effects.filter(({name})=>name.startsWith('page-')))
+    assert.equal(frames.length,2)
+    const arrival=frames.find(frame=>frame.name==='page-in')
+    const exit=frames.find(frame=>frame.name==='page-out')
+    assert.equal(arrival.pseudo,'::view-transition-new(root)')
+    assert.equal(exit.pseudo,'::view-transition-old(root)')
+    assert.deepEqual(arrival.offsets,[direction,0])
+    assert.deepEqual(exit.offsets,[0,-direction])
+    assert.equal(exit.delay,0)
+    assert.ok(arrival.delay>=100,'Give the outgoing page a visible head start')
+    assert.ok(arrival.delay<exit.duration,'Overlap the fades to avoid a blank frame')
+    const end=arrival.delay+arrival.duration
+    assert.ok(exit.duration<end && end<=500)
     await page.waitForFunction(()=>!document.documentElement.matches(':active-view-transition'))
   }
   await page.goto(base+'/projects/?q=airport')
-  assert.deepEqual(await page.evaluate(()=>effects),[])
+  assert.deepEqual(await page.evaluate(()=>window.effects),[])
   await page.locator('.entry[href*="copenhagen-airport"]').first().click()
   await check()
   await page.goBack()
@@ -49,12 +58,12 @@ async function verify(browser){
 
   await page.evaluate(()=>{window.effects=[]})
   await page.click('header .theme')
-  await page.waitForFunction(()=>effects.some(([name])=>name==='open-sky'))
+  await page.waitForFunction(()=>window.effects.some(({name})=>name==='open-sky'))
   await page.waitForFunction(()=>!document.documentElement.matches(':active-view-transition'))
   assert.equal(await page.locator('html.changing-theme').count(),0)
   await page.click('a[href="#screens"]')
   assert.equal(new URL(page.url()).hash,'#screens')
-  assert.deepEqual(await page.evaluate(()=>effects.map(([name])=>name).filter(name=>name.startsWith('page-'))),[])
+  assert.deepEqual(await page.evaluate(()=>window.effects.map(({name})=>name).filter(name=>name.startsWith('page-'))),[])
 
   await page.setViewportSize({width:390,height:844})
   await page.goto(base+'/?edit=1&theme=dark')
@@ -67,8 +76,8 @@ async function verify(browser){
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.selectOption('#pages','/projects/')
   await page.waitForURL('**/projects/**')
-  await page.waitForTimeout(420)
-  assert.deepEqual(await page.evaluate(()=>effects),[])
+  await page.waitForTimeout(520)
+  assert.deepEqual(await page.evaluate(()=>window.effects),[])
   assert.deepEqual(errors,[])
   console.log('Page transitions, history direction, archive filters, theme, anchors, mobile mixer and reduced motion passed')
 }

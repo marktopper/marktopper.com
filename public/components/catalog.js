@@ -142,7 +142,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [id,name,style,example,target,hint,params] of [
     ['01','Entrance','Stagger','home-experience','#experience','Replay to watch the role and company details enter in sequence.'],
     ['02','Theme','Circular reveal','header','#top','Press the sun or moon in the preview to change the theme.'],
-    ['03','Page change','Forward and back','transition','.cards','Open a project inside the preview, then use Back to see the reverse transition.'],
+    ['03','Page change','Exit and entrance','transition','.cards','Open a project to see the current page lift and fade as the next slides in. Use Back to reverse the motion.'],
     ['04','Logo','Kiln','header','#top','Replay to see the load animation. Hover or focus the logo.'],
     ['05','Preview','Screenshot pan','home-work','.work-preview','Move vertically over a card or focus it and press ↑ or ↓.'],
     ['06','Gallery','Image viewer','home-apps','#apps','Choose Browse to open the viewer, then swipe or use the arrows.'],

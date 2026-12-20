@@ -28,7 +28,9 @@ To publish a new drawing, add its slug and artwork, assign the next unused PR or
 
 Import this repository into a dedicated Vercel project. Use main for production. vercel.json specifies the build and dist output. No environment variables or custom domain are required.
 
-## Entrance animations
+## Page transitions and entrance animations
+
+[M03 · Exit and entrance](https://marktopper-com-2027.vercel.app/components/#M03) demonstrates the shared navigation motion in `public/transitions.css`. In browsers with cross-document view transitions, the outgoing page lifts and fades for 120 ms before the entrance begins. The fades overlap so there is no blank frame. Back reverses the direction. Native links, history and scroll restoration stay in the browser’s control. Reduced motion skips both effects. Run `node tests/transitions.cjs` against the preview to check the timing and direction.
 
 Page content animates once per visit as each element comes into view. The shared observer in public/entrances.js waits for the destination on direct links and skips content passed during fast scrolling. Use the same observer for new page entrances. Without JavaScript, Intersection Observer or motion enabled, the content stays readable. Explicit replay, hover and playback controls remain independent. Run `node tests/entrances.cjs` against the preview with the browser setup below.
 
