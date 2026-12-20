@@ -1,11 +1,14 @@
 {
-  "name":"marktopper-portfolio-2027",
-  "private":true,
-  "type":"module",
-  "scripts":{
-    "build":"node build.mjs",
-    "lint":"node --check build.mjs && node --check src/art.mjs && node --check src/motion.js && node --check tests/site.mjs",
-    "test":"node --test tests/site.mjs",
-    "preview":"python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  "name": "marktopper-portfolio-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "node --check build.mjs && node --check src/art.mjs && node --check src/motion.js && node --check tests/site.mjs && node --check src/archive.mjs && node --check src/archive.js && node --check tests/archive.mjs",
+    "test": "node --test tests/*.mjs",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3"
   }
 }

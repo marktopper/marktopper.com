@@ -1,0 +1,37 @@
+[
+  {
+    "company": "Eupry",
+    "chapter": "eupry-office",
+    "position": "Senior Software Developer",
+    "start": "Jan 2026",
+    "end": "Present",
+    "details": [
+      "Develop and maintain Eupry's GxP thermal-compliance platform for monitoring, calibration, mapping, and validation.",
+      "Work on backend services, architecture, product features, and production reliability for customers in regulated industries.",
+      "Take responsibility for DevOps and application and infrastructure security, including CI/CD, deployments, observability, access control, and dependency maintenance."
+    ]
+  },
+  {
+    "company": "ABOUT YOU / SCAYLE Commerce Engine",
+    "chapter": "international-commerce",
+    "position": "Lead Full Stack Developer",
+    "start": "Aug 2022",
+    "end": "Dec 2025",
+    "details": [
+      "Continued in the same lead role as ABOUT YOU's B2B commerce technology unit became SCAYLE GmbH.",
+      "Led full-stack platform work across architecture, delivery, code quality, and performance.",
+      "As my scope grew, I took ownership of DevOps for the projects I led, including CI/CD, deployments, observability, production reliability, and application and infrastructure security."
+    ]
+  },
+  {
+    "company": "Novasa Interactive ApS",
+    "chapter": "building-for-denmark",
+    "position": "Software Developer",
+    "start": "Mar 2014",
+    "end": "2022",
+    "details": [
+      "Delivered backend systems and production infrastructure for REMA 1000 with Vigo and Copenhagen Airport.",
+      "Built e-commerce and delivery workflows, payment integrations, APIs, and SaaS products."
+    ]
+  }
+]

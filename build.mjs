@@ -1,4 +1,5 @@
 import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises'
+import {buildArchive, projectCount, articleCount} from './src/archive.mjs'
 import {harbor, plates} from './src/art.mjs'
 await mkdir('dist',{recursive:true})
 const projects = [
@@ -32,6 +33,8 @@ for(const palette of ['harbor','night']){
 }
 const html=(await readFile('src/index.html','utf8'))
 .replaceAll('@arrow',arrow)
+.replace('@projectCount',projectCount)
+.replace('@articleCount',articleCount)
 .replaceAll('@controls',controls)
 .replace('@bike',icon('<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16 9 8l4 8H5m8 0 4-8H9L8 5m-2 0h4m9 11L16 4h3"/>'))
 .replace('@key',icon('<circle cx="16" cy="8" r="6"/><path d="M10 9 2 17v5h5v-3h3v-3l3-3M17 7l1-1"/>'))
@@ -40,13 +43,15 @@ const html=(await readFile('src/index.html','utf8'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))
 .replace('@projects',projects.map(([name,domain,summary,note],i)=>`
 <article>
-<a href="https://${domain}.dev/"><span class="plate"><img src="/${i}.svg" alt="" width="360" height="200"></span>
+<a href="/projects/${name.toLowerCase()}/"><span class="plate"><img src="/${i}.svg" alt="" width="360" height="200"></span>
 <h3>${name} ${arrow}</h3></a>
 <p>${summary}</p>
 <p class="case" hidden>${cases[i]}</p>
-<details><summary aria-label="Engineering note about ${name}"><span aria-hidden="true"></span>Engineering note</summary><p>${note}</p></details>
+<details><summary aria-label="Engineering note about ${name}"><span aria-hidden="true"></span>Engineering note</summary><p>${note}</p><a class="external" href="https://${domain}.dev/">Visit ${name} ${arrow}</a></details>
 </article>`).join(''))
 .replace('@roles',jobs.map(([date,place,title,description],i)=>`
 <li><strong class="stamp" aria-hidden="true">${["Eu","SC","N"][i]}</strong><span class="mono">${date}</span><div><h3>${place}</h3>${title}</div><p>${description}</p></li>`).join(''))
 await writeFile('dist/index.html',html)
 for(const file of ['style.css','layouts.css','motion.js','mark.svg'])await copyFile('src/'+file,'dist/'+file)
+
+await buildArchive(html)

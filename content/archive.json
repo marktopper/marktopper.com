@@ -1,0 +1,6 @@
+{
+  "slug": "coaching-platform-backend-infrastructure",
+  "title": "Coaching platform backend infrastructure",
+  "description": "I built the backend and server infrastructure for a coaching platform. Coaches could automate client onboarding and keep track of client data in one place.",
+  "detail": "A Laravel API connected the interface to MySQL. I used Redis for caching and session management."
+}

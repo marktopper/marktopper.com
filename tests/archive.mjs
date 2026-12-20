@@ -1,0 +1,64 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import MarkdownIt from 'markdown-it'
+const md=new MarkdownIt({html:false})
+const read=path=>readFileSync(path,'utf8')
+const json=name=>JSON.parse(read('content/'+name+'.json'))
+const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.html'))
+
+test('source collections each have an index and unique local detail pages',()=>{
+  for(const [section,file,count] of [['projects','projects',48],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
+    const records=json(file)
+    const index=read('dist/'+section+'/index.html')
+    assert.ok(records.length>=count)
+    assert.equal(new Set(records.map(r=>r.slug)).size,records.length)
+    for(const entry of records){
+      const path='/'+section+'/'+entry.slug+'/'
+      assert.ok(index.includes('href="'+path+'"'),path)
+      const html=read('dist'+path+'index.html')
+      assert.ok(html.includes('<h1>'+md.utils.escapeHtml(entry.title)+'</h1>'),path)
+      if(section==='blog'){
+        const original=md.render(entry.content.replace(/^# [^\n]+\n+/,''))
+        assert.ok(html.replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
+      }
+      if(section==='projects'){
+        for(const text of [...entry.details,...(entry.studio?.details||[]),...(entry.sections||[]).flatMap(s=>s.paragraphs)]){
+          assert.ok(html.includes(md.renderInline(text.replace('For the checkout example above','For a checkout issue'))),path)
+        }
+      }
+    }
+  }
+  assert.ok(read('dist/projects/index.html').includes(json('archive').slug))
+  for(const group of Object.values(json('packages')).flat()){
+    for(const [pkg] of group.entries)assert.ok(read('dist/open-source/index.html').includes(pkg))
+  }
+})
+
+test('links, page anchors, assets and sitemap resolve throughout the build',()=>{
+  const sitemap=read('dist/sitemap.xml')
+  const problems=[]
+  for(const filename of pages){
+    const html=read('dist/'+filename)
+    assert.ok(sitemap.includes('/'+filename.replace('index.html','')+'</loc>'),filename)
+    for(const [,value] of html.matchAll(/ (?:href|src|srcset)="([^"]+)"/g)){
+      const u=new URL(value,'https://example.org/'+filename)
+      if(u.origin!=='https://example.org')continue
+      const target='dist'+u.pathname+(u.pathname.endsWith('/')?'index.html':'')
+      if(!existsSync(target)||u.hash&&!read(target).includes('id="'+u.hash.slice(1)+'"'))problems.push([filename,value])
+    }
+  }
+  assert.deepEqual(problems,[])
+})
+
+test('project galleries, samples and credits are present on their project pages',()=>{
+  const examples=json('examples')
+  assert.ok(Object.keys(examples).length>=27)
+  for(const [slug,example] of Object.entries(examples)){
+    const html=read('dist/projects/'+slug+'/index.html')
+    assert.ok(html.includes(md.utils.escapeHtml(example.heading)),slug)
+    for(const [url] of [...example.images,...example.links]){
+      assert.ok(html.includes('href="'+md.utils.escapeHtml(url)+'"'),slug+' '+url)
+    }
+  }
+})

@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "beginning",
+    "title": "The beginning",
+    "intro": "I made my first open-source contributions in 2012. Three years later I started a software company alongside my development work.",
+    "story": "Some of my earliest contributions were small enough to explain in a single sentence. One added a debugging helper to a PHP app. Another helped Laravel tell a phone from a tablet. By 2020 my company was serving more clients, and I was spending more time managing those relationships as well as writing code.",
+    "links": [
+      "/achievements/open-source/",
+      "/achievements/company/",
+      "/achievements/web-integration/",
+      "/achievements/assistant-teaching/",
+      "/achievements/company-growth/",
+      "/projects/larapack-dd/",
+      "/projects/larapack-mobiledetect/"
+    ]
+  },
+  {
+    "slug": "open-source",
+    "title": "Open source",
+    "intro": "Maintaining Laravel Voyager meant looking after other people’s changes as well as my own. I reviewed pull requests, prepared releases and helped developers through upgrades.",
+    "story": "How do you let someone add a feature to their admin panel without asking them to maintain a private copy of Voyager? I split the work into two packages. Larapack Hooks handles extensions in Laravel. Voyager Hooks adds the interface for managing them inside the panel.",
+    "links": [
+      "/achievements/voyager/",
+      "/achievements/package-downloads/",
+      "/projects/laravel-voyager/",
+      "/projects/voyager-hooks/",
+      "/projects/larapack-hooks/",
+      "/achievements/hooks/",
+      "/achievements/php/",
+      "/achievements/laravel-certification/",
+      "/open-source/",
+      "/achievements/"
+    ]
+  },
+  {
+    "slug": "working-with-teams",
+    "title": "Working with teams",
+    "intro": "In 2021 I joined Toptal’s engineering network. In 2022 I led a development team at Bærnholdt.",
+    "story": "The Toptal screening gave me a way to bring my earlier API and infrastructure projects into freelance work. At Bærnholdt I managed projects and mentored developers. Later that year I moved to ABOUT YOU to lead full-stack development on a commerce platform.",
+    "links": [
+      "/achievements/toptal/",
+      "/achievements/baernholdt/",
+      "/projects/worksome-laravel-devops/",
+      "/projects/scayle-commerce-engine/"
+    ]
+  },
+  {
+    "slug": "building-for-denmark",
+    "title": "Building for Denmark",
+    "intro": "At Novasa Interactive I worked on two everyday questions. When does my flight leave, and who’s bringing my groceries?",
+    "story": "At Copenhagen Airport, a useful answer depended on getting flight changes and security wait times to passengers promptly. For REMA 1000 with Vigo, the hard part was keeping the customer, the shopper and the store in sync as an order moved from the app to the checkout.",
+    "links": [
+      "/projects/rema-1000-med-vigo-online-shop/",
+      "/projects/copenhagen-airport/"
+    ]
+  },
+  {
+    "slug": "international-commerce",
+    "title": "International commerce",
+    "intro": "I joined ABOUT YOU in 2022 and continued in the same lead role when its B2B technology unit became SCAYLE.",
+    "story": "My team worked on the platform that retailers use to run their stores. My responsibilities grew from architecture and delivery to the production side of the projects I led. That meant being accountable for how we reviewed a change, how we deployed it and how we knew it was working.",
+    "links": [
+      "/projects/scayle-commerce-engine/"
+    ]
+  },
+  {
+    "slug": "cybersecurity",
+    "title": "Cybersecurity",
+    "intro": "I started exploring security testing in 2011. Playing competitions eventually led me to write challenges and host events for other people.",
+    "story": "A player needs a way to try an idea and see what happens. A host has to make that possible for every person who plays. In Capture IT, each exercise runs in isolation so the next attempt can start from a clean state.",
+    "links": [
+      "/achievements/capture-the-flag/",
+      "/achievements/laravel-certification/",
+      "/achievements/php/",
+      "/achievements/cybersecurity/",
+      "/achievements/security-challenges/",
+      "/projects/hack-it/",
+      "/projects/hackertxt/",
+      "/projects/capture-it/",
+      "/security-work/"
+    ]
+  },
+  {
+    "slug": "developer-tools",
+    "title": "Developer tools",
+    "intro": "Three tools follow the path of a change from my laptop to a running service. They cover AI assistance, test coverage and deployment.",
+    "story": "I’m building Sir to be a personal AI assistant. I started with a runner that can carry out tasks on my computer. On TestParity I worked on how the coverage parser associates tests with source files. For Shipper, I put a deployment manifest alongside the terminal output so developers could see how the plan related to the file they wrote.",
+    "links": [
+      "/projects/sir/",
+      "/projects/testparity/",
+      "/projects/shipper/"
+    ]
+  },
+  {
+    "slug": "2027-workshop",
+    "title": "Hobby projects",
+    "intro": "My two main hobby projects for 2027 are GetPatched and HackerOS. One helps people keep software up to date. The other gives them a place to learn by doing.",
+    "story": "My goal for GetPatched is to deliver thousands of security patches for Ubuntu and Debian packages. HackerOS is a free browser game in public beta. Players learn cybersecurity tools while solving cases and deciding who gets the evidence.",
+    "links": [
+      "/projects/getpatched/",
+      "/projects/hackeros/",
+      "/projects/dots-to/",
+      "/projects/vulns-cc/",
+      "/projects/hackertxt/",
+      "/projects/sir/",
+      "/projects/testparity/",
+      "/projects/shipper/"
+    ]
+  },
+  {
+    "slug": "eupry-office",
+    "title": "Eupry office",
+    "intro": "I joined Eupry in January 2026. I work on the software that life science companies use to monitor and document temperature conditions.",
+    "story": "A temperature reading is one part of a longer record. Teams also need to know about calibration, where conditions were measured and how those conditions were validated. My work spans the backend supporting those workflows and the infrastructure that keeps it running.",
+    "links": [
+      "/projects/eupry-compliance-platform/",
+      "/resume/#eupry"
+    ]
+  }
+]

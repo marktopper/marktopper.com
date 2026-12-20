@@ -1,0 +1,78 @@
+{
+  "captions": {
+    "getpatched": "Ubuntu and Debian patches.",
+    "hackeros": "Free cybersecurity game in public beta.",
+    "vulns-cc": "Compare vulnerability reports.",
+    "hackertxt": "Testing rules for people and AI agents.",
+    "sir": "A personal AI assistant for your computer.",
+    "testparity": "See which tests cover each file.",
+    "dots-to": "Free subdomains.",
+    "shipper": "Preview deployments written in YAML.",
+    "eupry-compliance-platform": "Temperature monitoring for life sciences.",
+    "copenhagen-airport": "Live flight data and security wait times.",
+    "rema-1000-med-vigo-online-shop": "Grocery orders and local delivery.",
+    "puzzible": "Share pictures as puzzles with friends.",
+    "scayle-commerce-engine": "Online stores for fashion retailers.",
+    "cloudcollect": "Send overdue invoices to collections.",
+    "worksome-laravel-devops": "Laravel deployments for Worksome.",
+    "poker-engine-saas": "Multiplayer poker with live updates.",
+    "laravel-voyager": "An admin panel for Laravel.",
+    "larapack-hooks": "Install Laravel extensions with Composer.",
+    "larapack-dd": "Laravel’s debugging helper for plain PHP.",
+    "larapack-mobiledetect": "Detect phones and tablets in Laravel.",
+    "voyager-hooks": "Manage extensions inside Voyager.",
+    "doctrine-dbal-timestamp-type": "MySQL timestamps in Doctrine DBAL.",
+    "capture-it": "Resettable containers for CTF challenges.",
+    "outcall": "Run coding agents with limits on file and network access.",
+    "hack-it": "A Jeopardy-style CTF challenge board.",
+    "autoagents": "Discover AI agents by technology stack.",
+    "autoskills": "A directory of skills for AI assistants.",
+    "mathphp": "Evaluate mathematical expressions in PHP.",
+    "ai-mastery": "A shop for practical AI guides.",
+    "trackerlie": "Self-hosted issue tracking for teams and AI agents.",
+    "virket": "Software packages for startup founders.",
+    "pricehunter": "Compare prices across EU countries.",
+    "takfordinindsats": "A redesign for a veterans’ support group.",
+    "eventcloud": "Event bookings in Western Australia.",
+    "essencius": "A Nordic communications agency’s website.",
+    "corescue": "An identity for an open ventilator project.",
+    "hospitalsklovne": "A campaign for Danish hospital clowns.",
+    "fuzetea": "An interactive vending machine launch.",
+    "solarpolaris": "A launch site for a solar energy brand.",
+    "bravefilemanager": "Manage multiple cloud storage accounts.",
+    "designdrop": "Free graphic resources for designers.",
+    "musicbingo": "Music bingo for festival guests.",
+    "lick": "Live chat and threaded discussions on lick.gg.",
+    "sorgen": "Introducing a Danish app about grief and friendship.",
+    "meal4u": "Order local takeaway for pickup or delivery.",
+    "sms-frl": "Send bulk text messages and track delivery.",
+    "pixit": "Share photos individually or as an album.",
+    "uptimemonitor": "Website availability and health checks."
+  },
+  "attributes": [
+    [
+      "source",
+      "Open source"
+    ],
+    [
+      "personal",
+      "Personal projects"
+    ],
+    [
+      "studio",
+      "Freelance / Ulties"
+    ],
+    [
+      "professional",
+      "Professional work"
+    ],
+    [
+      "development",
+      "In development"
+    ],
+    [
+      "archived",
+      "Archived"
+    ]
+  ]
+}

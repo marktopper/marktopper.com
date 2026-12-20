@@ -1,0 +1,203 @@
+[
+  {
+    "title": "Cybersecurity certification",
+    "slug": "cybersecurity",
+    "date": "2025",
+    "issuer": "W3Schools",
+    "certificate": {
+      "name": "Cybersecurity",
+      "title": "Cyber Security Professional",
+      "issued": "18 September 2025",
+      "size": "162 KB"
+    },
+    "description": "I earned the W3Schools Cyber Security Professional credential on 18 September 2025.",
+    "story": "I first explored security testing in 2011. Much of my work since then has been about making that practice easier to learn and defining what testers are allowed to examine.",
+    "projects": [
+      "capture-it",
+      "hackertxt"
+    ]
+  },
+  {
+    "title": "Hosting a capture the flag",
+    "slug": "capture-the-flag",
+    "date": "2024",
+    "issuer": "Security community",
+    "description": "After entering my first CTF in 2018, I hosted a competition of my own in 2024.",
+    "story": "Organising a contest changes the question. As a player I’m looking for a way through a problem. As a host I have to think about what the next player will find when they start. That same concern shows up in the resettable exercises in Capture IT.",
+    "projects": [
+      "capture-it",
+      "hack-it"
+    ]
+  },
+  {
+    "title": "From player to organiser",
+    "slug": "security-challenges",
+    "date": "2023",
+    "issuer": "Security community",
+    "description": "Ten years after my first Jeopardy-style security competition, I hosted one and created challenges for other players.",
+    "story": "In this format a player can leave one puzzle and try another. It’s a useful way to put a range of web security problems in front of people with different levels of experience.",
+    "projects": [
+      "hack-it",
+      "capture-it"
+    ]
+  },
+  {
+    "title": "Laravel certification",
+    "slug": "laravel-certification",
+    "date": "2022",
+    "issuer": "Laravel LLC",
+    "certificate": {
+      "name": "Laravel",
+      "title": "Certified Laravel Developer",
+      "issued": "8 February 2022",
+      "size": "1.2 MB"
+    },
+    "description": "I earned the Laravel Certified Developer credential after several years of maintaining packages for the framework.",
+    "story": "My work with Laravel ranges from extending the Voyager admin panel to keeping flight and queue information current for Copenhagen Airport.",
+    "projects": [
+      "laravel-voyager",
+      "copenhagen-airport"
+    ]
+  },
+  {
+    "title": "PHP certification",
+    "slug": "php",
+    "date": "2022",
+    "issuer": "W3Schools",
+    "certificate": {
+      "name": "PHP",
+      "title": "Certified PHP Developer",
+      "issued": "9 February 2022",
+      "size": "131 KB"
+    },
+    "description": "W3Schools awarded me the Certified PHP Developer credential on 9 February 2022.",
+    "story": "One small example of my PHP work is a Doctrine extension for the MySQL TIMESTAMP type. At the other end of the scale, I worked on the backend serving REMA 1000’s grocery orders.",
+    "projects": [
+      "doctrine-dbal-timestamp-type",
+      "rema-1000-med-vigo-online-shop"
+    ]
+  },
+  {
+    "title": "Leading engineering teams",
+    "slug": "baernholdt",
+    "date": "2022–2025",
+    "issuer": "Bærnholdt · ABOUT YOU / SCAYLE",
+    "description": "I like to stay close to the code when I lead a team. Some of the best opportunities to mentor a developer come up while we’re working through a real decision together.",
+    "story": "Take a code review. If I’d approach a problem differently, I want to understand what led the developer to their solution. Sometimes they’ve spotted a constraint I missed. Sometimes we find a simpler way to solve it. Either way, I want us both to leave the review knowing why we made that choice.\n\nI take the same approach to planning. When a project feels too big to estimate, I ask what we could deliver first that would teach us something useful. That gives the team a concrete decision to make and helps me explain the trade-offs to the people waiting for the feature.\n\nMy responsibility carries through to production. Before we ship a change, I want the team to know how we’ll tell whether it’s working and who can step in if something goes wrong.",
+    "projects": [
+      "scayle-commerce-engine"
+    ]
+  },
+  {
+    "title": "Toptal engineering network",
+    "slug": "toptal",
+    "date": "2021",
+    "issuer": "Toptal",
+    "description": "I joined Toptal as a Verified Expert in Engineering after completing its screening process.",
+    "story": "My profile covers the infrastructure behind Copenhagen Airport’s mobile app, order handling for REMA 1000 and the open-source packages I maintain.",
+    "projects": [
+      "copenhagen-airport",
+      "rema-1000-med-vigo-online-shop"
+    ]
+  },
+  {
+    "title": "Growing the company",
+    "slug": "company-growth",
+    "date": "2020",
+    "issuer": "Independent work",
+    "description": "Five years after starting my company, I expanded the business to serve a larger client base.",
+    "story": "Alongside the development work, that meant taking on more of the day-to-day running of the business and managing relationships with clients.",
+    "projects": [
+      "worksome-laravel-devops"
+    ]
+  },
+  {
+    "title": "A plugin system for Voyager",
+    "slug": "hooks",
+    "date": "2017",
+    "issuer": "Larapack",
+    "description": "I wrote Larapack Hooks so a team could install a feature without editing the admin panel itself.",
+    "story": "The design split the problem in two. A Laravel package handled extensions and a second package connected them to Voyager. Composer could then deliver updates separately from the host application.",
+    "projects": [
+      "larapack-hooks",
+      "voyager-hooks",
+      "laravel-voyager"
+    ]
+  },
+  {
+    "title": "Over 1.8 million package downloads",
+    "slug": "package-downloads",
+    "date": "From 2017",
+    "issuer": "Open source",
+    "description": "My packages have passed 1.8 million downloads combined, including larapack/voyager-hooks, larapack/dd and larapack/mobiledetect.",
+    "story": "The packages do different jobs, from debugging to detecting mobile devices. The historical total counts downloads across the packages, including repeat installations.",
+    "projects": [
+      "voyager-hooks",
+      "larapack-dd",
+      "larapack-mobiledetect",
+      "larapack-hooks",
+      "laravel-voyager"
+    ]
+  },
+  {
+    "title": "Maintaining Laravel Voyager",
+    "slug": "voyager",
+    "date": "2016–2018",
+    "issuer": "Open source",
+    "description": "I took on maintenance of Voyager, an open-source administration panel for Laravel.",
+    "story": "A pull request was only part of the work. I reviewed changes, handled releases and helped people debug upgrades. Translation support and a plugin system made the panel useful to teams with very different needs.",
+    "projects": [
+      "laravel-voyager"
+    ]
+  },
+  {
+    "title": "Starting my own company",
+    "slug": "company",
+    "date": "2015",
+    "issuer": "Independent work",
+    "description": "I started my own development company in 2015, alongside my work in software development.",
+    "story": "Independent projects have taken me from installing Laravel extensions to designing tools for deployment and issue tracking.",
+    "projects": [
+      "larapack-hooks",
+      "shipper",
+      "trackerlie"
+    ]
+  },
+  {
+    "title": "Teaching in Roskilde",
+    "slug": "assistant-teaching",
+    "date": "2013–2014",
+    "issuer": "Roskilde Technical School",
+    "description": "After studying web integration, I stayed on at Roskilde Technical School as an assistant teacher.",
+    "story": "I spent a year on the other side of the classroom. In 2014 I joined Novasa Interactive as a software developer. Two of the projects I went on to work on there were Copenhagen Airport and REMA 1000 with Vigo.",
+    "projects": [
+      "copenhagen-airport",
+      "rema-1000-med-vigo-online-shop"
+    ]
+  },
+  {
+    "slug": "open-source",
+    "date": "Since 2012",
+    "issuer": "Open source",
+    "title": "Contributing to open source",
+    "description": "I started contributing to open source in 2012. A lot of my work since then has been in the Laravel ecosystem.",
+    "story": "My earlier portfolio counted more than 190 public repositories. Some of the smallest ones solve a single problem, like representing a MySQL timestamp in Doctrine. Others grew into extensions for an entire admin panel.",
+    "projects": [
+      "doctrine-dbal-timestamp-type",
+      "laravel-voyager",
+      "larapack-hooks"
+    ]
+  },
+  {
+    "title": "Studying web integration",
+    "slug": "web-integration",
+    "date": "2011–2013",
+    "issuer": "Copenhagen and Roskilde",
+    "description": "I studied web integration at Copenhagen Technical School and Roskilde Technical School.",
+    "story": "My first open-source contributions came in 2012, while I was still a student. I went on to build small PHP packages that other developers could use, including a way to detect mobile devices in Laravel and a debugging helper for projects outside the framework.",
+    "projects": [
+      "larapack-mobiledetect",
+      "larapack-dd"
+    ]
+  }
+]

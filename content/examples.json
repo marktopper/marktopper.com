@@ -1,0 +1,656 @@
+{
+  "copenhagen-airport": {
+    "heading": "Following a flight",
+    "text": "A gate change needs to reach passengers before they start walking. My work was on the services supplying flight updates and security wait times.",
+    "images": [
+      [
+        "/showcase/cph/0.webp",
+        "Flight search and parking"
+      ],
+      [
+        "/showcase/cph/1.webp",
+        "Live Activities flight updates"
+      ],
+      [
+        "/showcase/cph/2.webp",
+        "Departure and security wait times"
+      ],
+      [
+        "/showcase/cph/3.webp",
+        "Airport shops and dining"
+      ],
+      [
+        "/showcase/cph/4.webp",
+        "Parking reservation"
+      ]
+    ],
+    "links": [
+      [
+        "https://apps.apple.com/dk/app/cph-airport/id381517014?l=da",
+        "CPH Airport on the Danish App Store"
+      ]
+    ],
+    "table": null
+  },
+  "rema-1000-med-vigo-online-shop": {
+    "heading": "From shopping list to delivery",
+    "text": "A customer can start a shopping list on the web and share it with someone shopping by phone. My work was behind the screens, keeping orders consistent for customers, local shoppers and support staff. In this example a bunch of bananas costs 10 kr. You can change the quantity right on the product.",
+    "images": [
+      [
+        "/showcase/rema-phone.webp",
+        "App home screen"
+      ],
+      [
+        "/showcase/rema-offers.webp",
+        "This week’s and next week’s offers"
+      ],
+      [
+        "/showcase/rema-shared.webp",
+        "Shared dinner shopping list"
+      ],
+      [
+        "/showcase/rema-home.webp",
+        "Webshop home page"
+      ],
+      [
+        "/showcase/rema-flyers.webp",
+        "Flyers and recipe magazines"
+      ],
+      [
+        "/showcase/rema-basket.webp",
+        "Milk and organic bananas"
+      ],
+      [
+        "/showcase/rema-web.webp",
+        "Bananas in the catalogue"
+      ],
+      [
+        "/showcase/rema-quantity.webp",
+        "Quantity picker"
+      ],
+      [
+        "/showcase/rema-list.webp",
+        "One bunch of bananas at 10 kr."
+      ]
+    ],
+    "links": [
+      [
+        "https://kundeservice.rema1000.dk/rema-1000-online/shop-rema1000-dk-articles/Indkobsliste-pa-shoprema1000dk",
+        "REMA 1000 shopping list guides (Danish)"
+      ]
+    ],
+    "table": null
+  },
+  "testparity": {
+    "heading": "Calculator.php",
+    "text": "All enabled tests reach 80% coverage. CalculatorTest.php alone covers 40%. The discount test accounts for multiplication and division.",
+    "images": [],
+    "links": [
+      [
+        "https://github.com/testparity/php-sample",
+        "PHPUnit sample"
+      ]
+    ],
+    "table": [
+      [
+        "Method",
+        "Covered by"
+      ],
+      [
+        "add()",
+        "CalculatorTest.php"
+      ],
+      [
+        "subtract()",
+        "CalculatorTest.php"
+      ],
+      [
+        "multiply()",
+        "DiscountPolicyTest.php"
+      ],
+      [
+        "divide()",
+        "DiscountPolicyTest.php"
+      ],
+      [
+        "maximum()",
+        "Uncovered"
+      ]
+    ]
+  },
+  "corescue": {
+    "heading": "Inside the campaign",
+    "text": "I reimagined the campaign as a scrolling page. The mockup and portraits are AI-generated illustrations.",
+    "images": [
+      [
+        "/showcase/corescue.webp",
+        "CoRESCUE campaign concept"
+      ]
+    ],
+    "links": [
+      [
+        "https://essencius.dk/sv/portfolio-items/corescue-2/",
+        "Original campaign at Essencius"
+      ]
+    ],
+    "table": null
+  },
+  "eventcloud": {
+    "heading": "Find a creative",
+    "text": "The Event Cloud homepage with fictional listings, sample prices and AI-generated profile photos.",
+    "images": [
+      [
+        "/showcase/eventcloud-marketplace.webp",
+        "Search, performers, rates and planning articles"
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "fuzetea": {
+    "heading": "From screen to vending machine",
+    "text": "I made the campaign video playable on the machine. The original demonstration uses a replacement clip.",
+    "images": [
+      [
+        "/showcase/cabinet.webp",
+        "Fuze Tea vending machine"
+      ]
+    ],
+    "links": [],
+    "table": null,
+    "video": "/showcase/tea.mp4"
+  },
+  "hospitalsklovne": {
+    "heading": "Spred Glæde Dag",
+    "text": "A pop-up book follows a red clown nose from the campaign to two friends sharing a photo and a hospital clown making a balloon dog for a child.",
+    "images": [
+      [
+        "/showcase/storybook/spread.webp",
+        "The illustrated campaign storybook"
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "lick": {
+    "heading": "Starting a thread",
+    "text": "The category decides where a thread belongs. The type tells readers what they’ll find when they open it.",
+    "images": [
+      [
+        "/studio/lick/composer.webp",
+        "Thread editor from the lick.gg design"
+      ]
+    ],
+    "links": [],
+    "table": [
+      [
+        "Type",
+        "Example"
+      ],
+      [
+        "Discussion",
+        "What would you change about the forum?"
+      ],
+      [
+        "Poll",
+        "Which night works best for our next tournament?"
+      ],
+      [
+        "Image",
+        "Show us your desk setup"
+      ],
+      [
+        "Video",
+        "The last ten seconds of the final"
+      ]
+    ]
+  },
+  "meal4u": {
+    "heading": "Three pizzas for 169 kr.",
+    "text": "The sample offer lets customers add extras for each pizza, including avocado for 11 kr. and lettuce for 7 kr.",
+    "images": [
+      [
+        "/studio/meal4u/nearby.webp",
+        "Nearby restaurants"
+      ],
+      [
+        "/studio/meal4u/menu.webp",
+        "Restaurant menu"
+      ],
+      [
+        "/studio/meal4u/offer.webp",
+        "Pizza deal"
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "uptimemonitor": {
+    "heading": "Reading the history",
+    "text": "A site can be online right now and still have had 13 outages this month. These designs use sample data.",
+    "images": [
+      [
+        "/studio/uptimemonitor/status.webp",
+        "Online now, with 46% uptime this month."
+      ],
+      [
+        "/studio/uptimemonitor/response.webp",
+        "Overall response time of 0.56984 seconds and 13 outages this month."
+      ],
+      [
+        "/studio/uptimemonitor/uptime.webp",
+        "Monthly uptime from January to December, peaking in March and dipping in August."
+      ],
+      [
+        "/studio/uptimemonitor/links.webp",
+        "Broken link history with the HTTP status code, source URL and time of each check."
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "pixit": {
+    "heading": "Choose, upload and share",
+    "text": "The original interface designs show the choices for albums and individual photos.",
+    "images": [
+      [
+        "/studio/pixit/album.webp",
+        "Albums upload option"
+      ],
+      [
+        "/studio/pixit/images.webp",
+        "All Images upload option"
+      ],
+      [
+        "/studio/pixit/queue.webp",
+        "Progress bars for five files"
+      ],
+      [
+        "/studio/pixit/settings.webp",
+        "Album title, description, privacy and expiry options"
+      ],
+      [
+        "/studio/pixit/gallery.webp",
+        "Six photos in a grid with separate delete and link controls"
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "sms-frl": {
+    "heading": "Message delivery",
+    "text": "Dashboard, editor and message history from the prototype. All figures are sample data.",
+    "images": [
+      [
+        "/studio/sms-frl/counts.webp",
+        "Dashboard · The dashboard shows 6,285 messages in total and 2,898 today."
+      ],
+      [
+        "/studio/sms-frl/compose.webp",
+        "Compose · The message editor has a text field and a list of recipients, one per line."
+      ],
+      [
+        "/studio/sms-frl/history.webp",
+        "History · The message log shows one pending send, four completed sends and one cancellation."
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "sorgen": {
+    "heading": "When a friend loses someone",
+    "text": "The first video, Hvad er sorg?, introduces grief. The second, Ven til en sorgramt, looks at the same experience from a friend’s perspective.",
+    "images": [
+      [
+        "/studio/sorgen/phone.webp",
+        "The two video introductions"
+      ],
+      [
+        "/studio/sorgen/desktop.webp",
+        "Original desktop layout"
+      ],
+      [
+        "/studio/sorgen/mobile.webp",
+        "Mobile layout"
+      ]
+    ],
+    "links": [],
+    "table": null
+  },
+  "takfordinindsats": {
+    "heading": "What brings you here?",
+    "text": "Three routes from our design concept lead to the association’s Danish site.",
+    "images": [],
+    "links": [
+      [
+        "https://www.takfordinindsats.dk/kontakt#soeg-hjaelp",
+        "I need support · Brug for hjælp — Find the association’s contact options for frontline staff and their families."
+      ],
+      [
+        "https://tilmeld.takfordinindsats.dk/signup",
+        "I want to join · Bliv medlem — See the membership form for people who want to support the association over time."
+      ],
+      [
+        "https://www.takfordinindsats.dk/stoet-os",
+        "I want to give · Donér — Explore ways to support the association financially."
+      ]
+    ],
+    "table": null
+  },
+  "ai-mastery": {
+    "heading": "Pick a field guide",
+    "text": "Each guide starts with a specific task.",
+    "images": [
+      [
+        "/field-guides/ai-token-optimization.webp",
+        "AI Token Optimization"
+      ],
+      [
+        "/field-guides/mastering-claude.webp",
+        "Mastering Claude"
+      ],
+      [
+        "/field-guides/evaluating-llms.webp",
+        "Evaluating AI"
+      ],
+      [
+        "/field-guides/ai-security.webp",
+        "AI Security"
+      ]
+    ],
+    "links": [
+      [
+        "https://ai-mastery.site/products/ai-token-optimization",
+        "AI Token Optimization · Track the cost of a successful task."
+      ],
+      [
+        "https://ai-mastery.site/products/mastering-claude",
+        "Mastering Claude · Take a brief through code review."
+      ],
+      [
+        "https://ai-mastery.site/products/evaluating-llms",
+        "Evaluating AI · Score two versions of a prompt."
+      ],
+      [
+        "https://ai-mastery.site/products/ai-security",
+        "AI Security · Decide when an agent needs approval."
+      ]
+    ],
+    "table": null
+  },
+  "laravel-voyager": {
+    "heading": "Building a post",
+    "text": "I added multilingual support to Voyager. Here is the publishing workflow and a sample post in English and Danish.",
+    "images": [
+      [
+        "/showcase/voyager/database-manager.png",
+        "Database · Start with the posts table. In Voyager’s database manager, choose Edit BREAD to set up the screens your editors will use."
+      ],
+      [
+        "/showcase/voyager/bread_fields.png",
+        "BREAD editor · The title appears in the list of posts. For the body, leave Browse unchecked and choose Rich Text Box so editors can format the story."
+      ],
+      [
+        "/showcase/voyager/media_manager.png",
+        "Media manager · Upload a photo to the posts folder. Preview it and check the file details before adding it to the story."
+      ]
+    ],
+    "links": [
+      [
+        "https://github.com/thedevdojo/voyager/tree/1.8/docs/.gitbook/assets",
+        "Screenshots from the Voyager 1.8 documentation"
+      ]
+    ],
+    "table": [
+      [
+        "Title",
+        "Excerpt"
+      ],
+      [
+        "A morning in Copenhagen",
+        "The first boat left Nyhavn before the cafés opened."
+      ],
+      [
+        "En morgen i København",
+        "Den første båd forlod Nyhavn, før caféerne åbnede."
+      ]
+    ]
+  },
+  "virket": {
+    "heading": "What does it cost to launch?",
+    "text": "With twelve months of running costs, these sample packages total 5,704 DKK and 8,904 DKK respectively. See the catalog for current terms.",
+    "images": [],
+    "links": [
+      [
+        "https://virket.dk/catalog/startup-landing-page",
+        "Landing page"
+      ],
+      [
+        "https://virket.dk/catalog/booking-system",
+        "Booking system"
+      ]
+    ],
+    "table": [
+      [
+        "Package",
+        "Landing page",
+        "Booking system"
+      ],
+      [
+        "Includes",
+        "Lead form and analytics",
+        "Calendar and email reminders"
+      ],
+      [
+        "Setup from",
+        "4,900 DKK",
+        "7,500 DKK"
+      ],
+      [
+        "Monthly",
+        "67 DKK",
+        "117 DKK"
+      ],
+      [
+        "Delivery",
+        "1–2 weeks",
+        "2–4 weeks"
+      ]
+    ]
+  },
+  "mathphp": {
+    "heading": "One formula, different inputs",
+    "text": "A subtotal of 42.50 and tax of 8.50 with a 5% surcharge gives (42.50 + 8.50) × 1.05 = 53.55.",
+    "images": [],
+    "links": [
+      [
+        "https://mathphp.com/?page=playground",
+        "Open the PHP evaluator"
+      ]
+    ],
+    "table": null
+  },
+  "trackerlie": {
+    "heading": "Your turn to review",
+    "text": "The agent adds guest checkout and places a test order. You can approve the change or send the ticket back for email receipts. Only a human reviewer can mark the issue done.",
+    "images": [],
+    "links": [],
+    "table": null
+  },
+  "getpatched": {
+    "heading": "Public release coverage",
+    "text": "The 16 December 2026 snapshot covers 10 public releases, 10 unique CVEs, five source packages and four OS versions. Each CVE counts once across Ubuntu and Debian versions.",
+    "images": [],
+    "links": [
+      [
+        "https://getpatched.dev/",
+        "Current GetPatched inventory"
+      ]
+    ],
+    "table": null
+  },
+  "cloudcollect": {
+    "heading": "Three invoice formats, one dataset",
+    "text": "Separate services identify discounts, VAT and totals on Dinero, Billy and e-conomic invoices. Each sends the result to CloudCollect in the same JSON format.",
+    "images": [],
+    "links": [],
+    "table": null
+  },
+  "vulns-cc": {
+    "heading": "Compare two reports",
+    "text": "Three fictional examples illustrate differences between sources.",
+    "images": [],
+    "links": [],
+    "table": [
+      [
+        "Example",
+        "Observation"
+      ],
+      [
+        "Publication dates",
+        "GitHub published its report two days later."
+      ],
+      [
+        "Severity ratings",
+        "Same package, different ratings. Cite the source."
+      ],
+      [
+        "Update history",
+        "Both came out on 4 July. NVD updated its report last."
+      ]
+    ]
+  },
+  "musicbingo": {
+    "heading": "Music bingo",
+    "text": "A row of five matching artists wins the round. The sample card includes Freddie Mercury, Amy Winehouse, Elton John, Bob Marley, David Bowie, Dolly Parton, Slash, Prince, Sia, Elvis Presley, Billie Eilish, Snoop Dogg, Kim Larsen, MØ, Ed Sheeran.",
+    "images": [],
+    "links": [],
+    "table": null
+  },
+  "hackeros": {
+    "heading": "The last lift",
+    "text": "Copenhagen, 02:13. A chime breaks the silence. There are two users online and you’re the only one in the room. A courier waits in an elevator. What will you do?",
+    "images": [
+      [
+        "/showcase/hackeros/canal.webp",
+        "The last ferry in Copenhagen"
+      ],
+      [
+        "/showcase/hackeros/lift.webp",
+        "The courier in the elevator"
+      ]
+    ],
+    "links": [
+      [
+        "https://play.hackeros.net/",
+        "Launch HackerOS"
+      ]
+    ],
+    "table": null
+  },
+  "shipper": {
+    "heading": "From shipper.yml to production",
+    "text": "Example command: vendor/bin/shipper",
+    "images": [],
+    "links": [
+      [
+        "https://shippercli.com/",
+        "Explore providers"
+      ]
+    ],
+    "table": null,
+    "steps": [
+      [
+        "Validate",
+        "validate",
+        "shipper.yml",
+        "projects:\n  api:\n    provider: forge\n    profiles:\n      production:\n        branch: main",
+        "First, check the deployment configuration. This excerpt selects Forge and the main branch."
+      ],
+      [
+        "Plan",
+        "plan api --profile=production",
+        "api / production",
+        "+ Create site\n= Reuse server\n= Reuse database",
+        "The site is new. The server and database already exist, so the plan keeps both."
+      ],
+      [
+        "Apply",
+        "apply api --profile=production",
+        "Confirm deployment",
+        "Provider   forge\nBranch     main\n\nContinue? [y/N]",
+        "The CLI asks for confirmation before deploying. This example stops at the prompt."
+      ]
+    ]
+  },
+  "autoagents": {
+    "heading": "Which agent fits this repository?",
+    "text": "Example command: npx @autoagents-dev/autoagents",
+    "images": [],
+    "links": [
+      [
+        "https://autoagents.dev/registry/",
+        "Browse the agent registry"
+      ]
+    ],
+    "table": null,
+    "steps": [
+      [
+        "Next.js",
+        "",
+        "nextjs-specialist",
+        "storefront/\n  package.json\n  next.config.ts",
+        "A Next.js storefront needs an agent familiar with React and the conventions of a Next.js project."
+      ],
+      [
+        "Laravel",
+        "",
+        "laravel-specialist",
+        "billing/\n  composer.json\n  artisan",
+        "For a Laravel billing service, the match changes to a specialist in the framework and its application lifecycle."
+      ],
+      [
+        "FastAPI",
+        "",
+        "fastapi-specialist",
+        "inventory/\n  pyproject.toml\n  main.py",
+        "A Python API calls for a different specialist, one familiar with FastAPI dependencies and asynchronous requests."
+      ]
+    ]
+  },
+  "autoskills": {
+    "heading": "What should the assistant know?",
+    "text": "Example command: npx @autoskills-dev/autoskills",
+    "images": [],
+    "links": [
+      [
+        "https://autoskills.dev/registry/",
+        "Browse the skills registry"
+      ]
+    ],
+    "table": null,
+    "steps": [
+      [
+        "Database",
+        "",
+        "laravel-eloquent",
+        "Review the queries on an orders page.",
+        "The Eloquent skill covers relationships and eager loading. It can help an assistant spot a separate query for every order."
+      ],
+      [
+        "Types",
+        "",
+        "typescript-strict",
+        "Handle an unfamiliar API response.",
+        "The TypeScript skill guides the assistant to check the shape of an unknown value before using it."
+      ],
+      [
+        "Routes",
+        "",
+        "nextjs-app-router",
+        "Build a product page in Next.js.",
+        "The App Router skill brings routing, server-side data fetching and caching conventions to the task."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "composer": [
+    {
+      "title": "Laravel and Voyager",
+      "entries": [
+        [
+          "larapack/hooks",
+          "Install Laravel extensions through Composer.",
+          "larapack-hooks"
+        ],
+        [
+          "larapack/voyager-hooks",
+          "Manage extensions inside the Voyager admin panel.",
+          "voyager-hooks"
+        ],
+        [
+          "voyager/installer",
+          "Create an application with Voyager installed."
+        ],
+        [
+          "larapack/dd",
+          "Use Laravel’s dump-and-die helper in plain PHP.",
+          "larapack-dd"
+        ],
+        [
+          "larapack/mobiledetect",
+          "Detect phones and tablets in Laravel.",
+          "larapack-mobiledetect"
+        ],
+        [
+          "novasa/laravel-language-center",
+          "Manage translations in a Laravel application."
+        ],
+        [
+          "larapack/config-writer",
+          "Save changes to Laravel configuration files."
+        ],
+        [
+          "larapack/newrelic-service-provider",
+          "Name a New Relic application after its domain."
+        ],
+        [
+          "larapack/spark-diff",
+          "Compare versions of Laravel Spark."
+        ],
+        [
+          "larapack/command-validation",
+          "Validate answers to Artisan prompts."
+        ],
+        [
+          "larapack/command-verification",
+          "Ask for confirmation before an Artisan command continues."
+        ]
+      ]
+    },
+    {
+      "title": "Eloquent and Doctrine",
+      "entries": [
+        [
+          "larapack/attribute-encryption",
+          "Encrypt model attributes when saving and decrypt them on read."
+        ],
+        [
+          "larapack/attribute-hashing",
+          "Hash selected attributes on a model."
+        ],
+        [
+          "larapack/attribute-manipulation",
+          "Let several traits modify attributes on the same model."
+        ],
+        [
+          "larapack/attribute-purging",
+          "Remove temporary attributes before saving a model."
+        ],
+        [
+          "larapack/attribute-slugging",
+          "Generate a unique slug for a model."
+        ],
+        [
+          "larapack/doctrine-support",
+          "Support enum columns in Laravel with Doctrine."
+        ],
+        [
+          "marktopper/doctrine-dbal-timestamp-type",
+          "Map MySQL timestamps in Doctrine DBAL.",
+          "doctrine-dbal-timestamp-type"
+        ]
+      ]
+    },
+    {
+      "title": "Testing and deployment",
+      "entries": [
+        [
+          "testparity/parity",
+          "Check code coverage and match source files with tests.",
+          "testparity"
+        ],
+        [
+          "shippercli/cli",
+          "Run deployments from the command line.",
+          "shipper"
+        ],
+        [
+          "shippercli/contracts",
+          "Define the interfaces for Shipper providers."
+        ],
+        [
+          "shippercli/provider-cpanel",
+          "Deploy to cPanel with Shipper."
+        ],
+        [
+          "shippercli/provider-easypanel",
+          "Deploy to EasyPanel with Shipper."
+        ]
+      ]
+    },
+    {
+      "title": "Composer hooks",
+      "entries": [
+        [
+          "larapack/composer-hook-plugin",
+          "Connect Composer to the Laravel hook system."
+        ],
+        [
+          "marktopper/composer-hook-dependency-1",
+          "First test dependency for Composer hooks."
+        ],
+        [
+          "marktopper/composer-hook-dependency-2",
+          "Second test dependency for Composer hooks."
+        ]
+      ]
+    },
+    {
+      "title": "Fistlab",
+      "entries": [
+        [
+          "fistlab/php",
+          "The complete set of Fistlab PHP components."
+        ],
+        [
+          "fist/container",
+          "Resolve services and their dependencies."
+        ],
+        [
+          "fist/database",
+          "Connect to a database."
+        ],
+        [
+          "fist/facade",
+          "Access services through facades."
+        ],
+        [
+          "fist/repository",
+          "Organize data access with repositories."
+        ],
+        [
+          "fist/routing",
+          "Route incoming requests."
+        ],
+        [
+          "fist/testing",
+          "Test applications built with Fistlab."
+        ]
+      ]
+    }
+  ],
+  "javascript": [
+    {
+      "title": "JavaScript",
+      "entries": [
+        [
+          "ngtouch",
+          "Handle touch gestures in AngularJS."
+        ],
+        [
+          "ngtap",
+          "Respond to a tap."
+        ],
+        [
+          "ngtouchstart",
+          "Detect the first touch on an element."
+        ],
+        [
+          "ngtouchmove",
+          "Track a finger moving across the screen."
+        ],
+        [
+          "ngtouchend",
+          "Detect when a finger lifts off the screen."
+        ],
+        [
+          "countrylist",
+          "Look up countries in a JavaScript list."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1192 @@
+[
+  {
+    "title": "Eupry",
+    "slug": "eupry-compliance-platform",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Senior Software Developer",
+    "description": "Develop and maintain backend and product capabilities for Eupry's GxP thermal-compliance platform, with responsibility spanning architecture, DevOps, production reliability, and application and infrastructure security.",
+    "detailsHeading": "What a temperature reading tells you",
+    "context": "Imagine reviewing a week of temperature readings from a pharmaceutical storage room. The chart tells you what one sensor recorded. To interpret it, you also need to know how accurately that sensor reads and whether its position represents the rest of the room. That’s where calibration and temperature mapping come into the picture. My work at Eupry spans the software behind those workflows and the infrastructure that keeps it running.",
+    "details": [
+      "Build backend and product capabilities for monitoring, calibration, mapping, and validation workflows",
+      "Own DevOps responsibilities including CI/CD, deployments, observability, and dependency maintenance",
+      "Take responsibility for application and infrastructure security",
+      "Support production reliability for a regulated-industry platform"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "Backend Architecture",
+      "CI/CD",
+      "Observability",
+      "Application Security",
+      "Infrastructure Security"
+    ]
+  },
+  {
+    "title": "Copenhagen Airport",
+    "slug": "copenhagen-airport",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Backend Developer & Infrastructure Owner",
+    "description": "Owned the servers, API services, and administration backend supporting Copenhagen Airport's mobile application. Kept time-sensitive flight and security-waiting data flowing reliably, maintained scheduled data pipelines, and updated the platform without disrupting a widely used public service.",
+    "detailsHeading": "When a flight time changes",
+    "context": "A passenger checking a departure time on the way to the airport and someone standing in the security queue both need current information. An API can respond in milliseconds and still give either person an answer that’s several minutes out of date. I looked after the whole journey from scheduled data updates to the services the mobile app called.",
+    "details": [
+      "Maintained critical APIs used by the airport's mobile platforms",
+      "Automated updates for flight times and security waiting times",
+      "Owned production infrastructure, monitoring, and operational reliability",
+      "Delivered platform updates while protecting service continuity"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Linux",
+      "APIs",
+      "Monitoring",
+      "Automation",
+      "Caching"
+    ]
+  },
+  {
+    "title": "REMA 1000 with Vigo",
+    "slug": "rema-1000-med-vigo-online-shop",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Full-stack Developer",
+    "description": "Built backend infrastructure, service APIs, and customer-support tooling for REMA 1000 with Vigo, a nationwide marketplace connecting grocery customers with local shoppers. The platform served the webshop, mobile applications, and partners, so correctness and predictable performance mattered at every step of the order and delivery flow.",
+    "detailsHeading": "From a shopping list to a receipt",
+    "context": "An order on Vigo crosses from a screen into a physical shop. One person chooses groceries online, another buys them in a REMA 1000 store, and a support agent may need to help either of them. I worked on the connections between those steps, including the checks that tied an in-store purchase back to the order.",
+    "details": [
+      "Built service APIs used by the webshop, mobile apps, and partners",
+      "Implemented in-store purchase validation to reduce shopper fraud",
+      "Automated order workflows that would otherwise require manual handling",
+      "Helped deliver a product that became a popular grocery-shopping service in Denmark"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "REST APIs",
+      "Mobile APIs",
+      "Payments",
+      "Automation"
+    ],
+    "image": "/work/rema-1000-med-vigo-online-shop.webp"
+  },
+  {
+    "title": "Puzzible",
+    "slug": "puzzible",
+    "category": "Websites & apps",
+    "tags": [
+      "professional"
+    ],
+    "role": "Backend Developer",
+    "description": "Send a friend a photo and they have to piece it together before the timer runs out. I built the puzzle generator, APIs and server infrastructure behind Puzzible.",
+    "video": {
+      "title": "Puzzible Disease – Get Infected",
+      "url": "https://www.youtube.com/watch?v=Bw2GZrrYLq8",
+      "duration": "1:26"
+    },
+    "detailsHeading": "A photo becomes a game",
+    "context": "Think of sending someone a holiday photo with a twist. You already know what the finished picture looks like. Your friend has to find the edges, match the colours and work out what you sent before time runs out. The photo itself is the game content, so my puzzle generator had to turn each new submission into something playable.",
+    "details": [
+      "Built the server infrastructure and APIs behind the mobile application",
+      "Designed load-balanced services with failover for maintenance continuity",
+      "Implemented the photo-to-jigsaw-puzzle experience",
+      "Set up the application, database, and storage services needed to run the product"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "REST APIs",
+      "Mobile",
+      "Image Processing",
+      "Load Balancing",
+      "Failover",
+      "File Storage"
+    ]
+  },
+  {
+    "title": "ABOUT YOU / SCAYLE",
+    "slug": "scayle-commerce-engine",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Lead Full Stack Developer",
+    "description": "Led full-stack development on an enterprise commerce platform used by brands and retailers to run complex online stores. Continued in the same organization as ABOUT YOU's B2B technology unit became SCAYLE GmbH, while guiding architecture, delivery, platform quality, and collaboration across product and engineering work.",
+    "detailsHeading": "One team across two names",
+    "context": "I joined ABOUT YOU in August 2022 and stayed in the same lead role when its business-to-business commerce unit became SCAYLE. Over the next three years my responsibilities grew beyond the features we shipped. For the projects I led, I also owned how we tested a change, deployed it and found out how it behaved in production.",
+    "details": [
+      "Led delivery across full-stack platform capabilities",
+      "Made architectural decisions with long-term operability in mind",
+      "Improved engineering quality through automated testing and code review",
+      "Owned DevOps for the projects I led, covering CI/CD, deployments, observability, and production reliability",
+      "Handled application and infrastructure security as part of architecture and delivery",
+      "Helped the team continue smoothly through the ABOUT YOU-to-SCAYLE restructuring"
+    ],
+    "tech": [
+      "Laravel",
+      "React",
+      "TypeScript",
+      "Vite",
+      "MySQL",
+      "API Development",
+      "Microservices",
+      "AWS",
+      "CI/CD"
+    ]
+  },
+  {
+    "title": "CloudCollect",
+    "slug": "cloudcollect",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Full-stack Developer",
+    "description": "Built a Laravel platform that moved overdue invoices from accounting systems into debt-collection workflows with far less manual handling. Clients could connect different invoicing platforms, review cases in one place, and send complete, validated invoice data onward through a consistent process.",
+    "detailsHeading": "What makes an invoice ready for collection?",
+    "context": "Two clients could send an overdue invoice through different accounting systems. The person reviewing the case still needed to answer the same questions. Which invoice was overdue? Was the information complete enough to pass on? I built the import and validation steps so each client could review its own cases in one place without retyping the same information into another system.",
+    "details": [
+      "Integrated multiple accounting and invoicing platforms",
+      "Automated invoice import, validation, and case creation",
+      "Designed APIs and data flows for sensitive financial information",
+      "Made the collection process easier to operate and scale"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "APIs",
+      "Accounting Integrations",
+      "Workflow Automation",
+      "Data Synchronization",
+      "Reporting"
+    ]
+  },
+  {
+    "title": "Laravel Voyager",
+    "slug": "laravel-voyager",
+    "category": "Libraries & packages",
+    "tags": [
+      "professional",
+      "archived",
+      "source"
+    ],
+    "repository": "thedevdojo/voyager",
+    "role": "Open Source Maintainer",
+    "description": "Took over maintenance of Laravel Voyager, a popular admin panel for Laravel. Added multilingual support and a Composer-based plugin system, set up automated tests and code-quality checks, managed releases and contributions, and helped users through GitHub issues.",
+    "detailsHeading": "Which features belong in the admin panel?",
+    "context": "A site editor might need to publish the same page in several languages. A developer might need a specialised admin screen that only makes sense for one client. Maintaining Voyager meant deciding where each kind of change belonged. I added multilingual support to the panel and built a way to deliver optional features as separate Composer packages.",
+    "details": [
+      "Created a plugin system with Composer-backed installation",
+      "Added translation and multilingual capabilities",
+      "Introduced automated tests, code style checks, coverage, and asset builds",
+      "Managed community contributions, support, and releases"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Composer",
+      "Plugin Architecture",
+      "Localization",
+      "Automated Testing",
+      "CI/CD",
+      "GitHub",
+      "Open Source"
+    ],
+    "link": "https://github.com/thedevdojo/voyager"
+  },
+  {
+    "title": "Larapack Hooks",
+    "slug": "larapack-hooks",
+    "category": "Libraries & packages",
+    "tags": [
+      "studio",
+      "personal",
+      "archived",
+      "source"
+    ],
+    "repository": "larapack/hooks",
+    "role": "Creator & Maintainer",
+    "description": "Created a Composer-installable extension system for Laravel and connected it to Laravel Voyager through a dedicated integration package. Applications could add and update admin-panel features without changing the host application's core code.",
+    "detailsHeading": "Keeping extensions independent",
+    "context": "Imagine adding a reporting screen to a Laravel application and then needing the same screen in a second project. Copying the code leaves you with two places to fix the next bug. With Hooks, the report could live in a package with its own releases. I kept the Voyager-specific menus in [a separate integration](/projects/voyager-hooks/) so the extension system could stand on its own.",
+    "details": [
+      "Created the larapack/hooks package and its extension API",
+      "Built a separate package that integrated Hooks with Laravel Voyager",
+      "Supported Composer installation and scheduled update checks"
+    ],
+    "tech": [
+      "PHP",
+      "Laravel",
+      "Composer",
+      "Package Design",
+      "Plugin Architecture",
+      "Automated Testing",
+      "CI/CD",
+      "Open Source"
+    ],
+    "link": "https://github.com/larapack/hooks",
+    "image": "/studio/larapack.webp",
+    "studio": {
+      "description": "Larapack is a plugin repository for Voyager, the Laravel admin panel. Developers can find, submit and install admin extensions in one place, so Voyager core stays small.",
+      "details": [
+        "Set up Larapack as a repository for Voyager plugins, called hooks, so extensions could live outside the core package.",
+        "Built it for both sides. Developers publish and share plugins, and Voyager users browse and install them from one place.",
+        "Kept the focus on small, modular hooks so Voyager could stay lean and still be very customisable."
+      ]
+    }
+  },
+  {
+    "title": "Larapack DD",
+    "slug": "larapack-dd",
+    "category": "Libraries & packages",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "repository": "larapack/dd",
+    "role": "Package author",
+    "description": "I packaged the Laravel 5 `dd()` debugging helper for PHP projects that didn’t have it. It lets developers inspect a value and stop execution right where that value was produced.",
+    "detailsHeading": "A familiar debugging habit outside Laravel",
+    "context": "Suppose an import produces a different total than you expect. Put `dd($row)` just before the calculation and you can see exactly what arrived from the parser. Execution stops there, so the rest of the import won’t run. I wanted that same short feedback loop when working on a PHP script outside a Laravel application.",
+    "details": [
+      "Used Symfony VarDumper to display nested arrays and objects.",
+      "Made the helper available through Composer so a small PHP app could use it without installing Laravel."
+    ],
+    "tech": [
+      "PHP",
+      "Symfony VarDumper",
+      "Composer"
+    ],
+    "link": "https://packagist.org/packages/larapack/dd"
+  },
+  {
+    "title": "Larapack MobileDetect",
+    "slug": "larapack-mobiledetect",
+    "category": "Libraries & packages",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "repository": "larapack/mobiledetect",
+    "role": "Package author",
+    "description": "I built a Laravel 4 integration for the Mobile Detect library. It gave applications a way to distinguish a phone request from a tablet or desktop request on the server.",
+    "detailsHeading": "Device detection in Laravel 4",
+    "context": "A responsive layout can rearrange a page once it reaches the browser. Sometimes a Laravel application also needs to decide what to send in the first place. For example, a controller might offer a phone-specific download link. Mobile Detect handled the device classification. I wrote the integration that made it available through Laravel’s own conventions.",
+    "details": [
+      "Registered the library with Laravel through a service provider.",
+      "Exposed a facade so applications could call the detector from their own code and choose the alias they wanted."
+    ],
+    "tech": [
+      "PHP",
+      "Laravel 4",
+      "Mobile Detect",
+      "Composer"
+    ],
+    "link": "https://packagist.org/packages/larapack/mobiledetect"
+  },
+  {
+    "title": "Voyager Hooks",
+    "slug": "voyager-hooks",
+    "category": "Libraries & packages",
+    "tags": [
+      "personal",
+      "archived",
+      "source"
+    ],
+    "repository": "larapack/voyager-hooks",
+    "role": "Package author",
+    "description": "I connected Larapack Hooks to the Voyager admin panel. This package gave people managing a Laravel site a place to find and manage extensions inside Voyager.",
+    "detailsHeading": "Managing extensions from Voyager",
+    "context": "There are two sides to adding a plugin. A package author needs a way to distribute it, and someone managing a site needs a way to find it again when an update is available. I built this part for the person working in the admin panel. [Larapack Hooks](/projects/larapack-hooks/) handled the underlying extension system.",
+    "details": [
+      "Added a Hooks menu to Voyager through a Laravel service provider.",
+      "Supported scheduled checks for extension updates through Laravel’s task scheduler.",
+      "Kept the integration separate so the underlying Hooks package could also be used outside Voyager."
+    ],
+    "tech": [
+      "Laravel",
+      "Voyager",
+      "Composer"
+    ],
+    "link": "https://packagist.org/packages/larapack/voyager-hooks"
+  },
+  {
+    "title": "Doctrine DBAL Timestamp Type",
+    "slug": "doctrine-dbal-timestamp-type",
+    "category": "Libraries & packages",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "repository": "marktopper/doctrine-dbal-timestamp-type",
+    "role": "Creator & Maintainer",
+    "description": "Created a small PHP package that adds MySQL TIMESTAMP support to Doctrine DBAL, including a service provider for Laravel applications. It provides a practical workaround for projects that need Doctrine to inspect schemas containing this MySQL-specific type.",
+    "detailsHeading": "When a migration meets an existing table",
+    "context": "Picture a migration that changes one column on a table created years ago. Before Doctrine can describe the change, it may need to read the existing table, including an unrelated MySQL `TIMESTAMP` column. I wrote this package for projects where that step stopped because the database layer didn’t recognise the type.",
+    "details": [
+      "Implemented a custom Doctrine DBAL type for MySQL TIMESTAMP columns",
+      "Added Laravel service-provider integration",
+      "Published the package for installation through Composer"
+    ],
+    "tech": [
+      "PHP",
+      "Doctrine DBAL",
+      "MySQL",
+      "Laravel",
+      "Composer",
+      "Database Schema",
+      "Open Source"
+    ]
+  },
+  {
+    "title": "Laravel DevOps Consulting",
+    "slug": "worksome-laravel-devops",
+    "category": "Platforms",
+    "tags": [
+      "professional"
+    ],
+    "role": "Laravel DevOps Consultant",
+    "description": "Completed a short specialist engagement for Worksome involving Laravel deployment and services commonly used in the Laravel ecosystem. Worked directly with the client from technical investigation through delivery.",
+    "detailsHeading": "A short deployment engagement",
+    "context": "The brief was narrow enough that I could work directly with the client throughout the assignment. That gave us a short route from a question about the Laravel application to a decision about the services it depended on. The client’s review singled out responsiveness, both in getting the work done and in keeping them informed along the way.",
+    "details": [
+      "Applied framework and infrastructure knowledge to a focused DevOps assignment",
+      "Handled technical delivery and client communication directly",
+      "Received a five-star review on Worksome",
+      "Was publicly praised for responsiveness in delivery and communication"
+    ],
+    "tech": [
+      "Laravel",
+      "PHP",
+      "Linux",
+      "DevOps",
+      "Deployment",
+      "Infrastructure",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "title": "Real-time Poker Engine SaaS",
+    "slug": "poker-engine-saas",
+    "category": "Platforms",
+    "tags": [
+      "personal"
+    ],
+    "role": "Full-stack Developer & Founder",
+    "description": "Created a white-label poker SaaS product with a React single-page application and a Laravel API. WebSockets synchronized live game state, OAuth handled authentication, and Stripe Connect and PayPal supported payments. The architecture isolated game tables to reduce database contention and let different businesses operate branded versions of the platform.",
+    "detailsHeading": "What happens when a player takes a turn?",
+    "context": "At one table, everyone needs to see the same move before play continues. At the next table, an entirely different hand is in progress. That distinction shaped the engine. I used WebSockets to keep players at a table in sync and separated the data for each table so unrelated games could progress independently.",
+    "details": [
+      "Built real-time gameplay around WebSocket state updates",
+      "Separated the React client from the Laravel API and game engine",
+      "Integrated OAuth, Stripe Connect, and PayPal",
+      "Designed white-label customization and isolated game data",
+      "Sold the product to a private group of poker businesses"
+    ],
+    "tech": [
+      "React",
+      "Laravel",
+      "WebSocket",
+      "OAuth",
+      "Stripe",
+      "PayPal",
+      "SaaS",
+      "Multi-tenant",
+      "API",
+      "Real-time",
+      "Database",
+      "Redis",
+      "SPA",
+      "Authentication",
+      "Payment Gateway",
+      "Customization"
+    ]
+  },
+  {
+    "title": "Capture IT",
+    "slug": "capture-it",
+    "category": "Security",
+    "tags": [
+      "personal"
+    ],
+    "role": "Creator & Developer",
+    "description": "I built Capture IT to run capture the flag (CTF) challenges in isolated Docker containers. Each player can start with a clean copy of the challenge.",
+    "detailsHeading": "A fresh start for each player",
+    "context": "The awkward part of a shared puzzle is that one person can accidentally leave the next person halfway through it. I wanted two people to be able to start the same exercise at different times and still see the same opening scene. Giving each player a separate instance also meant a reset could stay local to their attempt.",
+    "details": [
+      "Each container holds the application and starting state for one challenge.",
+      "Players can reset an exercise and try again without changing anyone else’s environment.",
+      "I reused the same container setup across challenges so I could focus on designing each puzzle."
+    ],
+    "tech": [
+      "Docker",
+      "Linux",
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Nginx"
+    ]
+  },
+  {
+    "title": "TestParity",
+    "slug": "testparity",
+    "category": "Developer tools",
+    "tags": [
+      "studio",
+      "personal",
+      "source"
+    ],
+    "repository": "testparity/cli",
+    "role": "Contributor",
+    "description": "Your test suite covers 80% of a file. How much does that file’s own test cover? TestParity shows you the difference.",
+    "detailsHeading": "Where did the other 40 percentage points come from?",
+    "context": "In this example, the discount code uses the calculator to multiply and divide. Those lines count towards the calculator’s coverage even though its own test only checks addition and subtraction. A change to the discount calculation could quietly take that coverage away.",
+    "details": [
+      "**Keep your test runner.** In this PHP example, PHPUnit runs the tests. Parity uses coverage reports that show which test file exercised each line.",
+      "**Match source files to tests.** The rules in `parity.yaml` pair `Calculator.php` with `CalculatorTest.php`. Running `parity test` collects coverage for each test file separately and checks the results.",
+      "**Set a minimum.** Suppose you require 70% coverage from the matching test. With both tests enabled, the file clears a conventional 70% line coverage check. It fails the matched check at 40%."
+    ],
+    "tech": [
+      "Test Coverage",
+      "Test Tooling"
+    ],
+    "link": "https://testparity.com/",
+    "studio": {
+      "description": "At Ulties, we built the TestParity documentation around working examples so developers could reproduce a coverage gap in their own environment.",
+      "details": [
+        "We paired the quickstart and configuration guide with sample repositories and their CI output.",
+        "The examples cover PHP, JavaScript, TypeScript and Rust, including projects using Laravel and AdonisJS."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "My contribution",
+        "paragraphs": [
+          "I fixed coverage parsers and worked on how Parity handles identifiers across languages. The comparison depends on connecting the names in a coverage report to the right source and test files."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Outcall",
+    "slug": "outcall",
+    "category": "Security",
+    "tags": [
+      "studio",
+      "personal",
+      "source"
+    ],
+    "repository": "outcall-dev/outcall",
+    "role": "Sole creator and developer",
+    "description": "I’d leave a coding agent working on a task and come back to find it waiting for me to click “Allow”. I built Outcall so I could step away without giving the agent the run of my machine.",
+    "detailsHeading": "Why the built-in approval settings weren’t enough for me",
+    "context": "I wasn’t comfortable turning on automatic approval or skipping permission prompts on my own machine. But if I had to stay at my desk to approve the next step, there wasn’t much point in running an autonomous agent. I wanted to decide up front what it could reach, then let it get on with the job.",
+    "details": [
+      "**Inside the container**, I can run Claude Code or Codex with automatic approval or permission prompts switched off. The agent can edit the project, run tests and rebuild the app with the permissions it has there.",
+      "**On my machine**, I choose which files to share with the container. A project folder I share with write access can change. Skipping prompts inside the agent doesn’t give it access to the rest of my home directory.",
+      "**On the internet**, Outcall blocks outbound connections by default. I can allow GitHub for a project, leave other destinations blocked and review the requests the agent made."
+    ],
+    "tech": [
+      "Containers",
+      "AI Agent Tooling"
+    ],
+    "link": "https://www.outcall.dev/",
+    "image": "/studio/outcall.webp",
+    "studio": {
+      "heading": "Website and documentation",
+      "description": "I also built the website and wrote the documentation. I featured Ulties on the site to introduce my freelance company.",
+      "details": [
+        "I made an interactive demo that shows what changes when you give Codex access to GitHub.",
+        "I wrote a quickstart so developers can try the same example in their own projects."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Who gets the final say?",
+        "paragraphs": [
+          "The agent’s approval setting decides when it asks me before taking an action. Outcall enforces access rules outside the agent. If the agent approves its own request to contact a service I haven’t allowed, the connection still fails.",
+          "That changes what needs my attention. The agent can run the test suite as many times as it needs. If it needs access to a new service, I decide whether to change the rules."
+        ]
+      },
+      {
+        "heading": "Starting a new task",
+        "paragraphs": [
+          "I built Outcall from scratch, including support for prebuilt Docker images so the agent can get to work quickly. If I change a project’s recipe, Outcall detects the change and builds a custom image."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "AutoAgents",
+    "slug": "autoagents",
+    "category": "Developer tools",
+    "tags": [
+      "studio",
+      "personal",
+      "source"
+    ],
+    "role": "Project Developer",
+    "description": "AutoAgents reads a repository’s technology stack and recommends specialist agents for the coding assistant you use.",
+    "detailsHeading": "Choosing agents for a repository",
+    "context": "An agent written for a Laravel codebase may have little to offer someone working on a frontend library. Then there’s a second question. Which assistant will read the definition? I built the registry around those two choices so developers can start with the repository they already have and see what fits before installing anything.",
+    "details": [],
+    "tech": [
+      "AI Agent Tooling",
+      "Open Source"
+    ],
+    "link": "https://autoagents.dev/",
+    "studio": {
+      "description": "AutoAgents is an open-source CLI and registry. It detects a project's stack and AI framework, then installs matching community-maintained agents into Claude Code, Cursor, Windsurf or Codex.",
+      "details": [
+        "Described the CLI in terms developers know. It installs the right agents for the current repo, so nobody has to browse and copy files by hand.",
+        "Built the homepage to show the scan, match and install steps, with live registry items above the fold.",
+        "Linked the CLI, registry and website, with clear paths for the `plan`, `suggest` and direct install commands."
+      ]
+    }
+  },
+  {
+    "title": "AutoSkills",
+    "slug": "autoskills",
+    "category": "Developer tools",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "role": "Project Developer",
+    "description": "AutoSkills matches a project’s stack with reusable instructions for an AI assistant. Pick a task below to explore examples from the registry.",
+    "detailsHeading": "A skill, a rule or a tool?",
+    "context": "Consider preparing a release. A skill might walk an assistant through drafting the release notes. A rule might say how the team refers to issue numbers in every document. A tool might supply the list of changes. I built AutoSkills so developers could find those pieces individually and bring the ones they need into a project.",
+    "details": [
+      "Skills describe a repeatable task. Rules set conventions across tasks. The registry puts both alongside tools, and the companion CLI brings them into a project."
+    ],
+    "tech": [
+      "AI Developer Tooling",
+      "Open Source"
+    ],
+    "link": "https://autoskills.dev/"
+  },
+  {
+    "title": "Sir",
+    "slug": "sir",
+    "category": "Developer tools",
+    "tags": [
+      "studio",
+      "personal",
+      "source"
+    ],
+    "repository": "sir-sh/cli",
+    "role": "Creator · Sir AgenticOS",
+    "description": "“Sir, what needs my attention this morning?” That’s how I want to start my day. I’m building a personal AI assistant that can pick up work on my computer and bring the decisions back to me.",
+    "detailsHeading": "The assistant I want beside me",
+    "context": "The inspiration is JARVIS from Iron Man. What stuck with me was how naturally Tony could ask a question in the middle of a project. His assistant already knew what they were working on. That’s the feeling I want from Sir.",
+    "details": [],
+    "tech": [
+      "PHP",
+      "Laravel Zero",
+      "CLI"
+    ],
+    "link": "https://sir.sh/",
+    "image": "/studio/sir.webp",
+    "studio": {
+      "heading": "Designing Sir with Ulties",
+      "description": "We gave Sir the look of a traditional butler and used the website to show what working with a personal assistant could feel like.",
+      "details": [
+        "The dashboard concept puts the conversation beside the work. You can see what Sir is waiting for, what finished and what still needs your approval.",
+        "The quickstart shows how to try the local runner while the assistant and dashboard are in development."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "A morning with Sir",
+        "paragraphs": [
+          "Imagine opening your laptop to a short briefing. The overnight build passed, the documentation is out of date and a release is waiting for your approval. You ask, “Sir, what changed since yesterday?”",
+          "Sir walks you through the changes. You ask it to update the docs and check the release again, but hold off on publishing. When you come back, the draft is ready, the checks have finished and the decision to ship is still yours.",
+          "That’s my vision for **Sir AgenticOS**. The dashboard above is a preview of where I’m heading."
+        ]
+      },
+      {
+        "heading": "What works today",
+        "paragraphs": [
+          "I started with a local command-line runner. You can define a task in YAML, preview the steps and run it on your own machine. A project can carry its own settings alongside your personal defaults.",
+          "That gives Sir a foundation for handling requests like “check this release”. The project defines what a release check involves, and you can inspect those steps before they run."
+        ]
+      }
+    ],
+    "imageAlt": "Planned Sir AgenticOS dashboard showing Ask Sir, a release approval and completed build checks"
+  },
+  {
+    "title": "HackerTXT",
+    "slug": "hackertxt",
+    "category": "Security",
+    "tags": [
+      "studio",
+      "personal"
+    ],
+    "role": "Project Developer",
+    "description": "I want a person and an AI agent to read the same security testing policy and come away with the same understanding. HackerTXT puts those rules in one plain-text file.",
+    "detailsHeading": "One policy, two readers",
+    "context": "Imagine a company runs its own website but a partner runs the checkout. To a customer, it all looks like one shop. To the people responsible for security, that distinction matters. Permission to test the shop doesn’t automatically extend to the checkout.",
+    "details": [
+      "**For people**, the file should be easy to read in a browser. A researcher should be able to tell what the owner permits, what’s off limits and who to ask when something is unclear.",
+      "**For software**, the same text follows a few formatting rules. Consistent labels give an agent a way to recognise those boundaries without guessing what the author meant by a paragraph of prose.",
+      "**For the site owner**, there’s one policy to keep up to date. A change to the rules is visible to both audiences in the same place."
+    ],
+    "tech": [
+      "Security Documentation",
+      "Web Development"
+    ],
+    "link": "https://hackertxt.com/",
+    "image": "/studio/hackertxt.webp",
+    "studio": {
+      "description": "At Ulties, we built the HackerTXT website around two tasks. Site owners can draft a policy with the generator, and anyone reading a policy can look up what its terms mean.",
+      "details": [
+        "We paired an example file with the documentation so readers can see how the formatting rules fit together.",
+        "The generator helps site owners prepare a plain-text file to publish at the root of their domain."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Our default recommendation",
+        "paragraphs": [
+          "We recommend that site owners allow anyone to perform harmless security checks on the systems they explicitly list in `hacker.txt`. That permission applies only when the owner publishes it.",
+          "The policy rules out anything that could expose private data, change or delete records, slow down a service or disrupt the systems people rely on. That includes harm to hosting providers, payment processors and other third parties. If you’re unsure whether a check could cause disruption, stop and ask the owner first."
+        ]
+      },
+      {
+        "heading": "A firewall for AI agents?",
+        "paragraphs": [
+          "I think of HackerTXT as a firewall for decisions. My goal is for an AI agent doing penetration testing to recognise when a task falls outside the owner’s permission and stop. If the policy leaves room for doubt, I want the agent to ask a person for clarification.",
+          "The analogy has a limit. A firewall can block traffic. A `hacker.txt` file publishes the owner’s rules, and the software reading it has to respect them."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Hack IT",
+    "slug": "hack-it",
+    "category": "Security",
+    "tags": [
+      "personal"
+    ],
+    "role": "Co-creator",
+    "description": "I co-created Hack IT, a Jeopardy-style capture the flag competition for an online community.",
+    "detailsHeading": "A competition with several ways in",
+    "context": "We wanted people in the community to be able to play together even if their interests were quite different. Two players could start in different corners of the board and compare progress later. The board gave each person a choice about what to learn next, and a difficult puzzle could stay open while they tried something else.",
+    "details": [
+      "We grouped challenges by category on a single board. Players could pick a category and open whichever puzzle caught their eye.",
+      "If a player got stuck, they could switch categories and come back to the unfinished challenge later."
+    ],
+    "tech": [
+      "Web Development",
+      "Security Education"
+    ],
+    "image": "/work/hack-it.webp"
+  },
+  {
+    "title": "Vulns.cc",
+    "slug": "vulns-cc",
+    "category": "Security",
+    "tags": [
+      "personal"
+    ],
+    "role": "Project Developer",
+    "description": "I built Vulns.cc to answer a question that comes up when reading security reports. When two sources describe the same vulnerability differently, what does each one actually say?",
+    "details": [
+      "Imagine you’re writing a release note. A colleague sends you a CVE identifier, but the report you’ve been reading uses a GitHub advisory ID. Before you cite either one, you want to understand how the two accounts fit together.",
+      "Vulns.cc brings together records from the CVE Program, the National Vulnerability Database, the GitHub Advisory Database, OSV and CISA’s Known Exploited Vulnerabilities catalog.",
+      "You can narrow a search to a particular source or software ecosystem. If you’re working on a PHP application, for example, you can focus on Composer packages.",
+      "I wanted readers to be able to check my work. Vulns.cc presents a combined summary and keeps the original records available. If two assessments disagree, you can see who said what and cite the source that supports the sentence you’re writing."
+    ],
+    "tech": [
+      "Vulnerability Data",
+      "Search"
+    ],
+    "link": "https://vulns.cc/",
+    "detailsHeading": "Reading across sources"
+  },
+  {
+    "title": "MathPHP",
+    "slug": "mathphp",
+    "category": "Libraries & packages",
+    "tags": [
+      "personal",
+      "source"
+    ],
+    "repository": "mathphp/mathphp",
+    "role": "Project Developer",
+    "description": "I built MathPHP to evaluate expressions written as text, with limits on the work a calculation can take.",
+    "detailsHeading": "From a string to a number",
+    "context": "A calculator might receive the text `12 + 3 * 4` and need the number `24` back. That small example captures the job of the library. It has to interpret the expression, respect the order of operations and return a single value. I also wanted the calling application to have a limit on the work any one calculation could take.",
+    "details": [
+      "The library evaluates an expression supplied as text. Limiting the amount of work an expression can consume matters when a caller controls the input."
+    ],
+    "tech": [
+      "PHP",
+      "Expression Evaluation"
+    ],
+    "link": "https://mathphp.com/"
+  },
+  {
+    "title": "AI Mastery",
+    "slug": "ai-mastery",
+    "category": "Websites & apps",
+    "tags": [
+      "personal"
+    ],
+    "role": "Project Developer",
+    "description": "I built a storefront for practical AI field guides. Each guide takes a specific task from an initial question to a decision you can make with the results.",
+    "detailsHeading": "Choosing a guide by the task",
+    "context": "Someone looking for help with a recurring task may already know what a good result looks like. The missing piece is a process they can repeat. I built the shop around individual guides so a reader can choose one workflow to practise, buy the relevant ebook and keep it open alongside their own work.",
+    "details": [
+      "The storefront gives readers a way to browse digital guides, choose a workflow to learn and buy the corresponding ebook."
+    ],
+    "tech": [
+      "E-commerce",
+      "Web Development"
+    ],
+    "link": "https://ai-mastery.site/"
+  },
+  {
+    "title": "Shipper CLI",
+    "slug": "shipper",
+    "category": "Developer tools",
+    "tags": [
+      "studio",
+      "personal",
+      "source"
+    ],
+    "repository": "shippercli/cli",
+    "description": "Shipper is an open-source CLI for Laravel deployments. Describe your project in YAML, check the configuration and run `plan` to see what will change before you deploy.",
+    "role": "Ulties · Positioning · Frontend · DX",
+    "detailsHeading": "Showing a deployment before it runs",
+    "context": "A deployment can create a site while keeping the existing database and server. We designed the Shipper demo to show each decision before the developer reaches the confirmation prompt.",
+    "details": [
+      "I used the CLI repository, specifications and documentation to write the original landing page copy.",
+      "We paired a project manifest with terminal output so readers could trace a setting from the YAML file to the deployment plan.",
+      "The updated site lets visitors compare providers including Forge, Coolify and Ploi."
+    ],
+    "link": "https://shippercli.com/"
+  },
+  {
+    "title": "Virket",
+    "slug": "virket",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "Virket helps Danish founders compare a software package’s setup fee, running costs and delivery time before asking for a quote.",
+    "role": "Ulties · Product strategy · Frontend · Commerce UX",
+    "detailsHeading": "What does the founder get?",
+    "context": "A founder comparing development offers has to look beyond the first invoice. When can the business use the software? Who looks after it a year later? What would it cost to own the code? At Ulties we used those questions to shape the catalog and the handover from a sales conversation to the customer portal.",
+    "details": [
+      "Organised the offer around the decisions founders make: package scope, delivery timeline, yearly support, and whether to buy code ownership over time.",
+      "Built the site and sales flow with catalog browsing, advisor guidance, quote intake and customer portal access.",
+      "Tied billing into the portal, so subscriptions, hosted invoices, project status, contracts and operational updates sit in one system."
+    ],
+    "link": "https://virket.dk/"
+  },
+  {
+    "title": "PriceHunter",
+    "slug": "pricehunter",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "PriceHunter compares prices across EU countries. It turns local and foreign retailer offers into landed totals that include shipping, so shoppers can see when buying abroad is cheaper.",
+    "role": "Ulties · Product strategy · Frontend · Search UX",
+    "detailsHeading": "When is a cheaper offer actually cheaper?",
+    "context": "Suppose a local shop offers a product for €100 delivered. A retailer across the border lists the same item for €89 and charges €15 for shipping. The apparent bargain costs €4 more. We designed the comparison around that last number so shoppers can judge the offer before leaving for the retailer’s site.",
+    "details": [
+      "Made the landed total the main price, shown from the first screen.",
+      "Worked from the codebase to show the platform's parts: normalized offers, search indexing, price history, alerts, click-out tracking and ranking disclosure for compliance.",
+      "Built browsing around category pages, fast search and price-drop alerts. A savings badge appears when a foreign offer beats the best domestic price."
+    ],
+    "image": "/studio/pricehunter.webp",
+    "link": "https://pricehunter.net/"
+  },
+  {
+    "title": "Tak For Din Indsats",
+    "slug": "takfordinindsats",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A redesign concept for Tak For Din Indsats, a Danish organization helping veterans and frontline staff with work-related psychological, physical and cognitive stress reactions through guidance, advocacy and access to help.",
+    "role": "Ulties · Brand direction · Frontend design · Conversion UX",
+    "detailsHeading": "Finding the right first step",
+    "context": "Someone looking for help after a difficult experience at work has a different reason for visiting than someone ready to make a donation. In the redesign concept we gave those visitors distinct starting points. For a person still deciding whether to reach out, the questions and personal accounts provide context before the first conversation.",
+    "details": [
+      "We gave requests for help, membership and donations separate paths on the proposed homepage.",
+      "Took the mission from the live site: support for veterans and frontline staff, practical guidance, and work to improve access to treatment and coordinated help.",
+      "Added testimonials, FAQs and contact sections so people looking for support can get to help quickly."
+    ]
+  },
+  {
+    "title": "Event Cloud",
+    "slug": "eventcloud",
+    "category": "Platforms",
+    "tags": [
+      "studio"
+    ],
+    "description": "Event Cloud is a booking platform for event planners in Western Australia. They can find, compare, book and manage musicians, photographers, vendors and other creatives in one place.",
+    "role": "Ulties · Product framing · Marketplace UX · Booking flow",
+    "detailsHeading": "One booking, two calendars",
+    "context": "Imagine planning a wedding in Western Australia. You’ve found a photographer whose work you like, but the date matters as much as the portfolio. Meanwhile the photographer is keeping track of several enquiries. Our design followed that booking from both perspectives, including what each person needs to see after the date is reserved.",
+    "details": [
+      "Designed the platform around the whole booking flow: discovery, comparison, reservation, payment and ongoing management.",
+      "Gave creatives their own tools in the same system, with profiles, availability management and an overview of their bookings.",
+      "Added flexible payments. Clients can reserve, part-pay or pay in full depending on the event date and their needs."
+    ],
+    "image": "/studio/eventcloud.webp"
+  },
+  {
+    "title": "Essencius",
+    "slug": "essencius",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A website for Essencius, a Copenhagen communications bureau working across Denmark, Sweden and Norway. It helps B2B and B2C brands with concepts, campaigns, launches, reputation work and PR.",
+    "role": "Ulties · Agency positioning · Brand storytelling · Service UX",
+    "detailsHeading": "One launch across three markets",
+    "context": "A company preparing a launch in Copenhagen, Stockholm and Oslo might want one campaign idea and a different local story for each market. We used the website to show how Essencius connects those two levels of work. A prospective client can start with a communications challenge and see where strategy, creative work and local press relations fit together.",
+    "details": [
+      "Organised the site around strategic and creative communication, with storytelling, reputation and campaign work as the main thread.",
+      "Showed the range of sectors from the live site, across B2B and B2C, from tourism, hospitality and lifestyle to software, cybersecurity and energy.",
+      "Wrote the Nordic reach into the offer itself, covering local, national and cross-Nordic work in Denmark, Sweden and Norway."
+    ]
+  },
+  {
+    "title": "CoRESCUE",
+    "slug": "corescue",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "We named CoRESCUE and made its identity, copy and website. It is an open-source emergency ventilator initiative that needed to reach healthcare stakeholders, engineers and the public during COVID-19.",
+    "role": "Ulties · Naming · Identity · Website · SEO",
+    "detailsHeading": "Explaining an open-source initiative",
+    "context": "During the pandemic the same project page might reach an engineer interested in contributing, a hospital representative or someone hearing about the initiative for the first time. We had to give all three a clear account of the purpose of CoRESCUE. Our role at Ulties covered the name, visual identity and public explanation of the project.",
+    "details": [
+      "Gave the initiative a name, identity, copy and website that explain both the engineering work and the humanitarian purpose behind it.",
+      "Presented it as a serious open-source medical project, with design and copy that stress scientific rigour, solidarity and practical value for healthcare systems.",
+      "Used a simple visual style and universal icons so hospitals, collaborators and supporters could understand the project quickly."
+    ]
+  },
+  {
+    "title": "Danske Hospitalsklovne",
+    "slug": "hospitalsklovne",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A campaign concept and marketing site for Danske Hospitalsklovne's Spred Glaede Dag. The goal was more awareness, more affection for the brand and more donations.",
+    "role": "Ulties · Campaign concept · Marketing site · Content activation",
+    "detailsHeading": "The story behind the red nose",
+    "context": "For Spred Glæde Dag, a small object connected the campaign website with what people could do away from the screen. Someone could see a friend wearing a red nose, find out why, then buy one and share a picture of their own. We used that simple sequence to keep the hospital clowns’ work at the centre of the campaign.",
+    "details": [
+      "Built the campaign on the line 'Ej blot til lyst', showing that the red clown nose was a way to support the organisation's work.",
+      "Made marketing content that could be reused across social channels, influencers, PR and stakeholder communications.",
+      "Used content marketing for distribution, with simple ways to take part, such as buying the red nose and sharing campaign content with a common hashtag."
+    ]
+  },
+  {
+    "title": "Fuze Tea",
+    "slug": "fuzetea",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A web application for the Fuze Tea launch in Denmark. It ran alongside a special vending machine as part of a wider campaign with social sharing and measurable engagement.",
+    "role": "Ulties · Web application · Activation UX · Brand launch support",
+    "detailsHeading": "When the website meets a vending machine",
+    "context": "For someone standing in front of the machine, the last step of the web experience had a very tangible result. Finishing the interaction triggered a reward at the machine. Our part of the launch was to make that handoff feel like one continuous experience and carry the campaign’s kaleidoscope imagery through it.",
+    "details": [
+      "Worked on the web application for the activation, making the launch more interactive than a standard drinks campaign page.",
+      "Designed the flow around the special vending machine, including the completion step that triggers the real-world reward when the interaction is finished.",
+      "Matched the web app to the wider campaign's kaleidoscope concept, which ran across PR, social, events and sampling."
+    ]
+  },
+  {
+    "title": "Solar Polaris",
+    "slug": "solarpolaris",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A launch website for Solar Polaris, a new solar-energy brand in the Danish consumer market. It was part of a larger B2C rollout to build awareness, trust and preference.",
+    "role": "Ulties · Website design · Launch support · Conversion",
+    "detailsHeading": "A first conversation about solar",
+    "context": "A family hearing about Solar Polaris through the test-family competition might be curious about solar energy long before they’re ready to talk to a salesperson. We designed the launch site to give them a place to start. The copy introduced the product in everyday language and offered a way to get in touch when they had more specific questions.",
+    "details": [
+      "Built the website as a core part of the 'Betalt af solen' launch campaign, handling both education and lead generation.",
+      "Kept the site clear and reassuring, explaining a technical energy product in plain terms for families looking at solar for the first time.",
+      "Tied the site into the rest of the launch, including sales materials, social content, PR, influencers and the public test-family competition."
+    ]
+  },
+  {
+    "title": "Brave File Manager",
+    "slug": "bravefilemanager",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "An internal prototype for a cloud file manager that puts several storage providers in one interface. We laid it out so it could become a desktop app later.",
+    "role": "Ulties · Prototyping · Product design · Frontend direction",
+    "detailsHeading": "Which account has that file?",
+    "context": "You remember the folder a document was in, but can’t remember which cloud service holds it. That was the kind of everyday friction we explored with Brave File Manager. The prototype let us think through how much space to give the list of services while keeping the files themselves easy to scan.",
+    "details": [
+      "Designed it as a dashboard-style app shell so the layout could move into a desktop app later.",
+      "Used a soft but solid interface style to signal security, reliability and control, which we treated as core product values.",
+      "Worked mostly on UX structure and density, with compact navigation, service integrations and file-management modules that could grow past a concept demo."
+    ]
+  },
+  {
+    "title": "Design Drop",
+    "slug": "designdrop",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "Design Drop is an open graphic-resource library for the design community. It has fast browsing and asset previews, on a backend built to support subscriptions, creators and paid distribution later.",
+    "role": "Ulties · Product strategy · Full-stack build · Design system",
+    "detailsHeading": "Opening up an internal library",
+    "context": "Inside a studio, the person who added an asset can usually tell you where to find it. A visitor to a public library has to make that decision from the listing and the preview alone. We put most of our frontend effort into browsing, while giving the team a separate place to manage the collection as it grew.",
+    "details": [
+      "Turned the internal asset database into a public open-source library, leaving room for creator onboarding, subscriptions and monetisation later.",
+      "Built the backend on Laravel Spark so authentication, user management and later commercial controls were there from the start.",
+      "Used Laravel Nova for content and user admin, so most frontend work could go into the public site."
+    ]
+  },
+  {
+    "title": "Jelling Music Festival",
+    "slug": "musicbingo",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "description": "A web app for Jelling Music Festival. Users signed up for music bingo and played online or printed their plates. Organisers controlled winners, rounds and game setup.",
+    "role": "Ulties · Application development · Backend logic · Admin UX",
+    "detailsHeading": "When the next song starts",
+    "context": "At Jelling, one player could be following along on a phone while the person next to them marked a printed bingo card. Both needed to be part of the same round. Behind the scenes, the organisers had to know which cards contained the winning songs and who held them before moving on to the next game.",
+    "details": [
+      "Built the app around how the festival ran it, with five rounds, sessions of about twenty minutes and several winners per game.",
+      "Built an admin interface where organisers set up games, chose which plates held winning songs and saw which users had those plates.",
+      "Set up all planned rounds in advance so staff could run the game on the day with little effort."
+    ]
+  },
+  {
+    "title": "Lick",
+    "slug": "lick",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "Community forum · lick.gg",
+    "description": "Lick pairs a live chatbox with a forum. A quick question can start in chat. When the answer is worth keeping, a thread gives it a title, a category and a place for replies.",
+    "detailsHeading": "Finding a conversation again",
+    "context": "Imagine someone shares a useful guide while you’re away. In chat, you’d have to scroll back to find it. On Lick, a moderator can pin the thread in its subforum so the next person sees it alongside the newest conversations.",
+    "details": []
+  },
+  {
+    "title": "&Sorgen",
+    "slug": "sorgen",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "One-page website · Desktop and mobile",
+    "description": "&Sorgen is a free Danish app about grief for young people aged 14 to 25. The website introduces the app to people who have lost someone and to friends and family who want to help.",
+    "detailsHeading": "One page, two reading orders",
+    "context": "On desktop, the phone sits beside the introduction. On mobile, the phone comes first. Before reading a paragraph, visitors can already see that the app has something for a friend who wants to help.",
+    "details": []
+  },
+  {
+    "title": "Meal4U",
+    "slug": "meal4u",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "Restaurant ordering · Mobile and web",
+    "link": "https://www.meal4u.dk/",
+    "description": "Meal4U helps people in Denmark find nearby restaurants and order food for pickup or delivery. A town or postcode brings up local menus, opening hours and delivery options.",
+    "detailsHeading": "One order, three different pizzas",
+    "context": "A pizza deal looks like one item on the menu. At the table, three people can have three different ideas about what belongs on it. The mobile design gives each pizza its own choices, so leaving onions off one doesn’t change the other two.",
+    "details": [
+      "Restaurant listings put delivery time, minimum order and distance together so diners can compare options before opening a menu.",
+      "The menu separates ingredients you can remove from extras that change the price.",
+      "On the current website, returning customers can use their saved orders to find a favourite restaurant again."
+    ]
+  },
+  {
+    "title": "SMS.frl",
+    "slug": "sms-frl",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "Bulk messaging · Interface prototype",
+    "description": "SMS.frl brings bulk text messaging into a web dashboard. Write one message, add a list of recipients and follow the send from the queue to the history log.",
+    "detailsHeading": "Has the message gone out?",
+    "context": "Imagine a concert venue moving tonight’s show to a different entrance. The organiser needs to tell everyone with a ticket. After sending the update, they need to know whether it’s still in the queue before they try again.",
+    "details": [
+      "The composer keeps a single message next to a recipient list, with one number per line.",
+      "Each send has an ID, a timestamp and a status. The history distinguishes pending, completed and cancelled jobs.",
+      "The dashboard separates today’s activity from the all-time total and shows the remaining credit balance."
+    ]
+  },
+  {
+    "title": "Pixit",
+    "slug": "pixit",
+    "category": "Websites & apps",
+    "tags": [
+      "studio"
+    ],
+    "role": "Photo sharing · Interface concept",
+    "description": "Pixit explores two ways to share a batch of photos. Keep a trip together as an album, or add individual shots to a gallery you can browse later.",
+    "detailsHeading": "What happens during an upload?",
+    "context": "Imagine uploading five photos from a weekend in Copenhagen. Four are nearly there and one has barely started. Pixit gives each file its own progress bar so you can see which photo is still on its way.",
+    "details": [
+      "The upload form keeps the title, description, privacy and expiry settings next to the file queue.",
+      "Once the photos are in the gallery, each thumbnail has its own link and delete controls."
+    ]
+  },
+  {
+    "title": "Uptime Monitor",
+    "slug": "uptimemonitor",
+    "category": "Developer tools",
+    "tags": [
+      "studio"
+    ],
+    "description": "Uptime Monitor tracks website health for companies, small businesses and individuals. It runs a broad set of checks, and a dashboard shows the check results and service status.",
+    "role": "Ulties · Product strategy · Full-stack development · Competitive UX",
+    "detailsHeading": "What needs attention right now?",
+    "context": "A small business owner checking a website between other tasks needs a quick answer about its current status. If something looks wrong, the next question is which check produced that result. We used those two questions to organise the dashboard, with an overview for a quick visit and individual results for a closer look.",
+    "details": [
+      "Started with a competitive analysis to find where existing monitoring tools were too expensive, too limited or too complex for the people we wanted to serve.",
+      "Built the dashboard so companies and individuals could understand and run their monitoring without specialist knowledge of monitoring tools.",
+      "Chose Vue and Laravel so the stack would be easy to upgrade, extend and hand over to other developers later."
+    ]
+  },
+  {
+    "title": "GetPatched",
+    "slug": "getpatched",
+    "category": "Security",
+    "tags": [
+      "personal",
+      "development",
+      "source"
+    ],
+    "repository": "getpatched/platform",
+    "description": "I’m building GetPatched for teams that need a security fix today but still have weeks of work left on an upgrade. I bring fixes from newer releases back to selected Ubuntu and Debian packages.",
+    "role": "Package maintenance",
+    "details": [
+      "A single library might be shared by a dozen services. Upgrading it can mean changing and retesting all twelve. A backport lets the team apply the fix while they work through that migration.",
+      "I start with the source package for a specific Ubuntu or Debian release, adapt the fix to that version and document my changes in a public build recipe.",
+      "I compare the original and patched packages, check that the update installs and test software that depends on it. If the results for the original package are inconclusive, I hold the release.",
+      "After [testing and approval](https://getpatched.dev/method), I publish the package through a signed APT repository so teams can install it with their usual update tools.",
+      "My 2027 goal is to deliver thousands of security patches through GetPatched. The challenge is keeping each one easy to review as the number of packages and distribution releases grows."
+    ],
+    "link": "https://getpatched.dev/",
+    "detailsHeading": "How I backport a security fix"
+  },
+  {
+    "title": "Trackerlie",
+    "slug": "trackerlie",
+    "category": "Developer tools",
+    "tags": [
+      "personal"
+    ],
+    "description": "I built Trackerlie so teams can run their own issue tracker and decide which steps an AI agent can take.",
+    "role": "Project developer",
+    "link": "https://com-diderichsen-tracker-website.2nmpax.easypanel.host/",
+    "detailsHeading": "Who gets to close an issue?",
+    "context": "I want an agent that finishes a task to be able to ask for a review. I still want a person to decide whether the work is ready. In Trackerlie, I can give the agent permission to make just that one move.",
+    "details": [
+      "For the checkout example above, I’d give the agent a service account for one project. It can move an issue from In progress to In review through REST or MCP. It can’t mark the issue Done.",
+      "A team can automatically assign the issue to a reviewer and require a resolution before anyone closes it. The issue history shows who made each change.",
+      "The backlog, sprint board, timeline and release view all use the same issues. Teams run Trackerlie on their own infrastructure and keep the work, comments and attachments in PostgreSQL."
+    ]
+  },
+  {
+    "title": "HackerOS",
+    "slug": "hackeros",
+    "category": "Security",
+    "tags": [
+      "personal",
+      "development"
+    ],
+    "role": "Public beta · Free to play",
+    "description": "Someone just approved a million-euro transfer. The audit log says it was you. HackerOS is a free browser game where you learn cybersecurity by solving cases on a simulated desktop.",
+    "detailsHeading": "What would you risk to prove it?",
+    "details": [
+      "**Signed in your name.** The bank’s fraud team gives you until morning to clear your name. The trail points to an account takeover, but the only person who can confirm your alibi is a whistleblower you promised to protect. Do you put their name in your report?",
+      "**The poisoned update.** A studio ships a patch for its biggest game. Within hours, players report stolen accounts. Is this a supply chain attack? Pull the update and the championship final is off. Wait for more evidence and another wave of players downloads it.",
+      "**Collision course.** Two aircraft are converging over Copenhagen. The tower sees one version of the sky and the pilots see another. You can help avert the collision or let the planes crash to bury a secret. If both crews land safely, one of the pilots has a recording that changes your next case.",
+      "**Dead air.** A ransomware attack takes a radio station off the air on election night. The last clean backup predates an interview the station promised to broadcast. The producer wants the archive back. The presenter hands you a note. “Whatever you do, don’t play that tape.”"
+    ],
+    "context": "I want your choices to follow you from one case to the next. Work with the police, take a job for a gang or go freelance. Cross the wrong client and the feds might come looking for you. Here are four missions I’d love to build.",
+    "sections": [
+      {
+        "heading": "Why I’m building HackerOS",
+        "paragraphs": [
+          "I want to make cybersecurity fun by giving you a mystery worth staying up for. My favourite moment in a case is when a detail that looked harmless an hour ago suddenly changes who you trust.",
+          "Take digital forensics. An audit log can tell you which account approved a transfer. Can it tell you who was at the keyboard? That gap is where the game gets interesting. I want players to use real tools to reconstruct a timeline, weigh conflicting evidence and decide how confident they are before accusing someone.",
+          "Incident response brings a different kind of pressure. How much of a service do you shut down while you’re still figuring out what happened? In a game you get to live with that decision, then play again and see what the other choice cost."
+        ]
+      },
+      {
+        "heading": "Play the public beta",
+        "paragraphs": [
+          "In **Night Shift**, Mira needs help finding a missing ledger on a donation disk. That first case opens a story with 27 cases, 13 tools and three possible endings. Who you trust with the evidence matters.",
+          "HackerOS is completely free for players. You can play in Chrome on a desktop computer without installing anything."
+        ],
+        "action": "Play HackerOS for free",
+        "href": "https://play.hackeros.net/"
+      },
+      {
+        "heading": "Bring your tool into a mission",
+        "paragraphs": [
+          "I’m looking for sponsors and partners to help keep HackerOS free. If you run a cybersecurity software company, I’d love to build a mission around a problem your tool helps solve.",
+          "Imagine a player opening your incident response platform to investigate the championship case. Can they persuade the organisers to cancel the final before it starts? Tell me what your software does and what you’d love a player to discover about it."
+        ],
+        "action": "Talk to me about a partnership",
+        "href": "mailto:mark@diderichsen.com?subject=HackerOS%20partnership"
+      }
+    ]
+  },
+  {
+    "title": "Dots.to",
+    "slug": "dots-to",
+    "category": "Developer tools",
+    "tags": [
+      "personal",
+      "development"
+    ],
+    "role": "Subdomains by email · Self-service website planned",
+    "description": "Dots.to provides free subdomains. I currently handle requests by email and set up each address by hand.",
+    "detailsHeading": "From email to self-service",
+    "context": "For a small weekend project, a memorable web address can be more useful than a domain you have to buy and renew. I started Dots.to to give people that option. Right now I’m part of every request, so even a straightforward change depends on when I can get to my inbox. That’s the first part of the process I want to automate.",
+    "details": [
+      "A short name can describe a project, like `http.dots.to`, or give you a personal address like `yourname.dots.to`.",
+      "I plan to build a website so people can request and manage their own subdomains without waiting for my reply.",
+      "I’m also considering static hosting so a small site could live at the same address. Hosting is still an open question."
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "eupry-compliance-platform",
+    "label": "Eupry",
+    "caption": "Temperature monitoring and validation for regulated environments."
+  },
+  {
+    "slug": "scayle-commerce-engine",
+    "label": "ABOUT YOU / SCAYLE",
+    "caption": "Enterprise commerce infrastructure and delivery."
+  },
+  {
+    "slug": "rema-1000-med-vigo-online-shop",
+    "label": "REMA 1000 with Vigo",
+    "caption": "Grocery ordering, delivery and customer support."
+  },
+  {
+    "slug": "copenhagen-airport",
+    "label": "Copenhagen Airport",
+    "caption": "Flight updates, security wait times and the APIs behind the airport app."
+  }
+]
