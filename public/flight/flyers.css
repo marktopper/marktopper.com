@@ -1,0 +1,95 @@
+/* Keep route (16) and illustration (19) independently selectable. */
+#flyers{
+  grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;
+  --tile-bg:var(--tint,#dceaff);--tile-active:var(--blue,#155275)
+}
+#flyers button{
+  display:grid;justify-items:center;align-content:center;gap:2px;color:inherit;
+  font:600 12px/1.2 "Helvetica Neue",Arial,sans-serif;
+  min-height:54px;padding:4px 0;border-radius:10px;border:1px solid transparent
+}
+#flyers button:is(:hover,:focus-visible){background:var(--tile-bg)}
+#flyers button[aria-pressed=true]{background:var(--tile-bg);border-color:var(--tile-active);color:var(--tile-active)}
+#flyers svg,#flyer-toggle svg{
+  width:36px;height:auto;display:block;filter:drop-shadow(0 1px 1px #16386550)
+}
+#mixer #flyers{display:grid;padding:6px 0;border-bottom:1px solid var(--line)}
+#mixer .flyer-name{display:none}
+#mixer #flyers button:focus-visible{outline-offset:0}
+@media(max-width:440px){
+  #mixer #flyers{gap:1px}
+  #mixer #flyers button{min-height:48px}
+  #mixer #flyers svg{width:32px}
+}
+
+/* P02 has a persistent trigger, leaving the route switch and Play in place. */
+#flyer-toggle{
+  position:absolute;left:calc(4% + 74px);display:flex;align-items:center;
+  gap:7px;padding:0 12px;height:46px;font-weight:600;font-size:14px;
+  background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--edge);
+  box-shadow:var(--shadow);border-radius:30px
+}
+#flyer-toggle::after{
+  content:"";width:6px;height:6px;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px;margin:0 2px
+}
+#flyers[popover]{
+  position:fixed;inset:86px auto auto 4%;margin:0;
+  width:min(340px,94vw);max-height:calc(100dvh - 100px);padding:9px;
+  border-radius:20px;box-shadow:0 12px 40px #0f24463d;border:1px solid var(--edge);
+  color:var(--ink);background:#f9fcff;grid-template-columns:repeat(3,minmax(0,1fr))
+}
+#flyers:popover-open{display:grid}
+[data-night] #flyers[popover]{background:#102743;--tile-bg:#22466b;--tile-active:#b4d6ff}
+#flyers[popover] button{min-height:78px;gap:3px}
+#flyers[popover] svg{width:46px}
+#flyers .flyer-name{font-weight:500;letter-spacing:-.02em}
+@media(max-width:760px){
+  #flyer-toggle{left:calc(5% + 58px);gap:4px;padding-inline:9px}
+  #flyers[popover]{inset:72px auto auto 3%;max-height:calc(100dvh - 82px)}
+  #flyers .flyer-name{font-size:11px}
+}
+@media(max-width:430px),(max-height:560px) and (max-width:540px){
+  .tools #play{padding:0;width:44px}
+  #play span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-height:560px){
+  body:has(aside.collapsed) #flyer-toggle{left:108px}
+  #flyers[popover]{inset-block-start:68px;max-height:calc(100dvh - 76px)}
+}
+@media(max-height:560px) and (min-width:541px) and (max-width:660px){
+  #flyer-toggle{width:50px;justify-content:center;padding:0}
+  #flyer-toggle span,#flyer-toggle::after{display:none}
+  body:has(aside.collapsed) #flyer-toggle{left:98px}
+}
+@media(max-height:560px) and (max-width:360px){
+  #flyer-toggle{font-size:12px;padding-inline:7px}
+  #flyer-toggle svg{width:28px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #flyers button{transition:background .18s ease,border-color .18s ease}
+  #flyers button svg{transition:transform .28s cubic-bezier(.16,1,.3,1)}
+  #flyers button:hover svg{transform:translateY(-2px) rotate(-8deg)}
+  .plane .alternate{animation:flyer-in .32s cubic-bezier(.2,.8,.2,1.3)}
+  /* Only animate the moving parts during travel, never while parked. */
+  .plane[data-moving] .part-exhaust{transform-origin:53px 44px;animation:thrust .14s ease-in-out infinite alternate}
+  .plane[data-moving] .part-wing{transform-origin:81px 53px;animation:wingbeat .18s ease-in-out infinite alternate}
+  .plane[data-moving] .part-tail{transform-origin:48px 44px;animation:swim .38s ease-in-out infinite alternate}
+  .plane[data-moving] .part-sparkles{animation:twinkle .54s ease-in-out infinite alternate}
+  .plane[data-moving] .part-pixels{animation:blink-pixels .55s steps(3) infinite alternate}
+  @keyframes flyer-in{from{opacity:.35;transform:scale(.76) rotate(-8deg)}}
+  @keyframes thrust{to{transform:scale(.64,.83)}}
+  @keyframes wingbeat{from{transform:rotate(8deg)}to{transform:scaleY(-.46) rotate(-12deg)}}
+  @keyframes swim{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+  @keyframes twinkle{to{opacity:.35;transform:translateX(-8px)}}
+  @keyframes blink-pixels{to{opacity:.45;transform:translateX(-7px)}}
+}
+
+/* The gallery grows with width. Leave room above the mixer for its flight path. */
+@media(min-height:601px) and (max-width:950px) and (prefers-reduced-motion:no-preference){
+  .editing[data-fly]:not([data-fly=""]) #apps{
+    scroll-margin-top:min(0px,100svh - 745px - clamp(0px,35vw - 120px,120px))
+  }
+}
+.editing #paper-plane.resting{opacity:1}

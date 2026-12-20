@@ -82,6 +82,7 @@
     trail.setAttribute('d',wake.length>1?'M'+wake.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L'):'')
     const moving=Math.hypot(dx,dy)>.25||Math.abs(delta)>.008||wake.length>0
     layer.classList.toggle('resting',!moving&&(gap<.15||y<box.top+18))
+    plane.toggleAttribute('data-moving',moving)
     if(moving)schedule()
   }
   function schedule(){
@@ -90,6 +91,7 @@
   function reset(){
     cancelAnimationFrame(frame)
     frame=0
+    plane.removeAttribute('data-moving')
     layer.hidden=!root.dataset.fly||reduced.matches
     wake=[]
     previousScroll=scrollY

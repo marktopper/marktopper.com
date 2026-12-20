@@ -8,6 +8,9 @@
   const play=$('#play')
   const theme=$('#theme')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  // Keep the frame loop on the same state as the Play control and device poses.
+  // Read the media query on changes, never partway through rendering a frame.
+  let lowMotion=reduced.matches
   const dark=matchMedia('(prefers-color-scheme: dark)')
   const clamp=x=>Math.min(1,Math.max(0,x))
   const smooth=x=>clamp(x)**2*(3-2*clamp(x))
@@ -162,10 +165,12 @@
     }
     position=Math.abs(diff)<.25?scrollY:position+diff*(1-Math.exp(-dt/54))
     const turning=draw(dt)
-    if(auto||position!==scrollY||turning)schedule()
+    const moving=auto||position!==scrollY||turning
+    plane.toggleAttribute('data-moving',moving)
+    if(moving)schedule()
   }
   function schedule(){
-    if(!frame&&!reduced.matches)frame=requestAnimationFrame(tick)
+    if(!frame&&!lowMotion)frame=requestAnimationFrame(tick)
   }
   function playing(value){
     auto=value
@@ -175,11 +180,13 @@
   }
   function stop(){if(auto)playing(false)}
   function motion(){
+    lowMotion=reduced.matches
     stop()
     cancelAnimationFrame(frame)
     frame=0
-    root.classList.toggle('flying',!reduced.matches)
-    if(reduced.matches){
+    root.classList.toggle('flying',!lowMotion)
+    if(lowMotion){
+      plane.removeAttribute('data-moving')
       plane.style.removeProperty('transform')
       for(const device of document.querySelectorAll('.device'))device.style.removeProperty('transform')
     }else measure()
@@ -198,8 +205,16 @@
   let params=new URLSearchParams(location.search)
   const reviewing=params.get('edit')==='1'
   const reviewLinks=document.querySelectorAll('a[href^="/"]:not(#apply)')
+  const flyer=portfolioReview.flyerPicker(()=>{
+    const url=new URL(location.href)
+    flyer.write(url)
+    history.replaceState(null,'',url)
+    updateReview()
+  })
+  $('#flyer-toggle').hidden=false
   function reviewLink(path){
     const url=new URL(path,location.origin)
+    flyer.write(url)
     url.searchParams.set('edit','1')
     for(const field of ['mix','fly','logo','case','brief']){
       if(params.has(field))url.searchParams.set(field,params.get(field))
@@ -235,7 +250,7 @@
       const alignLink=link&&dest.offsetHeight>available
       const block=alignLink?'end':stops.value==='top'?'start':'center'
       const anchor=alignLink?link:dest
-      anchor.scrollIntoView({block,behavior:reduced.matches?'instant':'smooth'})
+      anchor.scrollIntoView({block,behavior:lowMotion?'instant':'smooth'})
     }
     addEventListener('scroll',selectStop,{passive:true})
     selectStop()
@@ -272,14 +287,16 @@
   }
   addEventListener('wheel',stop,{passive:true})
   addEventListener('keydown',event=>{
-    if(event.target!==play||!['Enter',' '].includes(event.key))stop()
+    if(['Enter',' '].includes(event.key)&&event.target.closest?.('#play,#flyer-toggle,#flyers'))return
+    if(['Escape','Tab','Shift'].includes(event.key)&&$('#flyers').matches(':popover-open'))return
+    stop()
   })
   for(const name of ['touchstart','pointerdown']){
-    addEventListener(name,event=>{if(!event.target.closest?.('#play'))stop()},{passive:true})
+    addEventListener(name,event=>{if(!event.target.closest?.('#play,#flyer-toggle,#flyers'))stop()},{passive:true})
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
   addEventListener('scroll',()=>{
-    if(reduced.matches)root.classList.toggle('scrolled',scrollY>innerHeight*.54)
+    if(lowMotion)root.classList.toggle('scrolled',scrollY>innerHeight*.54)
     else schedule()
   },{passive:true})
   addEventListener('resize',measure)
@@ -293,6 +310,7 @@
       const themeName=params.get('theme')
       night=['light','dark'].includes(themeName) ? themeName==='dark' : undefined
     }
+    flyer.select(params.get('flyer'))
     choose(params.get('route'))
     palette()
     updateReview()

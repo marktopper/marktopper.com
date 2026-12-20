@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/kiln.png">
 <link rel="stylesheet" href="/flight/flight.css">
 <link rel="stylesheet" href="/kiln.css">
+<link rel="stylesheet" href="/flight/flyers.css">
 <script>
   // Stage the first frame only briefly if scripts or styles are slow to load.
   if(window.IntersectionObserver){
@@ -24,6 +25,8 @@
 <a class="skip" href="#work">Skip to selected work</a>
 <header>
   <a class="brand" href="/" aria-label="Mark Topper portfolio"><img src="/logos/w.webp" width="48" height="31" alt=""></a>
+  <button type="button" id="flyer-toggle" popovertarget="flyers" hidden>19A</button>
+  <div id="flyers" popover role="group" aria-label="19 · Flying object"></div>
   <nav aria-label="Flight path" hidden>
     <button data-choice="glide" aria-pressed="true"><b>A</b> Glide</button>
     <button data-choice="weave" aria-pressed="false"><b>B</b> Weave</button>

@@ -36,10 +36,11 @@
     return logoKeys.includes(value)
   }
   function previewQuery(target,source) {
-    for(const field of ['theme','mix','fly','edit','logo','case','brief']){
+    for(const field of ['theme','mix','fly','flyer','edit','logo','case','brief']){
       const value=source.get(field)
       const valid=field==='edit'?value==='1':
         field==='fly'?['glide','weave','loop'].includes(value):
+        field==='flyer'?['plane','rocket','bird','star','koi','cursor'].includes(value):
         field==='logo'?validLogo(value):
         field==='brief'?/^[a-e]$/.test(value):
         field==='case'?/^[abc]{5}$/.test(value):
@@ -53,6 +54,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/layouts.css">
 <link rel="stylesheet" href="/kiln.css">
+<link rel="stylesheet" href="/flight/flyers.css">
 <link rel="stylesheet" href="/journey.css">
 <link rel="stylesheet" href="/source.css">
 <link rel="stylesheet" href="/apps.css">
@@ -131,6 +133,7 @@
 <select id="fly"><option value="">Off</option><option value="glide">A · Glide</option><option value="weave">B · Weave</option><option value="loop">C · Loop</option></select>
 <button id="flight-page">P02 · Full flight ↗</button>
 </div>
+<div id="flyers" role="group" aria-label="19 · Flying object"></div>
 <div class="bottom"><button id="reset">Reset</button><button id="picks">Copy picks</button><button id="copy">Copy mix link @arrow</button></div>
 <textarea aria-label="Copy selection" id="link" readonly hidden></textarea>
 <span class="sr" role="status"></span>

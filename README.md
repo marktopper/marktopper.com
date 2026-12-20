@@ -51,7 +51,18 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 
 The archive has separate A–E choices for 07 Heading, 08 Collection, 09 Reading and 10 Footer. The mix URL stores sections 01 through 15 in order and appends the header letter. Older links retain available choices and use the selected layout where alternatives have retired. Reset restores the defaults and retains the current theme.
 
-Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. P02 has stops F01–F05 and **Fly on home** applies its route to P01. Run `node tests/review.cjs` with the Chrome setup below.
+[19 · Flying object](https://marktopper-com-2027.vercel.app/flight/?edit=1) is independent of route 16. Use the illustrated button beside the logo on P02, or the row of thumbnails in the [homepage mixer](https://marktopper-com-2027.vercel.app/?edit=1&fly=glide#apps). Selecting a flyer with flight off starts Glide. Copy picks includes both codes. Reset restores the paper plane and switches the home flight off.
+
+| Code | Object | Preview |
+| --- | --- | --- |
+| 19A | Paper plane | [Plane](https://marktopper-com-2027.vercel.app/flight/?edit=1) |
+| 19B | Rocket | [Rocket](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=rocket) |
+| 19C | Hummingbird | [Bird](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=bird) |
+| 19D | Shooting star | [Star](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=star) |
+| 19E | Koi | [Koi](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=koi) |
+| 19F | Pixel cursor | [Cursor](https://marktopper-com-2027.vercel.app/flight/?edit=1&flyer=cursor) |
+
+Paper flight (16) defaults to off. The URL carries `fly=glide`, `fly=weave` or `fly=loop` separately. On screens up to 600px tall, a home flight review opens with the compact **Mix layouts** button. P02 has stops F01–F05 and **Fly on home** applies its route to P01. Run `node tests/review.cjs` and `node tests/flyers.cjs` with the Chrome setup below.
 
 ## Lettering and Explorer
 

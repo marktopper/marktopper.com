@@ -68,7 +68,28 @@ const launch = $('.launch')
 const select = $('#sections')
 const pages = $('#pages')
 const fly=$('#fly')
+function applyFlightRoute(){
+  const starting=!root.dataset.fly&&fly.value
+  root.dataset.fly=fly.value
+  // Only reframe a gallery that was already aligned above the open mixer.
+  if(starting&&!library){
+    const apps=$('#apps')
+    if(parseFloat(getComputedStyle(apps).scrollMarginTop)<0&&
+        Math.abs(apps.getBoundingClientRect().top-parseFloat(getComputedStyle(root).scrollPaddingTop))<4){
+      apps.scrollIntoView({block:'start'})
+    }
+  }
+}
+const flyer=portfolioReview.flyerPicker(()=>{
+  if(!fly.value){
+    fly.value='glide'
+    applyFlightRoute()
+  }
+  syncURL()
+  if(library)openPage('/#apps')
+})
 function flightChoice(params){
+  flyer.select(params.get('flyer'))
   const key=params.get('fly')
   fly.value=portfolioReview.routes.includes(key)?key:''
   root.dataset.fly=fly.value
@@ -100,6 +121,7 @@ function save(key,value) {
 }
 function mixURL(path=location.href){
   const url = new URL(path,location.origin)
+  flyer.write(url)
   url.searchParams.set('mix',mix)
   url.searchParams.set('logo',logo)
   url.searchParams.set('case',projectMix)
@@ -305,7 +327,7 @@ if(library){
   fly.title='Paper flight on the homepage'
 }
 fly.onchange=()=>{
-  root.dataset.fly=fly.value
+  applyFlightRoute()
   syncURL()
   if(library)openPage('/')
 }
@@ -368,6 +390,7 @@ async function copySelection(button,includePicks){
     codes.push('P03 09'+brief.toUpperCase()+' · Project story — '+storyNames[variants.indexOf(brief)])
     const flight=fly.selectedOptions[0].textContent
     codes.splice(15,0,'16'+(fly.value?flight.replace(' · ',' · Paper flight — '):' · Paper flight — Off'))
+    codes.push(flyer.label)
     const pageName=pages.selectedOptions[0]?.textContent||document.title
     text=[pageName+' · '+root.dataset.theme,...codes,url.href].join('\n')
   }

@@ -104,8 +104,11 @@ async function verify(browser){
     await act('#play')
     await page.close()
   }
-  await Promise.all([[568,320],[320,320]].map(([w,h])=>check(w,h)))
-  await Promise.all([[1440,900],[390,844],[844,390],[320,568]].map(([w,h])=>check(w,h)))
+  // Each check changes the OS motion preference mid-flight. Keep that tab in
+  // the foreground so Chrome dispatches the media change before the next step.
+  for(const [w,h] of [[568,320],[320,320],[1440,900],[390,844],[844,390],[320,568]]){
+    await check(w,h)
+  }
   const keys=await browser.newPage({viewport:{width:390,height:368}})
   await keys.goto(url)
   await keys.waitForSelector('html.flying')
