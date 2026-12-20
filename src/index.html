@@ -26,7 +26,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,10})$/.test(value)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,11})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/layouts.css">
 <link rel="stylesheet" href="/journey.css">
+<link rel="stylesheet" href="/source.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,6 +78,7 @@
 <div><p>In my own projects, I build tools that let developers choose what their coding agents can access.</p><a class="external" href="/ride/">Read my career story @arrow</a></div></div>
 <div class="profile">@portrait<div><h3>Mark Topper Diderichsen</h3><p>Senior Software Developer at Eupry · Denmark</p><p>I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.</p><a class="external" href="/resume/">View résumé @arrow</a></div></div>
 </section>
+@source
 <section id="work" data-layout="a"><h2>Selected work</h2>
 <div class="work">@projects</div>
 <div class="more"><a class="pill" href="/projects/">All @projectCount projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>
@@ -130,4 +132,5 @@
 </script>
 <script defer src="/motion.js" onerror="stillScene()"></script>
 <script defer src="/journey.js"></script>
+<script defer src="/source.js"></script>
 </body></html>

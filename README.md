@@ -37,8 +37,13 @@ Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The
 | 09 | Detail page reading | Classic | Book | Narrow | Paper | Large |
 | 10 | Archive footer | Classic | Columns | Center | Panel | Index |
 | 11 | Journey | Orbit | Paper | Parade | Serif | Wide |
+| 12 | Open source | Alpine | Print | Poster | Dusk | Wide |
 
-Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all eleven choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Ten-letter mixes retain their settings and use Journey A. A shared mix overrides saved settings for that view.
+Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all twelve choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older ten- and eleven-letter mixes retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
+
+## Open source
+
+The illustrated story before Selected work is based on the [open-source vignette reference](https://x.com/javiiarchive/status/2048677546632351853). Open `/?edit=1#source` to compare its five layouts. Hover, tap or activate “open source” with the keyboard to see the year. Escape closes the note. Each badge opens a project that used that technology. The landscape is original SVG artwork. Reduced motion keeps the date and project links available without the zoom, staged reveal or scrolling portrait.
 
 ## Code in motion
 
@@ -48,7 +53,7 @@ The lettering and orbit take inspiration from [Javi’s motion study](https://x.
 
 About A keeps the introduction inline. About E also displays the profile using the public portrait from marktopper.com. All Contact layouts include GitHub, LinkedIn, Toptal and X. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, Bridge, Mill, Studio and Wave have day, night and still versions generated in src/art.mjs and src/intro-art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
 
-For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs and node tests/journey.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
+For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs, node tests/journey.cjs and node tests/source.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
 
 ## Portfolio archive
 

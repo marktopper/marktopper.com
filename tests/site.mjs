@@ -65,3 +65,15 @@ test('the homepage offers both the animated journey and text chapters without sc
   assert.ok(html.indexOf('id="journey"')<html.indexOf('id="writing"'))
   assert.doesNotMatch(readFileSync('dist/ride/index.html','utf8'),/journey\.(css|js)/)
 })
+
+test('Open source is readable without scripts and all badges point to project pages',()=>{
+  const section=html.split('<section id="source"')[1].split('</section>')[0]
+  assert.ok(html.indexOf('id="source"')<html.indexOf('id="work"'))
+  assert.match(section,/open source/)
+  assert.match(section,/2012/)
+  const projects=[...section.matchAll(/href="(\/projects\/[^"]+\/)"/g)].map(m=>m[1])
+  assert.equal(new Set(projects).size,9)
+  for(const path of projects)assert.ok(statSync('dist'+path+'index.html').size>0)
+  assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/(source\.(css|js)|valley.svg)/)
+  assert.match(readFileSync('dist/source.css','utf8'),/prefers-reduced-motion:no-preference/)
+})

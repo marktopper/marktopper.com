@@ -13,13 +13,13 @@ const sections = [
   ['catalog','Collection','Classic','Compact','Serif','Panels','Wide'],
   ['reading','Reading','Classic','Book','Narrow','Paper','Large'],
   ['directory','Footer','Classic','Columns','Center','Panel','Index'],
-  ['journey','Journey','Orbit','Paper','Parade','Serif','Wide']
+  ['journey','Journey','Orbit','Paper','Parade','Serif','Wide'],
+  ['source','Open source','Alpine','Print','Poster','Dusk','Wide']
 ]
-const defaults = 'aeaaaaaaaaa'
+const defaults = 'aeaaaaaaaaaa'
 function normalizeMix(value){
-  if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaaa'
-  if(/^[a-h][a-e]{9}$/.test(value))return value+'a'
-  if(/^[a-h][a-e]{10}$/.test(value))return value
+  if(/^[abc]{7}$/.test(value))return value.slice(0,3)+value.slice(4)+'aaaaaa'
+  if(/^[a-h][a-e]{9,11}$/.test(value))return value.padEnd(defaults.length,'a')
 }
 function readMix(params){
   return normalizeMix(params.get('mix')) || normalizeMix(saved('mix')) || defaults
@@ -32,7 +32,7 @@ const pages = $('#pages')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const variants = 'abcdefgh'
 const choices = $('.choices')
-const active=library?[6,reader?8:7,9]:[0,1,2,3,10,4,5]
+const active=library?[6,reader?8:7,9]:[0,1,11,2,3,10,4,5]
 const selected=()=>active[select.selectedIndex]
 function save(key,value) {
   try { localStorage.setItem('mt27.'+key,value) } catch { /* The URL still carries the mix. */ }
