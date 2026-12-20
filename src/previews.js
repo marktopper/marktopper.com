@@ -30,16 +30,18 @@ function bindPreviews(gallery){
   const frames=cards.map(card=>card.querySelector('.preview-frame'))
   const touch=matchMedia('(hover: none), (pointer: coarse)')
   const still=matchMedia('(prefers-reduced-motion: reduce)')
-  const pannable=new Set()
+  const travel=new Map()
   // Compare untransformed sizes. Some archive frames are taller than their media.
   function measure(card){
     const frame=card.querySelector('.preview-frame')
     const scroll=frame.querySelector('.preview-scroll')
-    const moves=scroll.offsetHeight>frame.clientHeight+1
+    const distance=scroll.offsetHeight-frame.clientHeight
+    const moves=distance>1
     card.querySelector('.preview-track').hidden=!moves
-    if(moves)pannable.add(card)
+    if(moves)travel.set(card,distance)
     else{
-      pannable.delete(card)
+      stopPan(card)
+      travel.delete(card)
       card.style.removeProperty('--page')
     }
     return moves
@@ -49,37 +51,80 @@ function bindPreviews(gallery){
     for(const card of changed)measure(card)
     schedule()
   })
-  let raf=0
+  let raf=0,pointer
 
   function pan(card,value){
-    if(!pannable.has(card))return
+    if(!travel.has(card))return
     const progress=Math.min(1,Math.max(0,value))
-    const next=progress.toFixed(3)
+    const next=progress.toFixed(5)
     if(card.style.getPropertyValue('--page')!==next)card.style.setProperty('--page',next)
   }
-  function release(card){
+  // Move in rendered pixels per second. CSS eases the image and track together.
+  const maxSpeed=300
+  function stopPan(card){
+    cancelAnimationFrame(card.panFrame)
+    card.panFrame=0
+  }
+  function drive(card,speed){
+    if(Math.abs(speed)<5||!travel.has(card))return stopPan(card)
+    card.panSpeed=speed
+    if(card.panFrame)return
+    let previous=performance.now()
+    function tick(now){
+      const seconds=Math.min(50,Math.max(0,now-previous))/1000
+      previous=now
+      const current=Number(card.style.getPropertyValue('--page'))
+      const next=current+card.panSpeed*seconds/travel.get(card)
+      pan(card,next)
+      const done=card.panSpeed>0?next>=1:next<=0
+      card.panFrame=done?0:requestAnimationFrame(tick)
+    }
+    card.panFrame=requestAnimationFrame(tick)
+  }
+  function release(card,reset=false){
     clearTimeout(card.openTimer)
     card.classList.remove('inspecting')
-    pan(card,0)
+    if(reset||still.matches||touch.matches){
+      stopPan(card)
+      pan(card,0)
+    }else drive(card,-maxSpeed)
   }
   function inspect(card){
     clearTimeout(card.openTimer)
+    stopPan(card)
     card.classList.add('inspecting')
+  }
+  // Recheck the frame on scroll and resize even if the mouse stays still.
+  function steer(){
+    if(!pointer)return
+    const {card,frame,y}=pointer
+    if(!card.classList.contains('inspecting')||!travel.has(card))return
+    const box=frame.getBoundingClientRect()
+    // The middle 40% is a reading area. Steer faster toward either edge.
+    const offset=(y-box.top)/box.height-.5
+    const amount=Math.max(0,Math.min(1,(Math.abs(offset)-.2)/.25))
+    drive(card,Math.sign(offset)*amount*maxSpeed)
   }
   cards.forEach((card,i)=>{
     const frame=frames[i]
     frame.onpointerenter=event=>{
       if(event.pointerType!=='mouse'||touch.matches||still.matches)return
+      pointer={card,frame,y:event.clientY}
       clearTimeout(card.openTimer)
-      card.openTimer=setTimeout(()=>inspect(card),320)
+      card.openTimer=setTimeout(()=>{
+        inspect(card)
+        steer()
+      },320)
     }
     frame.onpointermove=event=>{
-      if(event.pointerType!=='mouse'||still.matches||!card.classList.contains('inspecting'))return
-      const box=frame.getBoundingClientRect()
-      pan(card,((event.clientY-box.top)/box.height-.22)/.7)
+      if(event.pointerType!=='mouse'||touch.matches||still.matches)return
+      pointer={card,frame,y:event.clientY}
+      schedule()
     }
     frame.onpointerleave=()=>{
-      if(!card.matches(':focus-visible'))release(card)
+      if(pointer?.card===card)pointer=null
+      if(card.matches(':focus-visible'))stopPan(card)
+      else release(card)
     }
     card.onfocus=()=>{if(card.matches('.work-preview:focus-visible'))inspect(card)}
     card.onblur=()=>release(card)
@@ -95,15 +140,17 @@ function bindPreviews(gallery){
       const down=event.key==='ArrowDown'
       if(!measure(card)||box.bottom<=0||box.top>=innerHeight||(down?current>=1:current<=0))return
       event.preventDefault()
+      if(pointer?.card===card)pointer=null
       inspect(card)
       pan(card,current+(down?.25:-.25))
     }
   })
 
-  // The viewport replaces pointer hover on touch devices.
   function update(){
     raf=0
-    if(!touch.matches||still.matches||!cards[0]?.classList.contains('work-preview'))return
+    if(!touch.matches)return steer()
+    // The viewport replaces pointer hover on touch devices.
+    if(still.matches||!cards[0]?.classList.contains('work-preview'))return
     const boxes=frames.map(frame=>frame.getBoundingClientRect())
     boxes.forEach((box,i)=>{
       const card=cards[i]
@@ -114,11 +161,12 @@ function bindPreviews(gallery){
     })
   }
   function schedule(){
-    if(!raf&&touch.matches)raf=requestAnimationFrame(update)
+    if(!raf&&(touch.matches||pointer))raf=requestAnimationFrame(update)
   }
   function reset(){
+    pointer=null
     cards.forEach(card=>{
-      release(card)
+      release(card,true)
       card.classList.remove('in-view')
     })
     schedule()

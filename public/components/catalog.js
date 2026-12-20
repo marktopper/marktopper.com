@@ -20,7 +20,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     intro:'Watch the computer type, smile at the code bubble and glance at the coffee. Pause or replay the scene in either theme.',
     about:'Portrait, short biography and external profile links.',
     source:'Hover or tap “open source” to reveal the year. Explore the technology badges.',
-    work:'Explore 13 projects. Hover or focus a card to expand it. Use ↑ and ↓ to pan longer previews. Vulns.cc, TestParity, MathPHP and Voyager show sample data.',
+    work:'Explore 13 projects. Hover to expand. Move toward the top or bottom to scroll, or to the middle to stop. Use ↑ and ↓ on the keyboard. Vulns.cc, TestParity, MathPHP and Voyager show sample data.',
     apps:'Swipe or use the arrows to slide the screens in either direction. Choose a device to see the full screenshot.',
     experience:'Hover or focus a row, then open the full role and use Experience to return.',
     explore:'Watch the tiles form a ring. Hover to pause or use the playback controls.',
@@ -135,7 +135,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   projectStyles.forEach((style,index)=>{
     const letter=key(index+5)
     add('Project lists','P04 08'+letter.toUpperCase(),'Collection',style,'archive-projects','#catalog',
-      'Hover or focus a preview to expand it. Use ↑ and ↓ on tall screenshots, or scroll on touchscreens.',
+      'Hover to expand. Move toward the top or bottom to scroll and center the pointer to stop. Use ↑ and ↓ or scroll on touchscreens.',
       {mix:replace(defaults,7,letter)})
   })
 
