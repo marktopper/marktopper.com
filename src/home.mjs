@@ -36,7 +36,7 @@ export function homeComponents({projectCount,articleCount}){
     work:`<section id="work" data-layout="g">${previews(arrow)}
 <div class="more"><a class="pill" href="/projects/">All ${projectCount} projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>`,
     experience:`<section id="experience" data-layout="a"><h2>Experience</h2><ol>${roles}</ol>
-<div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a></div></section>`,
+<div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/career/">Career chapters</a></div></section>`,
     writing:`<section id="writing" data-layout="d"><h2>Writing</h2>
 <div class="stories">
 <a class="story" href="/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time><span class="cover" aria-hidden="true">${bike}</span>Turning My Portfolio Into an Interactive Bicycle Ride ${arrow}</a>

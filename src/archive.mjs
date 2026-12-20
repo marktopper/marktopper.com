@@ -110,7 +110,7 @@ function backLink(section,label){
 }
 function nextLink(records,i,section){
   const next=records[(i+1)%records.length]
-  return `<div class="next"><span class="mono">Next ${section==='blog'?'post':section==='ride'?'chapter':'project'}</span>${link(route(section,next),next.title+' →')}</div>`
+  return `<div class="next"><span class="mono">Next ${section==='blog'?'post':section==='career'?'chapter':'project'}</span>${link(route(section,next),next.title+' →')}</div>`
 }
 function example(item){
   if(!item)return ''
@@ -198,7 +198,7 @@ function rolePage(job,backPath){
   const body=`<p class="lead">${esc(job.intro)}</p>
     <h2>${esc(job.heading)}</h2>${job.story.map(para).join('')}
     <h2>${job.work.length===1?'Project':'Projects'}</h2>${work}
-    <div class="related">${link('/ride/'+job.chapter+'/','Career chapter →')}${link('/resume/#'+job.slug,'Full résumé →')}</div>`
+    <div class="related">${link('/career/'+job.chapter+'/','Career chapter →')}${link('/resume/#'+job.slug,'Full résumé →')}</div>`
   return reader('resume',job,job.position+' · '+job.start+' – '+job.end,body,back)
 }
 function resume(){
@@ -215,7 +215,7 @@ const featured=['getpatched','hackeros','sir','testparity','shipper','vulns-cc',
 const rank=p=>featured.includes(p.slug)?featured.indexOf(p.slug):featured.length
 const sorted=projects.toSorted((a,b)=>rank(a)-rank(b))
 const legacy='<div class="legacy"><h2>Archive</h2>'+link(route('archive',archived),archived.title+' →')+'</div>'
-const chapterRows=records=>records.map((ch,i)=>`<a class="line" href="${route('ride',ch)}"><span class="mono">Chapter ${i+1}</span><span>${esc(ch.title)}</span><span>→</span></a>`).join('')
+const chapterRows=records=>records.map((ch,i)=>`<a class="line" href="${route('career',ch)}"><span class="mono">Chapter ${i+1}</span><span>${esc(ch.title)}</span><span>→</span></a>`).join('')
 const articleText=post=>md.render(post.content.replace(/^# [^\n]+\n+/,''))
   .replaceAll('href="/"','href="https://marktopper.com/"')
   .replaceAll('href="/#city"','href="https://marktopper.com/#city"')
@@ -244,7 +244,7 @@ function archiveFrame(home){
     <a class="post-contact" href="mailto:mark@diderichsen.com">Get in touch ${arrow}</a>
     <div class="more">
     <a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="/resume/">Résumé</a>
-    <a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a>
+    <a href="/achievements/">Achievements</a><a href="/career/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
     <a href="/feed.xml">RSS</a><a class="return-top" href="#top">Back to top ↑</a></div>
     <div class="footer-art" aria-hidden="true"></div>
@@ -303,14 +303,14 @@ export function buildArchive(home){
     cards(projects.filter(p=>p.category==='Security'),'projects')+
     related(milestones.filter(m=>m.slug==='cybersecurity'||m.issuer.startsWith('Security')).map(m=>route('achievements',m)),'Milestones')+
     '<div class="more"><a href="/blog/">Read the engineering archive →</a></div>')
-  page('/ride/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride ↗</a>')+
+  page('/career/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride ↗</a>')+
     chapterRows(chapters))
   chapters.forEach((ch,i)=>{
     const job=jobs.find(j=>j.chapter===ch.slug)
-    detail('ride','Career chapters',ch,'Chapter '+(i+1)+' of '+chapters.length,
+    detail('career','Career chapters',ch,'Chapter '+(i+1)+' of '+chapters.length,
       '<p class="lead">'+esc(ch.intro)+'</p>'+
       (job?'<h2>'+esc(job.company)+'</h2><p class="meta">'+esc([job.position,job.start+' – '+job.end].join(' · '))+'</p>':'')+
-      para(ch.story)+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'ride'))
+      para(ch.story)+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'career'))
   })
   const timeline=homeSections.includes('experience')?'/#experience':'/resume/'
   for(const job of jobs)page(route('resume',job),job.title+' · Experience',rolePage(job,timeline),job)

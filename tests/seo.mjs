@@ -25,6 +25,31 @@ test('crawl instructions, RSS and sitemap agree on public routes',()=>{
   for(const [,url] of links)assert.ok(urls.has(url),url)
 })
 
+test('old ride links redirect once to the career index and corresponding chapters',()=>{
+  const {routes}=JSON.parse(read('vercel.json'))
+  const redirect=path=>{
+    const route=routes.find(rule=>new RegExp('^'+rule.src).test(path))
+    if(!route)return
+    assert.equal(route.status,308,path)
+    return path.replace(new RegExp('^'+route.src),route.headers.Location)
+  }
+  assert.ok(!existsSync('dist/ride'))
+  const codes=new Map(pages.map(([path,,code])=>[path,code]))
+  assert.ok(!pages.some(([path])=>path.startsWith('/ride/')))
+  for(const [i,slug] of ['','beginning','open-source','working-with-teams','building-for-denmark',
+    'international-commerce','cybersecurity','developer-tools','2027-workshop','eupry-office'].entries()){
+    const suffix=slug?'/'+slug:''
+    const path='/career'+suffix+'/'
+    assert.equal(codes.get(path),i?'P'+(296+i):'P10')
+    assert.ok(urls.has(origin+path))
+    assert.ok(existsSync('dist'+path+'index.html'))
+    assert.equal(redirect(path),undefined)
+    for(const tail of ['','/','/index.html'])assert.equal(redirect('/ride'+suffix+tail),path)
+  }
+  assert.equal(redirect('/ride/nested/chapter/'),'/career/nested/chapter/')
+  for(const path of ['/rider/','/ride-along/','/blog/interactive-bicycle-ride/'])assert.equal(redirect(path),undefined)
+})
+
 test('all public pages ship distinct search snippets, canonical links and working preview assets',()=>{
   const titles=new Set(),descriptions=new Set()
   for(const [path,label] of pages){

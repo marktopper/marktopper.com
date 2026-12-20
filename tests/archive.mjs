@@ -37,7 +37,7 @@ test('all pages opt into the shared navigation styles',()=>{
 })
 
 test('source collections each have an index and unique local detail pages',()=>{
-  for(const [section,file,count] of [['projects','projects',55],['blog','articles',223],['achievements','achievements',15],['ride','chapters',9]]){
+  for(const [section,file,count] of [['projects','projects',55],['blog','articles',223],['achievements','achievements',15],['career','chapters',9]]){
     const records=json(file)
     const index=read('dist/'+section+'/index.html')
     assert.ok(records.length>=count)
@@ -165,7 +165,7 @@ test('Experience and résumé link to role pages with the correct projects and r
     assert.ok(role.includes('<h1>'+md.utils.escapeHtml(job.title)+'</h1>'))
     assert.ok(role.includes(job.position+' · '+job.start+' – '+job.end))
     assert.ok(role.includes('href="/#experience"'))
-    assert.ok(role.includes('href="/ride/'+job.chapter+'/"'))
+    assert.ok(role.includes('href="/career/'+job.chapter+'/"'))
     assert.ok(role.includes('href="/resume/#'+job.slug+'"'))
     assert.deepEqual([...role.matchAll(/class="entry role-project" href="\/projects\/([^/]+)\/"/g)].map(m=>m[1]),expected[job.slug])
   }

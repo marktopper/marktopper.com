@@ -4,6 +4,16 @@
   "framework": null,
   "routes": [
     {
+      "src": "/ride(?:/(?:index\\.html)?)?$",
+      "headers": { "Location": "/career/" },
+      "status": 308
+    },
+    {
+      "src": "/ride/(.+?)(?:/index\\.html|/)?$",
+      "headers": { "Location": "/career/$1/" },
+      "status": 308
+    },
+    {
       "src": "/components(?:/.*)?$",
       "has": [{ "type": "host", "value": { "eq": "marktopper.com" } }],
       "status": 404

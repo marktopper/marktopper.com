@@ -135,7 +135,9 @@ For the optional browser regression check, install Chrome and make the Playwrigh
 
 The 2027 site includes a snapshot of the public marktopper.com catalog from December 2026. Project records, articles, milestones, career chapters, employment, packages and captions live in content/. Keep slugs stable and retain individual and Ulties team credits. Use Markdown in article bodies. The static build renders Markdown with raw HTML disabled and copies public/ into dist/. Only add assets approved for publication.
 
-The home page highlights selected entries. The searchable /projects/ and /blog/ indexes, /achievements/, /ride/, /open-source/, /security-work/ and /resume/ work independently of the original site. Links to the original ride and project experiences preserve access to the interactive versions. The résumé PDF is a snapshot. Replace it when revising the public résumé.
+The home page highlights selected entries. The searchable /projects/ and /blog/ indexes, /achievements/, /career/, /open-source/, /security-work/ and /resume/ work independently of the original site. Links to the original ride and project experiences preserve access to the interactive versions. The résumé PDF is a snapshot. Replace it when revising the public résumé.
+
+Career chapters use `/career/` (P10) and `/career/<slug>/` (P297–P305). Vercel and `npm run preview` use the permanent redirect rules in `vercel.json` for old `/ride` bookmarks. Keep these out of the page directory and sitemap. Run `node tests/career.cjs` against the local preview or pass the 2027 Vercel origin. This check also opens the AR03 library example, which is intentionally unavailable on `marktopper.com`.
 
 ## Search and link previews
 

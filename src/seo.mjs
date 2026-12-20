@@ -29,7 +29,7 @@ const landing={
     'Browse the PHP and JavaScript packages Mark published or helped maintain, including extensions for Laravel Voyager, with links to Packagist and npm.'],
   '/security-work/':['Security projects',
     'Explore Mark’s security projects, including GetPatched and HackerOS, and his experience with cybersecurity training and capture the flag events.'],
-  '/ride/':['Career chapters',
+  '/career/':['Career chapters',
     'Follow Mark’s career from open-source contributions and Laravel Voyager to mobile services, international commerce and backend development at Eupry.']
 }
 
@@ -108,7 +108,7 @@ export function metadata(path,{title,record,caption}={}){
   let subject=overview?.[0]||title
   if(article)subject=title.replace(/^Developer news · /,'')
   if(caption)subject=title+' · '+caption.replace(/\.$/,'')
-  if(section==='ride'&&slug)subject=title+' · Career chapters'
+  if(section==='career'&&slug)subject=title+' · Career chapters'
   const pageTitle=path==='/'||subject.length>55?subject:subject+' — '+(subject.length>38?'Mark Topper':name)
   const panorama=slug&&['projects','achievements'].includes(section)
   const illustration=article&&slug==='interactive-bicycle-ride'

@@ -41,7 +41,7 @@ export function journey(){
           <h2 id="journey-heading" aria-label="Code in motion.">Code in <button type="button" class="kinetic-word" disabled aria-label="Motion. Replay the lettering">${letters}</button></h2>
           <div class="ride-actions">
             <a href="https://journey-marktopper-com.vercel.app/">Take the ride @arrow</a>
-            <a href="/ride/">Career chapters <span aria-hidden="true">→</span></a>
+            <a href="/career/">Career chapters <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <button class="orbit-control" type="button" hidden aria-label="Pause shapes">

@@ -110,7 +110,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [id,name,style,example,target,hint] of [
     ['01','Search','Filters','archive-filters','.filters','Search, combine filters and reset the project list.'],
     ['02','Writing','Dated rows','archive-posts','.posts','Compact dated links with a reading arrow.'],
-    ['03','Chapters','Numbered rows','archive-chapters','.line','A numbered list of career chapters.'],
+    ['03','Chapters','Numbered rows','archive-chapters','.line','Follow a numbered link to a chapter under /career/.'],
     ['04','Registry','Package list','archive-packages','.package','Package links, metadata and related projects.'],
     ['05','Résumé','Employment','archive-employment','#eupry','Select a company name to read about the role and its projects.'],
     ['06','Project','Panorama','archive-panorama','.lead','Lead paragraph, original cover illustration and project role. See AR20 for the complete set.'],

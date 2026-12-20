@@ -32,5 +32,5 @@ buildArchive(shell)
 for(const file of ['components/examples/airport-board.html','fly.js','flyers.css','flyers.svg']){
   await rm('dist/'+file,{force:true})
 }
-await rm('dist/flight',{recursive:true,force:true})
+for(const dir of ['flight','ride'])await rm('dist/'+dir,{recursive:true,force:true})
 await buildExamples(shell,parts)

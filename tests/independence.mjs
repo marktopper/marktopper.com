@@ -16,6 +16,8 @@ test('removing public placements leaves every library example unchanged',t=>{
   // Simulate an incremental build with the retired pages still on disk.
   mkdirSync(join(cwd,'dist/components/examples'),{recursive:true})
   writeFileSync(join(cwd,'dist/components/examples/airport-board.html'),'retired')
+  mkdirSync(join(cwd,'dist/ride'),{recursive:true})
+  writeFileSync(join(cwd,'dist/ride/index.html'),'retired')
   mkdirSync(join(cwd,'dist/flight'),{recursive:true})
   writeFileSync(join(cwd,'dist/flight/index.html'),'retired')
   writeFileSync(join(cwd,'src/placements.mjs'),`
@@ -36,6 +38,7 @@ test('removing public placements leaves every library example unchanged',t=>{
   const home=read('index.html')
   const airport=read('projects/copenhagen-airport/index.html')
   assert.ok(!readdirSync(join(cwd,'dist')).includes('flight'))
+  assert.ok(!readdirSync(join(cwd,'dist')).includes('ride'))
   assert.match(home,/id="about"/)
   assert.doesNotMatch(home,/id="(?:intro|apps|experience|journey|type|source)"/)
   assert.match(read('resume/eupry/index.html'),/class="back" href="\/resume\/"/)
