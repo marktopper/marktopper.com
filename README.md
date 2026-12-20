@@ -16,6 +16,14 @@ Open http://127.0.0.1:4173 and rebuild after edits. The lint command checks Java
 
 Edit the introduction, featured articles and contact links in `src/home.mjs`. The P01 04A Experience rows, résumé and employer pages share `content/employment.json`. Keep each employer slug stable for `/resume/<slug>/` and its résumé anchor. Each work entry pairs a project slug with its display name. Check the standalone timeline and employer examples (AR19A–C) after editing roles. The home project grid lives in `src/previews.mjs`. src/intro-art.mjs draws the Studio illustration in light and dark palettes.
 
+## Project and achievement artwork
+
+[AR20 · Cover collection](https://marktopper-com-2027.vercel.app/components/#AR20) shows all project and achievement covers. Select a thumbnail to open the full image. Use the PR or AC number and title when discussing a cover.
+
+The original vector drawings in `scripts/cover-art.mjs` extend the homepage Studio illustration. Keep the main subject legible in a centered square crop. Each project and achievement slug has its own composition. Screenshots, certificates and documentary images stay separate.
+
+To publish a new drawing, add its slug and artwork, assign the next unused PR or AC reference in `content/cover-codes.json`, then run `node scripts/render-covers.cjs` using the Chrome and Playwright setup below. Keep each code tied to its slug across reorders and never reuse retired codes. Commit the 1536 × 564 WebP exports under `public/panoramas/`. The normal build copies these files without requiring Chrome. Rebuild and check AR20, the archive grids, detail pages and social previews. Check Dots.to on the homepage, the Explorer tiles and P03 12A–F when their artwork changes.
+
 ## Deployment
 
 Import this repository into a dedicated Vercel project. Use main for production. vercel.json specifies the build and dist output. No environment variables or custom domain are required.

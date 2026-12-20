@@ -98,7 +98,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['03','Chapters','Numbered rows','archive-chapters','.line','A numbered list of career chapters.'],
     ['04','Registry','Package list','archive-packages','.package','Package links, metadata and related projects.'],
     ['05','Résumé','Employment','archive-employment','#eupry','Select a company name to read about the role and its projects.'],
-    ['06','Project','Panorama','archive-panorama','.lead','Lead paragraph, wide illustration and project role.'],
+    ['06','Project','Panorama','archive-panorama','.lead','Lead paragraph, original cover illustration and project role. See AR20 for the complete set.'],
     ['07','Gallery','Screenshots','archive-gallery','.gallery','Select a screenshot to open the original.'],
     ['08','Guide','Command steps','archive-steps','.step','Open a step to inspect sample commands and output.'],
     ['09','Article','Byline','archive-byline','.reader h1','Article title, publication date and author.'],
@@ -110,7 +110,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['15','Gallery','Single image','archive-single','.gallery a:only-child','Open the full-size image from a single wide preview.'],
     ['16','Article','Code block','archive-code','.prose pre','Read formatted sample code. Scroll horizontally for long lines.'],
     ['17','Navigation','Archive link','archive-legacy','.legacy','A separate link to older work below the project grid.'],
-    ['18','Résumé','Download actions','archive-download','.more','Download the résumé PDF or open the email link.']
+    ['18','Résumé','Download actions','archive-download','.more','Download the résumé PDF or open the email link.'],
+    ['20','Artwork','Project and achievement covers','archive-covers','.cover-collection','Scroll through the series. Select a cover to open the full image in a new tab.']
   ]){
     const code='AR'+id
     add(archive,code,name,style,example,target,hint)

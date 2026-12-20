@@ -322,7 +322,14 @@ export function archiveExamples(shell){
     const {heading,text,[field]:content}=examples[slug]
     return prose(example({heading,text,[field]:content}))
   }
+  const coverCodes=read('cover-codes')
+  const covers=(label,items)=>`<h2>${label}</h2><div class="cards">${items.map(item=>`
+    <a class="entry" href="/panoramas/${item.slug}.webp" target="_blank" rel="noopener">
+      ${picture(item)}<span class="mono">${esc(coverCodes[item.slug])}</span>
+      ${esc(item.title)} ${arrow}
+    </a>`).join('')}</div>`
   const samples={
+    covers:'<div class="cover-collection">'+covers('Projects',projects)+covers('Achievements',milestones)+'</div>',
     heading:heading('Projects','Selected software projects and development tools.'),
     projects:projectCards(['getpatched','hackeros','sir','testparity','shipper','vulns-cc','hackertxt','dots-to','copenhagen-airport','rema-1000-med-vigo-online-shop','eupry-compliance-platform','laravel-voyager'].map(project)),
     catalog:cards(sorted.slice(0,6),'projects'),

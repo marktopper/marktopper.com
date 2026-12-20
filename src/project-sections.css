@@ -2,7 +2,10 @@
 .case-role,.case-journey{position:relative;isolation:isolate;border:0;border-radius:24px;overflow:clip;margin:3cqw 0 6cqw}
 .case-role{padding:5cqw;color:white;background:#09172e;display:grid;align-content:space-between;gap:8cqw}
 .case-role img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.case-role:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#071128f2,#08112ca8 42%,#0711280a 85%)}
+.case-role:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09172e 36%,#09172ecc 46%,transparent 73%)}
+@container(width > 690px){
+  .case-role:not([data-layout=b],[data-layout=c]) img{width:65%;left:auto}
+}
 .case-role h2,.case-head h2,.case-reading h2{font-size:clamp(35px,5.1cqw,76px);line-height:1.02}
 .case-role h2{max-width:12ch;margin:0 0 20px}
 .case-role p{color:inherit;max-width:38ch;font-size:clamp(16px,1.63cqw,24px);text-wrap:pretty}
@@ -24,8 +27,14 @@
 .case-role[data-layout=c] svg{width:17px}
 @container(max-width:690px){
   .case-role{padding:32px 6cqw;gap:50cqw}
-  .case-role img{height:65%;top:auto}
-  .case-role:before{background:linear-gradient(#09172e 36%,transparent 73%)}
+  .case-role img{height:min(65%,74cqw);top:auto}
+  .case-role:before{background:linear-gradient(to top,transparent 43cqw,#09172e min(65%,74cqw))}
+  @container(max-width:440px){
+    .case-role:not([data-layout=b],[data-layout=c]) img{bottom:11cqw}
+    .case-role:not([data-layout=b],[data-layout=c]):before{
+      background:linear-gradient(to top,#9ad7ff 12cqw,transparent 25cqw,transparent 52cqw,#09172e min(76%,85cqw))
+    }
+  }
   .case-role[data-layout=b]{grid-template-columns:1fr;gap:24px}
   .case-role[data-layout=c]{padding:58cqw 6cqw 28px}
   .case-role[data-layout=c] img{width:100%;height:50cqw;top:0}
@@ -83,7 +92,7 @@
   .enhanced[data-layout=c] .tour-controls{grid-area:2/1}
   .enhanced[data-layout=c] h3{display:block}
   .enhanced[data-layout=c] .stop-number{justify-content:center}
-  @container(min-width:691px){
+  @container(width > 690px){
     .cph-tour.enhanced[data-layout=b]{grid-template-columns:56% 44%}
     .enhanced[data-layout=b] .capture{grid-area:1/1/4/2}
     .enhanced[data-layout=b] :is(.tour-head,figcaption,.tour-controls){grid-column:2}

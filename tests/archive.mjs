@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import {origin} from '../src/seo.mjs'
+import {covers} from '../scripts/cover-art.mjs'
 import MarkdownIt from 'markdown-it'
 const md=new MarkdownIt({html:false})
 const read=path=>readFileSync(path,'utf8')
@@ -124,5 +126,29 @@ test('Experience and résumé link to role pages with the correct projects and r
     assert.ok(role.includes('href="/ride/'+job.chapter+'/"'))
     assert.ok(role.includes('href="/resume/#'+job.slug+'"'))
     assert.deepEqual([...role.matchAll(/class="entry role-project" href="\/projects\/([^/]+)\/"/g)].map(m=>m[1]),expected[job.slug])
+  }
+})
+
+test('every project and achievement has distinct cover art in the archive, library and share card',()=>{
+  const gallery=read('dist/components/examples/archive-covers.html')
+  const sources=new Set(),images=new Set()
+  const codes=json('cover-codes')
+  assert.equal(new Set(Object.values(codes)).size,Object.keys(codes).length)
+  for(const [section,file] of [['projects','projects'],['achievements','achievements']]){
+    const index=read('dist/'+section+'/index.html')
+    for(const {slug} of json(file)){
+      const url='/panoramas/'+slug+'.webp'
+      assert.match(codes[slug],section==='projects'?/^PR\d{2,}$/:/^AC\d{2,}$/)
+      const sample=gallery.split('href="'+url+'"')[1].split('</a>')[0]
+      assert.ok(sample.includes('>'+codes[slug]+'</span>'),slug)
+      const detail=read('dist/'+section+'/'+slug+'/index.html')
+      assert.ok(covers[slug]&&!sources.has(covers[slug]),slug)
+      sources.add(covers[slug])
+      const data=readFileSync('dist'+url).toString('base64')
+      assert.ok(!images.has(data),slug)
+      images.add(data)
+      for(const doc of [index,gallery,detail])assert.ok(doc.includes('src="'+url+'"'),slug)
+      assert.ok(detail.includes('property="og:image" content="'+origin+url+'"'),slug)
+    }
   }
 })

@@ -9,3 +9,11 @@ html[data-example] body:not(:has(.flight))>main>section:only-child{border-top:0}
 html[data-example=header] #top{margin-block:24px}
 html[data-example=archive-directory] #directory{margin-block:24px}
 html[data-example=airport-hero] .cph-hero{margin-top:0}
+
+.cover-collection .cards{gap:26px 18px}
+.cover-collection h2{margin-bottom:20px}
+.cover-collection .cards+h2{margin-top:60px}
+.cover-collection .entry{display:block;font-weight:550;overflow-wrap:anywhere}
+.cover-collection .panorama{border-radius:12px;margin-bottom:10px}
+.cover-collection .mono{margin-right:6px}
+.cover-collection a:is(:hover,:focus-visible){color:var(--blue)}

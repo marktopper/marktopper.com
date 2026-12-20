@@ -34,11 +34,20 @@ async function check(browser){
   assert.equal(new Set(entries.map(e=>e.code)).size,entries.length)
   for(const entry of entries){
     const {code,target,params}=entry
-    if(process.argv[2]&&!code.startsWith('P01 13A')&&!['AR06','P01 13G','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
+    if(process.argv[2]&&!code.startsWith('P01 13A')&&!['AR06','AR20','P01 13G','P03 13C','P03 15E','P03 20A','P03 20B','P03 20K','09D','P02 19B','18W','M02'].includes(code))continue
     await page.locator('nav a[href="#'+code.replace(' ','-')+'"]').click()
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
     if(code!=='M08')assert.equal(await page.frameLocator('iframe').locator('body>aside').isVisible(),false,code)
+    if(code==='AR20'){
+      const covers=page.frameLocator('iframe').locator('.cover-collection img')
+      const dimensions=await covers.evaluateAll(async images=>{
+        for(const img of images)img.loading='eager'
+        await Promise.all(images.map(img=>img.decode()))
+        return images.map(img=>[img.naturalWidth,img.naturalHeight])
+      })
+      assert.ok(dimensions.length>=63&&dimensions.every(([w,h])=>w===1536&&h===564))
+    }
     if(entry.example==='airport-film'){
       const progressing=()=>page.waitForFunction(()=>Number(document.querySelector('iframe').contentDocument.querySelector('.reel-controls input')?.value)>0)
       await progressing()

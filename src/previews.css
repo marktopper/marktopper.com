@@ -11,7 +11,7 @@
 .work-preview[data-project=hackeros]{--wash:#c1e3df;--deep:#123e44}
 .work-preview[data-project=testparity]{--wash:#d8eeed;--deep:#243d53}
 .work-preview[data-project=vulns-cc]{--wash:#f6d5d3;--deep:#492831}
-.work-preview[data-project=dots-to]{--wash:#f4dfca;--deep:#4d3344}
+.work-preview[data-project=dots-to]{--wash:#ffe4e9;--deep:#4d3344}
 .work-preview[data-project=brawl-dots-to]{--wash:#f6e5bb;--deep:#41362c}
 .work-preview[data-project=mathphp]{--wash:#e4defb;--deep:#362b54}
 .work-preview[data-project=laravel-voyager]{--wash:#cde9f4;--deep:#213b55}
@@ -36,7 +36,6 @@
 .preview-scroll>img{display:block;width:100%;height:auto}
 .preview-scroll.still{height:100%;translate:none}
 .preview-scroll.still>img{height:100%;object-fit:cover}
-[data-project=dots-to] .preview-scroll>img{object-position:90% center}
 .work-preview{--frame-height:52.36cqw}
 .window-phones{display:flex;gap:2.25%;background:linear-gradient(155deg,#1d366a,#0b1633);padding:4% 3.5%}
 .window-phones img{display:block;flex:1;min-width:0;height:auto;border-radius:2cqw;box-shadow:0 2cqw 4cqw #07112d66}
