@@ -26,7 +26,7 @@
   function previewQuery(target,source) {
     for(const field of ['theme','mix']){
       const value=source.get(field)
-      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,11})$/.test(value)
+      const valid=field==='theme'?['dark','light'].includes(value):/^(?:[abc]{7}|[a-h][a-e]{9,12})$/.test(value)
       if(valid)target.set(field,value)
       else target.delete(field)
     }
@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/layouts.css">
 <link rel="stylesheet" href="/journey.css">
 <link rel="stylesheet" href="/source.css">
+<link rel="stylesheet" href="/apps.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,6 +83,7 @@
 <section id="work" data-layout="a"><h2>Selected work</h2>
 <div class="work">@projects</div>
 <div class="more"><a class="pill" href="/projects/">All @projectCount projects →</a><a href="/open-source/">Open source</a><a href="/security-work/">Security work</a></div></section>
+@apps
 <section id="experience" data-layout="a"><h2>Experience</h2>@controls<ol>@roles</ol>
 <div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/ride/">Career chapters</a></div></section>
 @journey
@@ -133,4 +135,5 @@
 <script defer src="/motion.js" onerror="stillScene()"></script>
 <script defer src="/journey.js"></script>
 <script defer src="/source.js"></script>
+<script defer src="/apps.js"></script>
 </body></html>

@@ -125,8 +125,8 @@ async function verify(browser){
       await phone.locator('.year').evaluate(el=>el.click())
     }
   }
-  assert.equal(new URL(phone.url()).searchParams.get('mix'),'heaaaedddade')
-  assert.match(await phone.locator('.voyager').getAttribute('href'),/mix=heaaaedddade/)
+  assert.equal(new URL(phone.url()).searchParams.get('mix'),'heaaaedddadea')
+  assert.match(await phone.locator('.voyager').getAttribute('href'),/mix=heaaaedddadea/)
   assert.deepEqual(errors,[])
   console.log('Open source reveal, zoom, keyboard, touch, scroll, reduced motion and five responsive layouts passed')
 }

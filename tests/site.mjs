@@ -77,3 +77,22 @@ test('Open source is readable without scripts and all badges point to project pa
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/(source\.(css|js)|valley.svg)/)
   assert.match(readFileSync('dist/source.css','utf8'),/prefers-reduced-motion:no-preference/)
 })
+
+test('the app gallery keeps original images, captions and project links together',()=>{
+  const section=html.split('<section id="apps"')[1].split('</section>')[0]
+  assert.ok(html.indexOf('id="work"')<html.indexOf('id="apps"'))
+  assert.ok(html.indexOf('id="apps"')<html.indexOf('id="experience"'))
+  const examples=JSON.parse(readFileSync('content/examples.json','utf8'))
+  const images=new Set()
+  for(const [,view] of section.matchAll(/<figure hidden>(.*?)<\/figure>/gs)){
+    const [,slug]=view.match(/href="\/projects\/([^/]+)\//)
+    const [,src,alt]=view.match(/src="([^"]+)" alt="([^"]+)"/)
+    assert.ok(examples[slug].images.some(([file,caption])=>file===src&&alt===caption))
+    assert.ok(view.includes('href="'+src+'"'))
+    assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
+    images.add(src)
+  }
+  assert.equal(images.size,12)
+  assert.equal((section.match(/data-shot="/g)||[]).length,6)
+  assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/apps\.(css|js)/)
+})

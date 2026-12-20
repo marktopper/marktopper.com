@@ -38,8 +38,15 @@ Add `?edit=1` to any page URL (or `&edit=1` with existing query parameters). The
 | 10 | Archive footer | Classic | Columns | Center | Panel | Index |
 | 11 | Journey | Orbit | Paper | Parade | Serif | Wide |
 | 12 | Open source | Alpine | Print | Poster | Dusk | Wide |
+| 13 | App screens | Orbit | Dawn | Stack | Stage | Split |
 
-Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all twelve choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older ten- and eleven-letter mixes retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
+Choices 07 through 10 are shared across matching pages. The page selector loads pages.json when the mixer opens. **Copy mix link** includes the current page, search filters, theme and all thirteen choices. For example, /?mix=dadddeaaaa&theme=dark&edit=1 opens with the bridge at night. Older seven-letter mixes drop the retired fourth slot and use default archive layouts. Older mixes with ten through twelve letters retain their existing layouts and use A for new sections. A shared mix overrides saved settings for that view.
+
+## App screens
+
+Open `/?edit=1#apps` to compare five layouts. The rotating phones and changing horizon take inspiration from [this motion reference](https://x.com/javiiarchive/status/2124186287443693855). Choose a phone to open that image, or use Browse to start at the first one. Swipe, use the arrows or press the left and right arrow keys in the viewer. Escape returns to the gallery. Manual navigation pauses rotation. Reduced motion keeps the same controls without autoplay.
+
+The gallery uses the existing public images, captions and project links. In src/apps.mjs, features selects each project's image indexes from content/examples.json and supplies the work context. Devices maps six previews to those gallery positions and their CSS crops. Keep the original frames intact in the viewer, distinguish backend work from screen design and run the gallery checks after changing the selection.
 
 ## Open source
 
@@ -53,7 +60,7 @@ The lettering and orbit take inspiration from [Javi’s motion study](https://x.
 
 About A keeps the introduction inline. About E also displays the profile using the public portrait from marktopper.com. All Contact layouts include GitHub, LinkedIn, Toptal and X. The contact form opens a mailto draft locally. The default HTML works without scripting, while the mixer, manual theme toggle and slide controls require JavaScript. Harbor, Bridge, Mill, Studio and Wave have day, night and still versions generated in src/art.mjs and src/intro-art.mjs. The scene control switches to still artwork. The system reduced-motion preference also selects the still version.
 
-For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs, node tests/journey.cjs and node tests/source.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
+For the optional browser regression check, install Chrome and make the Playwright package available to Node (for example with npm install --no-save --package-lock=false playwright). Start the local preview and run node tests/browser.cjs, node tests/journey.cjs, node tests/source.cjs and node tests/apps.cjs in another terminal. Pass an HTTPS site URL without a trailing slash as the argument to check production instead.
 
 ## Portfolio archive
 

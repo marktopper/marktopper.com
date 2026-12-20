@@ -1,0 +1,134 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const base=process.argv[2]||'http://127.0.0.1:4173'
+
+async function verify(browser){
+  const page=await browser.newPage({viewport:{width:1440,height:910}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(base+'/#apps')
+  await page.waitForSelector('.app-stage.running')
+  assert.equal(await page.isVisible('aside'),false)
+  const leading=page.locator('.device[data-slot="1"]')
+  const first=await leading.getAttribute('data-shot')
+  await page.waitForFunction(old=>document.querySelector('.device[data-slot="1"]').dataset.shot!==old,first)
+  await page.click('.app-pause')
+  assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
+  await page.waitForTimeout(1000)
+  const shot=Number(await leading.getAttribute('data-shot'))
+  await leading.click({position:{x:80,y:65}})
+  const caption=page.locator('.app-view figure:visible small')
+  assert.equal(await caption.textContent(),String(shot+1).padStart(2,'0')+' / 12')
+  await page.keyboard.press('Escape')
+  assert.ok(await leading.evaluate(el=>document.activeElement===el))
+  await page.click('.app-pause')
+  await page.locator('#writing').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+  await page.waitForSelector('.app-stage.running',{state:'detached'})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto(base+'/?edit=1&mix=heaaaedddade#apps')
+  assert.equal(await page.locator('#sections').inputValue(),'App screens')
+  assert.equal(await page.locator('#source').getAttribute('data-layout'),'e')
+  assert.equal(await page.locator('#apps').getAttribute('data-layout'),'a')
+  assert.equal(await page.isVisible('.app-pause'),false)
+  assert.equal(await page.locator('.app-globe').evaluate(el=>getComputedStyle(el).animationName),'none')
+  const next=page.locator('.app-controls [data-step="1"]')
+  for(let i=0;i<3;i++)await next.click()
+  for(let i=0;i<4;i++){
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.slot),String(i))
+  }
+  for(let i=2;i>=0;i--){
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.slot),String(i))
+  }
+  await page.locator('.choices button').nth(3).click()
+  assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaedddaded')
+  await page.click('.browse-apps')
+  for(let n=1;n<=12;n++){
+    const current=page.locator('.app-view figure:visible')
+    assert.equal(await caption.textContent(),String(n).padStart(2,'0')+' / 12')
+    await current.locator('img').evaluate(img=>img.decode())
+    assert.match(await current.locator('a').first().getAttribute('href'),/mix=heaaaedddaded/)
+    await page.keyboard.press('ArrowRight')
+  }
+  assert.equal(await caption.textContent(),'01 / 12')
+  await page.keyboard.press('ArrowLeft')
+  assert.equal(await caption.textContent(),'12 / 12')
+  await page.keyboard.press('Escape')
+  assert.ok(await page.isVisible('#mixer'))
+  assert.ok(await page.locator('.browse-apps').evaluate(el=>document.activeElement===el))
+  const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
+  phone.on('pageerror',e=>errors.push(e.message))
+  await phone.goto(base+'/#apps')
+  await phone.tap('.browse-apps')
+  await phone.waitForSelector('dialog[open]')
+  await phone.waitForTimeout(500)
+  const cdp=await phone.context().newCDPSession(phone)
+  const box=await phone.locator('.app-image:visible').boundingBox()
+  for(let i=0;i<=6;i++){
+    await cdp.send('Input.dispatchTouchEvent',{
+      type:i===0?'touchStart':i===6?'touchEnd':'touchMove',
+      touchPoints:i===6?[]:[{x:box.x+box.width*.72-i*32,y:box.y+box.height*.52}]
+    })
+  }
+  await phone.waitForFunction(()=>document.querySelector('figure:not([hidden]) small').textContent==='02 / 12')
+  await phone.tap('.app-close')
+  await phone.emulateMedia({reducedMotion:'reduce'})
+  await phone.goto(base+'/?edit=1#apps')
+  assert.equal(await phone.locator('.choices button:visible').count(),5)
+  for(const width of [320,390,540,768,980,1440]){
+    await phone.setViewportSize({width,height:900})
+    for(const choice of await phone.locator('.choices button:visible').all()){
+      await choice.click()
+      const valid=await phone.evaluate(()=>{
+        const frame=document.querySelector('.app-stage').getBoundingClientRect()
+        const controls=document.querySelector('.app-controls').getBoundingClientRect()
+        const phones=[...document.querySelectorAll('.device:not([inert])')]
+        return document.documentElement.scrollWidth<=innerWidth&&controls.left>=frame.left&&controls.right<=frame.right&&
+          phones.length===4&&phones.every(el=>{
+            const b=el.getBoundingClientRect()
+            const x=b.left+b.width*.5
+            const y=b.top+b.height*.22
+            return el.contains(document.elementFromPoint(x,y))
+          })
+      })
+      assert.ok(valid,width+'px '+await choice.textContent())
+    }
+  }
+  for(const [width,height] of [[812,375],[844,390],[667,320],[390,844]]){
+    await phone.setViewportSize({width,height})
+    await phone.goto(base+'/#apps')
+    await phone.tap('.browse-apps')
+    for(let i=0;i<12;i++){
+      const clear=await phone.evaluate(()=>{
+        const buttons=[...document.querySelectorAll('.app-view button')].map(el=>el.getBoundingClientRect())
+        return [...document.querySelectorAll('.app-view figure:not([hidden]) a')].every(el=>{
+          const r=el.getBoundingClientRect()
+          return buttons.every(b=>b.right<=r.left||b.left>=r.right||b.bottom<=r.top||b.top>=r.bottom)
+        })
+      })
+      assert.ok(clear,'Unobstructed links '+width+'px slide '+(i+1))
+      await phone.tap('.app-nav [data-step="1"]')
+    }
+    await phone.tap('.app-close')
+  }
+  await page.setViewportSize({width:568,height:320})
+  await page.goto(base+'/#apps')
+  await page.click('.browse-apps')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.evaluate(()=>{
+    const link=document.activeElement,box=link.getBoundingClientRect()
+    const frame=document.querySelector('dialog').getBoundingClientRect()
+    return link.target==='_blank'&&box.top>=frame.top&&box.bottom<=frame.bottom
+  }),'Original image link stays in view after advancing')
+  const staticPage=await browser.newPage({javaScriptEnabled:false})
+  await staticPage.goto(base+'/#apps')
+  assert.equal(await staticPage.locator('.app-fallback a:visible').count(),4)
+  assert.deepEqual(errors,[])
+  console.log('App screenshots, carousel, viewer, touch swipe, keyboard, reduced motion and responsive layouts passed')
+}
+chromium.launch({channel:'chrome'}).then(async browser=>{
+  try{await verify(browser)}finally{await browser.close()}
+})

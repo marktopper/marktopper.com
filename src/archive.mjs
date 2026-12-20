@@ -158,6 +158,7 @@ export function buildArchive(home){
   const shell=home.split('<main id="main">')[0]
     .replace('<link rel="stylesheet" href="/journey.css">','')
     .replace('<link rel="stylesheet" href="/source.css">','')
+    .replace('<link rel="stylesheet" href="/apps.css">','')
     .replace('<body>','<body class="library">')
     .replace('</head>','<link rel="stylesheet" href="/archive.css"></head>')
     .replace('href="#top"','href="/"')
