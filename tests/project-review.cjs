@@ -56,7 +56,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       if(slug==='applicator-dev')assert.ok(await page.isHidden('#reading-e'))
       for(const id of cuts)assert.ok(await page.isHidden('#'+id),slug+' '+id)
       assert.ok(await page.isVisible('#companion'),slug)
-      const explore=page.locator('.cph-actions a')
+      const explore=page.locator('.cph-actions a[href^="#"]')
       if(await explore.isVisible())assert.ok(await page.isVisible(await explore.getAttribute('href')),slug)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug)
       await view.selectOption('current')

@@ -1,3 +1,4 @@
+import {filmMode} from './recordings.mjs'
 import filmStories from '../content/film-stories.json' with {type:'json'}
 import pinnedStills from '../content/film-stills.json' with {type:'json'}
 import {reviewTemplate} from './project-review.mjs'
@@ -55,12 +56,13 @@ export function casePage(props,ids){
   const inline=ids.includes('film')
   const exploreTarget=firstTour||ids.find(id=>id==='releases')
   const film=p.slug==='hackeros'?'hackeros':p.slug==='getpatched'?'patch':null
+  const mode=props.originalFilm?{}:filmMode(p.slug)
   const scenes=filmStories[p.slug]
   const player=()=>scenes?`<p class="sr" id="film-description">An 18-second silent film. ${filmTitle}. ${esc(scenes.slice(1).join('. '))}.</p>
     <div class="reel-player">
       <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.svg':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
       ${controls}
-    </div>`:film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched adapts a security fix for an older Ubuntu or Debian package, publishes the build recipe, compares builds and tests installation and dependent software. Approved updates go to a signed APT repository.'}</p>
+    </div>`:film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched backports a fix, rebuilds and tests the package, then publishes a signed release. A simulated Ubuntu server refreshes APT, checks the candidate and upgrades libgit2.'}</p>
     <div class="reel-player">
       <canvas data-${film}-film aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
       ${controls}
@@ -98,9 +100,9 @@ export function casePage(props,ids){
         <h1>${esc(p.title)}</h1>
         <p>${story?esc(story.caption):'I ran the APIs, servers and admin tools behind flight updates and security wait times.'}</p>
         <div class="cph-actions">
-          <button type="button" class="watch" hidden>
+          ${mode.none?'':mode.external?`<a class="watch" data-original-film href="${esc(p.video.url)}" target="_blank" rel="noopener">${borderBeam}Original film on YouTube ↗ <span>${esc(p.video.duration)}</span></a>`:`<button type="button" class="watch" hidden>
             ${borderBeam}
-            <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
+            <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>${mode.duration||'0:18'}</span></button>`}
           ${exploreTarget?`<a href="#${exploreTarget}">${story?'Explore the project':'Explore the app'} ↓</a>`:''}
         </div>
       </div>
@@ -158,9 +160,9 @@ export function casePage(props,ids){
     ${ids.some(id=>Object.hasOwn(stats,id)||id==='terminal')?'<script type="module" src="/getpatched-stats.js"></script>':''}
     ${content.join('\n    ')}
     ${next?`<div class="prose">${next}</div>`:''}
-    ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
+    ${ids.includes('hero')&&!mode.none&&!mode.external?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
-      ${inline?'':pinnedStills.includes(p.slug)?
+      ${inline?'':mode.markup?mode.markup:pinnedStills.includes(p.slug)?
         player().replaceAll('/panoramas/','/film-stills/'):player()}
     </dialog>`:''}
   </article>`

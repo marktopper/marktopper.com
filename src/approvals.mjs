@@ -221,6 +221,8 @@ export function buildApprovals(){
       }
     }
     const film=html.match(/<dialog class="cph-reel"[\s\S]*?<\/dialog>/)?.[0]
+    const original=html.match(/data-original-film href="([^"]+)"/)?.[1]
+    if(original)page.assets.unshift({kind:'film',url:original,poster:page.assets.find(a=>a.kind==='icon')?.url,hash:hash(original),approved:approvedMedia[original]===hash(original)})
     const filmFiles=new Set()
     if(film){
       const script=html.match(/src="(\/[\w-]+-film\.js)"/)?.[1]
@@ -234,7 +236,7 @@ export function buildApprovals(){
       const fingerprint=film.replace(/(<a class="cph-store"[^>]*>[^<]*) →<\/a>/g,'$1 \u2197</a>')
       const version=hash(fingerprint+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
       const poster=page.assets.find(a=>a.url==='/previews/'+slug+'.webp')||page.assets.find(a=>a.kind==='icon')||page.assets[0]
-      page.assets.unshift({kind:'film',url:path+'?film=play',poster:poster?.url,hash:version,
+      page.assets.unshift({kind:'film',url:path+'?film=play',poster:film.match(/src="(\/films\/[\w-]+)\.mp4"/)?.[1]?.concat('.jpg')||poster?.url,hash:version,
         defaultChoice:rejectedFilms[path+'?film=play']===version?'replace':'',
         approved:approvedMedia[path+'?film=play']===version})
     }

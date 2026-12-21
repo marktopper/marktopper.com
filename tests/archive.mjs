@@ -135,8 +135,9 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.ok(pages.includes(airport))
   for(const path of pages){
     const html=read('dist/'+path)
+    const withoutPlayer=/^projects\/(laravel-voyager|voyager-hooks|larapack-hooks|larapack-dd|larapack-mobiledetect|puzzible)\//.test(path)
     for(const token of ['href="/cph.css"','src="/cph.js"','class="cph-reel"']){
-      assert.equal(html.includes(token),/^projects\/[^/]+\/index\.html$/.test(path),path+' '+token)
+      assert.equal(html.includes(token),!(withoutPlayer&&token.includes('cph-reel'))&&/^projects\/[^/]+\/index\.html$/.test(path),path+' '+token)
     }
   }
   const disclosures={puzzible:'Illustrated screens',
@@ -178,11 +179,15 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
     if(disclosures[p.slug]){
       const credits=[...body.matchAll(/class="(?:story|film)-credit">([^<]+)/g)]
-      assert.equal(credits.length,body.includes("data-story-film=")?4:5,path)
+      assert.equal(credits.length,body.includes('class="film-credit"')?5:4,path)
       assert.ok(credits.every(match=>match[1].includes(disclosures[p.slug])),path)
     }
-    assert.equal(body.includes('data-hackeros-film'),p.slug==='hackeros')
-    assert.equal(body.includes('src="/hackeros-film.js"'),p.slug==='hackeros')
+    if(['hackeros','shipper','sir','avatar-dots-to'].includes(p.slug)){
+      assert.match(body,/<video src="\/films\/.+?\.mp4" preload="none"/)
+      assert.match(body,/src="\/recording-film.js"/)
+    }
+    if(p.slug==='puzzible')assert.ok(body.includes('data-original-film href="'+p.video.url+'"'))
+    if(['laravel-voyager','voyager-hooks','larapack-hooks','larapack-dd','larapack-mobiledetect'].includes(p.slug))assert.doesNotMatch(body,/class="watch"/)
     assert.equal(body.includes('data-patch-film'),p.slug==='getpatched')
     assert.equal(body.includes('src="/getpatched-film.js"'),p.slug==='getpatched')
     if(p.slug==='copenhagen-airport')continue

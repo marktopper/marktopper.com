@@ -250,3 +250,15 @@ Return to Completed to reopen the choice. The deployed fallback stays on
 404A until a design is selected for release in `src/not-found.mjs`.
 The library keeps independent examples 404A through 404E. Test missing paths
 using `npm run preview` to verify the HTTP 404 response.
+
+### Project films
+
+The silent MP4 captures in `public/films/` use native playback and chapter
+buttons. Update chapter timestamps and text alternatives in `src/recordings.mjs`,
+then check playback with `npm run preview` so browser seeking works.
+The library includes Avatar (CS07), Sir’s sample release-notes tour (CS08),
+Shipper’s simulated deployment (CS09), Puzzible’s original YouTube link (CS10)
+and HackerOS introductory dialogue (CS11). CS01 and CS05 retain earlier cuts.
+The three Larapack pages, Voyager and Voyager Hooks omit playback.
+GetPatched (CS04) simulates installation on an Ubuntu server with the signed
+repository already configured. No commands run on a live server.
