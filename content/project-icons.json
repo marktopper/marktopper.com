@@ -53,6 +53,7 @@
     "highlight": null
   },
   "outcall": {
+    "format": "svg",
     "kind": "Website",
     "source": "https://www.outcall.dev/icon.svg?b8ab330ac9411e3b",
     "included": true,
