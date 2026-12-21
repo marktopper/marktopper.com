@@ -14,8 +14,11 @@ async function verify(browser){
     assert.equal(result.status(),200)
     await page.waitForSelector('.motion-hero .coast.entered .orbit-control')
     assert.equal(await page.locator('#intro .orbit svg').count(),12)
-    assert.equal(await page.locator('#journey,.scene,.portrait-hero').count(),0)
+    assert.equal(await page.locator('#about,#journey,.scene,.portrait-hero').count(),0)
     assert.equal(await page.getByRole('heading',{level:1,name:'Mark Topper Diderichsen'}).count(),1)
+    const photo=page.locator('#intro .orbit-photo img')
+    await photo.evaluate(img=>img.decode())
+    assert.equal(await page.locator('#intro .ride-actions a[href="/resume/"]').count(),1)
     const word=page.locator('.kinetic-word')
     const pause=page.locator('.orbit-control')
     const state=()=>page.locator('.orbit').evaluate(el=>getComputedStyle(el).animationPlayState)
@@ -46,19 +49,22 @@ async function verify(browser){
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
     await page.waitForSelector('.motion-hero .coast:not(.still)')
     await page.emulateMedia({reducedMotion:'reduce'})
-    for(const width of mobile?[320,360,390,430,568]:[680,689,690,691,710,755,780,800,820,1024,1440,1920]){
+    for(const width of mobile?[320,360,390,430,568]:[680,689,690,691,710,755,780,800,820,844,845,846,1024,1440,1920]){
       await page.setViewportSize({width,height:844})
       const fits=await page.evaluate(()=>{
         const bounds=selector=>document.querySelector(selector).getBoundingClientRect()
         const frame=bounds('#intro .kinetic'),arc=bounds('#intro .orbit')
-        const boxes=['h1','.ride-label','.ride-actions a:first-child','.ride-actions a:last-child'].map(selector=>bounds('#intro '+selector))
+        const photo=bounds('#intro .orbit-photo')
+        const boxes=Array.from(document.querySelectorAll('#intro :is(h1,.ride-label,.orbit-bio,.ride-actions a)'),el=>el.getBoundingClientRect())
         const clear=['.coast','.kinetic'].every(selector=>{
           const style=getComputedStyle(document.querySelector('#intro '+selector))
           return style.backgroundImage==='none'&&style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.boxShadow==='none'
         })
-        return clear&&document.documentElement.scrollWidth<=innerWidth&&arc.right<=frame.right&&
+        return clear&&Math.abs(photo.left+photo.right-arc.left-arc.right)<2&&
+          Math.abs(photo.top+photo.bottom-arc.top-arc.bottom)<2&&photo.width<arc.width*.75&&
+          document.documentElement.scrollWidth<=innerWidth&&arc.right<=frame.right&&
           boxes.every(box=>box.left>=0&&box.right<=innerWidth&&box.top>=frame.top&&box.bottom<=frame.bottom&&
-            (box.right<=arc.left||box.bottom<=arc.top))
+            (box.right<=arc.left||box.top>=arc.bottom))
       })
       assert.ok(fits,'hero at '+width)
     }
@@ -74,12 +80,12 @@ async function verify(browser){
       await route.continue()
     })
     await slow.goto(url,{waitUntil:'commit'})
-    const targets='.motion-hero :is(.ride-label,.ride-actions)'
+    const targets='.motion-hero :is(.ride-label,.orbit-bio,.ride-actions)'
     try{
       await slow.waitForSelector('html.preparing .motion-hero .ride-label',{state:'attached'})
-      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['0','0'])
+      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['0','0','0'])
       await slow.waitForSelector('html:not(.preparing) .motion-hero .ride-label')
-      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['1','1'])
+      assert.deepEqual(await slow.locator(targets).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).opacity)),['1','1','1'])
     }finally{release()}
     await slow.waitForSelector('html.ready')
     await slow.waitForSelector('.motion-hero .coast.entered')
@@ -101,8 +107,14 @@ async function verify(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const picks=await page.inputValue('#link')
-  assert.match(picks,/P01 01I · Introduction/)
-  assert.doesNotMatch(picks,/P01 01F|P01 11A/)
+  assert.match(picks,/P01 01J · Introduction/)
+  assert.doesNotMatch(picks,/P01 01F|P01 01I|P01 02E|P01 11A/)
+  await page.goto(base+'/components/#P01-01J')
+  const profile=()=>page.waitForSelector('iframe[data-ready="P01 01J"]')
+  await profile()
+  await page.click('#replay')
+  await profile()
+  await page.frameLocator('iframe').locator('.orbit-photo img').evaluate(img=>img.decode())
   await page.goto(base+'/components/#P01-01I')
   const openOrbit=()=>page.waitForSelector('iframe[data-ready="P01 01I"]')
   await openOrbit()
@@ -124,7 +136,7 @@ async function verify(browser){
   await page.goto(base+'/')
   assert.equal(await page.locator('#intro[data-layout=f],#journey[data-layout=a]').count(),2)
   assert.deepEqual(errors,[])
-  console.log('Name in motion, portrait example, lettering, touch, keyboard, fallbacks, responsive layouts, review links and original homepage passed')
+  console.log('Profile in motion, previous examples, lettering, touch, keyboard, fallbacks, responsive layouts, review links and original homepage passed')
 }
 chromium.launch({channel:'chrome'}).then(async browser=>{
   try{await verify(browser)}finally{await browser.close()}

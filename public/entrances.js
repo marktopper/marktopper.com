@@ -192,7 +192,7 @@
       .profile .portrait,.profile h3,.profile p,.profile .external,
       .portrait-hero #bio,.portrait-hero .actions,.portrait-hero .constellation,
       .preview-frame,.preview-window,.preview-copy,.computer,
-      #experience li :is(.mono,div,p),.ride-label,.ride-actions,.story .arrow,
+      #experience li :is(.mono,div,p),.ride-label,.orbit-bio,.ride-actions,.story .arrow,
       #contact .base,#contact .social a,#directory .footer-art,.more a,.related a,.next a,
       details p,.mast>h1,.mast>p,.reader>h1,.gallery img,.reader .panorama,
       .hero-product .handset,.cph-hero .runway,.cph-copy>*,

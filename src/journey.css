@@ -115,7 +115,8 @@
   .coast.running.still .orbit,.coast.running.still .orbit svg{animation-play-state:paused}
   @keyframes wheel-drift{to{transform:rotate(-360deg)}}
   @keyframes petal-spin{to{transform:rotate(360deg)}}
-  .coast .ride-label.revealed,.coast .ride-actions.revealed{animation:lift .6s var(--ease) backwards}
+  .coast .ride-label.revealed,.coast .orbit-bio.revealed,.coast .ride-actions.revealed{animation:lift .6s var(--ease) backwards}
+  .coast .orbit-bio{--entry-ms:130}
   .coast .ride-actions{--entry-ms:260}
   @container(max-width:735px){
     .kinetic.is-live{transform:rotate(-1.6deg) scale(1.03)}
@@ -156,4 +157,47 @@
   .open-hero .ride-label{grid-area:label;margin-bottom:6cqw}
   .open-hero h1{grid-area:name;font-size:15.7cqw;margin-bottom:7cqw}
   .open-hero .ride-actions{grid-area:links;flex-direction:column;align-items:start;gap:6px;margin:0}
+}
+
+/* 01J folds About into the introduction. Only the outer symbols rotate. */
+.profile-hero .kinetic{
+  grid-template-columns:52% 46%;column-gap:2%;grid-template-areas:"copy shapes";
+  padding:5cqw 0 7cqw
+}
+.profile-hero .ride-copy{display:block;width:100%}
+.profile-hero .orbit svg{width:13%;height:13%;margin:-6.5% 0 0 -6.5%}
+.profile-hero h1{font-size:8.35cqw;margin-bottom:2.1cqw}
+.profile-hero .ride-label{font-size:clamp(12px,1.42cqw,20px);margin-bottom:3cqw}
+.orbit-bio{font-size:clamp(17px,2.1cqw,29px);line-height:1.32;letter-spacing:-.036em;max-width:23em;text-wrap:pretty}
+.profile-hero .ride-actions{flex-flow:row wrap;gap:4px 2.45cqw;margin-top:3.4cqw}
+.profile-hero .ride-actions a{font-size:clamp(14px,1.63cqw,22px);gap:.5em}
+.profile-hero .ride-actions a:first-child{padding:.75em 1.25em}
+.profile-hero .ride-actions a:not(:first-child):hover{text-decoration:underline;text-underline-offset:5px}
+.orbit-photo{
+  grid-area:shapes;place-self:center;width:66%;aspect-ratio:1;
+  border-radius:50%;overflow:hidden;background:var(--tint)
+}
+.orbit-photo img{display:block;width:100%;height:auto;transform:scale(1.4);transform-origin:50% 4%}
+.profile-hero .orbit-control{place-self:end}
+@container(width > 735px){
+  .profile-hero .orbit-control{translate:0 24px}
+}
+@container(max-width:735px){
+  .profile-hero .kinetic{
+    grid-template-columns:100%;grid-template-areas:"shapes" "copy";
+    row-gap:clamp(20px,7cqw,36px);padding:6cqw 0 10cqw;text-align:center
+  }
+  .profile-hero .orbit{width:min(60cqw,244px)}
+  .profile-hero .orbit-photo{width:min(41cqw,168px)}
+  .profile-hero .ride-label{display:block;margin-bottom:4cqw;font-size:clamp(11px,3.3cqw,15px)}
+  .profile-hero h1{font-size:min(15.7cqw,84px);margin:0 0 4cqw}
+  .profile-hero .kinetic-word,.profile-hero .orbit-bio{margin-inline:auto}
+  .profile-hero .orbit-bio{font-size:clamp(17px,4.7cqw,22px);text-wrap:balance}
+  .profile-hero .ride-actions{justify-content:center;align-items:center;margin-top:6cqw;column-gap:4cqw}
+  .profile-hero .ride-actions a:first-child{padding-inline:1em}
+}
+@container(max-width:325px){
+  .profile-hero .ride-actions{column-gap:3cqw}
+  .profile-hero .ride-actions a{font-size:13px;gap:4px}
+  .profile-hero .ride-actions a:first-child{padding-inline:.8em}
 }

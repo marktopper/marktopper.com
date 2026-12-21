@@ -1,7 +1,7 @@
 @media screen and (prefers-reduced-motion:no-preference){
   /* Keep archive rows readable even during a fling that skips their entrances. */
   :is(.entry,.line,.package,.passing){--entry-opacity:.8}
-  .preparing :is(header img,header nav a,header .tools,.mast>h1,.mast>p,.reader>h1,#contact h2,#contact .email,.intro>*,.scene img,.portrait,.profile h3,.profile p,.profile .external,.preview-frame,.preview-window,.preview-copy,.app-fan,.computer,.ride-label,.ride-actions,.social a,.more a,.related a,.next a,.base,.cph-copy>*,.hero-product .handset,.case-stages>div,.entry,.line,.package,.choices button):not(:focus-within,:target),
+  .preparing :is(header img,header nav a,header .tools,.mast>h1,.mast>p,.reader>h1,#contact h2,#contact .email,.intro>*,.scene img,.portrait,.profile h3,.profile p,.profile .external,.preview-frame,.preview-window,.preview-copy,.app-fan,.computer,.ride-label,.orbit-bio,.ride-actions,.social a,.more a,.related a,.next a,.base,.cph-copy>*,.hero-product .handset,.case-stages>div,.entry,.line,.package,.choices button):not(:focus-within,:target),
   :is(.before-entry,.entry-wait):not(:focus-within,:target){opacity:var(--entry-opacity,0)}
 }
 html:not(.ready) .theme{visibility:hidden}

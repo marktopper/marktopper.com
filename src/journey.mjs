@@ -17,7 +17,7 @@ function emblem(index){
     case 5: return '<path d="M15 5H85Q95 5 95 15V37Q95 47 84 47H62V67H85Q95 67 95 77V85Q95 95 85 95H15Q5 95 5 85V63Q5 53 15 53H38V33H15Q5 33 5 23V15Q5 5 15 5Z"/>'
   }
 }
-export function journey({intro}={}){
+export function journey({intro,profile}={}){
   const open=intro==='open'
   const count=open?12:18
   const marks=Array.from({length:count},(_,i)=>{
@@ -28,18 +28,21 @@ export function journey({intro}={}){
   }).join('')
   const word=intro?'Diderichsen.':'motion.'
   const letters=[...word].map((char,i)=>`<span aria-hidden="true" style="--n:${i};--color:var(--tone${[1,5,0,3,2,4][i%6]});--turn:${[-12,8,-9,12,-7,8,-10][i%7]}deg;--jump:${[-.02,-.16,-.04,-.2,-.08,-.02,-.13][i%7]}em">${char}</span>`).join('')
-  const copy=intro?`<div class="ride-label">Software engineer <span>/ Denmark</span></div>
-          <h1 id="journey-heading" aria-label="Mark Topper Diderichsen">Mark Topper <button type="button" class="kinetic-word" disabled aria-label="Diderichsen. Replay the lettering">${letters}</button></h1>
+  const copy=intro?`<div class="ride-label">${profile?.role??'Software engineer <span>/ Denmark</span>'}</div>
+          <h1 id="journey-heading" aria-label="Mark Topper Diderichsen">Mark Topper <button type="button" class="kinetic-word" disabled aria-label="Diderichsen. Replay the lettering">${letters}</button></h1>${profile?`
+          <p class="orbit-bio">${profile.bio}</p>`:''}
           <div class="ride-actions">
             <a href="#work">Explore work <span aria-hidden="true">↓</span></a>
-            <a href="https://github.com/marktopper">GitHub @arrow</a>
+            <a href="https://github.com/marktopper">GitHub @arrow</a>${profile?`
+            <a href="/resume/">View résumé @arrow</a>`:''}
           </div>`:`<div class="ride-label"><svg width="35" height="23" viewBox="0 0 42 27" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="18" r="7.5"/><circle cx="33" cy="18" r="7.5"/><path d="M9 18L15 7H29L20 18H9M20 18L14 4M10 4H17M33 18L27 2H33"/></svg>Copenhagen by bike</div>
           <h2 id="journey-heading" aria-label="Code in motion.">Code in <button type="button" class="kinetic-word" disabled aria-label="Motion. Replay the lettering">${letters}</button></h2>
           <div class="ride-actions">
             <a href="https://journey-marktopper-com.vercel.app/">Take the ride @arrow</a>
             <a href="/career/">Career chapters <span aria-hidden="true">→</span></a>
           </div>`
-  const section=open?'id="intro" data-layout="i" class="motion-hero open-hero"'
+  const section=profile?'id="intro" data-layout="j" class="motion-hero open-hero profile-hero"'
+    :open?'id="intro" data-layout="i" class="motion-hero open-hero"'
     :intro?'id="intro" data-layout="h" class="motion-hero"':'id="journey" data-layout="a"'
   return `<section ${section} aria-labelledby="journey-heading">
     <div class="coast">
@@ -51,7 +54,8 @@ export function journey({intro}={}){
         <path fill="var(--sea)" opacity=".17" d="M1200 113Q1051 115 922 168T666 230H1200Z"/>
       </svg>`}
       <div class="kinetic">
-        <div class="orbit" aria-hidden="true">${marks}</div>
+        <div class="orbit" aria-hidden="true">${marks}</div>${profile?`
+        <div class="orbit-photo"><img src="/work/mark-topper-avatar.jpg" alt="Mark Topper Diderichsen" width="256" height="256" fetchpriority="high"></div>`:''}
         <div class="ride-copy">
           ${copy}
         </div>

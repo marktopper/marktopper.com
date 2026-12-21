@@ -16,7 +16,7 @@ test('content and projects work without script rendering',()=>{
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
-test('the name in motion preview merges only the introduction and journey and stays out of discovery',()=>{
+test('the preview merges the introduction, About and journey and stays out of discovery',()=>{
   const read=file=>readFileSync('dist/'+file,'utf8')
   const preview=read('hero-test/index.html')
   const sample=read('components/examples/home-portrait-hero.html')
@@ -25,10 +25,16 @@ test('the name in motion preview merges only the introduction and journey and st
   const open=read('components/examples/home-open-hero.html')
   assert.match(card,/id="intro" data-layout="h" class="motion-hero"/)
   assert.match(card,/class="shore"/)
-  for(const page of [preview,open]){
-    assert.match(page,/id="intro" data-layout="i" class="motion-hero open-hero"/)
-    assert.doesNotMatch(page,/class="shore"/)
-    assert.match(page,/Software engineer <span>\/ Denmark<\/span>/)
+  assert.match(open,/id="intro" data-layout="i" class="motion-hero open-hero"/)
+  assert.match(open,/Software engineer <span>\/ Denmark<\/span>/)
+  const merged=read('components/examples/home-profile-hero.html')
+  for(const page of [preview,merged]){
+    assert.match(page,/id="intro" data-layout="j" class="motion-hero open-hero profile-hero"/)
+    assert.doesNotMatch(page,/class="shore"|id="about"|>About me</)
+    assert.equal(page.match(/Senior Software Developer at Eupry · Denmark/g)?.length,1)
+    assert.equal(page.match(/I work with PHP, Laravel, MySQL and Redis/g)?.length,1)
+    assert.match(page,/class="orbit-photo"><img src="\/work\/mark-topper-avatar.jpg"/)
+    assert.match(page,/>View résumé /)
     assert.match(page,/aria-label="Mark Topper Diderichsen">Mark Topper/)
     assert.equal(page.match(/<svg viewBox="0 0 100 100" style="left:/g)?.length,12)
     assert.doesNotMatch(page,/portrait-hero|mark-at-work|Copenhagen by bike|Take the ride/)
@@ -42,7 +48,7 @@ test('the name in motion preview merges only the introduction and journey and st
   assert.match(intro(sample),/mark-at-work.webp/)
   assert.doesNotMatch(sample,/id="about"|id="journey"/)
   const sections=page=>[...page.matchAll(/<section id="([^"]+)"/g)].map(match=>match[1])
-  assert.deepEqual(sections(preview),['intro',...sections(html).filter(id=>id!=='journey')])
+  assert.deepEqual(sections(preview),['intro',...sections(html).filter(id=>!['about','journey'].includes(id))])
   for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read(file),/hero-test/)
 })
 
