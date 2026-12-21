@@ -27,8 +27,8 @@
     "highlight": "Voyager"
   },
   "eupry-compliance-platform": {
-    "kind": "Website",
-    "source": "https://eupry.com/favicon.svg",
+    "kind": "Brand",
+    "source": "/project-icons/eupry-compliance-platform.webp",
     "included": true,
     "highlight": "Eupry"
   },
