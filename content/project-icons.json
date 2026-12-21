@@ -173,7 +173,8 @@
   },
   "shipper": {
     "kind": "Website",
-    "source": "https://shippercli.com/apple-icon.png?apple-icon.2jc8t7qiswan5.png",
+    "format": "svg",
+    "source": "https://shippercli.com/icon.svg?icon.2-5_0lr8s3c_m.svg",
     "included": true,
     "highlight": null
   },
