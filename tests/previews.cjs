@@ -12,7 +12,7 @@ async function verify(browser){
   assert.equal(await page.locator('.choices button:visible').count(),0)
   const frame=page.locator('.preview-frame').first()
   const card=page.locator('.work-preview').first()
-  assert.equal(await page.locator('.work-previews img[src]').count(),9)
+  assert.equal(await page.locator('.work-previews img[src]').count(),11)
   assert.equal(await page.locator('.work-preview:visible').count(),6)
   assert.equal(await page.getAttribute('#work','data-layout'),'g')
   await page.click('#close')
@@ -74,15 +74,14 @@ async function verify(browser){
     await item.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
     const moves=await item.locator('.preview-track').count()>0
     const slug=await item.getAttribute('data-project')
-    if(slug==='sir'){
-      const file=slug
-      assert.equal(moves,false,slug)
-      assert.equal(await item.locator('img').getAttribute('src'),'/previews/'+file+'.webp')
-      assert.ok(await item.locator('img').evaluate(img=>
-        img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))&&
-        Math.abs(img.naturalHeight/img.naturalWidth-.65)<.02
-      ),slug)
-    }
+    assert.ok(moves,slug)
+    assert.ok(await item.evaluate(el=>{
+      const frame=el.querySelector('.preview-frame')
+      return frame.querySelector('.preview-scroll').offsetHeight>=2*frame.clientHeight-1
+    }),slug+' needs a full frame of extra content')
+    assert.ok(await item.locator('img').evaluateAll(imgs=>imgs.every(img=>
+      img.naturalWidth===Number(img.getAttribute('width'))&&img.naturalHeight===Number(img.getAttribute('height'))
+    )),slug)
     const consumed=await item.evaluate(el=>!el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',cancelable:true})))
     assert.equal(consumed,moves,await item.getAttribute('data-project'))
     if(moves)await item.press('ArrowUp')

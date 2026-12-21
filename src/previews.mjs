@@ -19,7 +19,11 @@ const marks={
 const image=(src,width,height)=>`<img loading="lazy" src="${src}" width="${width}" height="${height}" alt="">`
 const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
 const sample=slug=>image('/previews/'+slug+'.webp',1536,1024)
+const phones=order=>'<span class="window-phones">'+order.map(n=>image('/showcase/cph/'+n+'.webp',460,1000)).join('')+'</span>'
 const directoryMedia=new Map([
+  ['sir',screen('sir',832)],
+  ['getpatched',screen('getpatched',845)],
+  ['copenhagen-airport',phones([0,2,1])],
   ['laravel-voyager',sample('voyager')],
   ['hackeros',screen('hackeros',832)],
   ['testparity',sample('testparity')],
@@ -33,19 +37,18 @@ const directoryMedia=new Map([
 const selectedWork=[
   ['outcall','Outcall','Agent infrastructure','Choose which files and network destinations a coding agent can reach.',screen('outcall',3110)],
   ['copenhagen-airport','Copenhagen Airport','Mobile APIs','The services behind flight updates and security wait times.',
-    '<span class="window-phones">'+[0,2,1].map(n=>image('/showcase/cph/'+n+'.webp',460,1000)).join('')+'</span>'],
+    phones([0,2,1,3,4])],
   ['rema-1000-med-vigo-online-shop','REMA 1000 with Vigo','Grocery delivery','APIs for grocery orders, local deliveries and customer support.',
     image('/showcase/rema-home.webp',990,688)+image('/showcase/rema-web.webp',1076,786)],
   ['shipper','Shipper CLI','Developer tools','Preview a Laravel deployment from a YAML file before making changes.',screen('shipper',2803)],
-  ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir',832)],
-  ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched',845)],
+  ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir-tall',1800)],
+  ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched-tall',2548)],
 ]
 // The project directory can also supply a panorama and initials for older work.
 export function previewFrame(slug,name,arrow,panorama='',initials=''){
-  const media=directoryMedia.get(slug)??selectedWork.find(project=>project[0]===slug)?.[4]
-  // Directory layouts vary in height and can still need panning for a single screen.
-  const compact=!panorama&&['sir','hackeros','testparity','vulns-cc','mathphp','laravel-voyager'].includes(slug)
-  const still=compact||!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)
+  const selected=selectedWork.find(project=>project[0]===slug)?.[4]
+  const media=panorama?directoryMedia.get(slug)??selected:selected
+  const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)&&!!panorama
   const mark=marks[slug]?`<svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg>`:initials
   return `<span class="preview-frame" aria-hidden="true">
         <span class="preview-brand"><span class="preview-mark">${mark}</span><b>${name}</b></span>

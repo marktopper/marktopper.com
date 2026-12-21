@@ -41,6 +41,8 @@
 .window-phones{display:flex;gap:2.25%;background:linear-gradient(155deg,#1d366a,#0b1633);padding:4% 3.5%}
 .window-phones img{display:block;flex:1;min-width:0;height:auto;border-radius:2cqw;box-shadow:0 2cqw 4cqw #07112d66}
 .window-phones img:first-child,.window-phones img:last-child{translate:0 4%}
+.work-previews .window-phones{flex-wrap:wrap;justify-content:center;row-gap:2cqw}
+.work-previews .window-phones img{flex:0 0 31.83%;translate:none}
 .preview-open{
   position:absolute;right:12px;top:12px;border-radius:50%;display:grid;place-items:center;
   background:#fffffff5;color:#111e35;width:34px;height:34px;opacity:0;scale:.7;box-shadow:0 1px 8px #111e3517

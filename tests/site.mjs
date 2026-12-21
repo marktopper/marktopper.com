@@ -208,7 +208,7 @@ test('selected work cards use local media and link to project pages',()=>{
   assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
-  assert.equal(screenshots.length,9)
+  assert.equal(screenshots.length,11)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   const directory=readFileSync('dist/projects/index.html','utf8')
   assert.match(directory,/data-project-list/)
