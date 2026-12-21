@@ -182,10 +182,21 @@
     preload.observe(box)
     const home=[]
     let rx,ry
+    // One project icon per filled cell keeps Mark legible at small sizes.
+    const letters=[
+      '##.....## ........ ...... ##.....',
+      '###...### ........ ...... ##.....',
+      '####.#### .#####.. ##.### ##..##.',
+      '##.###.## .....##. ###... ##.##..',
+      '##..#..## .######. ##.... ####...',
+      '##.....## ##...##. ##.... #####..',
+      '##.....## ##...##. ##.... ##.###.',
+      '##.....## .####.## ##.... ##..###'
+    ]
     const dots=[]
-    // Sample the MT monogram as points for the cover tiles to gather into.
-    const mark=new Path2D('M0 36V2h8l10 15L28 2h30v8h-9v26h-9V10h-5v26h-9V19l-8 12-9-12v17Z')
-    for(let y=3;y<37;y+=3)for(let x=1;x<59;x+=3)if(ctx.isPointInPath(mark,x,y))dots.push([x-30,y-19])
+    letters.forEach((row,y)=>Array.from(row).forEach((cell,x)=>{
+      if(cell==='#')dots.push([x-(row.length-1)/2,y-(letters.length-1)/2])
+    }))
     function caption(){
       const link=tiles.find(el=>el.matches(':focus-visible'))||tiles.find(el=>el.matches(':hover'))
       label.textContent=link?.getAttribute('aria-label')||'Explore a project'
@@ -197,14 +208,14 @@
       const size=Math.min(w,h)
       const shrink=smooth(t,4.12,5.72)
       const zoom=smooth(t,2.9,4.35)
-      const fade=1-smooth(t,5.95,6.65)
+      const fade=1-smooth(t,6.14,6.65)
       dots.forEach(([x,y],i)=>{
         const layer=i%8
         const u=(i*.618+t*.055)*turn
         const r=(.18+layer*.106)*zoom
-        const a=mix(Math.cos(u)*r,x*.0054,shrink)
-        const b=mix(Math.sin(u)*r,y*.0054,shrink)
-        const side=size*mix(.038+layer*.013,.015,shrink)*zoom
+        const a=mix(Math.cos(u)*r,x*.014,shrink)
+        const b=mix(Math.sin(u)*r,y*.014,shrink)
+        const side=size*mix(.038+layer*.013,.013,shrink)*zoom
         if(side<.3)return
         const left=w/2+a*size-side/2,top=h/2+b*size-side/2
         ctx.globalAlpha=fade*(.65+.35*shrink)*zoom
@@ -232,7 +243,7 @@
       draw(t,w,h){
         const spread=smooth(t,.24,1.16)
         const open=smooth(t,1.73,2.82)
-        const collapse=smooth(t,3.08,4.65)-smooth(t,5.85,7.05)
+        const collapse=smooth(t,3.08,4.65)-smooth(t,5.65,7.05)
         const final=t>=7.05
         const spacing=w*.086
         for(const [i,part] of Array.from(words).entries()){
@@ -251,7 +262,7 @@
           const x=mix((i-3)*spacing*spread,Math.cos(phase)*rx*(1-collapse*.84),open)
           const y=mix(0,Math.sin(phase)*ry*(1-collapse*.84),open)
           const scale=mix(spacing*.82/width,1,open)*(1-.8*collapse)*smooth(t,.3,.85)
-          el.style.opacity=smooth(t,.32,.72)*(1-smooth(t,4.16,4.8)+smooth(t,5.8,6.28))
+          el.style.opacity=smooth(t,.32,.72)*(1-smooth(t,4.16,4.8)+smooth(t,6.18,6.55))
           el.style.pointerEvents=Number(el.style.opacity)>.75?'':'none'
           el.style.transform='translate('+((x-dx)*(1-land))+'px,'+((y-dy)*(1-land))+'px) scale('+scale+')'
         }
