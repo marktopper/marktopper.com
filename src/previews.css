@@ -26,6 +26,7 @@
   background:linear-gradient(160deg,#fff,#fafaff);display:grid;place-items:center;
   width:clamp(42px,10.5cqw,90px);aspect-ratio:1;border-radius:26%;box-shadow:0 1px 2px #0e143712,0 6px 16px -6px #10193422,inset 0 0 0 1px #fff
 }
+.preview-mark[style]{background-size:cover;background-position:center;box-shadow:0 3px 12px #10193422,inset 0 0 0 1px #ffffff30}
 .preview-mark svg{width:63%;height:auto}
 .preview-window{
   position:absolute;inset:0;overflow:hidden;border-radius:2cqw;transform-origin:top;

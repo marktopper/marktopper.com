@@ -207,6 +207,12 @@ test('selected work cards use local media and link to project pages',()=>{
   assert.ok(readFileSync('dist/projects/brawl-dots-to/index.html','utf8').includes('href="https://github.com/marktopper/brawl.dots.to"'))
   assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
+  for(const file of ['outcall.svg','copenhagen-airport.webp','rema-1000-med-vigo-online-shop.webp']){
+    const slug=file.split('.')[0]
+    const card=gallery.split('data-project="'+slug+'"')[1].split('</a>')[0]
+    assert.ok(card.includes('url(/project-icons/'+file+')'),slug)
+    assert.ok(statSync('dist/project-icons/'+file).size>0)
+  }
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
   assert.equal(screenshots.length,11)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
