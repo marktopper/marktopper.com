@@ -611,18 +611,23 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 }
 #terminal h2{font-size:clamp(30px,3.5cqw,54px)}
 #terminal p{color:#c1d6fa}
+#terminal p a{display:inline}
+#terminal a{color:#b9d5ff;text-decoration:underline;text-underline-offset:4px}
+#terminal button+a{display:block;width:fit-content;margin-top:18px}
+#terminal a:hover{color:white}
 #terminal button{font:inherit;font-weight:550;min-height:44px;color:white;cursor:pointer;background:#09162c;border:1px solid #99bafa;border-radius:10px;padding:6px 20px}
 #terminal button span,#terminal h2 span{color:#ff9145}
 #terminal button span{font-size:1.3em;vertical-align:middle;margin-right:.35em}
 #terminal button:hover{background:#193768}
 #terminal button:focus-visible{outline-color:white}
-.gp-console{min-width:0;background:#071022;border-radius:16px;border:1px solid #8aabe3;overflow:hidden;font:clamp(14px,1.55cqw,22px)/1.65 monospace}
+.gp-console{min-width:0;background:#071022;border-radius:16px;border:1px solid #8aabe3;overflow:hidden;font:clamp(13px,1.21cqw,17px)/1.5 monospace}
 .gp-console div{border-bottom:1px solid #7ba4e6;padding:12px 5%;color:white;font-size:.92em}
-.gp-console code{display:block;padding:5%;overflow-wrap:anywhere}
+.gp-console code{display:block;padding:3% 5%;font:inherit;overflow-wrap:anywhere}
+.gp-console code+code{border-top:1px solid #7ba4e644}
 .gp-console span{display:block;color:#bbcbee}
-.gp-console span:is(:first-child,:nth-child(3)){color:#ffae7a;font-weight:600}
-.gp-console span:nth-child(3),.gp-console span:last-child{margin-top:1em}
-.gp-console span:last-child{color:#62efc6}
+.gp-console .gp-command{color:#ffae7a;margin-top:.35em}
+.gp-console .gp-step{font-weight:650;color:white;margin-bottom:.6em}
+.gp-console code:last-child span:last-child{color:#62efc6}
 @container(max-width:800px){
   #terminal,#distribution{grid-template-columns:minmax(0,1fr)}
   #terminal{box-shadow:inset 0 52cqw 12cqw #09162c}

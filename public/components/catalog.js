@@ -113,7 +113,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [code,id,title,hint] of [
     ['24A','feed','Latest public releases','Scroll through the release rows to see them ease into view one by one.'],
     ['25A','coverage','Package coverage','Choose a distribution to show packages with published releases.'],
-    ['26A','terminal','APT terminal','Scroll to play the simulated update. Use Replay beside the console to repeat it.'],
+    ['26A','terminal','APT terminal','Watch the Ubuntu example verify the archive key, add the signed source and review an update. Use Replay to repeat it.'],
     ['28A','gates','Quality gates','Expand a stage to see how Mark reviews a backport.']
   ])add('Case studies','P12 '+code,'GetPatched',title,'case-getpatched','#'+id,hint)
   const archive='Archive'

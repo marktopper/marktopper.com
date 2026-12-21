@@ -142,15 +142,16 @@ if(terminal){
     delete terminal.dataset.waiting
     for(const [i,line] of lines.entries()){
       for(const effect of line.getAnimations())effect.cancel()
-      if(!reduced.matches)line.animate([{opacity:0},{opacity:1}],{duration:240,delay:i*650,fill:'backwards'})
+      if(!reduced.matches)line.animate([{opacity:0},{opacity:1}],{duration:240,delay:i*200,fill:'backwards'})
     }
   }
   button.hidden=reduced.matches
   button.onclick=play
   reduced.onchange=()=>{button.hidden=reduced.matches;if(reduced.matches)play()}
+  const threshold=.12
   const observer=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.intersectionRatio>=.35))play()
-  },{threshold:.35})
+    if(entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=threshold))play()
+  },{threshold})
   if(!reduced.matches){
     terminal.dataset.waiting=''
     observer.observe(terminal)
