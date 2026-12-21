@@ -4,9 +4,7 @@
   document.body.hidden=false
   const $=s=>document.querySelector(s)
   const {pending,decisions,done,valid,storage,select,tile}=approvalState
-  const sample=new Map()
-  const read=demo?((page,item)=>sample.get(item.url)||''):approvalState.read
-  const save=demo?((page,item,value)=>sample.set(item.url,value)):approvalState.save
+  const {read,save}=approvalState
   const results=$('#results'),search=$('input[type=search]'),status=$('#status'),family=$('#family')
   const variants=componentCatalog(portfolioReview)
   const node=(type,value,cls='')=>{
@@ -75,6 +73,7 @@
     const action=category(item)
     const target=item.check?page.path+'?review=review':page.path+'?review=review#review-'+item.key
     line.append(node('strong',action,action==='Remove'?'cut':''),link(item.key+' · '+item.name,target),select(page,item,refresh))
+    if(item.media)line.append(approvalState.relatedButton(page,item,refresh))
     if(item.reason)line.append(node('small',item.reason))
     return line
   }
@@ -192,6 +191,14 @@
     const badge=node('b','','verdict')
     card.append(badge)
     stage.append(card)
+    const locked=approvalState.blocked(page,item).length>0
+    $('#positive').disabled=locked
+    if(item.media)stage.append(approvalState.relatedButton(page,item,refresh))
+    if(film){
+      const none=node('button','No film')
+      none.onclick=()=>act(2)
+      stage.append(none)
+    }
     let drag,blockClick=false
     const reset=()=>{
       drag=null
@@ -214,8 +221,8 @@
         card.setPointerCapture(e.pointerId)
       }
       drag.side=Math.abs(x)>=Math.min(96,card.clientWidth*.25)?Math.sign(x):0
-      card.dataset.side=drag.side>0?'yes':drag.side<0?'no':'moving'
-      badge.textContent=drag.side?(x>0?positive:negative):''
+      card.dataset.side=drag.side>0&&!locked?'yes':drag.side<0?'no':'moving'
+      badge.textContent=drag.side?(x>0?(locked?'Review media':positive):negative):''
       card.style.transform='translateX('+Math.max(-125,Math.min(125,x*.6))+'px) rotate('+Math.max(-6,Math.min(6,x/26))+'deg)'
     }
     card.onpointercancel=reset
@@ -233,7 +240,8 @@
     if(!current)return
     const {page,item}=current,key=storage(page,item)
     if(read(page,item))return refresh()
-    const value=direction===0?'':direction>0?(item.url||item.check?'approve':'keep'):
+    if(direction===1&&approvalState.blocked(page,item).length)return stage.querySelector('.related-media').click()
+    const value=direction===2?'none':direction===0?'':direction>0?(item.url||item.check?'approve':'keep'):
       item.url?'replace':item.check?'revise':'remove'
     if(value&&!save(page,item,value))return alert('Could not save your decision.')
     if(!value)skipped.add(key)
@@ -387,13 +395,13 @@
       }
       fragment.append(grid)
     }
-    $('#help').textContent=shown+' results · '+(tab==='Decisions'?'Each shared asset counts once. Needs changes and Replace stay open.':tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'Play a film in a new tab. Replace keeps it in the queue.':'Open an image at full size. Replace keeps it in the queue.')
+    $('#help').textContent=shown+' results · '+(tab==='Decisions'?'Each shared asset counts once. Needs changes and Replace stay open.':tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'No film resolves the film and blocks Keep on the current Play film section. Replace requests a new cut.':'Open an image at full size. Replace keeps it in the queue.')
     results.replaceChildren(fragment)
   }
   const source=demo?Promise.resolve([{
-    title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[{key:'03G',name:'Selected work'}],
+    title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[{key:'03G',name:'Selected work',media:['/showcase/cph/0.webp']}],
     assets:['/showcase/cph/0.webp','/project-icons/getpatched.webp','/showcase/letterstack/home.webp']
-      .map(url=>({url,kind:url.includes('icons')?'icon':'image',hash:'sample'}))
+      .map(url=>({url,kind:url.includes('icons')?'icon':'image',hash:'sample'})).concat({kind:'film',hash:'sample',poster:'/showcase/cph/0.webp',url:'/components/examples/airport-film.html'})
   }]):fetch('/todo/index.json').then(r=>r.json())
   source.then(data=>{
     pages=data
@@ -441,7 +449,7 @@
     }
     $('#backup').onclick=()=>{
       const values={}
-      for(const [key,{page,item}] of items)if(read(page,item)||item.approved)values[key]=read(page,item)
+      for(const [key,{page,item}] of items)if(read(page,item)||item.approved||item.defaultChoice)values[key]=read(page,item)
       const url=URL.createObjectURL(new Blob([JSON.stringify(values,null,2)],{type:'application/json'}))
       const a=link('Download',url)
       a.download='portfolio-decisions.json'
@@ -455,12 +463,17 @@
         const data=JSON.parse(await file.text())
         if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid file')
         const changes=Object.entries(data).filter(([key])=>items.has(key))
-        if(!changes.length||changes.some(([key,value])=>(!value&&!items.get(key).item.approved)||!valid(items.get(key).item,value)))throw Error('Invalid decisions')
+        if(!changes.length||changes.some(([key,value])=>(!value&&!items.get(key).item.approved&&!items.get(key).item.defaultChoice)||!valid(items.get(key).item,value)))throw Error('Invalid decisions')
         if(!confirm('Merge '+changes.length+' saved decisions? Imported choices will overwrite matching decisions.'))return
+        // Restore assets before their dependent section decisions.
+        let blocked=0
+        changes.sort(([a],[b])=>Number(!!items.get(b).item.url)-Number(!!items.get(a).item.url))
         for(const [key,value] of changes){
           const {page,item}=items.get(key)
+          if(value==='keep'&&approvalState.blocked(page,item).length){blocked++;continue}
           if(!save(page,item,value))throw Error('Storage unavailable')
         }
+        if(blocked)alert(blocked+' sections still need media approval.')
       }catch{alert('Could not import all decisions. Check the backup and browser storage.')}
       finally{resetRound();refresh()}
       e.target.value=''

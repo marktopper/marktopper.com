@@ -74,3 +74,32 @@ test('review queue is enabled on localhost and Vercel, blocked on both portfolio
     }
   }
 })
+
+test('film decisions and shared media gate only the sections using them',()=>{
+  const values=new Map()
+  const state=runInNewContext(readFileSync('public/approval-state.js','utf8')+';approvalState',{
+    location:{hostname:'localhost'},localStorage:{getItem:key=>values.get(key),setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}
+  })
+  const pages=JSON.parse(readFileSync('dist/todo/index.json'))
+  for(const page of pages){
+    const film=page.assets.find(a=>a.kind==='film')
+    if(!film)continue
+    const hero=page.list.find(i=>i.id==='heading')
+    assert.ok(hero.media.includes(film.url),page.code)
+    if(page.code==='P03'){
+      assert.ok(hero.media.includes('/project-icons/copenhagen-airport.webp'))
+      for(let i=0;i<5;i++)assert.ok(hero.media.includes('/showcase/cph/'+i+'.webp'))
+    }
+    assert.equal(state.read(page,film),page.code==='P03'?'':'replace')
+    assert.ok(state.save(page,film,'none'))
+    assert.ok(state.done(page,film))
+    assert.ok(!state.save(page,hero,'keep'))
+    assert.ok(state.save(page,hero,'remove'))
+    for(const a of state.blocked(page,hero))assert.ok(state.save(page,a,'approve'))
+    assert.ok(state.save(page,hero,'keep'))
+    state.save(page,film,'replace')
+    assert.equal(state.read(page,hero),'')
+    state.save(page,film,'')
+    assert.equal(state.read(page,film),'')
+  }
+})

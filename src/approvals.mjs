@@ -1,3 +1,4 @@
+import rejectedFilms from '../content/rejected-films.json' with {type:'json'}
 import artwork from '../content/artwork-sources.json' with {type:'json'}
 import approvedMedia from '../content/approved-media.json' with {type:'json'}
 import {missingPage} from './not-found.mjs'
@@ -113,6 +114,37 @@ export function sections(main,path,posts,pages){
   return {list,additions}
 }
 
+// Resolve the same section roots as project-review.js, including proposed blocks.
+function attachMedia(page,main,filmFiles){
+  const ids=new Map()
+  function visit(node){
+    if(attr(node,'id'))ids.set(attr(node,'id'),node)
+    for(const child of children(node.content||node))visit(child)
+  }
+  visit(main)
+  const reader=children(main).find(n=>has(n,'reader'))
+  const prose=children(reader||main).find(n=>has(n,'prose'))
+  for(const item of page.list){
+    let nodes
+    if(item.parent){
+      const parent=item.parent.endsWith('.prose')?prose:item.parent==='main'?main:reader
+      nodes=children(parent).slice(item.start,item.start+item.count)
+    }else if(item.selector){
+      const cls=item.selector.split('.').pop()
+      nodes=children(prose).filter(n=>has(n,cls))
+    }else nodes=[ids.get(item.id)].filter(Boolean)
+    const markup=nodes.map(serializeOuter).join('')
+    const playsFilm=markup.includes('class="watch"')
+    const related=page.assets.filter(asset=>{
+      if(asset.kind==='film')return playsFilm
+      if(playsFilm&&filmFiles.has(asset.url))return true
+      if(item.id==='explore'&&asset.kind==='icon'&&entries.some(e=>e.included&&e.path===asset.url))return true
+      return markup.includes(asset.url)
+    })
+    if(related.length)item.media=related.map(a=>a.url)
+  }
+}
+
 export function buildApprovals(){
   const pages=JSON.parse(readFileSync('dist/pages.json'))
   const posts=relatedPosts(pages)
@@ -189,6 +221,7 @@ export function buildApprovals(){
       }
     }
     const film=html.match(/<dialog class="cph-reel"[\s\S]*?<\/dialog>/)?.[0]
+    const filmFiles=new Set()
     if(film){
       const script=html.match(/src="(\/[\w-]+-film\.js)"/)?.[1]
       const files=new Set([...film.matchAll(/(?:src|data-art)="(\/[^"]+)"/g)].map(m=>m[1]))
@@ -196,13 +229,16 @@ export function buildApprovals(){
       if(script==='/hackeros-film.js'){
         for(const file of ['/previews/hackeros.webp','/showcase/hackeros/canal.webp','/showcase/hackeros/lift.webp'])files.add(file)
       }
+      for(const file of files)filmFiles.add(file)
       // Preserve existing film decisions across the store link typography change.
       const fingerprint=film.replace(/(<a class="cph-store"[^>]*>[^<]*) →<\/a>/g,'$1 \u2197</a>')
       const version=hash(fingerprint+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
       const poster=page.assets.find(a=>a.url==='/previews/'+slug+'.webp')||page.assets.find(a=>a.kind==='icon')||page.assets[0]
       page.assets.unshift({kind:'film',url:path+'?film=play',poster:poster?.url,hash:version,
+        defaultChoice:rejectedFilms[path+'?film=play']===version?'replace':'',
         approved:approvedMedia[path+'?film=play']===version})
     }
+    attachMedia(page,main,filmFiles)
     index.push(page)
     const data=JSON.stringify(page).replaceAll('<','\\u003c')
     const scripts=`<script type="application/json" id="approval-data">${data}</script><script defer src="/approval-state.js"></script><script defer src="/project-review.js"></script>`

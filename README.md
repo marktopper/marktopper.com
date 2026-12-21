@@ -222,8 +222,11 @@ without screenshots and those with incomplete details have content checks.
 Approve as is resolves a check. Needs changes leaves it open.
 
 Open [Films](http://127.0.0.1:4173/todo/#films) to play each project film in a new tab.
-Film decisions are independent of hero approvals. Copenhagen Airport starts approved
-for the reviewed version. When changing a custom film, include any new external
+Review media opens the images, icons and film used by a section. Keep requires
+all of them to be approved. No film resolves the film decision and hides playback
+in Proposed. The existing film-bearing section still requires removal or revision.
+Rejected cuts are recorded by fingerprint in `content/rejected-films.json`.
+New cuts return to pending. When changing a custom film, include any new external
 artwork in its fingerprint in `src/approvals.mjs`.
 
 Review every section with Keep or Remove. Approve an image or icon once across

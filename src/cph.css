@@ -268,3 +268,17 @@ html:has(.cph-reel[open]){overflow:hidden}
   .enhanced .capture{translate:none;scale:1;rotate:none;width:100%}
   .enhanced figure:has([aria-current=false]) figcaption{visibility:visible}
 }
+
+/* Airport cut A — cool terminal light and the navy of the app. */
+.cph-reader:not([data-story]) .reel-player[data-cut=a] .film-set{background:#050b23}
+.cph-reader:not([data-story]) .reel-player[data-cut=a] .splash{
+  background:radial-gradient(ellipse 110% 49% at 63% 28%,#edf9ff,#90d6ff 30%,#387bed 61%,#153682 82%,#080e30)
+}
+.cph-reader:not([data-story]) .reel-player[data-cut=a] .runway div{
+  background:radial-gradient(ellipse 26% 6% at 64% 64%,#edfbff,#6aceff 45%,transparent),
+    radial-gradient(ellipse 44% 22% at 66% 64%,#277dff 10%,#2146bd 48%,transparent 98%)
+}
+.cph-reader:not([data-story]) .reel-player[data-cut=a] .film-word{
+  background-image:linear-gradient(165deg,#fff 15%,#b4eaff 50%,#70adff 78%,#fff)
+}
+.cph-reader:not([data-story]) .reel-player[data-cut=a] .film-info svg{color:#8edbff}

@@ -51,7 +51,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
 
   const cph='Copenhagen Airport'
   const filmHints=[
-    'Original inline film with the gradient title and five app screens.',
+    'Airport blue film with the gradient title and five app screens.',
     'Watch the departure board flip and the screens slide into their slots.',
     'Trace the route as the phone flies over a map and the screens form an arc.',
     'Watch a boarding pass unfold into a fan of app screens.',
@@ -213,6 +213,6 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [letter,style] of Object.entries({A:'Orbit',B:'Boarding pass',C:'Terminal',D:'Index',E:'Valley'})){
     add('Error pages','404'+letter,'Page not found',style,'missing-'+letter.toLowerCase(),'#missing','Compare this 404 layout at desktop and phone widths. Use the links to return to the portfolio.')
   }
-  add('Motion & controls','M12','Swipe review','Practice cards','swipe','#deck','Review the outlined section. Swipe right to keep or approve, left to remove or replace. Try Skip and Undo. Decisions here are temporary.')
+  add('Motion & controls','M12','Swipe review','Practice cards','swipe','#deck','Approve related media to unlock Keep. Try No film on a film card. Swipe right to keep or approve, left to remove or replace. Try Skip and Undo. Decisions here are temporary.')
   return entries
 }

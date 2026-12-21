@@ -96,6 +96,8 @@
     const complete=!remaining.length
     const preview=complete||view.value==='proposed'
     const review=!complete&&view.value==='review'
+    const film=page.assets.find(a=>a.kind==='film')
+    root.querySelector('.watch')?.classList.toggle('plan-hidden',!!(preview&&film&&state.read(page,film)==='none'))
     const hidden=new Set()
     bar.hidden=complete
     output.hidden=true
@@ -111,7 +113,11 @@
     }
     for(const {item,target,nodes,tag,action} of records){
       const value=state.read(page,item)
-      tag.querySelector('select').value=value
+      state.lock(page,item,tag.querySelector('select'))
+      if(item.media){
+        tag.querySelector('.related-media')?.remove()
+        tag.append(state.relatedButton(page,item,update))
+      }
       const remove=value?value==='remove':action==='Remove'
       const hide=preview?remove:!review&&!!item.added
       if(hide)hidden.add(target.id)

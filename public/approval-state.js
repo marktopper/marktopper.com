@@ -1,6 +1,7 @@
 const approvalState=(()=>{
   const host=location.hostname.toLowerCase().replace(/\.$/,'')
   const queueEnabled=['localhost','127.0.0.1','[::1]'].includes(host)||host.endsWith('.vercel.app')
+  const practice=new Map()
   // A new review round must ignore earlier choices without wiping other browser data.
   const storage=(page,item)=>(item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key))+(item.approved?':confirmed':'')+':round2'
   function reset(){
@@ -9,8 +10,15 @@ const approvalState=(()=>{
     }
     sessionStorage.removeItem('project-view')
   }
-  const options=item=>item.check?[['','Undecided'],['approve','Approve as is'],['revise','Needs changes']]:item.choices?[['','Undecided'],...item.choices.map(code=>[code,code])]:item.url?[['','Pending'],['approve','Approve'],['replace','Replace']]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
+  const options=item=>item.check?[['','Undecided'],['approve','Approve as is'],['revise','Needs changes']]:item.choices?[['','Undecided'],...item.choices.map(code=>[code,code])]:item.url?[['','Pending'],['approve','Approve'],['replace','Replace'],...(item.kind==='film'?[['none','No film']]:[])]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
+  const related=(page,item)=>item.media?page.assets.filter(a=>item.media.includes(a.url)):[]
+  const blocked=(page,item)=>related(page,item).filter(a=>read(page,a)!=='approve')
   function read(page,item){
+    if(item.media&&blocked(page,item).length&&stored(page,item)==='keep')return ''
+    return stored(page,item)
+  }
+  function stored(page,item){
+    if(page.code==='M12')return practice.get(storage(page,item))||''
     const fallback=item.defaultChoice||(item.approved?(item.url?'approve':'keep'):'')
     try{
       const value=localStorage.getItem(storage(page,item))
@@ -19,21 +27,59 @@ const approvalState=(()=>{
   }
   const valid=(item,value)=>options(item).some(([v])=>v===value)
   function save(page,item,value){
-    if(!valid(item,value))return false
+    if(!valid(item,value)||value==='keep'&&blocked(page,item).length)return false
+    if(page.code==='M12'){
+      practice.set(storage(page,item),value)
+      return true
+    }
     try{
-      if(value||item.approved)localStorage.setItem(storage(page,item),value)
+      if(value||item.approved||item.defaultChoice)localStorage.setItem(storage(page,item),value)
       else localStorage.removeItem(storage(page,item))
       return true
     }catch{return false}
   }
-  const done=(page,item)=>item.url||item.check?read(page,item)==='approve':!!read(page,item)
+  const done=(page,item)=>item.kind==='film'?['approve','none'].includes(read(page,item)):item.url||item.check?read(page,item)==='approve':!!read(page,item)
   const decisions=page=>[...page.list,...(page.checks||[]),...page.assets]
   const pending=page=>decisions(page).filter(item=>!done(page,item))
+  function lock(page,item,input){
+    const keep=input.querySelector('option[value="keep"]')
+    if(keep)keep.disabled=!!blocked(page,item).length
+    input.value=read(page,item)
+  }
+  function relatedButton(page,item,refresh){
+    const button=document.createElement('button')
+    button.type='button'
+    button.className='related-media'
+    const assets=related(page,item)
+    function label(){
+      const missing=blocked(page,item)
+      const none=missing.some(a=>read(page,a)==='none')
+      button.textContent='Review media ('+assets.length+') · '+(none?'No film — change section':missing.length?missing.length+' blocking Keep':'Approved')
+    }
+    label()
+    button.onclick=()=>{
+      const dialog=document.createElement('dialog')
+      dialog.className='media-dialog'
+      const close=document.createElement('button')
+      close.textContent='Back to '+item.key
+      close.onclick=()=>dialog.close()
+      const title=document.createElement('h2')
+      title.textContent=page.code+' '+item.key+' · '+item.name
+      const grid=document.createElement('div')
+      grid.className='asset-grid'
+      for(const asset of assets)grid.append(tile(page,asset,label))
+      dialog.append(close,title,grid)
+      dialog.onclose=()=>{dialog.remove();refresh()}
+      document.body.append(dialog)
+      dialog.showModal()
+    }
+    return button
+  }
   function select(page,item,onchange){
     const input=document.createElement('select')
     input.setAttribute('aria-label','Decision for '+(item.url||page.code+' '+item.key))
     for(const [v,label] of options(item))input.add(new Option(label,v))
-    input.value=read(page,item)
+    lock(page,item,input)
     input.onchange=()=>{
       if(!save(page,item,input.value)){
         input.value=read(page,item)
@@ -76,5 +122,5 @@ const approvalState=(()=>{
     card.append(select(page,item,refresh))
     return card
   }
-  return {queueEnabled,reset,storage,read,save,valid,done,decisions,pending,select,tile}
+  return {blocked,lock,relatedButton,queueEnabled,reset,storage,read,save,valid,done,decisions,pending,select,tile}
 })()

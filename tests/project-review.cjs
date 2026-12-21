@@ -32,6 +32,9 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       }else assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
       if(slug==='hackeros'){
         assert.ok(await page.isVisible('#night-shift'))
+        await page.click('#review-13A .related-media')
+        for(const select of await page.locator('.media-dialog select').all())await select.selectOption('approve')
+        await page.click('.media-dialog>button')
         await page.selectOption('[aria-label="Decision for P13 13A"]','keep')
         await page.click('.plan-bar button')
         assert.match(await page.inputValue('.plan-bar textarea'),/P13 13A — keep/)

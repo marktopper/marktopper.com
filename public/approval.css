@@ -60,3 +60,13 @@
 .project-option li a{color:var(--blue)}
 @media(max-width:680px){.plan-tag span{order:3}.plan-bar,.plan-tag{gap:8px}}
 @media print{.plan-tag,.plan-bar,.asset-review,html:not(.review-complete) .project-option{display:none!important}}
+.related-media,.media-dialog>button,#stage>button{font:600 14px system-ui;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--blue);min-height:44px}
+.media-dialog{width:min(780px,94vw);max-height:85dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px;overscroll-behavior:contain}
+.media-dialog::backdrop{background:#050916cc}
+.media-dialog>button{position:sticky;top:0;z-index:1}
+.media-dialog h2{font:600 20px system-ui;margin:16px 0}
+.media-dialog .asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.media-dialog .asset-tile{overflow-wrap:anywhere;min-width:0}
+.media-dialog img{width:100%;height:130px;object-fit:contain}
+#stage>button{width:100%;margin-top:8px}
+#actions #positive:disabled{opacity:.45;cursor:not-allowed}
