@@ -153,7 +153,7 @@ test('every project uses the complete case study, with airport-specific footage 
       for(const id of ['screens','screens-b','screens-c','journey'])assert.ok(example.includes('id="'+id+'"'))
     }
     let last=-1
-    const order=patched?['heading','releases','role','systems','distribution','reading','reading-e','articles']:
+    const order=patched?['heading','releases','feed','role','terminal','systems','gates','distribution','coverage','reading','reading-e','articles']:
       ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
     for(const id of order){
       const token='id="'+id+'"'

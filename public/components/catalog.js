@@ -110,6 +110,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
   add('Case studies','P12 22A','GetPatched','Public releases','case-getpatched','#releases','Compare release, package and unique CVE totals. Check the timestamp and source.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Compare public release counts across Ubuntu and Debian versions.')
+  for(const [code,id,title,hint] of [
+    ['24A','feed','Latest public releases','Check the latest package versions and UTC publication times.'],
+    ['25A','coverage','Package coverage','Choose a distribution to show packages with published releases.'],
+    ['26A','terminal','APT terminal','Scroll into view or replay the simulated update.'],
+    ['28A','gates','Quality gates','Expand a stage to see how Mark reviews a backport.']
+  ])add('Case studies','P12 '+code,'GetPatched',title,'case-getpatched','#'+id,hint)
   const archive='Archive'
   variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 and all posts, achievements, career chapters and résumé roles use 07A Classic.')
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')

@@ -35,7 +35,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),patched?8:10)
+    assert.equal(await page.locator('.story-review a').count(),patched?12:10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const target=patched?'#distribution':'#screens-b'
     await page.locator(`.story-review a[href="${target}"]`).click()
@@ -95,7 +95,23 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.locator('.brief-details>summary').click()
     assert.ok(await page.isVisible('.brief-details .prose'))
     assert.equal(await page.locator('#articles a').count(),slug==='applicator-dev'?1:3)
-    if(patched)continue
+    if(patched){
+      const choice=page.locator('#coverage select')
+      await choice.selectOption({index:1})
+      assert.equal(await page.locator('#coverage thead th:visible').count(),2)
+      assert.ok(await page.locator('#coverage tbody tr:visible').count()>0)
+      await choice.selectOption({index:0})
+      assert.ok(await page.locator('#coverage thead th:visible').count()>2)
+      const replay=page.locator('.gp-console button')
+      assert.equal(await replay.isHidden(),reducedMotion==='reduce')
+      if(reducedMotion!=='reduce'){
+        await replay.press('Enter')
+        await page.waitForFunction(()=>document.querySelector('.gp-console').getAnimations({subtree:true}).length>0)
+      }
+      await page.locator('#gates summary').nth(1).press('Enter')
+      assert.ok(await page.isVisible('#gates details:nth-of-type(2) p'))
+      continue
+    }
     await page.emulateMedia({media:'print'})
     assert.ok(await page.locator('#screens .capture').evaluateAll(nodes=>nodes.every(el=>{
       const box=el.getBoundingClientRect(),gallery=el.closest('.cph-deck').getBoundingClientRect()

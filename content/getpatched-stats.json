@@ -1,5 +1,84 @@
 {
-  "checkedAt": "2026-12-21T08:35:59.628Z",
+  "matrix": [
+    [
+      "libarchive",
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "libgit2",
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      "libxml2",
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "poppler",
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    [
+      "tiff",
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ]
+  ],
+  "recent": [
+    {
+      "source": "tiff",
+      "version": "4.7.0-3+deb13u3+getpatched3",
+      "name": "Debian 13",
+      "date": "2026-12-14T19:46:04.300Z"
+    },
+    {
+      "source": "tiff",
+      "version": "4.5.0-6+deb12u5+getpatched1",
+      "name": "Debian 12",
+      "date": "2026-12-14T19:07:43.404Z"
+    },
+    {
+      "source": "poppler",
+      "version": "25.03.0-5+deb13u4+getpatched1",
+      "name": "Debian 13",
+      "date": "2026-12-14T16:51:22.099Z"
+    },
+    {
+      "source": "poppler",
+      "version": "22.12.0-2+deb12u3+getpatched1",
+      "name": "Debian 12",
+      "date": "2026-12-14T15:21:17.860Z"
+    },
+    {
+      "source": "tiff",
+      "version": "4.1.0+git191117-2ubuntu0.20.04.14+getpatched2",
+      "name": "Ubuntu 20.04",
+      "date": "2026-12-14T14:20:43.348Z"
+    }
+  ],
+  "checkedAt": "2026-12-21T08:44:30.820Z",
   "total": 10,
   "packages": 5,
   "fixes": 10,

@@ -401,7 +401,7 @@ export function archiveExamples(shell){
     const p=project(slug)
     const body=casePage({p,articles,date,route,esc,item:examples[slug],back:'',next:'',
       code:codes[route('projects',p)],caption:captions[slug],details:projectBody(p)},
-      ['hero',...(slug==='getpatched'?['releases','distribution']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
+      ['hero',...(slug==='getpatched'?['releases','feed','coverage','terminal','gates','distribution']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
     docs['case-'+slug]=frame(body,{caseStudy:true,footer:false})
   }
   const p=project('copenhagen-airport')

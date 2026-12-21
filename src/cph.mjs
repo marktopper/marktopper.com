@@ -1,3 +1,4 @@
+import {demos} from './getpatched-demo.mjs'
 import snapshot from '../content/getpatched-stats.json' with {type:'json'}
 import {statsMarkup} from './getpatched-stats.mjs'
 import {borderBeam} from './beam.mjs'
@@ -42,8 +43,8 @@ export function casePage(props,ids){
   const tour=layout=>blocks.tour({...(story?story.tour(layout):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
-  const reviewLinks=[['hero','heading','07A'],['releases','releases','22A'],['role','role','12D'],['screens','screens','13A'],
-    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['distribution','distribution','23A'],
+  const reviewLinks=[['hero','heading','07A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
+    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
     ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A']]
   const count=story?story.media.length:airportSteps.length
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
@@ -130,10 +131,12 @@ export function casePage(props,ids){
     ])
   }
   const stories=ids.filter(id=>['files','details'].includes(id))
+  const stats=p.slug==='getpatched'?statsMarkup(snapshot):{}
   const content=ids.map(id=>{
     if(stories.includes(id))return id===stories[0]?cphBrief({plane:symbol,details,esc,notes:story?.files,project:story&&p.title},stories):''
-    if(id==='releases'||id==='distribution'){
-      return `<section id="${id}" data-release-stats="${id}" data-checked="${snapshot.checkedAt}">${statsMarkup(snapshot)[id]}</section>`
+    if(Object.hasOwn(demos,id))return demos[id]
+    if(Object.hasOwn(stats,id)){
+      return `<section id="${id}" data-release-stats="${id}" data-checked="${snapshot.checkedAt}">${stats[id]}</section>`
     }
     return parts[id]()
   })
@@ -142,7 +145,7 @@ export function casePage(props,ids){
     ${back?`<nav class="story-review" aria-label="Project review"><b>${code}</b>
       ${reviewLinks.filter(([key])=>ids.includes(key)).map(([,id,key])=>`<a href="#${id}">${key}</a>`).join('')}
       <span>${mediaNote}${story?.pending?' · Project details and articles needed':''}</span></nav>`:''}
-    ${ids.some(id=>id==='releases'||id==='distribution')?'<script type="module" src="/getpatched-stats.js"></script>':''}
+    ${ids.some(id=>Object.hasOwn(stats,id)||id==='terminal')?'<script type="module" src="/getpatched-stats.js"></script>':''}
     ${content.join('\n    ')}
     ${next?`<div class="prose">${next}</div>`:''}
     ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
