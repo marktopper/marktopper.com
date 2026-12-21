@@ -1,3 +1,4 @@
+import {proposal,previewSection} from './project-review.mjs'
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
 import {metadata,origin} from './seo.mjs'
@@ -420,6 +421,13 @@ export function archiveExamples(shell){
       link('/components/examples/transition.html','← Projects')),{footer:false})
   }
 
+  for(const slug of ['hackeros','cloudcollect','eventcloud']){
+    const media=examples[slug].images
+    for(const option of proposal(slug,media,esc).additions){
+      if(option.id==='companion'&&slug!=='hackeros')continue
+      docs['proposal-'+option.id]=frame(`<article class="reader cph-reader">${previewSection(option)}</article>`,{caseStudy:true,footer:false})
+    }
+  }
   for(const slug of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros']){
     const p=project(slug)
     const body=casePage({p,articles,date,route,esc,item:examples[slug],back:'',next:'',

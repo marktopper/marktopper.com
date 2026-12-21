@@ -109,6 +109,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS04','getpatched','GetPatched film','Play the backport film or select a topic in the centered Project breakdown orbit. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
+  for(const [code,id,name,hint] of [
+    ['29A','companion','Related project','Follow the link to explore a related project.'],
+    ['30A','sequence','Three steps','Read the steps together or stack them on a narrow screen.'],
+    ['31A','night-shift','HackerOS beta','Compare the case counts and open the beta link.'],
+    ['32A','still','Image study','Open the full project image.']
+  ])add('Case studies','CS '+code,'Proposed section',name,'proposal-'+id,'#'+id,hint)
   add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Scroll to the totals to see the release, package and CVE counts rise.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Scroll down to grow each distribution bar and count its releases.')
   for(const [code,id,title,hint] of [

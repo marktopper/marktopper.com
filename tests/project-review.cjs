@@ -1,0 +1,49 @@
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright')
+const projects=require('../content/projects.json')
+const base=process.argv[2]||'http://127.0.0.1:4173'
+chromium.launch({channel:'chrome'}).then(async browser=>{
+  try{
+    const page=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'})
+    page.setDefaultTimeout(5000)
+    const errors=[]
+    page.on('pageerror',err=>errors.push(err.message))
+    for(const {slug} of projects){
+      await page.goto(base+'/projects/'+slug+'/?review=review',{waitUntil:'domcontentloaded'})
+      const view=page.locator('.plan-bar select')
+      assert.equal(await view.inputValue(),'review')
+      assert.ok(await page.isVisible('#companion'),slug)
+      assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
+      if(slug==='hackeros'){
+        assert.ok(await page.isVisible('#night-shift'))
+        await page.selectOption('[aria-label="Decision for P13 13A"]','keep')
+        await page.click('.plan-bar button')
+        assert.match(await page.inputValue('.plan-bar textarea'),/P13 13A — keep/)
+        assert.match(await page.inputValue('.plan-bar textarea'),/P13 07A — undecided/)
+        await page.selectOption('[aria-label="Decision for P13 07A"]','remove')
+        await page.reload()
+        assert.equal(await page.inputValue('[aria-label="Decision for P13 13A"]'),'keep')
+        await view.selectOption('proposed')
+        assert.ok(await page.isVisible('#screens'))
+        assert.ok(await page.isHidden('#heading'))
+        assert.ok(await page.isHidden('.cph-credit'))
+        await view.selectOption('review')
+        await page.selectOption('[aria-label="Decision for P13 13A"]','')
+        await page.selectOption('[aria-label="Decision for P13 07A"]','')
+      }
+      const cuts=await page.locator('[data-plan-grid="Remove"]').evaluateAll(els=>els.map(el=>el.id))
+      await view.selectOption('proposed')
+      assert.equal(await page.locator('.plan-tag:visible').count(),0)
+      if(slug==='applicator-dev')assert.ok(await page.isHidden('#reading-e'))
+      for(const id of cuts)assert.ok(await page.isHidden('#'+id),slug+' '+id)
+      assert.ok(await page.isVisible('#companion'),slug)
+      const explore=page.locator('.cph-actions a')
+      if(await explore.isVisible())assert.ok(await page.isVisible(await explore.getAttribute('href')),slug)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug)
+      await view.selectOption('current')
+      assert.equal(await page.locator('.project-option:visible').count(),0,slug)
+    }
+    assert.deepEqual(errors,[])
+    console.log(projects.length,'project review modes passed')
+  }finally{await browser.close()}
+})

@@ -1,3 +1,4 @@
+import {reviewTemplate} from './project-review.mjs'
 import {demos} from './getpatched-demo.mjs'
 import snapshot from '../content/getpatched-stats.json' with {type:'json'}
 import {statsMarkup} from './getpatched-stats.mjs'
@@ -40,7 +41,7 @@ export function casePage(props,ids){
   const phone=device(esc(image),symbol)
   const longest=Math.max(...p.title.split(' ').map(word=>word.length))
   const size=Math.min(6.6,81/longest).toFixed(2)
-  const tour=layout=>blocks.tour({...(story?story.tour(layout):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
+  const tour=layout=>blocks.tour({...(story?story.tour(layout,true):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
   const reviewLinks=[['hero','heading','07A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
@@ -143,6 +144,7 @@ export function casePage(props,ids){
   })
   return `<article class="reader cph-reader" data-project-sections="${code}"${story?' data-story="'+esc(p.slug)+'" style="--title-size:'+size+'cqw"':''}>
     ${back}
+    ${back?reviewTemplate({p,story,esc,code,links:reviewLinks.filter(([key])=>ids.includes(key))}):''}
     ${back?`<nav class="story-review" aria-label="Project review"><b>${code}</b>
       ${reviewLinks.filter(([key])=>ids.includes(key)).map(([,id,key])=>`<a href="#${id}">${key}</a>`).join('')}
       <span>${mediaNote}${story?.pending?' · Project details and articles needed':''}</span></nav>`:''}

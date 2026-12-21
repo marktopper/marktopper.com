@@ -7,6 +7,9 @@ const paths={
   tools:'M3 6h7m4 0h7M3 18h2m4 0h12M3 12h12m4 0h2M10 4v4h4V4zM5 16v4h4v-4zM15 10v4h4v-4z',
   ship:'M3 12a9 9 0 1 0 3-6L3 9m0-6v6h6m0 4 2 2 5-6',
   bike:'M5 12a4 4 0 1 0 .01 0M19 12a4 4 0 1 0 .01 0M5 16l4-8h7l-4 8H5m7 0L7 5H5m14 11L15 4h3',
+  key:'M14 13a6 6 0 1 0-3-3L2 19v3h4v-3h3v-3zM17 7h.01',
+  shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6',
+  database:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',
   lock:'M4 10h16v12H4zM7 10V7a5 5 0 0 1 10 0v3M12 15v2',
   box:'M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5m-10 5v10M7 5l10 5'
 }

@@ -89,7 +89,7 @@ test('library references are unique and have independent noindex examples',()=>{
   for(const [path,prefix] of [['/','P01'],['/projects/copenhagen-airport/','P03']]){
     const html=read('dist'+path+'index.html')
     for(const [,id] of html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)){
-      assert.ok(entries.some(e=>e.code.startsWith(prefix+' ')&&e.target==='#'+id),prefix+' '+id)
+      assert.ok(entries.some(e=>(e.code.startsWith(prefix+' ')||e.example.startsWith('proposal-'))&&e.target==='#'+id),prefix+' '+id)
     }
   }
   for(const code of ['P01 01F','P01 13H','P03 13C','P03 09E','P03 11B','P03 05A','17B','18W','M03'])assert.ok(codes.has(code),code)

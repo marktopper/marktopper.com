@@ -8,7 +8,7 @@ export function cphBrief({plane,details,extras,notes=airportNotes,project,esc},i
   return `<div class="cph-brief" id="reading">
     ${ids.includes('files')?`<section class="brief-files" id="reading-e" aria-label="Engineering story">
       <div class="files-title"><span class="brief-label"><span class="case-code">09E</span>${project?esc(project):'Novasa Interactive &nbsp; / &nbsp; CPH'}</span>
-        <h2>${project?'Project notes.':'Notes from <br>the backend.'}</h2>
+        <h2>${project==='HackerOS'?'Mission ideas.':project?'Project notes.':'Notes from <br>the backend.'}</h2>
         <div class="file-nav" hidden><button type="button" aria-label="Previous note">←</button><span>01 / 04</span><button type="button" aria-label="Next note">→</button></div>
       </div>
       <div class="note-stack" aria-live="polite" aria-atomic="true">

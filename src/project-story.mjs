@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs'
+import plans from '../content/project-review.json' with {type:'json'}
 import {icon} from './project-sections.mjs'
 const stories=JSON.parse(readFileSync('content/project-stories.json','utf8'))
 const previews=['autoagents','autoskills','getpatched','hackeros','outcall','shipper','sir']
@@ -18,10 +19,10 @@ const disclosures={
 const posts={
   php:['php-8-5-upgrade-guide','api','PHP'],
   framework:['laravel-10','box','Laravel'],
-  lock:['redis-laravel-locking','lock','Data consistency'],
-  voyager:['using-policies-in-laravel-voyager','lock','Voyager'],
+  lock:['redis-laravel-locking','database','Data consistency'],
+  voyager:['using-policies-in-laravel-voyager','shield','Voyager'],
   analytics:['setup-google-analytics-for-laravel-voyager','pulse','Voyager'],
-  agent:['codex-vaultwarden-local-credential-approvals','lock','Agent approvals'],
+  agent:['codex-vaultwarden-local-credential-approvals','key','Agent approvals'],
   design:['flat-design-vs-realism','tools','Design'],
   images:['smartcrop','box','Images'],
   shop:['add-social-buttons-to-geekshop-product','tools','Commerce'],
@@ -81,12 +82,13 @@ export function projectStory({p,item,caption}){
 
   // The three layouts start at different points. Keep every available original
   // in technical details, including the rest of a gallery with over five images.
-  const tour=layout=>{
+  const tour=(layout,walkthrough=false)=>{
     const start=layout==='a'?0:Math.max(0,media.length-5)
     const images=media.slice(start,start+5)
     const frames=[...images]
     const cards=[...stages,[p.title,caption],[p.tech?.[0]||label,description]]
-    while(frames.length<5){
+    const selected=walkthrough&&plans[p.slug][0]===layout&&images.length>=3
+    while(!selected&&frames.length<5){
       const index=frames.length-images.length
       frames.push([...cover,cards[index][0],glyphs[index%3]])
     }
@@ -96,15 +98,15 @@ export function projectStory({p,item,caption}){
       const note=captions?.[start+i]
       return [i,headline,note||copy.join(' · ')||stages[i%3][1]]
     })
-    const heading=layout==='a'?item?.heading||p.title:layout==='b'?from+' → '+to:title
+    const heading=selected&&item?.heading?item.heading:layout==='a'?item?.heading||p.title:layout==='b'?from+' → '+to:title
     return {steps,item:{images:frames,heading},disclosure,label:media.length?'Project walkthrough':'Illustrated overview'}
   }
   return {
     media,cover,caption,files,tour,mainLink,from,to,label,portrait,pending,disclosure,
     symbol:icon('box'),credit:[p.role,status].filter(Boolean).join(' · '),
     role:{layout:'d',art,title,summary:description,badges:[...stagesWithIcons,['api',p.tech?.[0]||label]]},
-    systems:{title:pending?'Open questions':'Project breakdown',topics},
-    journey:{eyebrow:p.title+(pending?' · In development':' · At a glance'),start:from,end:to,transport:icon('ship'),
+    systems:{title:pending?'Open questions':plans[p.slug][1],topics},
+    journey:{eyebrow:p.title+(pending?' · In development':' · At a glance'),start:from,end:to,transport:icon(group==='visual'?'pulse':group==='shop'?'box':'api'),
       stages:stages.map(([value],i)=>['0'+(i+1),value])},
     articles:reading[group].map(key=>posts[key])
   }

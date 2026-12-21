@@ -193,3 +193,18 @@ The project opens with the [P03 07A app hero](https://marktopper-com-2027.vercel
 The standalone P02 page has been retired. The [component library](https://marktopper-com-2027.vercel.app/components/#P02-16A) preserves its routes, flyers and stops F01–F05. `src/examples.mjs` composes these examples with `src/flight.mjs` and assets in `public/components/flight/`. The route controls and artwork load only in the library.
 
 The paper plane takes inspiration from [Ben Breslow’s scroll interaction](https://benbreslow.dev/). Its folds are SVG, and the sky and coast are original AI-generated illustrations. The plane and screen positions come from the same route calculation, using the measured dimensions of each project. Scroll either way or start Play flight. Select Glide, Weave or Loop to compare routes at the current position. Append `?route=weave` or `?route=loop` for direct links. Wheel, touch or navigation interrupts playback. Reduced motion keeps a static gallery. Run `node tests/flight.cjs` with the Chrome setup above.
+
+## Project section review
+
+On preview hosts, each project opens with numbered suggestions. Use
+`?review=review`, `?review=current` or `?review=proposed` to choose a view.
+The view follows the tab. Keep and Remove overrides stay in this browser on this
+hostname. Choose Undecided to clear an override. Copy feedback exports this
+page’s choices and opens a text field for manual copying. No choice publishes a change.
+The review interface and additions stay off marktopper.com and www.marktopper.com.
+
+Maintain one entry per slug in `content/project-review.json` with the preferred
+tour layout, breakdown heading, companion slug and reason for the connection.
+The additions use CS 29A (companion), 30A (sequence), 31A (Night Shift) and
+32A (image study). Keep their standalone previews registered in the component
+catalog. Run `node tests/project-review.cjs` against the local preview.

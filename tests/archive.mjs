@@ -166,7 +166,9 @@ test('every project uses the complete case study, with airport-specific footage 
       last=body.indexOf(token)
     }
     assert.match(body,/class="story-review"/,path)
-    assert.equal((body.match(/class="capture"/g)||[]).length,patched?0:15,path)
+    const captures=(body.match(/class="capture"/g)||[]).length
+    const gallerySizes={'laravel-voyager':4,'ai-mastery':4,sorgen:3,meal4u:3,'sms-frl':3,uptimemonitor:4,hackeros:3}
+    assert.equal(captures,patched?0:10+(gallerySizes[p.slug]||5),path)
     assert.equal(body.match(/class="file-note"/g)?.length,4,path)
     assert.doesNotMatch(body,/class="brief-details"|Technical details &amp; milestones|href="#technical"/,path)
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
@@ -247,5 +249,21 @@ test('every project and achievement has distinct cover art in the archive, libra
       if(slug!=='getpatched')assert.ok(detail.includes('src="'+artwork+'"'),slug)
       assert.ok(detail.includes('property="og:image" content="'+origin+url+'"'),slug)
     }
+  }
+})
+
+test('each project has a numbered review and a distinct related project',()=>{
+  const plans=json('project-review')
+  const projects=json('projects')
+  assert.equal(Object.keys(plans).length,projects.length)
+  for(const {slug} of projects){
+    const [,title,other,why]=plans[slug]
+    assert.ok(title&&why&&other!==slug&&plans[other],slug)
+    const page=read('dist/projects/'+slug+'/index.html')
+    const template=page.split('<template id="project-plan"')[1].split('<script defer src="/project-review.js"')[0]
+    assert.ok(template.includes('href="/projects/'+other+'/"'),slug)
+    assert.ok(template.includes('data-number="29A"'),slug)
+    assert.doesNotMatch(template,/undefined|<div class="still-grid"><\/div>/)
+    for(const [,after] of template.matchAll(/data-after="([^"]+)"/g))assert.ok(page.includes('id="'+after+'"'),slug)
   }
 })
