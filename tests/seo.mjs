@@ -36,7 +36,7 @@ test('old ride links redirect once to the career index and corresponding chapter
   assert.ok(!existsSync('dist/ride'))
   const codes=new Map(pages.map(([path,,code])=>[path,code]))
   assert.ok(!pages.some(([path])=>path.startsWith('/ride/')))
-  for(const [i,slug] of ['','beginning','open-source','working-with-teams','building-for-denmark',
+  for(const [i,slug] of ['','beginning','open-source','leading-teams','building-for-denmark',
     'international-commerce','cybersecurity','developer-tools','2027-workshop','eupry-office'].entries()){
     const suffix=slug?'/'+slug:''
     const path='/career'+suffix+'/'
@@ -45,6 +45,10 @@ test('old ride links redirect once to the career index and corresponding chapter
     assert.ok(existsSync('dist'+path+'index.html'))
     assert.equal(redirect(path),undefined)
     for(const tail of ['','/','/index.html'])assert.equal(redirect('/ride'+suffix+tail),path)
+  }
+  assert.ok(!existsSync('dist/career/working-with-teams'))
+  for(const root of ['career','ride'])for(const tail of ['','/','/index.html']){
+    assert.equal(redirect('/'+root+'/working-with-teams'+tail),'/career/leading-teams/')
   }
   assert.equal(redirect('/ride/nested/chapter/'),'/career/nested/chapter/')
   for(const path of ['/rider/','/ride-along/','/blog/interactive-bicycle-ride/'])assert.equal(redirect(path),undefined)
