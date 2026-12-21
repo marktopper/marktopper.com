@@ -30,6 +30,7 @@
 })()
 
 function bindPreviews(gallery){
+  const selected=gallery.classList.contains('work-previews')
   const cards=[...gallery.children]
   const frames=cards.map(card=>card.querySelector('.preview-frame'))
   const touch=matchMedia('(hover: none), (pointer: coarse)')
@@ -39,7 +40,10 @@ function bindPreviews(gallery){
   function measure(card){
     const frame=card.querySelector('.preview-frame')
     const scroll=frame.querySelector('.preview-scroll')
-    const distance=scroll.offsetHeight-frame.clientHeight
+    const overflow=scroll.offsetHeight-frame.clientHeight
+    const limit=frame.clientHeight*(touch.matches ? .5 : 1)
+    const distance=selected?Math.min(overflow,limit):overflow
+    if(selected)card.style.setProperty('--preview-limit',Math.max(0,distance)+'px')
     const moves=distance>1
     card.querySelector('.preview-track').hidden=!moves
     if(moves)travel.set(card,distance)
@@ -64,23 +68,25 @@ function bindPreviews(gallery){
     if(card.style.getPropertyValue('--page')!==next)card.style.setProperty('--page',next)
   }
   // Move in rendered pixels per second. CSS eases the image and track together.
-  const maxSpeed=300
+  const maxSpeed=selected?115:300
   function stopPan(card){
     cancelAnimationFrame(card.panFrame)
     card.panFrame=0
   }
-  function drive(card,speed){
+  function drive(card,speed,target=speed>0?1:0){
     if(Math.abs(speed)<5||!travel.has(card))return stopPan(card)
-    card.panSpeed=speed
+    card.panSpeed=Math.abs(speed)
+    card.panTarget=target
     if(card.panFrame)return
     let previous=performance.now()
     function tick(now){
       const seconds=Math.min(50,Math.max(0,now-previous))/1000
       previous=now
       const current=Number(card.style.getPropertyValue('--page'))
-      const next=current+card.panSpeed*seconds/travel.get(card)
-      pan(card,next)
-      const done=card.panSpeed>0?next>=1:next<=0
+      const step=card.panSpeed*seconds/travel.get(card)
+      const delta=card.panTarget-current
+      const done=Math.abs(delta)<=step
+      pan(card,done?card.panTarget:current+Math.sign(delta)*step)
       card.panFrame=done?0:requestAnimationFrame(tick)
     }
     card.panFrame=requestAnimationFrame(tick)
@@ -126,6 +132,7 @@ function bindPreviews(gallery){
       schedule()
     }
     frame.onpointerleave=()=>{
+      if(selected&&touch.matches)return
       if(pointer?.card===card)pointer=null
       if(card.matches(':focus-visible'))stopPan(card)
       else release(card)
@@ -161,7 +168,17 @@ function bindPreviews(gallery){
       if(card.matches(':focus-visible'))return
       const expanded=box.top+box.height*.45<innerHeight*.54&&box.bottom>0
       card.classList.toggle('in-view',expanded)
-      pan(card,expanded?(innerHeight*.08-box.top)/(box.height*.72):0)
+      if(!selected){
+        pan(card,expanded?(innerHeight*.08-box.top)/(box.height*.72):0)
+        return
+      }
+      // Follow the swipe over most of the viewport, with a speed limit even on a fling.
+      const start=innerHeight*.54-box.height*.45
+      const target=expanded?Math.min(1,Math.max(0,(start-box.top)/(start+box.height*.35))):0
+      if(box.bottom<=0||box.top>=innerHeight){
+        stopPan(card)
+        pan(card,0)
+      }else drive(card,Math.min(60,box.height*.3),target)
     })
   }
   function schedule(){
@@ -172,6 +189,7 @@ function bindPreviews(gallery){
     cards.forEach(card=>{
       release(card,true)
       card.classList.remove('in-view')
+      if(selected&&card.querySelector('.preview-track'))measure(card)
     })
     schedule()
   }

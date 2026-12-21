@@ -33,6 +33,7 @@
   translate:0 59%;scale:.88;background:var(--wash)
 }
 .preview-scroll{display:block;translate:0 calc((var(--frame-height) - 100%) * var(--page))}
+.work-previews .preview-scroll{translate:0 calc(-1 * var(--preview-limit, 0px) * var(--page))}
 .preview-scroll>img{display:block;width:100%;height:auto}
 .preview-scroll.still{height:100%;translate:none}
 .preview-scroll.still>img{height:100%;object-fit:cover}
