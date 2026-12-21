@@ -1,3 +1,4 @@
+import {stackBoard} from './stack.mjs'
 import {suggestion} from './approvals.mjs'
 import {proposal,previewSection} from './project-review.mjs'
 import {previewFrame} from './previews.mjs'
@@ -278,7 +279,7 @@ function archiveFrame(home){
     const film=body.includes('class="recording"')?'recording':body.includes('data-story-film')?'story':body.includes('data-hackeros-film')?'hackeros':body.includes('data-patch-film')?'getpatched':null
     const caseShell=film?shell.replace('</head>',`${film==='recording'?'<link rel="stylesheet" href="/recording.css">':''}<script defer src="/${film}-film.js"></script></head>`):shell
     const pageHead=caseStudy?
-      caseShell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
+      caseShell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/stack.css"><script defer src="/stack.js"></script><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
     const layout=classic?` data-classic="${classic}" data-heading="a" data-layout="a"`:''
@@ -445,9 +446,10 @@ export function archiveExamples(shell){
       ['hero',...(slug==='getpatched'?['releases','feed','terminal','distribution','coverage','gates']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
     docs['case-'+sample]=frame(body,{caseStudy:true,footer:false})
   }
+  docs['stack-stickers']=frame('<article class="reader cph-reader">'+stackBoard(project('scayle-commerce-engine'),esc)+'</article>',{caseStudy:true,footer:false})
   const p=project('copenhagen-airport')
   const props={p,articles,date,route,esc,item:examples[p.slug],back:'',next:'',details:projectBody(p)}
-  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']){
+  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','stack','journey','files','details','articles']){
     docs['airport-'+id]=frame(casePage(props,[id]),{caseStudy:true,footer:false})
   }
   return docs

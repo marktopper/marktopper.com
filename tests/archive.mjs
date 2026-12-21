@@ -154,7 +154,7 @@ test('every project uses the complete case study, with airport-specific footage 
     if(patched){
       assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles)"|class="cph-tour"/)
       const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
-      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','23A','25A','09E'])
+      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36A','23A','25A','09E'])
       assert.deepEqual(data.list.filter(i=>!i.id||i.added).map(i=>i.key),['29A','09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
@@ -205,7 +205,7 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.equal(html.match(/class="capture"/g)?.length,5)
   assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles)"/)
   const data=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
-  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','09E'])
+  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','36A','09E'])
   for(const id of ['screens','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)
   }
@@ -280,5 +280,20 @@ test('each project has a numbered review and a distinct related project',()=>{
     assert.ok(template.includes('data-number="29A"'),slug)
     assert.doesNotMatch(template,/undefined|<div class="still-grid"><\/div>/)
     for(const [,after] of template.matchAll(/data-after="([^"]+)"/g))assert.ok(page.includes('id="'+after+'"'),slug)
+  }
+})
+
+test('each project has its own pending 36A board and missing stacks flag a content check',()=>{
+  const queue=JSON.parse(read('dist/todo/index.json'))
+  for(const p of json('projects')){
+    const page=queue.find(row=>row.path==='/projects/'+p.slug+'/')
+    const sticker=page.list.filter(item=>item.key==='36A')
+    assert.equal(sticker.length,1,p.slug)
+    assert.equal(sticker[0].id,'stack')
+    assert.ok(!sticker[0].approved&&!sticker[0].defaultChoice)
+    const board=read('dist'+page.path+'index.html').match(/<section id="stack".*?<\/section>/s)[0]
+    assert.doesNotMatch(board,/undefined|<strong[^>]*><\/strong>/)
+    assert.equal(page.checks.some(c=>c.key==='stack-details'),board.includes('data-stack="notes"'))
+    for(const name of p.tech||[])assert.ok(board.includes('>'+name+'</strong>'),p.slug+' '+name)
   }
 })

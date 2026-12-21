@@ -29,7 +29,12 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     assert.equal(await tasks.count(),40)
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await kind.selectOption('Content')
-    assert.equal(await tasks.count(),pages.flatMap(p=>p.checks||[]).length)
+    const checks=pages.flatMap(p=>p.checks||[]).length
+    for(let shown=40;shown<checks;shown+=40){
+      assert.equal(await tasks.count(),shown)
+      await page.getByRole('button',{name:/^Show more ·/}).click()
+    }
+    assert.equal(await tasks.count(),checks)
     await tasks.first().locator('select').selectOption('revise')
     await kind.selectOption('changes')
     await search.fill('Content')

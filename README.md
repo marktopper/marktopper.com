@@ -262,3 +262,11 @@ and HackerOS introductory dialogue (CS11). CS01 and CS05 retain earlier cuts.
 The three Larapack pages, Voyager and Voyager Hooks omit playback.
 GetPatched (CS04) simulates installation on an Ubuntu server with the signed
 repository already configured. No commands run on a live server.
+
+### Project stack stickers (36A)
+
+Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. Tap, drag or press Enter to lift a sticker. Escape closes it. Reset restores the board. Show all opens longer lists. Each project has its own pending 36A decision in /todo.
+
+Use the project's verified `tech` list in `content/projects.json`. Add short explanations in `src/stack.mjs`. Its supplemental list comes from project descriptions. Without a list, the board uses the project's existing notes and adds a separate content check. Keep the example independent of placements.
+
+Technology glyphs use [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (CC0). Concept symbols use [Lucide](https://lucide.dev/) 1.94.0 ([license](public/stack-icons-LICENSE.txt)). Both are inline SVG subsets. Brand marks belong to their owners.

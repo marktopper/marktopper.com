@@ -1,11 +1,11 @@
 // Public page composition only. Removing a placement must never retire a component.
 export const homeSections=['intro','about','source','work','explore','experience','type','writing','contact']
-export const caseSections=['hero','role','screens','screens-b','screens-c','systems','journey','files','articles']
+export const caseSections=['hero','role','screens','screens-b','screens-c','systems','stack','journey','files','articles']
 
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={
-  'copenhagen-airport':['hero','role','screens','systems','files'],
-  getpatched:['hero','releases','feed','terminal','systems','distribution','coverage','files']
+  'copenhagen-airport':['hero','role','screens','systems','stack','files'],
+  getpatched:['hero','releases','feed','terminal','systems','stack','distribution','coverage','files']
 }
 
 // Apply Classic to entire archive families, including future entries, and three standalone pages.
