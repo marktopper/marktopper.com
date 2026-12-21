@@ -37,3 +37,23 @@ footer label{max-width:100%}
 .mini{container-type:inline-size;overflow:hidden;border-radius:10px;aspect-ratio:4/3;margin-bottom:12px;background:var(--line)}
 .mini iframe{width:400cqw;height:300cqw;transform:scale(.25);transform-origin:top left;pointer-events:none;border:0}
 @media(min-width:1000px){#E404 .asset-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.task{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.task>small{display:block;color:var(--blue);font:13px monospace;margin-bottom:12px}
+.task .asset-tile{max-width:420px;margin-bottom:8px}
+.task .decision{border:0}
+.tools select,.decision select{min-height:44px}
+@media(max-width:600px){
+ .tools>*{flex:1 1 100%}
+ .decision a{flex-basis:70%}
+ .decision select{width:100%}
+}
+@media(max-width:600px){
+ body{padding-top:14px}
+ h1{margin-top:20px;font-size:36px}
+ main>p{font-size:14px;margin:8px 0}
+ nav{margin:14px 0;gap:6px}
+ nav button{flex:1 1 30%;padding:8px 3px;min-height:44px;font-size:14px}
+ .tools{gap:6px}
+ .tools select{flex:1 1 45%;width:45%;padding:8px 5px}
+ .task{padding:10px 0}
+}

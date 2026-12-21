@@ -3,7 +3,16 @@
   "outputDirectory": "dist",
   "framework": null,
   "routes": [
-    { "src": "/todo(?:/.*)?$", "status": 404 },
+    {
+      "src": "/todo(?:/.*)?$",
+      "has": [{ "type": "host", "value": { "eq": "marktopper.com" } }],
+      "status": 404
+    },
+    {
+      "src": "/todo(?:/.*)?$",
+      "has": [{ "type": "host", "value": { "eq": "www.marktopper.com" } }],
+      "status": 404
+    },
     {
       "src": "/ride(?:/(?:index\\.html)?)?$",
       "headers": { "Location": "/career/" },

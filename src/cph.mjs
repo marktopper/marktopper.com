@@ -145,7 +145,7 @@ export function casePage(props,ids){
   return `<article class="reader cph-reader" data-project-sections="${code}"${story?' data-story="'+esc(p.slug)+'" style="--title-size:'+size+'cqw"':''}>
     ${back}
     ${back?reviewTemplate({p,story,esc,code,links:reviewLinks.filter(([key])=>ids.includes(key))}):''}
-    ${back?`<nav class="story-review" aria-label="Project review"><b>${code}</b>
+    ${back?`<nav class="story-review" aria-label="Project review" data-screens="${count}" data-pending="${!!story?.pending}"><b>${code}</b>
       ${reviewLinks.filter(([key])=>ids.includes(key)).map(([,id,key])=>`<a href="#${id}">${key}</a>`).join('')}
       <span>${mediaNote}${story?.pending?' · Project details and articles needed':''}</span></nav>`:''}
     ${ids.some(id=>Object.hasOwn(stats,id)||id==='terminal')?'<script type="module" src="/getpatched-stats.js"></script>':''}

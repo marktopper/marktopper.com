@@ -1,7 +1,8 @@
 const approvalState=(()=>{
-  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname.replace(/\.$/,''))
+  const host=location.hostname.toLowerCase().replace(/\.$/,'')
+  const queueEnabled=['localhost','127.0.0.1','[::1]'].includes(host)||host.endsWith('.vercel.app')
   const storage=(page,item)=>item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key)+(item.approved?':confirmed':'')
-  const options=item=>item.choices?[['','Undecided'],...item.choices.map(code=>[code,code])]:item.url?[['','Pending'],['approve','Approve'],['replace','Replace']]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
+  const options=item=>item.check?[['','Undecided'],['approve','Approve as is'],['revise','Needs changes']]:item.choices?[['','Undecided'],...item.choices.map(code=>[code,code])]:item.url?[['','Pending'],['approve','Approve'],['replace','Replace']]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
   function read(page,item){
     try{
       const value=localStorage.getItem(storage(page,item))
@@ -18,8 +19,9 @@ const approvalState=(()=>{
       return true
     }catch{return false}
   }
-  const done=(page,item)=>item.url?read(page,item)==='approve':!!read(page,item)
-  const pending=page=>[...page.list,...page.assets].filter(item=>!done(page,item))
+  const done=(page,item)=>item.url||item.check?read(page,item)==='approve':!!read(page,item)
+  const decisions=page=>[...page.list,...(page.checks||[]),...page.assets]
+  const pending=page=>decisions(page).filter(item=>!done(page,item))
   function select(page,item,onchange){
     const input=document.createElement('select')
     input.setAttribute('aria-label','Decision for '+(item.url||page.code+' '+item.key))
@@ -53,8 +55,14 @@ const approvalState=(()=>{
     if(film)link.append('▶ Play film ↗')
     const name=document.createElement('span')
     name.textContent=film?page.code+' · '+page.title:item.kind+' · '+item.url.split('/').pop()
-    card.append(link,name,select(page,item,refresh))
+    card.append(link,name)
+    if(item.origin){
+      const source=document.createElement('small')
+      source.textContent=item.origin+(item.verified?' · Verified':item.origin==='Illustration'?' · Fallback':' · Unverified')
+      card.append(source)
+    }
+    card.append(select(page,item,refresh))
     return card
   }
-  return {local,storage,read,save,valid,done,pending,select,tile}
+  return {queueEnabled,storage,read,save,valid,done,decisions,pending,select,tile}
 })()

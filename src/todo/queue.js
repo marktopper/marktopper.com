@@ -1,8 +1,8 @@
 ;(()=>{
-  if(!approvalState.local)return
+  if(!approvalState.queueEnabled)return
   document.body.hidden=false
   const $=s=>document.querySelector(s)
-  const {pending,done,read,save,valid,storage,select,tile}=approvalState
+  const {pending,decisions,done,read,save,valid,storage,select,tile}=approvalState
   const results=$('#results'),search=$('input[type=search]'),status=$('#status'),family=$('#family')
   const variants=componentCatalog(portfolioReview)
   const node=(type,value,cls='')=>{
@@ -19,7 +19,12 @@
   const variant=v=>link(v.code+' · '+v.name+' — '+v.style,'/components/#'+v.code.replaceAll(' ','-'))
   const media=new Map(),items=new Map()
   const group=p=>p.code==='E404'?'Error pages':p.path==='/'?'Home':p.path.split('/')[1]
-  const matches=str=>str.toLowerCase().includes(search.value.trim().toLowerCase())
+  const matches=str=>{
+    const term=search.value.trim().toLowerCase()
+    return term==='verified'||term==='unverified'
+      ?str.toLowerCase().split(/\s+/).includes(term)
+      :str.toLowerCase().includes(term)
+  }
   const included=p=>!family.value||group(p)===family.value
   const accepts=finished=>status.value==='all'||finished===(status.value==='done')
   let pages,tab='Pages'
@@ -31,7 +36,7 @@
       if(option.value)option.textContent+=' · '+variants.find(v=>v.code===option.value).style
     }
     label.append(choice)
-    row.append(label,link('View local choice ↗',page.path))
+    row.append(label,link('View saved choice ↗',page.path))
     const grid=node('div','','asset-grid')
     for(const code of item.choices){
       const entry=variants.find(v=>v.code===code)
@@ -51,6 +56,24 @@
     }
     row.append(grid)
   }
+  const description=item=>[item.key,item.name,item.reason,item.url,item.origin,item.verified?'verified':item.origin?'unverified':'',item.origin==='Illustration'?'fallback':'',...(item.choices||[])].join(' ')
+  const pageText=p=>[p.code,p.title,p.path].join(' ')
+  const category=item=>item.check?'Content':item.choices?'Design':item.url?item.kind:item.added?'Add':item.reason?'Remove':'Keep'
+  function matchingSource(page,item){
+    const uses=item.url?media.get(item.url).uses:[page]
+    const matching=uses.filter(p=>included(p)&&matches(pageText(p)+' '+p.code+' '+description(item)+' '+category(item)))
+    return matching.find(p=>p.path.startsWith('/projects/')&&p.path!=='/projects/')||matching[0]
+  }
+  const filter=$('#kind')
+  let limit=40
+  function decisionLine(page,item){
+    const line=node('div','','decision')
+    const action=category(item)
+    const target=item.check?page.path+'?review=review':page.path+'?review=review#review-'+item.key
+    line.append(node('strong',action,action==='Remove'?'cut':''),link(item.key+' · '+item.name,target),select(page,item,refresh))
+    if(item.reason)line.append(node('small',item.reason))
+    return line
+  }
   function refresh(){
     const remaining=new Map(pages.map(page=>[page,pending(page)]))
     const count=pages.filter(page=>!remaining.get(page).length).length
@@ -59,20 +82,46 @@
     $('#progress').textContent=count+' of '+pages.length+' pages complete · '+(pages.length-count)+' unfinished'
     const entries=[...media.values()]
     const open=kind=>entries.filter(({page,item})=>item.kind===kind&&!done(page,item)).length
-    const totals={Pages:pages.length-count,Images:open('image'),Icons:open('icon'),Films:open('film'),Variants:variants.length}
+    const tasks=[...items.values()]
+    const outstanding=tasks.filter(({page,item})=>!done(page,item)).length
+    const totals={Pages:pages.length-count,Decisions:outstanding,Images:open('image'),Icons:open('icon'),Films:open('film'),Variants:variants.length}
     for(const button of $('nav').children){
       button.textContent=button.name+' '+totals[button.name]
       button.setAttribute('aria-pressed',String(tab===button.name))
     }
+    filter.hidden=tab!=='Decisions'
     status.hidden=tab==='Variants'
     family.hidden=tab==='Variants'
     const fragment=document.createDocumentFragment()
     let shown=0
-    if(tab==='Pages'){
+    if(tab==='Decisions'){
+      const chosen=tasks.filter(({page,item})=>{
+        const value=read(page,item)
+        const kind=category(item)
+        if(filter.value==='changes'?!['replace','revise'].includes(value):filter.value&&kind!==filter.value)return false
+        return accepts(done(page,item))&&matchingSource(page,item)
+      })
+      shown=chosen.length
+      for(const {page,item} of chosen.slice(0,limit)){
+        const row=node('section','','task')
+        const source=matchingSource(page,item)
+        row.append(node('small',source.code+' · '+source.title))
+        if(item.choices)designPicker(row,page,item)
+        else if(item.url){
+          row.append(tile(page,item,refresh),link('Review page ↗',source.path+'?review=review'))
+        }else row.append(decisionLine(page,item))
+        fragment.append(row)
+      }
+      if(shown>limit){
+        const more=node('button','Show more · '+(shown-limit)+' remaining')
+        more.onclick=()=>{limit+=40;refresh()}
+        fragment.append(more)
+      }
+    }else if(tab==='Pages'){
       for(const page of pages){
         const {code,title,path,list,assets}=page
         const todo=remaining.get(page)
-        if(!included(page)||!matches([code,title,path].join(' '))||!accepts(!todo.length))continue
+        if(!included(page)||!matches(pageText(page))&&!decisions(page).some(i=>matches(code+' '+description(i)))||!accepts(!todo.length))continue
         shown++
         const row=document.createElement('details')
         row.id=code
@@ -81,7 +130,7 @@
         const films=todo.filter(x=>x.kind==='film').length
         const images=todo.filter(x=>x.kind==='image').length
         heading.append(node('small',code),document.createTextNode(title),node('span',todo.length?
-          sections+' sections · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Set any decision to Undecided to reopen'))
+          sections+' decisions · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Set any decision to Undecided to reopen'))
         if(page.list[0]?.choices)heading.lastChild.textContent=read(page,page.list[0])||'Choose one of five designs'
         row.append(heading)
         const fill=()=>{
@@ -90,13 +139,7 @@
           const links=node('div','','links')
           links.append(link('Open page ↗',path+'?review=review'),link('Preview decisions ↗',path+'?review=proposed'))
           row.append(links)
-          for(const item of list){
-            const line=node('div','','decision')
-            const action=item.added?'Add':item.reason?'Remove':'Keep'
-            line.append(node('strong',action,action==='Remove'?'cut':''),link(item.key+' · '+item.name,path+'?review=review#review-'+item.key),select(page,item,refresh))
-            if(item.reason)line.append(node('small',item.reason))
-            row.append(line)
-          }
+          for(const item of [...(page.checks||[]),...list])row.append(decisionLine(page,item))
           if(assets.length){
             const grid=node('div','','asset-grid')
             for(const item of assets)grid.append(tile(page,item,refresh))
@@ -133,23 +176,23 @@
     }else{
       const grid=node('div','','asset-grid')
       for(const {page,item,uses} of entries){
-        if(item.kind!==tab.slice(0,-1).toLowerCase()||!accepts(done(page,item))||!uses.some(included)||
-          !matches(item.url+' '+uses.map(p=>p.title+' '+p.code).join(' ')))continue
+        if(item.kind!==tab.slice(0,-1).toLowerCase()||!accepts(done(page,item)))continue
+        const source=matchingSource(page,item)
+        if(!source)continue
         const card=tile(page,item,refresh)
-        const source=uses.find(p=>p.path.startsWith('/projects/')&&p.path!=='/projects/')||page
         if(item.kind!=='film')card.append(link(source.title,source.path+'?review=review'),node('small',uses.map(p=>p.code).join(' · ')))
         grid.append(card)
         shown++
       }
       fragment.append(grid)
     }
-    $('#help').textContent=shown+' results · '+(tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'Play a film in a new tab. Replace keeps it in the queue.':'Open an image at full size. Replace keeps it in the queue.')
+    $('#help').textContent=shown+' results · '+(tab==='Decisions'?'Each shared asset counts once. Needs changes and Replace stay open.':tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'Play a film in a new tab. Replace keeps it in the queue.':'Open an image at full size. Replace keeps it in the queue.')
     results.replaceChildren(fragment)
   }
   fetch('/todo/index.json').then(r=>r.json()).then(data=>{
     pages=data
     for(const page of pages){
-      for(const item of [...page.list,...page.assets]){
+      for(const item of decisions(page)){
         items.set(storage(page,item),{page,item})
         if(!item.url)continue
         if(!media.has(item.url))media.set(item.url,{item,page,uses:[]})
@@ -157,16 +200,17 @@
       }
     }
     for(const value of new Set(pages.map(group)))family.add(new Option(value,value))
-    for(const name of ['Pages','Images','Icons','Films','Variants']){
+    for(const name of ['Pages','Decisions','Images','Icons','Films','Variants']){
       const button=node('button',name)
       button.name=name
-      button.onclick=()=>{tab=name;status.value='open';family.value='';search.value='';refresh()}
+      button.onclick=()=>{tab=name;limit=40;filter.value='';status.value='open';family.value='';search.value='';refresh()}
       $('nav').append(button)
     }
-    for(const el of [search,status,family])el.oninput=refresh
+    for(const el of [search,status,family,filter])el.oninput=refresh
     const code=location.hash.slice(1)
     if(pages.some(p=>p.code===code)){expanded.add(code);status.value='all'}
     if(code==='films')tab='Films'
+    if(code==='decisions')tab='Decisions'
     refresh()
     document.getElementById(code)?.scrollIntoView()
     window.addEventListener('storage',refresh)

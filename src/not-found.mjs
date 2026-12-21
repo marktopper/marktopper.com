@@ -43,7 +43,7 @@ try{
 ${scene(letter)}
 ${example?'':Object.keys(designs).filter(id=>id!==letter).map(id=>'<template id="404'+id+'">'+scene(id)+'</template>').join('')+`
 <script src="/approval-state.js"></script><script>
-if(approvalState.local){
+if(approvalState.queueEnabled){
   const page=${JSON.stringify(missingPage)}
   const choice=approvalState.read(page,page.list[0])
   const template=document.getElementById(choice)

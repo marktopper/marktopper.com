@@ -37,3 +37,35 @@ test('all local content images and picture sources have approval records',()=>{
     }
   }
 })
+
+test('content gaps block completion until explicitly approved and reopen independently',()=>{
+  const values=new Map()
+  const state=runInNewContext(readFileSync('public/approval-state.js','utf8')+';approvalState',{
+    location:{hostname:'localhost'},localStorage:{getItem:key=>values.get(key),setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}
+  })
+  const html=readFileSync('dist/projects/applicator-dev/index.html','utf8')
+  const page=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
+  assert.deepEqual(page.checks.map(item=>item.key),['screenshots','details','writing'])
+  for(const item of page.checks){
+    assert.ok(state.save(page,item,'revise'))
+    assert.ok(state.pending(page).includes(item))
+    assert.ok(state.save(page,item,'approve'))
+    assert.ok(!state.pending(page).includes(item))
+    assert.ok(state.save(page,item,''))
+    assert.ok(state.pending(page).includes(item))
+  }
+})
+
+test('review queue is enabled on localhost and Vercel, blocked on both portfolio domains',()=>{
+  const {routes}=JSON.parse(readFileSync('vercel.json','utf8'))
+  for(const hostname of ['localhost','127.0.0.1','[::1]','marktopper-com-2027.vercel.app','marktopper.com','www.marktopper.com','marktopper.com.','unrelated.example']){
+    const state=runInNewContext(readFileSync('public/approval-state.js','utf8')+';approvalState',{location:{hostname}})
+    const production=['marktopper.com','www.marktopper.com'].includes(hostname.replace(/\.$/,''))
+    assert.equal(state.queueEnabled,!production&&hostname!=='unrelated.example',hostname)
+    for(const path of ['/todo','/todo/','/todo/index.json','/todo/queue.js']){
+      const blocked=routes.some(rule=>rule.status===404&&new RegExp('^'+rule.src).test(path)&&
+        (!rule.has||rule.has.some(h=>h.type==='host'&&h.value.eq===hostname.replace(/\.$/,''))))
+      assert.equal(blocked,production,path+' on '+hostname)
+    }
+  }
+})

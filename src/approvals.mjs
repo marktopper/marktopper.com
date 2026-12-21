@@ -1,7 +1,7 @@
 import {missingPage} from './not-found.mjs'
 import {parse,serializeOuter} from 'parse5'
 import {createHash} from 'node:crypto'
-import {readdirSync,readFileSync,writeFileSync,existsSync,cpSync,rmSync} from 'node:fs'
+import {readdirSync,readFileSync,writeFileSync,existsSync,cpSync} from 'node:fs'
 import {entries} from './project-icons.mjs'
 import {previewFrame} from './previews.mjs'
 import {previewSection} from './project-review.mjs'
@@ -119,6 +119,7 @@ export function buildApprovals(){
   const posts=relatedPosts(pages)
   const index=[],assets=new Map()
   const icons=new Set(entries.map(e=>e.path))
+  const iconSources=new Map(entries.map(e=>[e.path,e]))
   const playerHash=hash(['cph.js','cph.css','film.css'].map(name=>readFileSync('src/'+name,'utf8')).join('\n'))
   for(const [path,title,code] of pages){
     const file='dist'+path+'index.html'
@@ -154,6 +155,8 @@ export function buildApprovals(){
     function add(url){
       if(!existsSync('dist'+url))return
       if(!assets.has(url))assets.set(url,{url,kind:icons.has(url)?'icon':'image',hash:hash(readFileSync('dist'+url))})
+      const entry=iconSources.get(url)
+      if(entry)Object.assign(assets.get(url),{origin:entry.kind,verified:!!entry.verified})
       refs.add(url)
     }
     let source=html.split('<main')[1].split('</main>')[0]
@@ -175,6 +178,15 @@ export function buildApprovals(){
     }
     if(path==='/')for(const entry of entries.filter(e=>e.included))add(entry.path)
     const page={path,title,code,list,assets:[...refs].map(url=>assets.get(url))}
+    const review=plan&&children(children(main)[0]).find(n=>has(n,'story-review'))
+    if(review){
+      page.checks=[]
+      if(attr(review,'data-screens')==='0')page.checks.push({key:'screenshots',name:'Use illustrations without screenshots?',check:true})
+      if(attr(review,'data-pending')==='true'){
+        page.checks.push({key:'details',name:'Publish with the current project details?',check:true},
+          {key:'writing',name:'Publish without related articles?',check:true})
+      }
+    }
     const film=html.match(/<dialog class="cph-reel"[\s\S]*?<\/dialog>/)?.[0]
     if(film){
       const script=html.match(/src="(\/[\w-]+-film\.js)"/)?.[1]
@@ -195,10 +207,7 @@ export function buildApprovals(){
     if(path==='/')html=html.replace('</head>','<link rel="stylesheet" href="/approval.css"></head>')
     writeFileSync(file,html)
   }
-  if(process.env.VERCEL)rmSync('dist/todo',{recursive:true,force:true})
-  else{
-    index.unshift(missingPage)
-    cpSync('src/todo','dist/todo',{recursive:true})
-    writeFileSync('dist/todo/index.json',JSON.stringify(index))
-  }
+  index.unshift(missingPage)
+  cpSync('src/todo','dist/todo',{recursive:true})
+  writeFileSync('dist/todo/index.json',JSON.stringify(index))
 }

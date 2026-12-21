@@ -209,13 +209,17 @@ The additions use CS 29A (companion), 30A (sequence), 31A (Night Shift) and
 32A (image study). Keep their standalone previews registered in the component
 catalog. Run `node tests/project-review.cjs` against the local preview.
 
-## Local approval queue
+## Approval queue
 
 Run `npm run build` and `npm run preview`, then open
 [the review queue](http://127.0.0.1:4173/todo/). The build uses the public page
 directory, project media registry and rendered page content to identify review
-items. Component examples are references, not extra approval tasks. The queue
-is excluded from Vercel builds and routes.
+items. Component examples are references, not extra approval tasks. The [preview queue](https://marktopper-com-2027.vercel.app/todo/#decisions)
+is public on Vercel preview hosts. Both portfolio domains block the queue and
+its JSON. Only put public material in the build. Use Decisions to filter by
+section action, design, content gap, media type or requested changes. Projects
+without screenshots and those with incomplete details have content checks.
+Approve as is resolves a check. Needs changes leaves it open.
 
 Open [Films](http://127.0.0.1:4173/todo/#films) to play each project film in a new tab.
 Film decisions are independent of hero approvals. Copenhagen Airport starts approved
@@ -238,7 +242,7 @@ Run `node tests/approvals.cjs` to check the queue and all numbered pages.
 ### Missing pages
 
 [Review the five 404 designs locally](http://127.0.0.1:4173/todo/#E404).
-Choose one design to preview it on missing paths in the same local browser.
+Choose one design to preview it on missing paths in the same browser and origin.
 Return to Completed to reopen the choice. The deployed fallback stays on
 404A until a design is selected for release in `src/not-found.mjs`.
 The library keeps independent examples 404A through 404E. Test missing paths

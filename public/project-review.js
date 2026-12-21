@@ -37,7 +37,7 @@
       else container.append(section)
     }
   }
-  if(state.local){
+  if(state.queueEnabled){
     const todo=document.createElement('a')
     todo.href='/todo/#'+code
     todo.textContent='Review queue ↗'
@@ -68,6 +68,14 @@
     Object.assign(record,{target,tag,action})
   }
   records.sort((a,b)=>a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)
+  const checks=(page.checks||[]).map(item=>{
+    const label=document.createElement('label')
+    label.textContent=item.name+' '
+    const input=state.select(page,item,update)
+    label.append(input)
+    bar.after(label)
+    return {item,label,input}
+  })
   let gallery
   if(page.assets.length){
     gallery=document.createElement('details')
@@ -89,6 +97,10 @@
     bar.hidden=complete
     output.hidden=true
     bar.querySelector('b').textContent=code+' · '+remaining.length+' pending'
+    for(const {item,label,input} of checks){
+      label.hidden=!review
+      input.value=state.read(page,item)
+    }
     if(gallery){
       gallery.hidden=!review
       for(const [i,input] of [...gallery.querySelectorAll('select')].entries())input.value=state.read(page,page.assets[i])
@@ -132,6 +144,7 @@
   view.onchange=update
   bar.querySelector('button').onclick=async()=>{
     output.value=[...records.map(({item,action})=>code+' '+item.key+' — '+(state.read(page,item)||'undecided (suggest '+action+')')),
+      ...checks.map(({item})=>item.name+' — '+(state.read(page,item)||'pending')),
       ...page.assets.map(item=>item.url+' — '+(state.read(page,item)||'pending'))].join('\n')
     output.hidden=false
     output.select()
