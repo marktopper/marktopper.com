@@ -10,13 +10,13 @@ import {cphBrief} from './cph-brief.mjs'
 import {icon,projectSections} from './project-sections.mjs'
 import {projectStory} from './project-story.mjs'
 const plane='<svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="M29 14c3 0 3 4 0 4l-10 .7-9 12H7l5.5-12-8-.9L2 22H0l1-6-1-6h2l2.5 4.2 8-.9L7 1h3l9 12.3z"/></svg>'
-const device=(image,mark)=>`<div class="handset" aria-hidden="true">
+const device=(image,mark,airportSplash=false)=>`<div class="handset" aria-hidden="true">
   <div class="shell">
     ${Array.from({length:13},(_,i)=>`<div style="--z:${i-13}"></div>`).join('')}
     <div class="edge-key"></div><div class="edge-key"></div>
     <div class="glass"><div class="display">
       <img src="${image}" width="460" height="1000" alt="" fetchpriority="high">
-      <div class="splash"><span>${mark}</span></div>
+      <div class="splash">${!airportSplash ? `<span>${mark}</span>` : '<img src="/project-icons/copenhagen-airport.webp" alt="" style="position:static;width:50%;height:auto;border-radius:22%">'}</div>
     </div></div>
   </div>
 </div>`
@@ -69,7 +69,7 @@ export function casePage(props,ids){
         <div class="film-set">
           ${glow}
           <div class="film-art" aria-hidden="true"></div>
-          <div class="film-camera">${phone}</div>
+          <div class="film-camera">${story ? phone : device(esc(image),symbol,true)}</div>
           <div class="film-word" aria-hidden="true">${story?filmTitle:'Copenhagen<br>Airport'}</div>
           <div class="film-fleet" aria-hidden="true">${frames.map(([file,,card,glyph,format],i)=>{
             const src=esc(file)

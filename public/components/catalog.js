@@ -66,7 +66,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   sections[22].slice(2).forEach((style,i)=>{
     const letter=key(i)
     add(cph,'P03 20'+letter.toUpperCase(),'Product film',style,'airport-film','#film',
-      filmHints[i]+' Play or scrub to 0:08 to compare the screens.',{case:caseDefaults+letter})
+      filmHints[i]+' Watch the CPH app icon appear, then scrub to 0:08 to compare the screens.',{case:caseDefaults+letter})
   })
   add(cph,'P03 07A','Heading','Classic','airport-hero','.cph-hero','A rainbow beam follows the Play film button. Hover or focus to brighten it. Select it to watch the film and press Escape to return.')
   function project(i,hint){
