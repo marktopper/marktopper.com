@@ -47,7 +47,11 @@ export function casePage(props,ids){
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
   const firstTour=ids.find(id=>id.startsWith('screens'))
   const inline=ids.includes('film')
-  const player=()=>`<p class="sr" id="film-description">${story?'An 18-second illustrated overview of '+filmTitle+'.':'An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.'}${firstTour&&!story?' All screens are also available in the walkthrough.':''}</p>
+  const player=()=>p.slug==='getpatched'?`<p class="sr" id="film-description">An 18-second silent film. GetPatched adapts a security fix for an older Ubuntu or Debian package, publishes the build recipe, compares builds and tests installation and dependent software. Approved updates go to a signed APT repository.</p>
+    <div class="reel-player">
+      <canvas data-patch-film aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
+      ${controls}
+    </div>`:`<p class="sr" id="film-description">${story?'An 18-second illustrated overview of '+filmTitle+'.':'An 18-second silent film showing the airport app, five passenger screens, flight information and security wait times.'}${firstTour&&!story?' All screens are also available in the walkthrough.':''}</p>
       <div class="reel-player" data-cut="a">
         <div class="film-set">
           ${glow}

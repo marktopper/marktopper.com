@@ -11,7 +11,8 @@ async function verify(browser,width,colorScheme,reducedMotion){
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
-  const samples=['laravel-voyager','eupry-compliance-platform','applicator-dev','rema-1000-med-vigo-online-shop','letterstack-app']
+  const libraryCases=['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched']
+  const samples=[...libraryCases,'rema-1000-med-vigo-online-shop','letterstack-app']
   const all=!process.argv[2]&&[320,1280].includes(width)
   let count=0
   for(const {slug} of projects){
@@ -50,8 +51,19 @@ async function verify(browser,width,colorScheme,reducedMotion){
       el.value='8'
       el.dispatchEvent(new Event('input'))
     })
-    assert.equal(await page.locator('.film-fleet>*').count(),5)
-    if(reducedMotion==='reduce'){
+    if(slug==='getpatched'){
+      const film=page.locator('[data-patch-film]')
+      assert.ok(await film.isVisible())
+      const snapshot=()=>film.evaluate(canvas=>canvas.toDataURL())
+      const build=await snapshot()
+      await page.locator('.reel-controls input').evaluate(el=>{
+        el.value='18'
+        el.dispatchEvent(new Event('input'))
+      })
+      assert.notEqual(await snapshot(),build,'Delivery should differ from the build shot')
+      assert.equal(await page.locator('.reel-play').getAttribute('aria-label'),'Replay film')
+    }else assert.equal(await page.locator('.film-fleet>*').count(),5)
+    if(slug!=='getpatched'&&reducedMotion==='reduce'){
       assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
         const box=el.getBoundingClientRect()
         return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight
@@ -88,7 +100,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     })),slug+' print gallery')
     await page.emulateMedia({media:'screen'})
   }
-  for(const [index,slug] of samples.slice(0,3).entries()){
+  for(const [index,slug] of libraryCases.entries()){
     const key='CS0'+(index+1)
     await page.goto(base+'/components/#'+key,{waitUntil:'domcontentloaded'})
     const ready=()=>page.waitForFunction(k=>document.querySelector('iframe')?.dataset.ready===k,key)

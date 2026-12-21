@@ -22,7 +22,8 @@
   const splash=get('.film-camera .splash')
   const word=get('.film-word')
   const art=get('.film-art')
-  const original=word.cloneNode(true)
+  const patchFilm=get('[data-patch-film]')
+  const original=word?.cloneNode(true)
   const fleet=get('.film-fleet')
   const info=get('.film-info')
   const outro=get('.film-outro')
@@ -76,6 +77,9 @@
   }
   // The range and keyboard both seek the same five-shot timeline.
   function render(){
+    range.value=now
+    time.textContent='0:'+String(Math.floor(now)).padStart(2,'0')+' / 0:18'
+    if(patchFilm)return patchFilm.drawFrame(now,reduced.matches)
     const still=reduced.matches
     // Use the title shot as a poster while waiting for the first play.
     const poster=!playing&&now===0&&!dialog?.open
@@ -143,8 +147,6 @@
     if(t<15.6&&outro.contains(document.activeElement))range.focus({preventScroll:true})
     outro.inert=t<15.6
     outro.style.pointerEvents=t>=15.6?'auto':'none'
-    range.value=now
-    time.textContent='0:'+String(Math.floor(now)).padStart(2,'0')+' / 0:18'
   }
   function tick(stamp){
     // A media change can arrive while a frame is already queued.
