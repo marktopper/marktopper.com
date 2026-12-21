@@ -39,3 +39,6 @@ for(const file of ['components/examples/airport-board.html','fly.js','flyers.css
 for(const dir of ['flight','ride','hero-test','blog/interactive-bicycle-ride'])await rm('dist/'+dir,{recursive:true,force:true})
 await buildExamples(shell,parts)
 await writeFile('dist/components/project-icons.html',iconPage())
+
+import {buildApprovals} from './src/approvals.mjs'
+buildApprovals()

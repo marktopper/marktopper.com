@@ -1,0 +1,55 @@
+const approvalState=(()=>{
+  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname.replace(/\.$/,''))
+  const storage=(page,item)=>item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key)
+  const options=item=>item.url?[['','Pending'],['approve','Approve'],['replace','Replace']]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
+  function read(page,item){
+    try{
+      const value=localStorage.getItem(storage(page,item))
+      return options(item).some(([v])=>v===value)?value:''
+    }catch{return ''}
+  }
+  const valid=(item,value)=>options(item).some(([v])=>v===value)
+  function save(page,item,value){
+    if(!valid(item,value))return false
+    try{
+      if(value)localStorage.setItem(storage(page,item),value)
+      else localStorage.removeItem(storage(page,item))
+      return true
+    }catch{return false}
+  }
+  const done=(page,item)=>item.url?read(page,item)==='approve':!!read(page,item)
+  const pending=page=>[...page.list,...page.assets].filter(item=>!done(page,item))
+  function select(page,item,onchange){
+    const input=document.createElement('select')
+    input.setAttribute('aria-label','Decision for '+(item.url||page.code+' '+item.key))
+    for(const [v,label] of options(item))input.add(new Option(label,v))
+    input.value=read(page,item)
+    input.onchange=()=>{
+      if(!save(page,item,input.value)){
+        input.value=read(page,item)
+        alert('Could not save your decision. Check that site storage is enabled.')
+        return
+      }
+      onchange()
+    }
+    return input
+  }
+  function tile(page,item,refresh){
+    const card=document.createElement('div')
+    card.className='asset-tile'
+    const link=document.createElement('a')
+    link.href=item.url
+    link.target='_blank'
+    link.rel='noopener'
+    const image=document.createElement('img')
+    image.alt=item.url
+    image.loading='lazy'
+    image.src=item.url
+    link.append(image)
+    const name=document.createElement('span')
+    name.textContent=item.kind+' · '+item.url.split('/').pop()
+    card.append(link,name,select(page,item,refresh))
+    return card
+  }
+  return {local,storage,read,save,valid,done,pending,select,tile}
+})()

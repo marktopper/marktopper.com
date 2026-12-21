@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Review queue · Mark Topper</title>
+<link rel="stylesheet" href="/approval.css"><link rel="stylesheet" href="/todo/style.css">
+<script defer src="/review.js"></script><script defer src="/components/flight/picker.js"></script>
+<script defer src="/components/catalog.js"></script><script defer src="/approval-state.js"></script>
+<script defer src="/todo/queue.js"></script>
+</head>
+<body hidden>
+<header><a href="/"><img src="/kiln.png" width="36" height="36" alt="Portfolio"></a><b>LOCAL REVIEW</b><a href="/components/">Component library ↗</a></header>
+<main>
+<h1>Review queue</h1>
+<p id="progress" role="status">Loading pages…</p>
+<progress aria-label="Completed pages" value="0" max="1"></progress>
+<nav aria-label="Review type"></nav>
+<div class="tools">
+<input type="search" aria-label="Search" placeholder="Search by title, code or path">
+<select id="family" aria-label="Page family"><option value="">All page types</option></select>
+<select id="status" aria-label="Decision status"><option value="open">Unfinished</option><option value="done">Completed</option><option value="all">All decisions</option></select>
+</div>
+<p id="help"></p>
+<div id="results"></div>
+<footer>Decisions stay in this browser on this host. Shared images use one decision everywhere. <button id="backup">Export decisions</button> <label>Import decisions <input type="file" id="restore" accept=".json"></label></footer>
+</main></body></html>

@@ -7,7 +7,7 @@ import MarkdownIt from 'markdown-it'
 const md=new MarkdownIt({html:false})
 const read=path=>readFileSync(path,'utf8')
 const json=name=>JSON.parse(read('content/'+name+'.json'))
-const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.html'))
+const pages=readdirSync('dist',{recursive:true}).filter(s=>s.endsWith('index.html')&&s!=='todo/index.html')
 
 test('Static portfolio pages use Capsule with the Kiln logo and tab icon',()=>{
   for(const path of pages){
@@ -260,7 +260,7 @@ test('each project has a numbered review and a distinct related project',()=>{
     const [,title,other,why]=plans[slug]
     assert.ok(title&&why&&other!==slug&&plans[other],slug)
     const page=read('dist/projects/'+slug+'/index.html')
-    const template=page.split('<template id="project-plan"')[1].split('<script defer src="/project-review.js"')[0]
+    const template=page.split('<template id="project-plan"')[1].split('</main>')[0]
     assert.ok(template.includes('href="/projects/'+other+'/"'),slug)
     assert.ok(template.includes('data-number="29A"'),slug)
     assert.doesNotMatch(template,/undefined|<div class="still-grid"><\/div>/)

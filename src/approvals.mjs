@@ -1,0 +1,176 @@
+import {parse,serializeOuter} from 'parse5'
+import {createHash} from 'node:crypto'
+import {readdirSync,readFileSync,writeFileSync,existsSync,cpSync,rmSync} from 'node:fs'
+import {entries} from './project-icons.mjs'
+import {previewFrame} from './previews.mjs'
+import {previewSection} from './project-review.mjs'
+import {homeSections} from './placements.mjs'
+import MarkdownIt from 'markdown-it'
+
+const esc=new MarkdownIt().utils.escapeHtml
+const children=n=>n.childNodes.filter(c=>c.tagName)
+const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value
+const has=(n,k)=>attr(n,'class')?.split(' ').includes(k)
+const text=n=>n.value??n.childNodes.map(text).join('')
+const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
+const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14A',writing:'05D',contact:'06D'}
+const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',explore:'All projects',type:'Writing introduction'}
+const sectionNames={heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
+const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}
+const cross={
+  '/':['/open-source/','Browse the packages behind the open source story.'],
+  '/projects/':['/open-source/','Explore individual packages alongside the larger projects.'],
+  '/blog/':['/projects/','See the projects behind the writing.'],
+  '/career/':['/resume/','Compare the chapters with the employment timeline.'],
+  '/resume/':['/career/','Read the stories behind the roles.'],
+  '/security-work/':['/open-source/','Explore the wider open source collection.'],
+  '/achievements/':['/career/','Place these milestones on the career timeline.'],
+  '/open-source/':['/projects/laravel-voyager/','See the admin panel that inspired the extension system.']
+}
+const words=title=>new Set(title.toLowerCase().match(/[a-z][a-z0-9+#.]+/g)?.filter(w=>w.length>2&&!/^(developer|news|the|with|for|and|from|into|how|what|that|using|new|your|its|why|this|are|has|adds|fixes|updates|you|can|without|when|was|more)$/.test(w))||[])
+function relatedPosts(pages){
+  const posts=pages.filter(([path])=>/^\/blog\/.+\/$/.test(path)).map(([path,title])=>({path,title,tokens:words(title)}))
+  const weights=new Map()
+  for(const {tokens} of posts)for(const token of tokens)weights.set(token,(weights.get(token)||0)+1)
+  return new Map(posts.map(({path,tokens})=>[path,posts.filter(p=>p.path!==path).map(p=>({
+    ...p,score:[...p.tokens].reduce((total,w)=>total+(tokens.has(w)?Math.log(posts.length/weights.get(w)):0),0)
+  })).filter(p=>p.score>1.6).sort((a,b)=>b.score-a.score).slice(0,2)]))
+}
+
+export function suggestion(id,heading,links){
+  return previewSection({id,body:`<h2>${esc(heading)}</h2><ul>${links.map(([href,title])=>`<li><a href="${esc(href)}">${esc(title)} →</a></li>`).join('')}</ul>`})
+}
+
+// Groups refer to sibling ranges, so reviewing an article never rewrites its Markdown.
+export function sections(main,path,posts,pages){
+  const list=[],additions=[]
+  function group(key,name,parent,start,count=1,reason=''){
+    list.push({key,name,parent,start,count,reason})
+  }
+  function propose(key,id,name,links,reason,top=false){
+    list.push({key,name,id,added:true,reason,top})
+    additions.push(suggestion(id,name,links).replaceAll('href="#part-','data-destination="#part-'))
+  }
+  const nodes=children(main)
+  const reader=has(nodes[0],'reader')
+  const container=reader?nodes[0]:main
+  const body=children(container)
+  const prose=body.find(n=>has(n,'prose'))
+  const article=posts.has(path)
+  if(path==='/'){
+    for(const id of homeSections)list.push({key:homeKeys[id],id,name:homeNames[id]||id})
+  }else if(reader){
+    group('07A','Title and byline','main > .reader',body.findIndex(n=>has(n,'mono')),2)
+  }else{
+    group('07A','Heading','main',0)
+    if(!prose){
+      let i=1
+      if(has(body[i],'filters'))group('08F','Search and filters','main',i++)
+      if(has(body[i],'line'))group('08A','Career chapters','main',i,body.length-i)
+      else for(;i<body.length;i++){
+        const n=body[i]
+        if(n.tagName==='h2'){group('08B',text(n),'main',i++,2);continue}
+        group(has(n,'legacy')?'08L':has(n,'more')?'08C':has(n,'project-directory')?'08J':'08A',
+          has(n,'legacy')?'Archive':has(n,'more')?'Writing link':'Collection','main',i)
+      }
+    }
+  }
+  if(prose){
+    const els=children(prose)
+    const parent=reader?'main > .reader > .prose':'main > .prose'
+    const anchors=[]
+    const occurrences=new Map()
+    let index=0
+    for(let i=0;i<els.length;){
+      const n=els[i]
+      const next=has(n,'next')
+      let end=i+1
+      while(end<els.length&&els[end].tagName!=='h2'&&!has(els[end],'next'))end++
+      const name=next?'Next post':n.tagName==='h2'?text(n).trim():article?'Opening':'Introduction'
+      const key=next?'09N':(reader?'09A':'08A')+'-'+String(++index).padStart(2,'0')
+      group(key,next&&!article?'Next chapter':name,parent,i,end-i,next&&posts.get(path)?.length?'The topic links below are more closely related than the next post by date.':'')
+      // Display numbers may move. Bind decisions to the content, including links.
+      const digest=hash(els.slice(i,end).map(el=>serializeOuter(el)).join(''))
+      const occurrence=(occurrences.get(digest)||0)+1
+      occurrences.set(digest,occurrence)
+      list.at(-1).identity='prose-'+digest+'-'+occurrence
+      if(n.tagName==='h2')anchors.push(['#part-'+key,name])
+      i=end
+    }
+    if(article&&anchors.length>=3)propose('33A','outline','On this page',anchors,'Jump straight to a section of this article.',true)
+  }
+  if(posts.get(path)?.length)propose('34A','more-reading','Related reading',posts.get(path).map(p=>[p.path,p.title]),'Continue with posts on overlapping topics.')
+  else{
+    const fallback=article?'/blog/':path.startsWith('/career/')?'/resume/':path.startsWith('/achievements/')?'/career/':'/projects/'
+    const [href,reason]=cross[path]||[fallback,article?'Browse other posts in the writing archive.':'Continue exploring related work.']
+    propose('35A','continue-reading','Explore further',[[href,pages.find(([url])=>url===href)[1]]],reason)
+  }
+  return {list,additions}
+}
+
+export function buildApprovals(){
+  const pages=JSON.parse(readFileSync('dist/pages.json'))
+  const posts=relatedPosts(pages)
+  const index=[],assets=new Map()
+  const icons=new Set(entries.map(e=>e.path))
+  for(const [path,title,code] of pages){
+    const file='dist'+path+'index.html'
+    let html=readFileSync(file,'utf8')
+    const body=children(children(parse(html)).find(n=>n.tagName==='html')).find(n=>n.tagName==='body')
+    const main=children(body).find(n=>n.tagName==='main')
+    const plan=children(children(main)[0]).find(n=>attr(n,'id')==='project-plan')
+    const list=[]
+    if(plan){
+      for(const [id,key,reason] of JSON.parse(attr(plan,'data-plan')))list.push({id,key,reason,name:sectionNames[id]||id})
+      for(const option of children(plan.content).filter(n=>n.tagName==='template')){
+        const id=attr(children(option.content)[0],'id')
+        list.push({id,key:attr(option,'data-number'),added:true,reason:attr(option,'data-reason'),name:labels[id]})
+      }
+      if(html.includes('class="prose project-extras"'))list.push({key:'09R',name:'Resources',selector:'.project-extras'})
+      list.push({key:'09N',name:'Next project',selector:'.prose > .next'})
+      html=html.replace('<script defer src="/project-review.js"></script>','')
+    }else{
+      const data=sections(main,path,posts,pages)
+      list.push(...data.list)
+      html=html.replace('</main>',()=>'</main><template id="page-options">'+data.additions.join('')+'</template>')
+    }
+    if(new Set(list.map(x=>x.key)).size!==list.length)throw Error('Duplicate section '+path)
+    const slug=path.split('/')[2]
+    const refs=new Set()
+    function add(url){
+      if(!existsSync('dist'+url))return
+      if(!assets.has(url))assets.set(url,{url,kind:icons.has(url)?'icon':'image',hash:hash(readFileSync('dist'+url))})
+      refs.add(url)
+    }
+    let source=html.split('<main')[1].split('</main>')[0]
+    if(plan){
+      for(const entry of entries.filter(e=>e.slug===slug))add(entry.path)
+      add('/panoramas/'+slug+'.webp')
+      const backgrounds='dist/showcase/cph/backgrounds'
+      if(slug==='copenhagen-airport'&&existsSync(backgrounds)){
+        for(const file of readdirSync(backgrounds).filter(name=>/^\d{2}\.webp$/.test(name)))add('/showcase/cph/backgrounds/'+file)
+      }
+      source+=previewFrame(slug,title,'','<span></span>')+previewFrame(slug,title,'')
+    }
+    for(const [,url] of source.matchAll(/(\/(?:panoramas|previews|showcase|project-icons|work|studio|certificates)\/[\w./-]+\.(?:webp|svg|jpg|png))/g))add(url)
+    for(const [,value] of source.matchAll(/<(?:img|source)\b[^>]*?\ssrc(?:set)?="([^"]+)"/g)){
+      for(const candidate of value.split(',')){
+        const url=candidate.trim().split(/\s+/)[0]
+        if(/^\/[\w./-]+\.(?:webp|svg|jpe?g|avif|png|gif)$/i.test(url))add(url)
+      }
+    }
+    if(path==='/')for(const entry of entries.filter(e=>e.included))add(entry.path)
+    const page={path,title,code,list,assets:[...refs].map(url=>assets.get(url))}
+    index.push(page)
+    const data=JSON.stringify(page).replaceAll('<','\\u003c')
+    const scripts=`<script type="application/json" id="approval-data">${data}</script><script defer src="/approval-state.js"></script><script defer src="/project-review.js"></script>`
+    html=html.replace('</body>',()=>scripts+'</body>')
+    if(path==='/')html=html.replace('</head>','<link rel="stylesheet" href="/approval.css"></head>')
+    writeFileSync(file,html)
+  }
+  if(process.env.VERCEL)rmSync('dist/todo',{recursive:true,force:true})
+  else{
+    cpSync('src/todo','dist/todo',{recursive:true})
+    writeFileSync('dist/todo/index.json',JSON.stringify(index))
+  }
+}

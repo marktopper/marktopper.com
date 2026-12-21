@@ -124,6 +124,9 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['28A','gates','Quality gates','Expand a stage to see how Mark reviews a backport.']
   ])add('Case studies','P12 '+code,'GetPatched',title,'case-getpatched','#'+id,hint)
   const archive='Archive'
+  for(const [code,id,name] of [['33A','outline','On this page'],['34A','more-reading','Related reading'],['35A','continue-reading','Explore further']]){
+    add(archive,'CS '+code,'Suggested links',name,'proposal-'+id,'#'+id,'Follow a link to explore the next section or page.')
+  }
   variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 and all posts, achievements, career chapters and résumé roles use 07A Classic.')
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')
   variants(8,archive,'','archive-reading','P11, posts, achievements, career chapters and résumé roles use 09A Classic. Compare article typography, line length and reading surface.')

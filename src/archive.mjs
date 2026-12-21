@@ -1,3 +1,4 @@
+import {suggestion} from './approvals.mjs'
 import {proposal,previewSection} from './project-review.mjs'
 import {previewFrame} from './previews.mjs'
 import {arrow} from './home.mjs'
@@ -282,7 +283,7 @@ function archiveFrame(home){
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
     const layout=classic?` data-classic="${classic}" data-heading="a" data-layout="a"`:''
-    return head+'<main id="main"'+layout+'>'+body+'</main>'+(footer?directoryFooter:'')+scripts
+    return head.replace('</head>','<link rel="stylesheet" href="/approval.css"></head>')+'<main id="main"'+layout+'>'+body+'</main>'+(footer?directoryFooter:'')+scripts
   }
 }
 
@@ -421,6 +422,14 @@ export function archiveExamples(shell){
       link('/components/examples/transition.html','← Projects')),{footer:false})
   }
 
+  for(const [id,title,links] of [
+    ['outline','On this page',[['#part-one','The request'],['#part-two','The decision']]],
+    ['more-reading','Related reading',articles.slice(0,2).map(p=>[route('blog',p),p.title])],
+    ['continue-reading','Explore further',[['/projects/','Projects']]]
+  ]){
+    const sample=id==='outline'?'<h2 id="part-one">The request</h2><p>What does the agent need?</p><h2 id="part-two">The decision</h2><p>Who can approve the request?</p>':''
+    docs['proposal-'+id]=frame('<article class="reader">'+suggestion(id,title,links)+sample+'</article>',{footer:false})
+  }
   for(const slug of ['hackeros','cloudcollect','eventcloud']){
     const media=examples[slug].images
     for(const option of proposal(slug,media,esc).additions){

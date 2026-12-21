@@ -208,3 +208,24 @@ tour layout, breakdown heading, companion slug and reason for the connection.
 The additions use CS 29A (companion), 30A (sequence), 31A (Night Shift) and
 32A (image study). Keep their standalone previews registered in the component
 catalog. Run `node tests/project-review.cjs` against the local preview.
+
+## Local approval queue
+
+Run `npm run build` and `npm run preview`, then open
+[the review queue](http://127.0.0.1:4173/todo/). The build uses the public page
+directory, project media registry and rendered page content to identify review
+items. Component examples are references, not extra approval tasks. The queue
+is excluded from Vercel builds and routes.
+
+Review every section with Keep or Remove. Approve an image or icon once across
+all pages that reference it. Replace flags it for follow-up. A new asset at the
+same URL has a different content fingerprint and requires a fresh decision.
+When nothing remains pending, the page displays the chosen sections and hides
+the review controls. In Completed, change any decision back to Undecided or
+Pending to reopen it. The Variants tab opens live examples and does not add
+approval requirements.
+
+Use the same browser and origin throughout. Local storage on localhost,
+127.0.0.1 and Vercel is separate. Export a JSON backup before clearing site
+storage. Decisions are browser previews, not edits to published source.
+Run `node tests/approvals.cjs` to check the queue and all numbered pages.

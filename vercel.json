@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "framework": null,
   "routes": [
+    { "src": "/todo(?:/.*)?$", "status": 404 },
     {
       "src": "/ride(?:/(?:index\\.html)?)?$",
       "headers": { "Location": "/career/" },

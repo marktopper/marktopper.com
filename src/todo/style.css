@@ -1,0 +1,35 @@
+:root{color-scheme:dark;--ink:#f7f6f1;--surface:#172236;--line:#344054;--muted:#a9b5c8;--blue:#b2ccff;background:#0d1625;color:var(--ink);font:16px/1.5 system-ui}
+*{box-sizing:border-box}
+body{max-width:1120px;padding:24px clamp(16px,4vw,48px);margin:auto}
+header,nav,.tools,.links,.decision,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{font:600 12px monospace;letter-spacing:.08em}
+header a:last-child{margin-left:auto}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.07em;margin:40px 0 0;line-height:1.04}
+p,footer{color:var(--muted)}
+progress{width:100%;height:8px;display:block;accent-color:#71dfb6}
+nav{margin:30px 0 20px;gap:8px}
+input,button,select{font:inherit;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 14px;max-width:100%;min-width:0}
+input[type=search]{flex:1 1 270px}
+button,summary,select{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#101827}
+button:hover,select:hover{border-color:var(--blue)}
+details{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+summary{font-size:clamp(17px,2vw,21px);line-height:1.35;letter-spacing:-.025em}
+summary small{display:inline-block;margin-right:12px;color:var(--blue);font:13px monospace}
+summary span{display:block;color:var(--muted);font:14px/1.5 system-ui;margin:6px 0 0 24px;letter-spacing:0}
+details[open] summary{margin-bottom:20px}
+.links{margin:12px 0}
+.decision{padding:10px 0;border-top:1px solid var(--line)}
+.decision a{flex:1 1 190px}
+.decision small{color:var(--muted);flex-basis:100%}
+.decision strong{color:#8fdbbb;font-size:13px}
+.decision strong.cut{color:#ffa7a9}
+.asset-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr))}
+.asset-tile{background:var(--surface);border-radius:16px;padding:14px}
+.asset-tile img{height:170px}
+.asset-tile small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:30px;font-size:14px}
+footer label{max-width:100%}
+:focus-visible{outline:3px solid #ffc96a;outline-offset:3px}

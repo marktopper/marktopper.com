@@ -664,52 +664,6 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 
 .gp-console[data-waiting] code span:not(:first-child){opacity:0}
 
-/* Section proposals are mounted on preview hosts only. */
-.plan-bar,.plan-tag{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;font:500 14px/1.45 system-ui}
-.plan-bar{background:var(--tint);padding:14px 18px;border-radius:16px;margin-block:16px}
-.plan-bar b{margin-right:auto}
-.plan-bar details,.plan-bar textarea{width:100%}
-.plan-bar textarea{height:12em;color:inherit;background:var(--surface)}
-.plan-bar summary{cursor:pointer}
-.plan-bar details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;padding-block:16px}
-.plan-bar details a{color:var(--blue)}
-.plan-bar button,.plan-bar select,.plan-tag select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;min-height:40px;padding:6px 12px;cursor:pointer}
-.plan-tag{margin:36px 0 12px;scroll-margin-top:120px;color:var(--muted)}
-.plan-tag b,.project-option small{font:600 12px/1.5 monospace;letter-spacing:.045em;text-transform:uppercase}
-.plan-tag span{flex:1 1 270px}
-.plan-tag[data-action=Remove],[data-plan-grid=Remove]{--signal:#ff565c}
-.plan-tag[data-action=Add],[data-plan-grid=Add]{--signal:#47e6a1}
-.plan-tag:not([data-action=Keep]){
-  padding:12px 16px;color:#fff;background-color:#080d14;border-radius:14px;
-  background-image:linear-gradient(90deg,#080d14 20%,#080d14aa),linear-gradient(var(--signal) 1px,transparent 1px),linear-gradient(90deg,var(--signal) 1px,transparent 1px);
-  background-size:auto,36px 36px,36px 36px
-}
-.plan-tag:not([data-action=Keep]) b{color:var(--signal);background:#080d14;padding:4px}
-.plan-tag select{background:#101820;color:white;border-color:var(--signal)}
-@media screen{
-  .plan-hidden{display:none!important}
-  :is([data-plan-grid=Remove],[data-plan-grid=Add]){
-    position:relative;outline:1px solid var(--signal);outline-offset:3px;isolation:isolate
-  }
-  :is([data-plan-grid=Remove],[data-plan-grid=Add])::after{
-    content:'';position:absolute;inset:0;pointer-events:none;z-index:8;opacity:.16;border-radius:inherit;
-    background-image:linear-gradient(var(--signal) 1px,transparent 1px),linear-gradient(90deg,var(--signal) 1px,transparent 1px);
-    background-size:56px 56px
-  }
-}
-.project-option{margin:3cqw 0 6cqw;padding:4cqw;border:0;border-radius:22px;background:var(--tint);overflow:hidden}
-.project-option h2,.companion-link strong{display:block;font-size:clamp(28px,4.4cqw,65px);letter-spacing:-.05em;line-height:1.04;margin:0 0 .6em}
-.project-option p,.companion-link{font-size:clamp(17px,1.65cqw,23px);line-height:1.5}
-.project-option small{display:block;color:var(--blue);margin-bottom:14px}
-.project-option ol,.still-grid,.companion-link{display:grid;gap:3cqw;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
-.project-option ol{list-style:none;padding:0}
-.project-option li{display:block;border-top:1px solid var(--line);padding:22px 0 0}
-.project-option h3{font-size:clamp(22px,2.4cqw,36px);margin:0 0 12px}
-.sequence-tech{color:var(--muted)}
-.project-option img{display:block;width:100%;border-radius:14px;margin-bottom:12px}
-.still-grid img{max-height:58vh;object-fit:contain;background:#090e18}
-.companion-link{align-items:center}
-.companion-link img{margin:0;aspect-ratio:1.8;object-fit:cover}
 #night-shift{color:white;background:linear-gradient(90deg,#040c17 10%,#040c17ee 37%,#040c1700 80%),url('/showcase/hackeros/lift.webp') 5vw 46% / cover no-repeat,#040c17}
 .night-copy{max-width:48%}
 .night-copy :is(a,small){color:#7dffdb}
@@ -723,5 +677,3 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
   .plan-tag span{order:3}
   .project-option{padding:6cqw}
 }
-@media print{.plan-tag,.plan-bar,.cph-reader .project-option{display:none!important}}
-.plan-tag[data-action=Keep] select{margin-left:auto;background:var(--surface);color:var(--ink);border-color:var(--line)}
