@@ -274,7 +274,8 @@ function archiveFrame(home){
   const mixer=home.slice(home.indexOf('<aside aria-label="Layout mixer"'),home.indexOf('</aside>')+8)
   const scripts=`${mixer}<script>${archiveScript}</script><script defer src="/motion.js"></script></body></html>`
   return (body,{caseStudy=false,footer=true,classic}={})=>{
-    const caseShell=body.includes('data-patch-film')?shell.replace('</head>','<script defer src="/getpatched-film.js"></script></head>'):shell
+    const film=body.includes('data-hackeros-film')?'hackeros':body.includes('data-patch-film')?'getpatched':null
+    const caseShell=film?shell.replace('</head>',`<script defer src="/${film}-film.js"></script></head>`):shell
     const pageHead=caseStudy?
       caseShell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
@@ -419,7 +420,7 @@ export function archiveExamples(shell){
       link('/components/examples/transition.html','← Projects')),{footer:false})
   }
 
-  for(const slug of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched']){
+  for(const slug of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros']){
     const p=project(slug)
     const body=casePage({p,articles,date,route,esc,item:examples[slug],back:'',next:'',
       code:codes[route('projects',p)],caption:captions[slug],details:projectBody(p)},

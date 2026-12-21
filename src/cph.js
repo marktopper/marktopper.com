@@ -22,7 +22,7 @@
   const splash=get('.film-camera .splash')
   const word=get('.film-word')
   const art=get('.film-art')
-  const patchFilm=get('[data-patch-film]')
+  const canvasFilm=get('[data-patch-film],[data-hackeros-film]')
   const original=word?.cloneNode(true)
   const fleet=get('.film-fleet')
   const info=get('.film-info')
@@ -79,7 +79,7 @@
   function render(){
     range.value=now
     time.textContent='0:'+String(Math.floor(now)).padStart(2,'0')+' / 0:18'
-    if(patchFilm)return patchFilm.drawFrame(now,reduced.matches)
+    if(canvasFilm)return canvasFilm.drawFrame(now,reduced.matches)
     const still=reduced.matches
     // Use the title shot as a poster while waiting for the first play.
     const poster=!playing&&now===0&&!dialog?.open

@@ -11,7 +11,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
-  const libraryCases=['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched']
+  const libraryCases=['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros']
   const samples=[...libraryCases,'rema-1000-med-vigo-online-shop','letterstack-app']
   const all=!process.argv[2]&&[320,1280].includes(width)
   let count=0
@@ -61,19 +61,33 @@ async function verify(browser,width,colorScheme,reducedMotion){
       el.value='8'
       el.dispatchEvent(new Event('input'))
     })
-    if(slug==='getpatched'){
-      const film=page.locator('[data-patch-film]')
+    if(patched||slug==='hackeros'){
+      const film=page.locator(patched?'[data-patch-film]':'[data-hackeros-film]')
       assert.ok(await film.isVisible())
       const snapshot=()=>film.evaluate(canvas=>canvas.toDataURL())
+      if(slug==='hackeros'&&reducedMotion==='reduce'){
+        await page.locator('.reel-play').click()
+        const frameAt=async t=>{
+          await page.locator('.reel-controls input').evaluate((el,time)=>{
+            el.value=time
+            el.dispatchEvent(new Event('input'))
+          },t)
+          return snapshot()
+        }
+        for(const [a,b] of [[1,3.3],[4,5],[5.5,7],[9,11],[12,14],[15,17]]){
+          assert.ok(await frameAt(a)===await frameAt(b),'Still shot at '+a)
+        }
+        await frameAt(10)
+      }
       const build=await snapshot()
       await page.locator('.reel-controls input').evaluate(el=>{
         el.value='18'
         el.dispatchEvent(new Event('input'))
       })
-      assert.notEqual(await snapshot(),build,'Delivery should differ from the build shot')
+      assert.notEqual(await snapshot(),build,'Closing frame should differ from the middle shot')
       assert.equal(await page.locator('.reel-play').getAttribute('aria-label'),'Replay film')
     }else assert.equal(await page.locator('.film-fleet>*').count(),5)
-    if(slug!=='getpatched'&&reducedMotion==='reduce'){
+    if(!patched&&slug!=='hackeros'&&reducedMotion==='reduce'){
       assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
         const box=el.getBoundingClientRect()
         return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight

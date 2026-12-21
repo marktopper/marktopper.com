@@ -175,6 +175,8 @@ test('every project uses the complete case study, with airport-specific footage 
       assert.equal(credits.length,5,path)
       assert.ok(credits.every(match=>match[1].includes(disclosures[p.slug])),path)
     }
+    assert.equal(body.includes('data-hackeros-film'),p.slug==='hackeros')
+    assert.equal(body.includes('src="/hackeros-film.js"'),p.slug==='hackeros')
     assert.equal(body.includes('data-patch-film'),p.slug==='getpatched')
     assert.equal(body.includes('src="/getpatched-film.js"'),p.slug==='getpatched')
     if(p.slug==='copenhagen-airport')continue
