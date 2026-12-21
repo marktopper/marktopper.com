@@ -12,8 +12,8 @@ async function verify(browser){
   assert.equal(await page.locator('.choices button:visible').count(),0)
   const frame=page.locator('.preview-frame').first()
   const card=page.locator('.work-preview').first()
-  assert.equal(await page.locator('.work-previews img[src]').count(),10)
-  assert.equal(await page.locator('.work-preview:visible').count(),7)
+  assert.equal(await page.locator('.work-previews img[src]').count(),9)
+  assert.equal(await page.locator('.work-preview:visible').count(),6)
   assert.equal(await page.getAttribute('#work','data-layout'),'g')
   await page.click('#close')
   await page.mouse.move(5,5)
@@ -73,8 +73,8 @@ async function verify(browser){
     await item.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
     const moves=await item.locator('.preview-track').count()>0
     const slug=await item.getAttribute('data-project')
-    if(['sir','hackeros','testparity','vulns-cc','mathphp','laravel-voyager'].includes(slug)){
-      const file=slug==='laravel-voyager'?'voyager':slug
+    if(slug==='sir'){
+      const file=slug
       assert.equal(moves,false,slug)
       assert.equal(await item.locator('img').getAttribute('src'),'/previews/'+file+'.webp')
       assert.ok(await item.locator('img').evaluate(img=>
@@ -140,11 +140,11 @@ async function verify(browser){
     await phone.waitForURL(u=>u.pathname==='/projects/copenhagen-airport/'&&u.searchParams.get('mix')?.[2]===key)
   }
   await phone.goto(base+'/#work')
-  const last=phone.locator('[data-project="laravel-voyager"].work-preview')
+  const last=phone.locator('[data-project="getpatched"].work-preview')
   await last.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
-  await phone.waitForSelector('[data-project="laravel-voyager"].in-view')
+  await phone.waitForSelector('[data-project="getpatched"].in-view')
   await last.tap()
-  await phone.waitForURL(u=>u.pathname==='/projects/laravel-voyager/')
+  await phone.waitForURL(u=>u.pathname==='/projects/getpatched/')
   assert.deepEqual(errors,[])
   console.log('Grid, expansion, edge scrolling, keyboard, touch, theme, reduced motion and saved project links passed')
 }

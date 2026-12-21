@@ -200,7 +200,7 @@ test('selected work cards use local media and link to project pages',()=>{
   const slugs=[...gallery.matchAll(/href="\/projects\/([^/]+)\/"/g)].map(m=>m[1])
   const expected=[
     'outcall','copenhagen-airport','rema-1000-med-vigo-online-shop',
-    'shipper','sir','getpatched','laravel-voyager'
+    'shipper','sir','getpatched'
   ]
   assert.deepEqual([...gallery.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]),expected)
   assert.deepEqual(slugs,expected)
@@ -208,11 +208,11 @@ test('selected work cards use local media and link to project pages',()=>{
   assert.ok(readFileSync('dist/components/examples/home-work.html','utf8').includes(gallery))
   for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
   const screenshots=[...gallery.matchAll(/src="([^"]+)"/g)]
-  assert.equal(screenshots.length,10)
+  assert.equal(screenshots.length,9)
   for(const [,path] of screenshots)assert.ok(statSync('dist'+path).size>0)
   const directory=readFileSync('dist/projects/index.html','utf8')
   assert.match(directory,/data-project-list/)
-  for(const slug of ['brawl-dots-to','mathphp','dots-to','hackeros','vulns-cc','testparity']){
+  for(const slug of ['laravel-voyager','brawl-dots-to','mathphp','dots-to','hackeros','vulns-cc','testparity']){
     assert.ok(directory.includes('href="/projects/'+slug+'/"'),slug)
   }
   const samples=readFileSync('dist/components/examples/archive-projects.html','utf8')
