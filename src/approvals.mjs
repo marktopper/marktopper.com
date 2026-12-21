@@ -121,7 +121,11 @@ export function buildApprovals(){
     const plan=children(children(main)[0]).find(n=>attr(n,'id')==='project-plan')
     const list=[]
     if(plan){
-      for(const [id,key,reason] of JSON.parse(attr(plan,'data-plan')))list.push({id,key,reason,name:sectionNames[id]||id})
+      for(const [id,key,reason] of JSON.parse(attr(plan,'data-plan'))) {
+        const item={id,key,reason,name:sectionNames[id]||id}
+        if(code==='P03'&&['07A','12D','13A','15A','09E'].includes(key))item.approved=true
+        list.push(item)
+      }
       for(const option of children(plan.content).filter(n=>n.tagName==='template')){
         const id=attr(children(option.content)[0],'id')
         list.push({id,key:attr(option,'data-number'),added:true,reason:attr(option,'data-reason'),name:labels[id]})

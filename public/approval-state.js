@@ -1,10 +1,11 @@
 const approvalState=(()=>{
   const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname.replace(/\.$/,''))
-  const storage=(page,item)=>item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key)
+  const storage=(page,item)=>item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key)+(item.approved?':confirmed':'')
   const options=item=>item.url?[['','Pending'],['approve','Approve'],['replace','Replace']]:[['','Undecided'],['keep','Keep'],['remove','Remove']]
   function read(page,item){
     try{
       const value=localStorage.getItem(storage(page,item))
+      if(value===null&&item.approved)return 'keep'
       return options(item).some(([v])=>v===value)?value:''
     }catch{return ''}
   }
@@ -12,7 +13,7 @@ const approvalState=(()=>{
   function save(page,item,value){
     if(!valid(item,value))return false
     try{
-      if(value)localStorage.setItem(storage(page,item),value)
+      if(value||item.approved)localStorage.setItem(storage(page,item),value)
       else localStorage.removeItem(storage(page,item))
       return true
     }catch{return false}

@@ -104,7 +104,7 @@ async function verify(browser){
     const landscape=await browser.newPage({viewport:{width,height:320},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
     await landscape.goto(base+'/projects/copenhagen-airport/?edit=1')
     const links=landscape.locator('.story-review a')
-    assert.equal(await links.count(),9)
+    assert.equal(await links.count(),5)
     await links.first().evaluate(el=>el.parentElement.scrollIntoView({block:'center'}))
     await links.first().focus()
     for(const [index,link] of (await links.all()).entries()){

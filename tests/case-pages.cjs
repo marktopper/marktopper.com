@@ -23,7 +23,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     const patched=slug==='getpatched'
     await page.waitForSelector(patched?'html.ready #releases':'html.ready .cph-tour.enhanced',{state:'attached'})
     assert.equal(await page.getAttribute('.cph-reader','data-project-sections'),codes[path])
-    assert.equal(await page.locator('.enhanced.cph-tour').count(),patched?0:3)
+    assert.equal(await page.locator('.enhanced.cph-tour').count(),patched?0:slug==='copenhagen-airport'?1:3)
     const result=await page.evaluate(()=>{
       const broken=[...document.querySelectorAll('img')].filter(el=>el.complete&&!el.naturalWidth)
       const over=[...document.querySelectorAll('.case-stages strong,.case-badges span,.case-tiles button,h1,.cph-deck h3,.file-note,.tour-controls')].filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3)

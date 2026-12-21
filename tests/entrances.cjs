@@ -73,7 +73,7 @@ async function verify(browser){
 
   // Loading at a fragment must leave skipped reveals available for scrolling up.
   // Test the public layout. The preview launcher covers the tour button at this scroll offset.
-  await page.goto(base+'/projects/copenhagen-airport/?edit=0#articles')
+  await page.goto(base+'/projects/outcall/?edit=0#articles')
   await started('#articles h2','appear')
   await untouched('.cph-copy h1,.hero-product .handset,.case-stages>div')
   await scroll('.case-journey h2 svg',545)

@@ -20,21 +20,21 @@ async function run(browser){
   assert.equal(await page.locator('#sections option').count(),0)
   assert.equal(await page.locator('#airport-bg').count(),0)
   const tours=page.locator('.cph-tour')
-  assert.deepEqual(await tours.evaluateAll(els=>els.map(el=>el.dataset.layout)),['a','b','c'])
+  assert.deepEqual(await tours.evaluateAll(els=>els.map(el=>el.dataset.layout)),['a'])
   const selected=()=>page.locator('.capture[aria-current=true]').evaluateAll(els=>els.map(el=>el.closest('figure').dataset.step))
-  assert.deepEqual(await selected(),['0','2','4'])
+  assert.deepEqual(await selected(),['0'])
   for(const tour of await tours.all()){
     await tour.locator('.tour-controls>button:last-child').press('Enter')
   }
-  assert.deepEqual(await selected(),['1','3','0'])
+  assert.deepEqual(await selected(),['1'])
   assert.equal(await buttons.count(),0)
   assert.equal(await page.getAttribute('#directory','data-layout'),'f')
-  assert.deepEqual(await selected(),['1','3','0'])
-  assert.equal(await page.locator('#articles a').count(),3)
+  assert.deepEqual(await selected(),['1'])
+  assert.equal(await page.locator('#articles a').count(),0)
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const list=await page.inputValue('#link')
-  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 13B','P03 13C','P03 15A','P03 BG08','P03 11B','P03 05A','P03 09E'])assert.ok(list.includes(code),code)
+  for(const code of ['18B','P01 05D','P03 07A','P03 12D','P03 13A','P03 15A','P03 BG08','P03 09E'])assert.ok(list.includes(code),code)
   const link=list.split('\n').at(-1)
   assert.equal(new URL(link).searchParams.get('case'),'daaba')
   await page.evaluate(()=>localStorage.clear())
@@ -49,8 +49,7 @@ async function run(browser){
   for(const key of 'abcdef'){
     await page.goto(project+'?theme='+(key==='b'?'dark':'light')+'&case='+key+'c'+key+'cc&mix=fegaddeaeaaaaaab')
     assert.equal(await page.getAttribute('main','data-heading'),'a')
-    assert.equal(await page.getAttribute('#journey','data-layout'),'b')
-    assert.equal(await page.getAttribute('#articles','data-layout'),'a')
+    assert.equal(await page.locator('#journey,#articles').count(),0)
     assert.equal(await page.getAttribute('#role','data-layout'),'d')
     assert.equal(await page.getAttribute('#systems','data-layout'),'a')
     await page.locator('.case-tiles button').last().press('Enter')
@@ -252,7 +251,7 @@ async function run(browser){
   await page.goto(project+'?case=bbbbb&theme=dark')
   await page.emulateMedia({media:'print'})
   for(const id of ['.hero-product','.tour-controls','.cph-actions'])assert.equal(await page.isVisible(id),false)
-  for(const id of ['.case-badges span','#journey strong']){
+  for(const id of ['.case-badges span']){
     assert.equal(await page.locator(id).first().evaluate(el=>getComputedStyle(el).color),'rgb(0, 0, 0)')
   }
   await page.emulateMedia({media:'screen'})
@@ -274,7 +273,7 @@ async function run(browser){
   assert.equal(await fallback.getAttribute('#role','data-layout'),'d')
   assert.equal(await fallback.getAttribute('#role img','src'),'/showcase/cph/backgrounds/08.webp')
   assert.equal(await fallback.locator('.case-tiles p:visible').count(),6)
-  assert.equal(await fallback.locator('#articles a:visible').count(),3)
+  assert.equal(await fallback.locator('#articles a:visible').count(),0)
   assert.ok(await fallback.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   console.log('Legacy logo links, project codes, shared state, layouts, orbit controls and static content passed')
 }

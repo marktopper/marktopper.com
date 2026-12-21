@@ -104,8 +104,8 @@
       if(item.id==='heading'&&template){
         for(const credit of root.querySelectorAll(':scope > .cph-credit,:scope > .story-credit'))credit.classList.toggle('plan-hidden',hide)
       }
-      target.dataset.planGrid=review?action:''
-      tag.hidden=!review
+      target.dataset.planGrid=review&&!item.approved?action:''
+      tag.hidden=!review||(item.approved&&value==='keep')
     }
     for(const link of root.querySelectorAll('#outline li a')){
       link.parentElement.hidden=hidden.has(link.hash.slice(1))

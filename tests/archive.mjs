@@ -158,6 +158,7 @@ test('every project uses the complete case study, with airport-specific footage 
     }
     let last=-1
     const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e','articles']:
+      p.slug==='copenhagen-airport'?['heading','role','screens','systems','reading','reading-e']:
       ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
     for(const id of order){
       const token='id="'+id+'"'
@@ -168,7 +169,7 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.match(body,/class="story-review"/,path)
     const captures=(body.match(/class="capture"/g)||[]).length
     const gallerySizes={'laravel-voyager':4,'ai-mastery':4,sorgen:3,meal4u:3,'sms-frl':3,uptimemonitor:4,hackeros:3}
-    assert.equal(captures,patched?0:10+(gallerySizes[p.slug]||5),path)
+    assert.equal(captures,patched?0:p.slug==='copenhagen-airport'?5:10+(gallerySizes[p.slug]||5),path)
     assert.equal(body.match(/class="file-note"/g)?.length,4,path)
     assert.doesNotMatch(body,/class="brief-details"|Technical details &amp; milestones|href="#technical"/,path)
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
@@ -193,8 +194,11 @@ test('every project uses the complete case study, with airport-specific footage 
   const html=read('dist/'+airport)
   assert.doesNotMatch(html,/class="reel-hero"|id="film"/)
   assert.match(html,/<dialog class="cph-reel"[^>]*>[\s\S]*class="reel-player"/)
-  assert.equal(html.match(/class="capture"/g)?.length,15)
-  for(const id of ['screens','screens-b','screens-c','reading','reading-e']){
+  assert.equal(html.match(/class="capture"/g)?.length,5)
+  assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles|companion)"/)
+  const data=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
+  assert.deepEqual(data.list.filter(i=>i.approved).map(i=>i.key),['07A','12D','13A','15A','09E'])
+  for(const id of ['screens','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)
   }
   assert.ok(html.includes('Backend &amp; Infrastructure Engineer · Novasa Interactive'))
@@ -261,6 +265,10 @@ test('each project has a numbered review and a distinct related project',()=>{
     assert.ok(title&&why&&other!==slug&&plans[other],slug)
     const page=read('dist/projects/'+slug+'/index.html')
     const template=page.split('<template id="project-plan"')[1].split('</main>')[0]
+    if(slug==='copenhagen-airport'){
+      assert.ok(!template.includes('data-number="29A"'))
+      continue
+    }
     assert.ok(template.includes('href="/projects/'+other+'/"'),slug)
     assert.ok(template.includes('data-number="29A"'),slug)
     assert.doesNotMatch(template,/undefined|<div class="still-grid"><\/div>/)

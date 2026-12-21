@@ -12,8 +12,18 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       await page.goto(base+'/projects/'+slug+'/?review=review',{waitUntil:'domcontentloaded'})
       const view=page.locator('.plan-bar select')
       assert.equal(await view.inputValue(),'review')
-      assert.ok(await page.isVisible('#companion'),slug)
-      assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
+      assert.equal(await page.isVisible('#companion'),slug!=='copenhagen-airport',slug)
+      if(slug==='copenhagen-airport'){
+        for(const width of [390,820,961,1100,1440]){
+          await page.setViewportSize({width,height:860})
+          await page.waitForSelector('#systems.is-orbit')
+          for(const selector of ['#systems','.case-tiles','.case-caption']){
+            const box=await page.locator(selector).boundingBox()
+            assert.ok(Math.abs(box.x+box.width/2-width/2)<2,selector+' at '+width)
+          }
+        }
+        await page.setViewportSize({width:360,height:800})
+      }else assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
       if(slug==='hackeros'){
         assert.ok(await page.isVisible('#night-shift'))
         await page.selectOption('[aria-label="Decision for P13 13A"]','keep')
@@ -36,7 +46,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       assert.equal(await page.locator('.plan-tag:visible').count(),0)
       if(slug==='applicator-dev')assert.ok(await page.isHidden('#reading-e'))
       for(const id of cuts)assert.ok(await page.isHidden('#'+id),slug+' '+id)
-      assert.ok(await page.isVisible('#companion'),slug)
+      assert.equal(await page.isVisible('#companion'),slug!=='copenhagen-airport',slug)
       const explore=page.locator('.cph-actions a')
       if(await explore.isVisible())assert.ok(await page.isVisible(await explore.getAttribute('href')),slug)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug)

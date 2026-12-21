@@ -11,6 +11,7 @@ export function proposal(slug,media,esc){
   const companion=bySlug.get(other)
   const cuts={}
   const additions=[]
+  if(slug==='copenhagen-airport')return {cuts,additions}
   const add=(code,id,after,reason,body)=>additions.push({code,id,after,reason,body})
   const beta=slug==='hackeros',pending=slug==='applicator-dev'
   if(layout==='none'){
