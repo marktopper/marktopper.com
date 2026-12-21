@@ -35,7 +35,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),9)
+    assert.equal(await page.locator('.story-review a').count(),patched?8:9)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const centered=()=>page.evaluate(()=>{
       const center=selector=>{
@@ -64,7 +64,10 @@ async function verify(browser,width,colorScheme,reducedMotion){
     if(patched||slug==='hackeros'){
       const film=page.locator(patched?'[data-patch-film]':'[data-hackeros-film]')
       assert.ok(await film.isVisible())
-      const snapshot=()=>film.evaluate(canvas=>canvas.toDataURL())
+      const snapshot=()=>film.evaluate(canvas=>{
+        const layers=[...canvas.parentElement.querySelectorAll('canvas')]
+        return layers.map(layer=>layer.style.cssText+layer.toDataURL()).join('|')
+      })
       if(slug==='hackeros'&&reducedMotion==='reduce'){
         await page.locator('.reel-play').click()
         const frameAt=async t=>{
@@ -74,8 +77,16 @@ async function verify(browser,width,colorScheme,reducedMotion){
           },t)
           return snapshot()
         }
+        await frameAt(2.3)
+        const panel=page.locator('[data-hackeros-film] + canvas')
+        assert.ok(await panel.isVisible())
+        assert.equal(await panel.evaluate(el=>getComputedStyle(el).opacity),'1')
+        let previous
         for(const [a,b] of [[1,3.3],[4,5],[5.5,7],[9,11],[12,14],[15,17]]){
-          assert.ok(await frameAt(a)===await frameAt(b),'Still shot at '+a)
+          const shot=await frameAt(a)
+          assert.ok(shot!==previous,'New shot at '+a)
+          assert.ok(shot===await frameAt(b),'Still shot at '+a)
+          previous=shot
         }
         await frameAt(10)
       }
@@ -117,7 +128,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.locator('.file-nav button').last().click()
     assert.equal(await page.locator('.file-nav span').textContent(),'02 / 04')
     assert.equal(await page.locator('.brief-details').count(),0)
-    assert.equal(await page.locator('#articles a').count(),slug==='applicator-dev'?1:3)
+    assert.equal(await page.locator('#articles a').count(),patched?0:slug==='applicator-dev'?1:3)
     if(patched){
       const choice=page.locator('#coverage select')
       await choice.selectOption({index:1})
