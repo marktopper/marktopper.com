@@ -49,6 +49,7 @@ export function casePage(props,ids){
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
   const firstTour=ids.find(id=>id.startsWith('screens'))
   const inline=ids.includes('film')
+  const exploreTarget=firstTour||ids.find(id=>id==='releases')
   const player=()=>p.slug==='getpatched'?`<p class="sr" id="film-description">An 18-second silent film. GetPatched adapts a security fix for an older Ubuntu or Debian package, publishes the build recipe, compares builds and tests installation and dependent software. Approved updates go to a signed APT repository.</p>
     <div class="reel-player">
       <canvas data-patch-film aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
@@ -90,7 +91,7 @@ export function casePage(props,ids){
           <button type="button" class="watch" hidden>
             ${borderBeam}
             <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>Play film <span>0:18</span></button>
-          ${firstTour?`<a href="#${firstTour}">${story?'Explore the project':'Explore the app'} ↓</a>`:''}
+          ${exploreTarget?`<a href="#${exploreTarget}">${story?'Explore the project':'Explore the app'} ↓</a>`:''}
         </div>
       </div>
       <div class="hero-product${story?.portrait?' tall-device':''}">${phone}</div>

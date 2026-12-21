@@ -131,7 +131,7 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.ok(pages.includes(airport))
   for(const path of pages){
     const html=read('dist/'+path)
-    for(const token of ['href="/cph.css"','src="/cph.js"','class="cph-reel"','class="cph-tour"']){
+    for(const token of ['href="/cph.css"','src="/cph.js"','class="cph-reel"']){
       assert.equal(html.includes(token),/^projects\/[^/]+\/index\.html$/.test(path),path+' '+token)
     }
   }
@@ -145,15 +145,24 @@ test('every project uses the complete case study, with airport-specific footage 
     const path='/projects/'+p.slug+'/'
     const body=read('dist'+path+'index.html')
     assert.ok(body.includes('data-project-sections="'+codes[path]+'"'),path)
+    const patched=p.slug==='getpatched'
+    if(patched){
+      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey)"|class="cph-tour"/)
+      assert.match(body,/href="#releases"/)
+      const example=read('dist/components/examples/case-getpatched.html')
+      for(const id of ['screens','screens-b','screens-c','journey'])assert.ok(example.includes('id="'+id+'"'))
+    }
     let last=-1
-    for(const id of ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']){
+    const order=patched?['heading','releases','role','systems','distribution','reading','reading-e','articles']:
+      ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
+    for(const id of order){
       const token='id="'+id+'"'
       assert.equal(body.split(token).length,2,path+id)
       assert.ok(body.indexOf(token)>last,path+id)
       last=body.indexOf(token)
     }
     assert.match(body,/class="story-review"/,path)
-    assert.equal(body.match(/class="capture"/g)?.length,15,path)
+    assert.equal((body.match(/class="capture"/g)||[]).length,patched?0:15,path)
     assert.equal(body.match(/class="file-note"/g)?.length,4,path)
     assert.match(body,/class="brief-details"/)
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)

@@ -20,9 +20,10 @@ async function verify(browser,width,colorScheme,reducedMotion){
     count++
     const path='/projects/'+slug+'/'
     await page.goto(base+path,{waitUntil:'domcontentloaded'})
-    await page.waitForSelector('html.ready .cph-tour.enhanced',{state:'attached'})
+    const patched=slug==='getpatched'
+    await page.waitForSelector(patched?'html.ready #releases':'html.ready .cph-tour.enhanced',{state:'attached'})
     assert.equal(await page.getAttribute('.cph-reader','data-project-sections'),codes[path])
-    assert.equal(await page.locator('.enhanced.cph-tour').count(),3)
+    assert.equal(await page.locator('.enhanced.cph-tour').count(),patched?0:3)
     const result=await page.evaluate(()=>{
       const broken=[...document.querySelectorAll('img')].filter(el=>el.complete&&!el.naturalWidth)
       const over=[...document.querySelectorAll('.case-stages strong,.case-badges span,.case-tiles button,h1,.cph-deck h3,.file-note,.tour-controls')].filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3)
@@ -34,12 +35,13 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),slug==='getpatched'?12:10)
+    assert.equal(await page.locator('.story-review a').count(),patched?8:10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-    await page.locator('.story-review a[href="#screens-b"]').click()
+    const target=patched?'#distribution':'#screens-b'
+    await page.locator(`.story-review a[href="${target}"]`).click()
     for(const action of ['#picks','#copy']){
       await page.click(action)
-      assert.equal(new URL((await page.inputValue('#link')).split('\n').at(-1)).hash,'#screens-b')
+      assert.equal(new URL((await page.inputValue('#link')).split('\n').at(-1)).hash,target)
     }
     await page.evaluate(()=>location.hash='directory')
     await page.click('#copy')
@@ -75,7 +77,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.keyboard.press('Escape')
     await page.waitForSelector('.cph-reel[data-closed=yes]',{state:'attached'})
     await page.waitForSelector('.watch:focus')
-    for(const id of ['#screens','#screens-b','#screens-c']){
+    for(const id of patched?[]:['#screens','#screens-b','#screens-c']){
       const loc=page.locator(id)
       const selected=()=>loc.locator('.tour-dots button[aria-current=true]').getAttribute('aria-label')
       const first=await selected()
@@ -93,6 +95,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.locator('.brief-details>summary').click()
     assert.ok(await page.isVisible('.brief-details .prose'))
     assert.equal(await page.locator('#articles a').count(),slug==='applicator-dev'?1:3)
+    if(patched)continue
     await page.emulateMedia({media:'print'})
     assert.ok(await page.locator('#screens .capture').evaluateAll(nodes=>nodes.every(el=>{
       const box=el.getBoundingClientRect(),gallery=el.closest('.cph-deck').getBoundingClientRect()
