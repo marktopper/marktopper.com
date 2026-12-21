@@ -37,6 +37,37 @@
     line(top,hot?'#ffcb94':'#91baff',2,g)
     line([[x,y+h],[x,y+h+depth]],hot?'#ffad63':'#83aaff')
   }
+  function server(elapsed,vertical,width,reduced){
+    const steps=[
+      [0,'Refresh the index','sudo apt-get update','Signed archive verified'],
+      [1.65,'Check the source','apt-cache policy libgit2-1.1','Candidate from repo.getpatched.dev'],
+      [3.3,'Preview changes','sudo apt-get --simulate install','1 upgrade · 0 removals'],
+      [5,'Install the fix','sudo apt-get install','libgit2-1.1 updated']
+    ]
+    const index=steps.findLastIndex(([at])=>elapsed>=at)
+    const [at,title,command,status]=steps[index]
+    const age=reduced?2:elapsed-at
+    const left=vertical?34:88
+    const top=vertical?395:210
+    text('06   /   UBUNTU 22.04   ·   SIMULATION',left,vertical?204:122,20,blue,600,true)
+    text(title,left,vertical?315:186,vertical?60:56)
+    ctx.fillStyle='#030c21'
+    ctx.beginPath()
+    ctx.roundRect(left,top,width-left*2,vertical?470:330,24)
+    ctx.fill()
+    const x=left+27
+    text('server-01   /   jammy',x,top+55,22,blue,500,true)
+    const size=vertical?20:30
+    const show=(str,y,delay)=>text(str.slice(0,Math.floor(Math.max(0,age-delay)*68)),x,top+y,size,white,500,true)
+    show('$ '+command+(index>1?' '+String.fromCharCode(92):''),126,0)
+    if(index>1)show('  --no-remove --only-upgrade libgit2-1.1',174,.46)
+    if(age>1.08)text(status,x,top+(vertical?285:238),size,mint,600,true)
+    const y=top+(vertical?390:290)
+    const length=width-2*x
+    line([[x,y],[x+length,y]],'#263865',6)
+    const progress=(index+Math.min(1,age/1.2))/4
+    line([[x,y],[x+length*progress,y]],orange,6)
+  }
   canvas.drawFrame=(seconds,reduced)=>{
     lastFrame=[seconds,reduced]
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -47,6 +78,8 @@
     const vertical=w/h<1.12
     const width=vertical?650:1280,height=vertical?1080:620
     const scale=Math.min(W/width,H/height)
+    const elapsed=seconds-10.5
+    seconds*=18/10.5
     const scene=shots.findLastIndex(([start])=>seconds>=start)
     const [start,label,title,accent,a,b]=shots[scene]
     const t=reduced?[2,6.8,10,14.4,18][scene]:seconds
@@ -70,6 +103,11 @@
     if(logo.naturalWidth)ctx.drawImage(logo,left-7,25,58,58)
     text('GetPatched',left+55,65,32)
     ctx.save()
+    if(elapsed>=0){
+      server(elapsed,vertical,width,reduced)
+      ctx.restore()
+      return
+    }
     const enter=scene===0||reduced?1:ease(start,start+.38)
     const leave=scene===4||reduced?0:ease(shots[scene+1][0]-.2,shots[scene+1][0])
     ctx.globalAlpha=enter*(1-leave)

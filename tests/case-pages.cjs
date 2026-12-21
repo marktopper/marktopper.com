@@ -12,7 +12,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
   page.on('pageerror',err=>errors.push(err.message))
   page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
   const libraryCases=['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros']
-  const samples=[...libraryCases,'rema-1000-med-vigo-online-shop','letterstack-app']
+  const samples=[...libraryCases,'avatar-dots-to','sir','shipper','puzzible','rema-1000-med-vigo-online-shop','letterstack-app']
   const all=!process.argv[2]&&[320,1280].includes(width)
   let count=0
   for(const {slug} of projects){
@@ -55,61 +55,56 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.click('#copy')
     assert.equal(new URL(await page.inputValue('#link')).hash,'#directory')
     await page.keyboard.press('Escape')
-    await page.click('.watch')
-    await page.waitForSelector('.cph-reel[open]')
-    await page.locator('.reel-controls input').evaluate(el=>{
-      el.value='8'
-      el.dispatchEvent(new Event('input'))
-    })
-    if(patched||slug==='hackeros'||await page.locator('[data-story-film]').count()){
-      const film=page.locator(patched?'[data-patch-film]':slug==='hackeros'?'[data-hackeros-film]':'[data-story-film]')
-      assert.ok(await film.isVisible())
-      const snapshot=()=>film.evaluate(canvas=>{
-        const layers=[...canvas.parentElement.querySelectorAll('canvas')]
-        return layers.map(layer=>layer.style.cssText+layer.toDataURL()).join('|')
-      })
-      if(slug==='hackeros'&&reducedMotion==='reduce'){
-        await page.locator('.reel-play').click()
-        const frameAt=async t=>{
-          await page.locator('.reel-controls input').evaluate((el,time)=>{
-            el.value=time
+    const hasPlayer=!['laravel-voyager','puzzible'].includes(slug)
+    assert.equal(await page.locator('button.watch').count(),Number(hasPlayer),slug)
+    if(hasPlayer){
+      await page.click('.watch')
+      await page.waitForSelector('.cph-reel[open]')
+      if(await page.locator('.recording video').count()){
+        await page.waitForFunction(()=>document.querySelector('.recording video').currentTime>0)
+        const video=page.locator('.recording video')
+        await video.evaluate(el=>el.pause())
+        const chapter=page.locator('[data-seek]').last()
+        await chapter.click()
+        const target=Number(await chapter.getAttribute('data-seek'))
+        await page.waitForFunction(t=>{
+          const el=document.querySelector('.recording video')
+          return !el.seeking&&Math.abs(el.currentTime-t)<.1
+        },target,{timeout:3500})
+      }else{
+        await page.locator('.reel-controls input').evaluate(el=>{
+          el.value='8'
+          el.dispatchEvent(new Event('input'))
+        })
+        if(patched||await page.locator('[data-story-film]').count()){
+          const film=page.locator(patched?'[data-patch-film]':'[data-story-film]')
+          assert.ok(await film.isVisible())
+          const snapshot=()=>film.evaluate(canvas=>{
+            const layers=[...canvas.parentElement.querySelectorAll('canvas')]
+            return layers.map(layer=>layer.style.cssText+layer.toDataURL()).join('|')
+          })
+          const build=await snapshot()
+          await page.locator('.reel-controls input').evaluate(el=>{
+            el.value='18'
             el.dispatchEvent(new Event('input'))
-          },t)
-          return snapshot()
+          })
+          assert.notEqual(await snapshot(),build,'Closing frame should differ from the middle shot')
+          assert.equal(await page.locator('.reel-play').getAttribute('aria-label'),'Replay film')
+        }else assert.equal(await page.locator('.film-fleet>*').count(),5)
+        if(!patched&&!await page.locator('[data-story-film]').count()&&reducedMotion==='reduce'){
+          assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
+            const box=el.getBoundingClientRect()
+            return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight
+          })),slug+' reduced-motion film')
         }
-        await frameAt(2.3)
-        const panel=page.locator('[data-hackeros-film] + canvas')
-        assert.ok(await panel.isVisible())
-        assert.equal(await panel.evaluate(el=>getComputedStyle(el).opacity),'1')
-        let previous
-        for(const [a,b] of [[1,3.3],[4,5],[5.5,7],[9,11],[12,14],[15,17]]){
-          const shot=await frameAt(a)
-          assert.ok(shot!==previous,'New shot at '+a)
-          assert.ok(shot===await frameAt(b),'Still shot at '+a)
-          previous=shot
-        }
-        await frameAt(10)
       }
-      const build=await snapshot()
-      await page.locator('.reel-controls input').evaluate(el=>{
-        el.value='18'
-        el.dispatchEvent(new Event('input'))
+      await page.locator('.cph-reel').evaluate(dialog=>{
+        dialog.addEventListener('close',()=>dialog.dataset.closed='yes',{once:true})
       })
-      assert.notEqual(await snapshot(),build,'Closing frame should differ from the middle shot')
-      assert.equal(await page.locator('.reel-play').getAttribute('aria-label'),'Replay film')
-    }else assert.equal(await page.locator('.film-fleet>*').count(),5)
-    if(!patched&&slug!=='hackeros'&&!await page.locator('[data-story-film]').count()&&reducedMotion==='reduce'){
-      assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
-        const box=el.getBoundingClientRect()
-        return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight
-      })),slug+' reduced-motion film')
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('.cph-reel[data-closed=yes]',{state:'attached'})
+      await page.waitForSelector('.watch:focus')
     }
-    await page.locator('.cph-reel').evaluate(dialog=>{
-      dialog.addEventListener('close',()=>dialog.dataset.closed='yes',{once:true})
-    })
-    await page.keyboard.press('Escape')
-    await page.waitForSelector('.cph-reel[data-closed=yes]',{state:'attached'})
-    await page.waitForSelector('.watch:focus')
     for(const id of patched?[]:['#screens','#screens-b','#screens-c']){
       const loc=page.locator(id)
       const selected=()=>loc.locator('.tour-dots button[aria-current=true]').getAttribute('aria-label')

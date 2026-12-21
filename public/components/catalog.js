@@ -107,7 +107,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS02','eupry-compliance-platform','Illustrations','Step through the illustrated cards, rotate the topics and open the technical details.'],
     ['CS06','pricehunter','Project motion film','Play the animated comparison. Seek between the price, delivery cost and total. Reduced motion holds each chapter still.'],
     ['CS05','hackeros','HackerOS film','Play The last lift. Watch the beta window flip to the Copenhagen session, then follow the second user alert into the lift camera. Reduced motion uses still scenes.'],
-    ['CS04','getpatched','GetPatched film','Play the backport film or select a topic in the centered Project breakdown orbit. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
+    ['CS11','hackeros-play','HackerOS gameplay','Play the first shift and jump to a dialogue choice.'],
+    ['CS07','avatar-dots-to','Avatar studio','Compare hairstyles, outfit and background in the recording.'],
+    ['CS08','sir','Sir guided tour','Follow release notes from request to draft.'],
+    ['CS09','shipper','Shipper deployment','Trace the YAML values through the simulated terminal.'],
+    ['CS10','puzzible','Original film','Open the original Puzzible video on YouTube.'],
+    ['CS04','getpatched','GetPatched film','Watch the backport and simulated server install or select a topic in the centered Project breakdown orbit. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
   for(const [code,id,name,hint] of [

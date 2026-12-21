@@ -19,7 +19,7 @@
   }
   const view=bar.querySelector('select')
   const output=bar.querySelector('textarea')
-  const jump=root.querySelector('.cph-actions a')
+  const jump=root.querySelector('.cph-actions a[href^="#"]')
   const original=jump?.getAttribute('href')
   const homeLinks=page.path==='/'?[...document.querySelectorAll('a[href="#experience"],a[href="#work"]')].map(a=>[a,a.hash]):[]
   if(template){
@@ -162,7 +162,7 @@
   window.addEventListener('storage',update)
   window.addEventListener('pageshow',update)
   update()
-  if(params.get('film')==='play'){
+  if(params.get('film')==='play'&&!root.querySelector('[data-original-film]')){
     window.addEventListener('load',()=>root.querySelector('.watch')?.click(),{once:true})
   }
 })()

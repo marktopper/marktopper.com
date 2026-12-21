@@ -86,7 +86,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     await page.waitForSelector('#P12 a[href="/components/#P12-22A"]')
     assert.equal(await page.locator('#P12 a[href="/components/#P12-28A"]').count(),0)
     const films=pages.flatMap(p=>p.assets.filter(a=>a.kind==='film'))
-    assert.equal(films.length,require('../content/projects.json').length)
+    assert.equal(films.length,require('../content/projects.json').length-5)
     const airportFilm='/projects/copenhagen-airport/?film=play'
     const approvals=require('../content/approved-media.json')
     const approvedFilms=films.filter(f=>approvals[f.url]===f.hash).length
