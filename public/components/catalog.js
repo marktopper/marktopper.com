@@ -209,5 +209,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['10','Navigation','Capsule hover','header','#top','Tap a menu segment at phone width, hover the links or use the Tab key.'],
     ['11','Buttons','Contact beam','header','#top','Hover or focus Get in touch to brighten the moving border. Reduced motion keeps the colors still.']
   ])add('Motion & controls','M'+id,name,style,example,target,hint,params)
+  for(const [letter,style] of Object.entries({A:'Orbit',B:'Boarding pass',C:'Terminal',D:'Index',E:'Valley'})){
+    add('Error pages','404'+letter,'Page not found',style,'missing-'+letter.toLowerCase(),'#missing','Compare this 404 layout at desktop and phone widths. Use the links to return to the portfolio.')
+  }
   return entries
 }

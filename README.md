@@ -234,3 +234,12 @@ Use the same browser and origin throughout. Local storage on localhost,
 127.0.0.1 and Vercel is separate. Export a JSON backup before clearing site
 storage. Decisions are browser previews, not edits to published source.
 Run `node tests/approvals.cjs` to check the queue and all numbered pages.
+
+### Missing pages
+
+[Review the five 404 designs locally](http://127.0.0.1:4173/todo/#E404).
+Choose one design to preview it on missing paths in the same local browser.
+Return to Completed to reopen the choice. The deployed fallback stays on
+404A until a design is selected for release in `src/not-found.mjs`.
+The library keeps independent examples 404A through 404E. Test missing paths
+using `npm run preview` to verify the HTTP 404 response.

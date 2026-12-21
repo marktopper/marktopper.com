@@ -12,6 +12,18 @@ redirects = [(re.compile(rule["src"]), rule["headers"]["Location"])
 
 
 class Preview(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        page = Path(self.directory, '404.html')
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        content = page.read_bytes()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(content)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(content)
+
     def send_head(self):
         url = urlsplit(self.path)
         if url.path == "/api/getpatched":

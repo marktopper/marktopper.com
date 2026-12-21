@@ -94,3 +94,18 @@ test('library references are unique and have independent noindex examples',()=>{
   }
   for(const code of ['P01 01F','P01 13H','P03 13C','P03 09E','P03 11B','P03 05A','17B','18W','M03'])assert.ok(codes.has(code),code)
 })
+
+test('404 fallback works without scripts and all five designs stay out of public navigation',()=>{
+  const html=read('dist/404.html')
+  assert.match(html,/<meta name="robots" content="noindex">/)
+  assert.match(html.split('<template')[0],/<main id="missing" class="A">[\s\S]*href="\/"/)
+  const designs=library('localhost').entries.filter(e=>e.group==='Error pages')
+  assert.deepEqual(Array.from(designs,e=>e.code),['404A','404B','404C','404D','404E'])
+  for(const entry of designs){
+    const sample=read('dist/components/examples/'+entry.example+'.html')
+    assert.match(sample,/<main id="missing"/)
+    assert.match(sample,/href="\/"/)
+    assert.match(sample,/href="\/missing.css"/)
+  }
+  for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read('dist/'+file),/\/404\.html/)
+})

@@ -1,3 +1,4 @@
+import {missingPage} from './not-found.mjs'
 import {parse,serializeOuter} from 'parse5'
 import {createHash} from 'node:crypto'
 import {readdirSync,readFileSync,writeFileSync,existsSync,cpSync,rmSync} from 'node:fs'
@@ -196,6 +197,7 @@ export function buildApprovals(){
   }
   if(process.env.VERCEL)rmSync('dist/todo',{recursive:true,force:true})
   else{
+    index.unshift(missingPage)
     cpSync('src/todo','dist/todo',{recursive:true})
     writeFileSync('dist/todo/index.json',JSON.stringify(index))
   }

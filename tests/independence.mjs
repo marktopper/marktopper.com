@@ -28,6 +28,8 @@ test('removing public placements leaves every library example unchanged',t=>{
     export const projectOverrides={fuzetea:['details']}
     export const omittedProjectBlocks={'copenhagen-airport':['example'],fuzetea:['video'],meal4u:['example']}
   `)
+  const missing=join(cwd,'src/not-found.mjs')
+  writeFileSync(missing,readFileSync(missing,'utf8').replace("render('A',false)","render('D',false)"))
   const archive=join(cwd,'src/archive.mjs')
   const original=readFileSync(archive,'utf8')
   writeFileSync(archive,original.replace('projectDirectory(sorted)',"filters(false)+cards(sorted,'projects')"))
@@ -62,6 +64,7 @@ test('removing public placements leaves every library example unchanged',t=>{
   assert.doesNotMatch(read('projects/meal4u/index.html'),/class="gallery"/)
   assert.match(read('components/examples/archive-video.html'),/<video/)
   assert.match(read('components/examples/archive-gallery.html'),/class="gallery"/)
+  assert.match(read('404.html').split('<template')[0],/<main id="missing" class="D">/)
   const examples='components/examples'
   const files=readdirSync('dist/'+examples).sort()
   assert.deepEqual(readdirSync(join(cwd,'dist',examples)).sort(),files)

@@ -42,3 +42,6 @@ await writeFile('dist/components/project-icons.html',iconPage())
 
 import {buildApprovals} from './src/approvals.mjs'
 buildApprovals()
+
+import {buildMissing} from './src/not-found.mjs'
+buildMissing()

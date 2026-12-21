@@ -18,12 +18,39 @@
   }
   const variant=v=>link(v.code+' · '+v.name+' — '+v.style,'/components/#'+v.code.replaceAll(' ','-'))
   const media=new Map(),items=new Map()
-  const group=p=>p.path==='/'?'Home':p.path.split('/')[1]
+  const group=p=>p.code==='E404'?'Error pages':p.path==='/'?'Home':p.path.split('/')[1]
   const matches=str=>str.toLowerCase().includes(search.value.trim().toLowerCase())
   const included=p=>!family.value||group(p)===family.value
   const accepts=finished=>status.value==='all'||finished===(status.value==='done')
   let pages,tab='Pages'
   const expanded=new Set()
+  function designPicker(row,page,item){
+    const label=node('label','Choose one design · ')
+    const choice=select(page,item,refresh)
+    for(const option of choice.options){
+      if(option.value)option.textContent+=' · '+variants.find(v=>v.code===option.value).style
+    }
+    label.append(choice)
+    row.append(label,link('View local choice ↗',page.path))
+    const grid=node('div','','asset-grid')
+    for(const code of item.choices){
+      const entry=variants.find(v=>v.code===code)
+      const card=node('div','','asset-tile')
+      const a=link(code+' · '+entry.style+' ↗','/components/examples/'+entry.example+'.html')
+      a.target='_blank'
+      a.rel='noopener'
+      const preview=node('div','','mini')
+      const frame=document.createElement('iframe')
+      frame.title=entry.style
+      frame.inert=true
+      frame.src=a.href
+      preview.append(frame)
+      a.prepend(preview)
+      card.append(a)
+      grid.append(card)
+    }
+    row.append(grid)
+  }
   function refresh(){
     const remaining=new Map(pages.map(page=>[page,pending(page)]))
     const count=pages.filter(page=>!remaining.get(page).length).length
@@ -55,9 +82,11 @@
         const images=todo.filter(x=>x.kind==='image').length
         heading.append(node('small',code),document.createTextNode(title),node('span',todo.length?
           sections+' sections · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Set any decision to Undecided to reopen'))
+        if(page.list[0]?.choices)heading.lastChild.textContent=read(page,page.list[0])||'Choose one of five designs'
         row.append(heading)
         const fill=()=>{
           if(row.children.length>1)return
+          if(list[0]?.choices)return designPicker(row,page,list[0])
           const links=node('div','','links')
           links.append(link('Open page ↗',path+'?review=review'),link('Preview decisions ↗',path+'?review=proposed'))
           row.append(links)
