@@ -90,14 +90,14 @@
       "professional"
     ],
     "role": "Backend Developer",
-    "description": "Send a friend a photo and they have to piece it together before the timer runs out. I built the puzzle generator, APIs and server infrastructure behind Puzzible.",
+    "description": "In the launch film, Dan wakes up to find his body rearranged. Puzzible gave friends the same problem in miniature. Send a photo, scramble it and see who can put it back together before time runs out.",
     "video": {
       "title": "Puzzible Disease – Get Infected",
       "url": "https://www.youtube.com/watch?v=Bw2GZrrYLq8",
       "duration": "1:26"
     },
     "detailsHeading": "A photo becomes a game",
-    "context": "Think of sending someone a holiday photo with a twist. You already know what the finished picture looks like. Your friend has to find the edges, match the colours and work out what you sent before time runs out. The photo itself is the game content, so my puzzle generator had to turn each new submission into something playable.",
+    "context": "Every photo someone sent became a new puzzle. I built the generator that divided the picture into pieces, along with the APIs and servers that got the challenge to a friend.",
     "details": [
       "Built the server infrastructure and APIs behind the mobile application",
       "Designed load-balanced services with failover for maintenance continuity",

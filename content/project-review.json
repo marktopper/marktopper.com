@@ -2,7 +2,7 @@
   "eupry-compliance-platform":["none","From sensor to calibration","uptimemonitor","Compare temperature records with the history of a website’s health checks."],
   "copenhagen-airport":["a","Following a flight","rema-1000-med-vigo-online-shop","Another mobile service where the backend has to keep customers and support staff in sync."],
   "rema-1000-med-vigo-online-shop":["c","Inside a grocery order","meal4u","Compare a supermarket basket with a local restaurant order."],
-  "puzzible":["none","From photo to puzzle","pixit","See another way to share photos with friends, this time in albums."],
+  "puzzible":["a","From photo to puzzle","pixit","See another way to share photos with friends, this time in albums."],
   "scayle-commerce-engine":["none","Running a commerce platform","rema-1000-med-vigo-online-shop","See how ordering and delivery work for a grocery retailer."],
   "cloudcollect":["none","Following an invoice","doctrine-dbal-timestamp-type","A smaller data integration, mapping one MySQL column type into Doctrine."],
   "laravel-voyager":["b","Inside the admin panel","voyager-hooks","See how administrators could extend Voyager through its own menu."],

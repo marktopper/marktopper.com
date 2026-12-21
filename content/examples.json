@@ -1,4 +1,36 @@
 {
+  "puzzible": {
+    "heading": "Can you put it back together?",
+    "text": "The launch film imagines a man who wakes up with his body rearranged. The joke makes sense in the final seconds, when a countdown gives way to a scrambled photo on a phone.",
+    "images": [
+      [
+        "/showcase/puzzible/0.webp",
+        "The photo · A vintage orange car under two palm trees"
+      ],
+      [
+        "/showcase/puzzible/1.webp",
+        "Get ready · A white four on a black screen"
+      ],
+      [
+        "/showcase/puzzible/2.webp",
+        "The scramble · Six parts of the picture in the wrong order"
+      ],
+      [
+        "/showcase/puzzible/3.webp",
+        "One last swap · Two parts of the car still need to trade places"
+      ],
+      [
+        "/showcase/puzzible/4.webp",
+        "The reveal · The orange car comes back into view"
+      ]
+    ],
+    "links": [
+      [
+        "https://www.youtube.com/watch?v=Bw2GZrrYLq8&t=77s",
+        "See the app in the original film at 1:17"
+      ]
+    ]
+  },
   "copenhagen-airport": {
     "heading": "Following a flight",
     "text": "A gate change needs to reach passengers before they start walking. My work was on the services supplying flight updates and security wait times.",

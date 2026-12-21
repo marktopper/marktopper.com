@@ -5,6 +5,7 @@ const stories=JSON.parse(readFileSync('content/project-stories.json','utf8'))
 const previews=['autoagents','autoskills','getpatched','hackeros','outcall','shipper','sir']
 const samples=['laravel-voyager','vulns-cc','testparity','mathphp']
 const disclosures={
+  puzzible:'Illustrated screens inspired by the final seconds of the Puzzible film.',
   'letterstack-app':'Screenshots from Letterstack’s public demo with sample data.',
   'laravel-voyager':'AI-generated cover with sample data. Screenshots from the Voyager 1.8 documentation.',
   eventcloud:'Fictional listings, sample prices and AI-generated profile photos.',
@@ -61,7 +62,7 @@ export function projectStory({p,item,caption}){
   const cover=[art,p.title+' illustration']
   const description=plain(p.description)
   const title=p.detailsHeading||'A work in progress'
-  const portrait=['rema-1000-med-vigo-online-shop','meal4u','sorgen','fuzetea','ai-mastery'].includes(p.slug)
+  const portrait=['puzzible','rema-1000-med-vigo-online-shop','meal4u','sorgen','fuzetea','ai-mastery'].includes(p.slug)
   const status=p.tags.includes('development')?'In development':p.tags.includes('archived')?'Archived':''
   const glyphs=['box','tools','pulse']
   const stagesWithIcons=stages.map(([label,copy],i)=>[glyphs[i],label,copy])

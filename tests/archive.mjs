@@ -139,7 +139,7 @@ test('every project uses the complete case study, with airport-specific footage 
       assert.equal(html.includes(token),/^projects\/[^/]+\/index\.html$/.test(path),path+' '+token)
     }
   }
-  const disclosures={
+  const disclosures={puzzible:'Illustrated screens',
     'letterstack-app':'sample data',eventcloud:'AI-generated profile photos',corescue:'AI-generated mockup',
     'sms-frl':'sample data',uptimemonitor:'sample data','laravel-voyager':'Voyager 1.8 documentation',
     'vulns-cc':'sample data',mathphp:'sample data',testparity:'sample data'

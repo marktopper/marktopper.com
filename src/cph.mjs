@@ -39,7 +39,7 @@ export function casePage(props,ids){
   const symbol=story?story.symbol:plane
   const [url,label]=(story?story.mainLink:item.links[0])||[]
   const store=url?`<a class="cph-store" href="${esc(url)}">${esc(label)} →</a>`:''
-  const image=story?(story.media[0]||story.cover)[0]:'/showcase/cph/2.webp'
+  const image=story?(story.media[p.slug==='puzzible'?2:0]||story.cover)[0]:'/showcase/cph/2.webp'
   const phone=device(esc(image),symbol)
   const longest=Math.max(...p.title.split(' ').map(word=>word.length))
   const size=Math.min(6.6,81/longest).toFixed(2)

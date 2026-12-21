@@ -32,12 +32,19 @@
   },
   "puzzible": {
     "from": "Photo",
-    "to": "Puzzle",
+    "to": "Reveal",
     "reading": "visual",
     "stages": [
-      ["Picture", "The sender picks a photo for a friend."],
-      ["Pieces", "The generator turns the image into a jigsaw puzzle."],
-      ["Timer", "The recipient has to put the picture back together before time runs out."]
+      ["Send", "A friend chooses the photo. That makes every challenge personal."],
+      ["Shuffle", "I built the generator that turned a submitted photo into a playable puzzle."],
+      ["Solve", "The clock is running. Look for an edge that continues into the next tile."]
+    ],
+    "captions": [
+      "Imagine sending a friend this photo. The orange hood is the clue that gives it away.",
+      "The film cuts to a black screen. A single number gives you a moment to get ready.",
+      "Where did the windshield go? Try following the reflection across the glass.",
+      "The palm trees line up now. The right headlight is still down by the road.",
+      "The car is back in one piece with a second to spare."
     ]
   },
   "scayle-commerce-engine": {
