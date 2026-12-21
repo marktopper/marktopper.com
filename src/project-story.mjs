@@ -22,7 +22,6 @@ const posts={
   voyager:['using-policies-in-laravel-voyager','lock','Voyager'],
   analytics:['setup-google-analytics-for-laravel-voyager','pulse','Voyager'],
   agent:['codex-vaultwarden-local-credential-approvals','lock','Agent approvals'],
-  visual:['interactive-bicycle-ride','bike','Interaction'],
   design:['flat-design-vs-realism','tools','Design'],
   images:['smartcrop','box','Images'],
   shop:['add-social-buttons-to-geekshop-product','tools','Commerce'],
@@ -30,8 +29,8 @@ const posts={
 }
 const reading={
   backend:['lock','framework','php'],php:['php','framework','lock'],
-  voyager:['voyager','analytics','framework'],design:['design','build','visual'],
-  visual:['visual','images','design'],shop:['shop','design','build'],
+  voyager:['voyager','analytics','framework'],design:['design','build','images'],
+  visual:['build','images','design'],shop:['shop','design','build'],
   agents:['agent','lock','build'],security:['agent','voyager','lock'],pending:[]
 }
 const plain=value=>value.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|`/g,'')

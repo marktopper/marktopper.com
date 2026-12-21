@@ -48,7 +48,6 @@ const summaries={
   'developer-news-2026-07-23':'Laravel introduces a model attribute for binding URLs to records, and Next.js fixes an authorization issue affecting some App Router applications.',
   'developer-news-2026-01-01':'Ruby 4.0 ships with a new experimental JIT compiler and a way to isolate Ruby definitions inside a process.',
   'developer-news-2024-10-03':'Cloudflare opens a public beta for searchable Workers logs and makes expanded Node.js compatibility generally available.',
-  'interactive-bicycle-ride':'How I built a scrollable bicycle ride through Copenhagen and made the illustrated streets, lights and buildings run smoothly on a phone.',
   'codex-vaultwarden-local-credential-approvals':'How a local MCP broker lets me approve a single Vaultwarden login for Codex while keeping the password out of the agent’s context.',
   'php-8-5-upgrade-guide':'A guide to PHP 8.5 syntax, engine changes and compatibility issues, with a plan for testing an upgrade before deploying it.',
   'redis-laravel-locking':'How to use Redis locks in Laravel to stop concurrent requests from updating the same data at once, with examples and common pitfalls.',
@@ -111,9 +110,8 @@ export function metadata(path,{title,record,caption}={}){
   if(section==='career'&&slug)subject=title+' · Career chapters'
   const pageTitle=path==='/'||subject.length>55?subject:subject+' — '+(subject.length>38?'Mark Topper':name)
   const panorama=slug&&['projects','achievements'].includes(section)
-  const illustration=article&&slug==='interactive-bicycle-ride'
-  const image=origin+(panorama?'/panoramas/'+slug+'.webp':illustration?'/art/railway-lantern.webp':'/portfolio.png')
-  const alt=panorama?title+' illustration':illustration?'Railway lantern from the Copenhagen bicycle ride':name+' · Software engineer in Denmark'
+  const image=origin+(panorama?'/panoramas/'+slug+'.webp':'/portfolio.png')
+  const alt=panorama?title+' illustration':name+' · Software engineer in Denmark'
   const page={
     '@type':path==='/'?'ProfilePage':overview&&!['/resume/','/security-work/'].includes(path)?'CollectionPage':'WebPage',
     '@id':url+'#webpage',url,name:subject,description,inLanguage:'en',isPartOf:site
@@ -122,7 +120,7 @@ export function metadata(path,{title,record,caption}={}){
   if(article)page.mainEntity={
     '@type':'BlogPosting','@id':url+'#post',headline:title,description,
     datePublished:record.date,author:{'@type':'Person','@id':author['@id'],name,url:home},
-    mainEntityOfPage:{'@id':page['@id']},url,inLanguage:'en',image:illustration?image:undefined
+    mainEntityOfPage:{'@id':page['@id']},url,inLanguage:'en'
   }
   if(path!=='/'){
     const parent=section==='archive'?'projects':section

@@ -92,7 +92,9 @@ test('page codes stay unique across menu groups and project additions',()=>{
   const codes=new Map(directory.map(([path,,code])=>[path,code]))
   assert.equal(new Set(['P02',...codes.values()]).size,codes.size+1)
   for(const code of codes.values())assert.match(code,/^P[0-9]{2,}$/)
-  assert.equal(codes.get('/blog/interactive-bicycle-ride/'),'P59')
+  assert.ok(!codes.has('/blog/interactive-bicycle-ride/'))
+  assert.ok(![...codes.values()].includes('P59'))
+  assert.equal(codes.get('/blog/codex-vaultwarden-local-credential-approvals/'),'P60')
   assert.equal(codes.get('/resume/novasa/'),'P308')
   assert.equal(codes.get('/projects/brawl-dots-to/'),'P309')
   assert.equal(codes.get('/projects/checklist-dots-to/'),'P315')
@@ -185,7 +187,7 @@ test('the app gallery keeps original images, captions and project links together
 
 test('Lettering and Explorer provide real links before scripts run',()=>{
   const section=id=>html.split('<section id="'+id+'"')[1].split('</section>')[0]
-  assert.match(section('type'),/href="\/blog\/">Read all 223 posts/)
+  assert.match(section('type'),/href="\/blog\/">Read all 222 posts/)
   assert.match(section('type'),/aria-label="I write about software, from PHP to AI\."/)
   const projects=JSON.parse(readFileSync('content/projects.json','utf8'))
   const targets=[...section('explore').matchAll(/href="\/projects\/([^/]+)\/" aria-label="([^"]+)"/g)]

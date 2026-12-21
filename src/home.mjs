@@ -9,7 +9,7 @@ const esc=new MarkdownIt().utils.escapeHtml
 export const arrow='<svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>'
 export const icon = path => `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`
 const portrait = '<span class="portrait"><img src="/work/mark-topper-avatar.jpg" loading="lazy" width="160" height="160" alt="" referrerpolicy="no-referrer"></span>'
-const bike=icon('<circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16 9 8l4 8H5m8 0 4-8H9L8 5m-2 0h4m9 11L16 4h3"/>')
+const news=icon('<path d="M3 4h15v16H5a2 2 0 0 1-2-2zM18 9h3v9a2 2 0 0 1-2 2h-1M7 8h7M7 12h7M7 16h4"/>')
 const key=icon('<circle cx="16" cy="8" r="6"/><path d="M10 9 2 17v5h5v-3h3v-3l3-3M17 7l1-1"/>')
 const roles=jobs.map(job=>`
 <li><a class="job-link" href="/resume/${esc(job.slug)}/" aria-labelledby="job-${esc(job.slug)}">
@@ -49,8 +49,8 @@ ${bio}
 <div class="more"><a class="pill" href="/resume/">Full résumé →</a><a href="/achievements/">Achievements</a><a href="/career/">Career chapters</a></div></section>`,
     writing:`<section id="writing" data-layout="d"><h2>Writing</h2>
 <div class="stories">
-<a class="story" href="/blog/interactive-bicycle-ride/"><time class="mono" datetime="2026-12-15">15 Dec 2026</time><span class="cover" aria-hidden="true">${bike}</span>Turning My Portfolio Into an Interactive Bicycle Ride ${arrow}</a>
 <a class="story" href="/blog/codex-vaultwarden-local-credential-approvals/"><time class="mono" datetime="2026-12-10">10 Dec 2026</time><span class="cover" aria-hidden="true">${key}</span>Letting Codex Request a Login Without Seeing the Password ${arrow}</a>
+<a class="story" href="/blog/developer-news-2026-12-10/"><time class="mono" datetime="2026-12-10">10 Dec 2026</time><span class="cover" aria-hidden="true">${news}</span>Developer news · PHP’s post-quantum status, Go patches, and Laravel 13.46 ${arrow}</a>
 </div><div class="more"><a class="pill" href="/blog/">All ${articleCount} posts →</a><a href="/feed.xml">RSS feed</a></div></section>`,
     contact:`<section id="contact" data-layout="d"><h2>Get in touch</h2>
 <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com ${arrow}</a>

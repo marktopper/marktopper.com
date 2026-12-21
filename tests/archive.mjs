@@ -37,7 +37,7 @@ test('all pages opt into the shared navigation styles',()=>{
 })
 
 test('source collections each have an index and unique local detail pages',()=>{
-  for(const [section,file,count] of [['projects','projects',56],['blog','articles',223],['achievements','achievements',15],['career','chapters',9]]){
+  for(const [section,file,count] of [['projects','projects',56],['blog','articles',222],['achievements','achievements',15],['career','chapters',9]]){
     const records=json(file)
     const index=read('dist/'+section+'/index.html')
     assert.ok(records.length>=count)

@@ -117,7 +117,7 @@ export function casePage(props,ids){
       stages:[['Check-in','Open'],['Security','3–5 min'],['Gate','A20']]
     }),
     articles:()=>blocks.reading(story?.articles||[
-      ['interactive-bicycle-ride','bike','Portfolio'],
+      ['php-8-5-upgrade-guide','api','PHP'],
       ['redis-laravel-locking','lock','Data consistency'],
       ['laravel-10','box','Frameworks']
     ])

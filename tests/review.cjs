@@ -127,7 +127,7 @@ async function verify(browser){
   }
   const classic=directory.filter(([,,code])=>/^P(0[5-9]|1[01])$/.test(code))
   assert.equal(classic.length,7)
-  const details=['/blog/interactive-bicycle-ride/','/achievements/cybersecurity/','/career/eupry-office/','/resume/eupry/']
+  const details=['/blog/codex-vaultwarden-local-credential-approvals/','/achievements/cybersecurity/','/career/eupry-office/','/resume/eupry/']
   const samples=directory.filter(([path])=>details.includes(path))
   assert.equal(samples.length,details.length)
   const legacy='fegaddedcbaaaaab'
