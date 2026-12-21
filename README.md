@@ -159,7 +159,7 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 
 [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) provides the template for all project pages. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
-[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/#role) uses **P03 12D Drift with BG08 Parking P5** and **P03 15A Orbit**. The project keeps these choices even with an older link or saved mix. Copy picks includes the settled choices. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order, with `daaba` as the default. Try the other layouts in the component library.
+[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/#role) uses **P03 12D Drift with BG08 Parking pass** and **P03 15A Orbit**. The project keeps these choices even with an older link or saved mix. Copy picks includes the settled choices. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order, with `daaba` as the default. Try the other layouts in the component library.
 
 | Section | A | B | C | D | E | F |
 | --- | --- | --- | --- | --- | --- | --- |

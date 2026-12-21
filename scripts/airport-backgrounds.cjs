@@ -40,8 +40,8 @@ const studies={
   '07':scene(['#bde0ff','#665fba'],group('rotate(-10 760 470)',
     shot(0,180,507,1.08,0,0,158,460,820)+shot(3,785,470,1.21,0,12,8,436,793)+shot(2,1350,615,1.24,0,30,225,400,775,78))),
   '08':scene(['#070b49','#2f37cc'],group('rotate(21 720 480)',repeat(10,i=>line(`M${i*227-311} -430v685m0 390v720`,'#878ff595',12))+
-    line('M-360 449H1730',amber,9,'stroke-dasharray="64 57"'))+text(1000,356,'P5',244,amber,800)+
-    shot(4,700,535,1.32,-10,28,225,404,775,83)),
+    line('M-360 449H1730',amber,9,'stroke-dasharray="64 57"'))+
+    shot(4,720,540,1.23,-9,28,225,404,775,83)),
   '09':scene(['#101727','#09111c'],group('rotate(-7 800 480)',
     repeat(6,row=>{
       const label=['      CPH    ','   AFGANG    ','   SK1585    ','  BARCELONA  ','    15:25    ','    A20      '][row]

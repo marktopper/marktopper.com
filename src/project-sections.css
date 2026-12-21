@@ -521,3 +521,29 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
   [data-story] .cph-tour.enhanced[data-layout] .capture{width:100%;translate:none;scale:1;rotate:0deg}
   [data-story] .cph-tour.enhanced .cph-deck{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* CPH 12D / BG08: keep the parking pass clear of the copy and badges. */
+.case-role[data-layout=d][data-cph-bg="08"] .case-badges{
+  display:grid;grid-template-columns:max-content max-content;gap:clamp(12px,1.7cqw,26px) 1.6cqw;
+  justify-items:start
+}
+.case-role[data-layout=d][data-cph-bg="08"] span{
+  font-size:clamp(14px,1.85cqw,23px);padding:.6em .8em;gap:.45em
+}
+.case-role[data-layout=d][data-cph-bg="08"] svg{width:1.2em}
+@container(width > 690px){
+  .case-role[data-layout=d][data-cph-bg="08"]{grid-template-columns:46%;gap:5cqw;min-height:54cqw}
+  .case-role[data-layout=d][data-cph-bg="08"] img{width:54%}
+  .case-role[data-layout=d][data-cph-bg="08"]:before{background:linear-gradient(90deg,#09172e 46%,transparent 61%)}
+}
+@container(max-width:690px){
+  .case-role[data-layout=d][data-cph-bg="08"]{padding:7cqw 0;gap:3cqw;grid-template-columns:100%}
+  .case-role[data-layout=d][data-cph-bg="08"]>div{padding-inline:6cqw}
+  .case-role[data-layout=d][data-cph-bg="08"] img{
+    position:relative;inset:auto;grid-row:2;height:86cqw;width:100%;
+    mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent)
+  }
+  .case-role[data-layout=d][data-cph-bg="08"]:before{display:none}
+  .case-role[data-layout=d][data-cph-bg="08"] .case-badges{justify-content:center;gap:14px 3cqw}
+  .case-role[data-layout=d][data-cph-bg="08"] span{font-size:clamp(12px,4cqw,19px);padding:.62em .7em}
+}

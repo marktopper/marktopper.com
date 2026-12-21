@@ -59,7 +59,7 @@ const portfolioReview=(()=>{
   // The number is the persistent background ID. Keep the original panorama at 00.
   const airportBackgrounds=[
     'Original','Blue hour','Terminal light','Turbofan','Window seat','Flight details','Live Activities',
-    'Shop and dine','Parking P5','Split-flap','Boarding pass','Radar sweep','Gate A20','Øresund map',
+    'Shop and dine','Parking pass','Split-flap','Boarding pass','Radar sweep','Gate A20','Øresund map',
     'Baggage tag','Sunset jet','Control tower','Runway 22L','API network','Airport clock','Night routes'
   ]
   const orbitEffects=[

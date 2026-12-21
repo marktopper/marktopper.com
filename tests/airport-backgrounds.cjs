@@ -16,6 +16,22 @@ async function verify(browser){
   assert.equal(await page.getAttribute('#systems','data-layout'),'a')
   assert.equal(await page.getAttribute('#role','data-cph-bg'),'08')
   assert.equal(await page.locator('#airport-bg').count(),0)
+  await page.locator('#role img').evaluate(img=>img.decode())
+  for(const [width,height] of [[320,568],[375,812],[430,932],[568,320],[768,1024],[820,1180],
+    [932,430],[1024,768],[1100,888],[1206,800],[1280,720],[1440,900],[1920,1080],[2560,1440],[3840,2160]]){
+    await page.setViewportSize({width,height})
+    assert.ok(await page.locator('#role').evaluate(role=>{
+      const rect=el=>el.getBoundingClientRect()
+      const box=rect(role),art=rect(role.querySelector('img'))
+      const labels=[...role.querySelectorAll('.case-badges span')].map(rect)
+      const text=rect(role.querySelector('div'))
+      return labels.length===4 && labels.every((r,i)=>r.left>=box.left && r.right<=box.right &&
+        r.bottom<=box.bottom && labels.slice(i+1).every(b=>b.left>=r.right||b.top>=r.bottom)) &&
+        (art.width>box.width*.95 ? text.bottom<=art.top+1 && labels.every(r=>r.top>=art.bottom-1)
+          : [text,...labels].every(r=>r.right<art.left+art.width*.2))
+    }),width+'x'+height+' CPH phone clearance')
+  }
+  await page.setViewportSize({width:1280,height:840})
   await page.goto(url+'?edit=1&case=daeba&cphbg=00#role')
   const select=page.getByLabel('Background',{exact:true})
   const image=page.locator('#role img')
