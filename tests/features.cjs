@@ -5,6 +5,20 @@ async function verify(browser){
   const errors=[]
   const page=await browser.newPage({viewport:{width:1440,height:940}})
   page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(base+'/components/project-icons.html')
+  const blank=await page.evaluate(async()=>{
+    const ctx=document.createElement('canvas').getContext('2d')
+    const missing=[]
+    for(const image of document.images){
+      await image.decode()
+      ctx.clearRect(0,0,128,128)
+      ctx.drawImage(image,0,0,128,128)
+      const pixels=new Uint32Array(ctx.getImageData(0,0,128,128).data.buffer)
+      if(!pixels.some(n=>n!==pixels[0]))missing.push(image.src)
+    }
+    return missing
+  })
+  assert.deepEqual(blank,[])
   for(const id of ['type','explore']){
     const section=page.locator('#'+id)
     const stage=section.locator('[data-playback]')

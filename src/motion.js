@@ -476,7 +476,6 @@ async function loadPages(){
   loading=true
   try{
     await portfolioReview.populate(pages)
-    if($('.stack-hero'))pages.add(new Option('P01 01K · Stack orbit',portfolioReview.currentPath,true,true))
   }catch{ $('#mixer [role=status]').textContent='Page list unavailable. Reopen to retry.' }
   loading=false
 }
@@ -547,10 +546,7 @@ async function copySelection(button,includePicks){
   url.searchParams.set('edit',includePicks?'1':'0')
   let text=url.href
   if(includePicks){
-    const nameHero=$('.stack-hero')
     const codes=sections.map((entry,i)=>{
-      if(nameHero&&i===0)return 'P01 01K · Introduction + About — Stack orbit'
-      if(nameHero&&(i===1||i===10))return ''
       if(i===12&&!orbit)return ''
       if(i===12&&picked(i)==='a'&&validFall(fall))return 'P01 13A'+fall+' · Orbit — '+portfolioReview.orbitEffects[Number(fall)-1][0]
       if(i===18)return projectGroup('13',entry[1],[

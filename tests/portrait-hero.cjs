@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const base=process.argv[2]||'http://127.0.0.1:4173'
-const url=base+'/hero-test/'
+const url=base+'/components/examples/home-stack-hero.html'
 
 async function verify(browser){
   const errors=[]
@@ -43,11 +43,6 @@ async function verify(browser){
     assert.equal(await page.locator('.orbit').evaluate(el=>el.getAnimations({subtree:true}).length),0)
     await page.emulateMedia({reducedMotion:'no-preference'})
     await pause.waitFor()
-    await page.locator('.ride-actions a[href="#work"]').click()
-    await page.waitForSelector('.motion-hero .coast.still')
-    assert.equal(await state(),'paused')
-    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
-    await page.waitForSelector('.motion-hero .coast:not(.still)')
     await page.emulateMedia({reducedMotion:'reduce'})
     for(const width of mobile?[320,360,390,430,568]:[680,689,690,691,710,755,780,800,820,844,845,846,1024,1440,1920]){
       await page.setViewportSize({width,height:844})
@@ -102,13 +97,6 @@ async function verify(browser){
   assert.ok(await staticPage.isHidden('.orbit-control'))
   await staticPage.close()
   const page=await browser.newPage({reducedMotion:'reduce'})
-  await page.goto(url+'?edit=1')
-  await page.waitForSelector('option:checked[value="/hero-test/"]',{state:'attached'})
-  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
-  await page.click('#picks')
-  const picks=await page.inputValue('#link')
-  assert.match(picks,/P01 01K · Introduction/)
-  assert.doesNotMatch(picks,/P01 01F|P01 01I|P01 02E|P01 11A/)
   await page.goto(base+'/components/#P01-01K')
   await page.waitForSelector('iframe[data-ready="P01 01K"]')
   await page.click('#replay')

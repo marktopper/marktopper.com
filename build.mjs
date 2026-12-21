@@ -1,6 +1,6 @@
+import {iconPage} from './src/project-icons.mjs'
 import {borderBeam} from './src/beam.mjs'
-import {metadata,origin} from './src/seo.mjs'
-import {source} from './src/source.mjs'
+import {metadata} from './src/seo.mjs'
 import {homeComponents,homePage,arrow,icon} from './src/home.mjs'
 import {homeSections} from './src/placements.mjs'
 import {buildExamples} from './src/examples.mjs'
@@ -29,20 +29,6 @@ function frontPage(ids,components=parts){
   return html
 }
 await writeFile('dist/index.html',frontPage(homeSections).replace('@metadata',()=>metadata('/')))
-// The experiment is deliberately outside the public directory and sitemap.
-const previewIds=['stack-hero',...homeSections.filter(id=>!['intro','about','journey'].includes(id))]
-// The portrait shows the stack. Link the story to published work instead.
-const preview=frontPage(previewIds,{...parts,source:source([
-  ['MobileDetect','larapack-mobiledetect'],['Larapack DD','larapack-dd'],
-  ['Hooks','larapack-hooks'],['MathPHP','mathphp'],
-  ['TestParity','testparity'],['Outcall','outcall'],
-  ['Shipper CLI','shipper'],['GetPatched','getpatched']
-])})
-const previewMeta=`<title>Mark Topper Diderichsen · Stack orbit</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${origin}/">`
-await mkdir('dist/hero-test',{recursive:true})
-await writeFile('dist/hero-test/index.html',preview.replace('@metadata',previewMeta))
 for(const file of ['previews.js','previews.css','style.css','layouts.css','motion.js','journey.js','journey.css','source.js','source.css','apps.css','apps.js','features.css','features.js','valley.svg','mark.svg','mark-light.svg'])await copyFile('src/'+file,'dist/'+file)
 
 buildArchive(shell)
@@ -50,5 +36,6 @@ buildArchive(shell)
 for(const file of ['components/examples/airport-board.html','fly.js','flyers.css','flyers.svg']){
   await rm('dist/'+file,{force:true})
 }
-for(const dir of ['flight','ride'])await rm('dist/'+dir,{recursive:true,force:true})
+for(const dir of ['flight','ride','hero-test'])await rm('dist/'+dir,{recursive:true,force:true})
 await buildExamples(shell,parts)
+await writeFile('dist/components/project-icons.html',iconPage())

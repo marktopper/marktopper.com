@@ -123,7 +123,7 @@ iframe{width:100%;margin:auto;display:block;height:clamp(520px,calc(100dvh - 380
   #browse{gap:6px;padding-inline:9px}
 }
 @media(max-width:600px){
-  .home{display:none}
+  .home{font-size:12px;padding:3px}
   h1{font-size:18px}
   .context{font-size:11px}
   #hint{margin:12px 0 16px;font-size:14px}

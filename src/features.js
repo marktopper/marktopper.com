@@ -169,8 +169,17 @@
     const label=box.querySelector('.tile-label')
     const words=box.querySelector('.split-word').children
     const all=box.querySelector('.explore-all')
-    const colors=tiles.map(el=>el.style.getPropertyValue('--tile'))
-    const samples=tiles.map(el=>el.querySelector('img'))
+    const samples=[]
+    const preload=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return
+      preload.disconnect()
+      for(const src of box.querySelector('canvas').dataset.icons.split(' ')){
+        const image=new Image()
+        image.src=src
+        samples.push(image)
+      }
+    },{rootMargin:'500px'})
+    preload.observe(box)
     const home=[]
     let rx,ry
     const dots=[]
@@ -199,10 +208,14 @@
         if(side<.3)return
         const left=w/2+a*size-side/2,top=h/2+b*size-side/2
         ctx.globalAlpha=fade*(.65+.35*shrink)*zoom
-        ctx.fillStyle=colors[i%tiles.length]
-        ctx.fillRect(left,top,side,side)
-        const img=samples[i%tiles.length]
-        if(img?.naturalWidth)ctx.drawImage(img,(img.naturalWidth-img.naturalHeight)/2,0,img.naturalHeight,img.naturalHeight,left,top,side,side)
+        const img=samples[i%samples.length]
+        if(!img?.naturalWidth)return
+        ctx.save()
+        ctx.beginPath()
+        ctx.roundRect(left,top,side,side,side*.22)
+        ctx.clip()
+        ctx.drawImage(img,left,top,side,side)
+        ctx.restore()
       })
       ctx.globalAlpha=1
     }

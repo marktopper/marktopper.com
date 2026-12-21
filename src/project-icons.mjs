@@ -1,0 +1,66 @@
+import {readFileSync} from 'node:fs'
+import MarkdownIt from 'markdown-it'
+
+const escape=new MarkdownIt().utils.escapeHtml
+const read=name=>JSON.parse(readFileSync('content/'+name+'.json','utf8'))
+const titles=new Map(read('projects').map(p=>[p.slug,p.title]))
+export const entries=Object.entries(read('project-icons')).map(([slug,item])=>{
+  const title=titles.get(slug)
+  if(!titles.delete(slug) || (item.highlight&&!item.included))throw Error('Invalid Explorer entry '+slug)
+  return {slug,title,...item,path:'/project-icons/'+slug+'.webp'}
+})
+if(titles.size)throw Error('Missing Explorer entries '+[...titles.keys()])
+
+export function iconPage(){
+  const rows=entries.map(({slug,title,path,source,kind,included,highlight})=>
+    `<li data-kind="${kind}" data-state="${highlight?'highlighted':included?'field':'excluded'}">
+      <img width="58" height="58" alt="" src="${path}">
+      <div><a href="/projects/${slug}/">${escape(title)}</a><br>
+      <a class="source" href="${escape(source)}">${kind}${kind==='Illustration'?' fallback':''} ↗</a></div>
+      <span>Included <b>${included?'Yes':'No'}</b></span>
+      <span>Highlighted <b>${highlight?'Yes':'No'}</b></span>
+    </li>`).join('')
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Project icons · Mark Topper</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui;background:light-dark(#fafaf7,#101927);color:light-dark(#101927,#f5f7fb)}
+body{max-width:920px;margin:auto;padding:4vw}nav,section{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.06em;margin:36px 0 0}
+a{color:inherit;text-underline-offset:4px}div a{font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.source{font-size:14px;font-weight:400;color:light-dark(#34549b,#abc9ff)}
+ul{padding:0}li{display:grid;grid-template-columns:auto 1fr 130px 160px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid #8794ab55}
+img{border-radius:23%}span{font-size:14px}input,select{font:inherit;border:1px solid #8794ab99;padding:10px;border-radius:10px;flex:1;min-width:0}
+[hidden]{display:none}
+@media(max-width:680px){li{grid-template-columns:58px 1fr;gap:6px 12px}div{overflow-wrap:anywhere}span{grid-column:2}section{flex-direction:column}}
+</style></head>
+<body hidden><nav><a href="/components/">← Library</a><a href="/#explore">View Explorer ↗</a></nav>
+<h1>Project icons</h1>
+<p>${entries.length} projects · ${entries.filter(e=>e.included).length} included in the opening animation · ${entries.filter(e=>e.highlight).length} highlighted in the final ring</p>
+<p>Open a project by name or check the source below it. Illustrations stand in for missing icons.</p>
+<section><input type="search" aria-label="Search projects" placeholder="Search projects">
+<select aria-label="Placement"><option value="">All placements</option><option value="highlighted">Highlighted</option><option value="field">Opening only</option><option value="excluded">Excluded</option></select>
+<select aria-label="Artwork"><option value="">All artwork</option>${[...new Set(entries.map(e=>e.kind))].sort().map(k=>'<option>'+k+'</option>').join('')}</select></section>
+<p role="status"></p><ul>${rows}</ul>
+<script src="/review.js"></script><script>
+if(!portfolioReview.showLibrary){
+  document.body.replaceChildren()
+  location.replace('/')
+}else{
+  document.body.hidden=false
+  const [query,placement,art]=document.querySelectorAll('input,select')
+  function filter(){
+    let count=0
+    for(const row of document.querySelectorAll('li')){
+      row.hidden=!row.querySelector('a').textContent.toLowerCase().includes(query.value.trim().toLowerCase())
+        || !!(placement.value && placement.value!==row.dataset.state)
+        || !!(art.value && art.value!==row.dataset.kind)
+      if(!row.hidden)count++
+    }
+    document.querySelector('[role=status]').textContent=count+' shown'
+  }
+  document.addEventListener('input',filter)
+  filter()
+}
+</script></body></html>`
+}

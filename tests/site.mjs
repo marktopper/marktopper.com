@@ -16,15 +16,8 @@ test('content and projects work without script rendering',()=>{
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
-test('the preview merges the introduction, About and journey and stays out of discovery',()=>{
+test('the alternate heroes remain independent library examples',()=>{
   const read=file=>readFileSync('dist/'+file,'utf8')
-  const preview=read('hero-test/index.html')
-  const story=preview.split('<section id="source"')[1].split('</section>')[0]
-  const projects=JSON.parse(readFileSync('content/projects.json','utf8'))
-  const links=[...story.matchAll(/<a href="\/projects\/([^/]+)\/" style=/g)].map(match=>match[1])
-  assert.equal(new Set(links).size,8)
-  for(const slug of links)assert.ok(projects.find(p=>p.slug===slug)?.tags.includes('source'),slug)
-  assert.doesNotMatch(story,/<\/svg>(PHP|Laravel|MySQL|React|Docker|Composer)<\/span>/)
   const sample=read('components/examples/home-portrait-hero.html')
   const intro=page=>page.split('<div id="intro"')[1].split('</main>')[0].split('<section id="about"')[0]
   const card=read('components/examples/home-motion-hero.html')
@@ -36,11 +29,11 @@ test('the preview merges the introduction, About and journey and stays out of di
   const merged=read('components/examples/home-profile-hero.html')
   assert.match(merged,/id="intro" data-layout="j" class="motion-hero open-hero profile-hero"/)
   const stack=read('components/examples/home-stack-hero.html')
-  for(const page of [preview,stack]){
+  for(const page of [stack]){
     assert.match(page,/id="intro" data-layout="k" class="motion-hero open-hero profile-hero stack-hero"/)
     for(const tech of ['PHP','Laravel','MySQL','Redis','TypeScript','React','Docker','Vite','AWS','Stripe','Nginx','Composer'])assert.ok(page.includes('<title>'+tech+'</title>'))
   }
-  for(const page of [preview,stack,merged]){
+  for(const page of [stack,merged]){
     assert.doesNotMatch(page,/class="shore"|id="about"|>About me</)
     assert.equal(page.match(/Senior Software Developer at Eupry · Denmark/g)?.length,1)
     assert.equal(page.match(/I work with PHP, Laravel, MySQL and Redis/g)?.length,1)
@@ -51,16 +44,29 @@ test('the preview merges the introduction, About and journey and stays out of di
     assert.doesNotMatch(page,/portrait-hero|mark-at-work|Copenhagen by bike|Take the ride/)
   }
   for(const page of [card,open])assert.doesNotMatch(page,/id="about"|id="journey"/)
-  assert.match(preview,/name="robots" content="noindex"/)
-  assert.equal(preview.match(/<h1/g)?.length,1)
-  assert.doesNotMatch(preview,/id="journey"|Take the ride|Copenhagen by bike|class="scene"/)
   assert.match(html,/id="journey"/)
   assert.doesNotMatch(html,/motion-hero|portrait-hero|mark-at-work/)
   assert.match(intro(sample),/mark-at-work.webp/)
   assert.doesNotMatch(sample,/id="about"|id="journey"/)
-  const sections=page=>[...page.matchAll(/<section id="([^"]+)"/g)].map(match=>match[1])
-  assert.deepEqual(sections(preview),['intro',...sections(html).filter(id=>!['about','journey'].includes(id))])
-  for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read(file),/hero-test/)
+})
+
+test('the Explorer and icon review share one catalog',()=>{
+  const icons=JSON.parse(readFileSync('content/project-icons.json'))
+  const projects=JSON.parse(readFileSync('content/projects.json'))
+  const review=readFileSync('dist/components/project-icons.html','utf8')
+  assert.match(review,/portfolioReview.showLibrary/)
+  assert.match(review,/name="robots" content="noindex"/)
+  assert.deepEqual(Object.keys(icons).sort(),projects.map(p=>p.slug).sort())
+  const field=html.split('data-icons="')[1].split('"')[0].split(' ')
+  for(const [slug,item] of Object.entries(icons)){
+    const path='/project-icons/'+slug+'.webp'
+    assert.ok(statSync('dist'+path).size>0)
+    assert.equal(field.includes(path),item.included)
+    assert.equal(html.includes('src="'+path+'"'),!!item.highlight)
+    assert.ok(review.includes('src="'+path+'"'))
+  }
+  assert.throws(()=>statSync('dist/hero-test'),{code:'ENOENT'})
+  for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(readFileSync('dist/'+file,'utf8'),/hero-test|project-icons.html/)
 })
 
 test('motion respects visitor preferences',()=>{

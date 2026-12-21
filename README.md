@@ -56,13 +56,11 @@ On phones, tap **Browse components** to open the full-screen list. The current r
 
 Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
 
-## Stack orbit preview
+## Explorer icons
 
-[View the alternate homepage](https://marktopper-com-2027.vercel.app/hero-test/) or [open P01 01K in the library](https://marktopper-com-2027.vercel.app/components/#P01-01K). The twelve icons represent PHP, Laravel, TypeScript, Redis, React, Docker, Vite, AWS, Stripe, Nginx, Composer and MySQL. They stay upright as they rotate. [Profile in motion (P01 01J)](https://marktopper-com-2027.vercel.app/components/#P01-01J) retains the geometric shapes. The introduction combines the name, role, About text and résumé link with the original profile photo inside a rotating ring. It replaces the separate Studio, About and Code in motion sections on the preview only. The preview has a noindex directive and stays outside the sitemap and page directory.
+Review [project icons](/components/project-icons.html) on preview hosts. Update content/project-icons.json and public/project-icons together. Use a square WebP, record its source and distinguish app, website, publisher and brand marks from illustration fallbacks. Included controls the opening animation. A highlight label also places the project in the final ring. Keep highlighted entries first in ring order.
 
-Hover over the surname to lift the letters. Click, tap or press Enter to replay the wave. The button beside the portrait pauses the orbit. Reduced motion keeps the shapes and lettering still. [Open orbit (P01 01I)](https://marktopper-com-2027.vercel.app/components/#P01-01I) keeps the unboxed introduction without the portrait. [Name in motion (P01 01H)](https://marktopper-com-2027.vercel.app/components/#P01-01H) keeps the original tilted card and coastal background.
-
-[Portrait orbit (P01 01G)](https://marktopper-com-2027.vercel.app/components/#P01-01G) remains in the library. Its illustration in `public/work/mark-at-work.webp` was generated with ImageGen from Mark’s existing portfolio portrait. Run `node tests/portrait-hero.cjs` with the preview server running to check both routes and the independent examples.
+Stack orbit remains available in the component library as P01 01K.
 
 ## Layout mixer
 
