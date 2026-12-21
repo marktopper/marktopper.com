@@ -35,7 +35,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),patched?12:10)
+    assert.equal(await page.locator('.story-review a').count(),10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const target=patched?'#distribution':'#screens-b'
     await page.locator(`.story-review a[href="${target}"]`).click()
@@ -108,8 +108,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
         await replay.press('Enter')
         await page.waitForFunction(()=>document.querySelector('.gp-console').getAnimations({subtree:true}).length>0)
       }
-      await page.locator('#gates summary').nth(1).press('Enter')
-      assert.ok(await page.isVisible('#gates details:nth-of-type(2) p'))
+      assert.equal(await page.locator('#role,#gates').count(),0)
       continue
     }
     await page.emulateMedia({media:'print'})
@@ -129,6 +128,11 @@ async function verify(browser,width,colorScheme,reducedMotion){
     const frame=page.frameLocator('iframe')
     assert.equal(await frame.locator('[data-story]').getAttribute('data-story'),slug)
     assert.equal(await frame.locator('.cph-tour').count(),3)
+    if(slug==='getpatched'){
+      assert.equal(await frame.locator('#role').count(),1)
+      await frame.locator('#gates summary').nth(1).press('Enter')
+      assert.ok(await frame.locator('#gates details:nth-of-type(2) p').isVisible())
+    }
   }
   assert.deepEqual(errors,[])
   await page.close()

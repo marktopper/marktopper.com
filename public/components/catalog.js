@@ -105,7 +105,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [code,slug,name,hint] of [
     ['CS01','laravel-voyager','Gallery','Play the film and compare the project images in Fan, Stage and Strip.'],
     ['CS02','eupry-compliance-platform','Illustrations','Step through the illustrated cards, rotate the topics and open the technical details.'],
-    ['CS04','getpatched','GetPatched film','Play the backport film. The three walkthroughs and Patch → Package summary remain here for comparison.'],
+    ['CS04','getpatched','GetPatched film','Play the backport film. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
   add('Case studies','P12 22A','GetPatched','Public releases','case-getpatched','#releases','Compare release, package and unique CVE totals. Check the timestamp and source.')

@@ -147,13 +147,13 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.ok(body.includes('data-project-sections="'+codes[path]+'"'),path)
     const patched=p.slug==='getpatched'
     if(patched){
-      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey)"|class="cph-tour"/)
+      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates)"|class="cph-tour"/)
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
-      for(const id of ['screens','screens-b','screens-c','journey'])assert.ok(example.includes('id="'+id+'"'))
+      for(const id of ['screens','screens-b','screens-c','journey','role','gates'])assert.ok(example.includes('id="'+id+'"'))
     }
     let last=-1
-    const order=patched?['heading','releases','feed','role','terminal','systems','gates','distribution','coverage','reading','reading-e','articles']:
+    const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e','articles']:
       ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
     for(const id of order){
       const token='id="'+id+'"'

@@ -4,7 +4,7 @@ export const caseSections=['hero','role','screens','screens-b','screens-c','syst
 
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={
-  getpatched:['hero','releases','feed','role','terminal','systems','gates','distribution','coverage','files','details','articles']
+  getpatched:['hero','releases','feed','terminal','systems','distribution','coverage','files','details','articles']
 }
 
 // Apply Classic to entire archive families, including future entries, and three standalone pages.
