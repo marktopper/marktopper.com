@@ -20,8 +20,8 @@
     "highlight": "ABOUT YOU"
   },
   "laravel-voyager": {
-    "kind": "Website",
-    "source": "https://voyager.devdojo.com/assets/images/apple-touch-icon-114x114.png",
+    "kind": "Custom",
+    "source": "/project-icons/laravel-voyager.webp",
     "included": true,
     "highlight": "Voyager"
   },
