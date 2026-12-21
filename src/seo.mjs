@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it'
 
 // One public origin for all deployments, including local builds and preview URLs.
-export const origin='https://marktopper-com-2027.vercel.app'
+export const origin='https://marktopper.com'
 const name='Mark Topper Diderichsen'
 const home=origin+'/'
 const md=new MarkdownIt({html:false})
