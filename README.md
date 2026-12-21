@@ -58,7 +58,7 @@ Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or 
 
 ## Explorer icons
 
-Review [project icons](/components/project-icons.html) on preview hosts. Update content/project-icons.json and public/project-icons together. Use a square WebP, record its source and distinguish app, website, publisher and brand marks from illustration fallbacks. Set `verified` to true for confirmed icons. The Verification filter treats missing flags as unverified. Included controls the opening animation. A highlight label also places the project in the final ring. Keep highlighted entries first in ring order. Use a shared `icon` key to combine packages in the opening animation. Use `project` and `title` for separate brands linking to one case study.
+Review [project icons](/components/project-icons.html) on preview hosts. Update content/project-icons.json and public/project-icons together. Use a square WebP by default or set `format` to `svg` for a local vector mark. Record its source and distinguish app, website, publisher and brand marks from illustration fallbacks. Set `verified` to true for confirmed icons. The Verification filter treats missing flags as unverified. Included controls the opening animation. A highlight label also places the project in the final ring. Keep highlighted entries first in ring order. Use a shared `icon` key to combine packages in the opening animation. Use `project` and `title` for separate brands linking to one case study.
 
 Stack orbit remains available in the component library as P01 01K.
 

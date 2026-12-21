@@ -33,6 +33,7 @@
     "highlight": "Eupry"
   },
   "meal4u": {
+    "format": "svg",
     "kind": "Website",
     "source": "https://www.meal4u.dk/images/logo.svg",
     "included": true,

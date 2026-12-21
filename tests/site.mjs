@@ -61,7 +61,7 @@ test('the Explorer and icon review share one catalog',()=>{
   assert.equal(new Set(field).size,field.length)
   assert.equal(field.filter(path=>path.includes('larapack')).length,1)
   for(const [slug,item] of Object.entries(icons)){
-    const path='/project-icons/'+(item.icon??slug)+'.webp'
+    const path='/project-icons/'+(item.icon??slug)+'.'+(item.format??'webp')
     assert.ok(statSync('dist'+path).size>0)
     assert.equal(field.includes(path),item.included)
     assert.equal(html.includes('src="'+path+'"'),!!item.highlight)

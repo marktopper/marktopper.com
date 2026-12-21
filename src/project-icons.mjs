@@ -8,7 +8,7 @@ export const entries=Object.entries(read('project-icons')).map(([id,item])=>{
   const slug=item.project??id
   const title=item.title??titles.get(slug)
   if(!titles.has(slug)||(item.highlight&&!item.included))throw Error('Invalid Explorer entry '+id)
-  return {slug,title,...item,path:'/project-icons/'+(item.icon??id)+'.webp'}
+  return {slug,title,...item,path:'/project-icons/'+(item.icon??id)+'.'+(item.format??'webp')}
 })
 const covered=new Set(entries.map(e=>e.slug))
 if(covered.size!==titles.size)throw Error('Missing Explorer entries')
