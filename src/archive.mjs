@@ -340,7 +340,7 @@ export function buildArchive(home){
     detail('career','Career chapters',ch,'Chapter '+(i+1)+' of '+chapters.length,
       '<p class="lead">'+esc(ch.intro)+'</p>'+
       (job?'<h2>'+esc(job.company)+'</h2><p class="meta">'+esc([job.position,job.start+' – '+job.end].join(' · '))+'</p>':'')+
-      para(ch.story)+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'career'))
+      ch.story.split('\n\n').map(para).join('')+related(ch.links,'Explore this chapter')+nextLink(chapters,i,'career'))
   })
   const timeline=homeSections.includes('experience')?'/#experience':'/resume/'
   for(const job of jobs)page(route('resume',job),job.title+' · Experience',rolePage(job,timeline),job)
