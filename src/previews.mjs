@@ -8,6 +8,7 @@ const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
 const sample=slug=>image('/previews/'+slug+'.webp',1536,1024)
 const phones=order=>'<span class="window-phones">'+order.map(n=>image('/showcase/cph/'+n+'.webp',460,1000)).join('')+'</span>'
 const directoryMedia=new Map([
+  ['eupry-compliance-platform',screen('eupry-compliance-platform',688)],
   ['sir',screen('sir',832)],
   ['getpatched',screen('getpatched',845)],
   ['copenhagen-airport',phones([0,2,1])],
@@ -35,7 +36,7 @@ const selectedWork=[
 export function previewFrame(slug,name,arrow,panorama=''){
   const selected=selectedWork.find(project=>project[0]===slug)?.[4]
   const media=panorama?directoryMedia.get(slug)??selected:selected
-  const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)&&!!panorama
+  const still=!media||['dots-to','brawl-dots-to','getpatched','eupry-compliance-platform'].includes(slug)&&!!panorama
   const icon=appIcons.get(slug)
   if(!icon)throw Error('Missing project card icon for '+slug)
   return `<span class="preview-frame" aria-hidden="true">
