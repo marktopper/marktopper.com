@@ -279,7 +279,7 @@
     "to": "Deploy",
     "reading": "backend",
     "stages": [
-      ["Validate", "A developer describes the Laravel project in a YAML manifest."],
+      ["Validate", "Shipper checks the project’s YAML configuration before deployment."],
       ["Plan", "The plan shows what a deployment would change."],
       ["Apply", "The apply step runs the deployment after review."]
     ]

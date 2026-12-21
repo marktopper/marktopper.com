@@ -11,7 +11,7 @@
   "larapack-mobiledetect":["none","Identifying a device","larapack-hooks","See a different way to add capabilities to a Laravel application."],
   "voyager-hooks":["none","Managing extensions","larapack-hooks","Explore the package that powers the integration."],
   "doctrine-dbal-timestamp-type":["none","Mapping a timestamp","larapack-mobiledetect","See another library connected to Laravel through a service provider."],
-  "worksome-laravel-devops":["none","Working on deployments","shipper","Explore a deployment plan for a Laravel application."],
+  "worksome-laravel-devops":["none","Working on deployments","shipper","See how Shipper turns YAML into a deployment plan."],
   "poker-engine-saas":["none","Keeping a table in sync","brawl-dots-to","Compare shared table state with a single-player game built around timed rounds."],
   "capture-it":["none","Running a challenge","hack-it","See the competition format from a player’s perspective."],
   "testparity":["none","Matching tests to files","checklist-dots-to","Take a wider look at the evidence a team needs before release."],

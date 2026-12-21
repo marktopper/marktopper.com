@@ -769,7 +769,7 @@
       "source"
     ],
     "repository": "shippercli/cli",
-    "description": "Shipper is an open-source CLI for Laravel deployments. Describe your project in YAML, check the configuration and run `plan` to see what will change before you deploy.",
+    "description": "Shipper is an open-source CLI for deploying applications in any language or framework. Describe your project in YAML, check the configuration and run `plan` to see what will change before you deploy.",
     "role": "Ulties · Positioning · Frontend · DX",
     "detailsHeading": "Showing a deployment before it runs",
     "context": "A deployment can create a site while keeping the existing database and server. We designed the Shipper demo to show each decision before the developer reaches the confirmation prompt.",
