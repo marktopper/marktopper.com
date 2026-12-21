@@ -131,3 +131,17 @@
   }
   @keyframes project-orbit{to{--orbit-angle:1turn}}
 }
+
+/* Let the article sheet meet the lake when Lettering introduces Writing. */
+#type:has(+ #writing){margin-bottom:calc(-1 * clamp(18px,3vw,36px))}
+#type:has(+ #writing) .type-mat{padding-bottom:clamp(64px,12cqw,150px);border-radius:clamp(16px,2.1cqw,30px) clamp(16px,2.1cqw,30px) 0 0}
+#type + #writing{position:relative;border:0;padding-top:0}
+#type + #writing > h2{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
+}
+#type + #writing .stories{
+  border-radius:clamp(16px,3vw,36px);padding:4px clamp(12px,3vw,40px);
+  background:linear-gradient(color-mix(in srgb,var(--blue) 6%,var(--paper)),var(--paper) 85%);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--blue) 15%,transparent)
+}
+#type + #writing .story:first-child{border-top:0}

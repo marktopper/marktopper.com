@@ -25,7 +25,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     experience:'Hover or focus a row, then open the full role and use Experience to return.',
     explore:'Watch the icons spell “Mark” with one shared Larapack icon. Explore seven highlights including separate ABOUT YOU and SCAYLE links. Hover to pause or use the playback controls.',
     journey:'Move across the word “motion” or press it to replay the lettering.',
-    writing:'Illustrated links with dates and a link to the full writing archive.',
+    writing:'Scroll up to see the animated headline, then back down to see the article list overlap the lake. Open a post or the full archive.',
     type:'Replay, pause or skip the kinetic typography sequence.',
     contact:'Postmark, email link, social profiles and back-to-top navigation.'
   }

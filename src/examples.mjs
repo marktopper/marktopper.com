@@ -8,6 +8,7 @@ import {flightPage} from './flight.mjs'
 export function exampleDocuments(shell,parts){
   const docs=archiveExamples(shell)
   for(const id of Object.keys(parts))docs['home-'+id]=homePage(shell,parts,[id])
+  docs['home-writing']=homePage(shell,parts,['type','writing'])
   docs.header=homePage(shell,parts,[])
   docs['header-position']=homePage(shell,parts,['intro','work','experience','writing'])
   // The multi-section gallery fixture also exercises entrances from above and below.
