@@ -13,6 +13,8 @@ test('internal links and static assets resolve',()=>{
 })
 test('content and projects work without script rendering',()=>{
   for(const term of ['Mark Topper Diderichsen','Senior Software Developer','Outcall','SCAYLE','Novasa','mailto:'])assert.ok(html.includes(term),term)
+  const about=html.split('<section id="about"')[1].split('</section>')[0]
+  assert.match(about,/These days I work across stacks/)
   assert.doesNotMatch(html,/id="approach"|>Engineering note</i)
   assert.doesNotMatch(html,/@(roles|arrow|projects)|10x engineer|placeholder/i)
 })
@@ -36,7 +38,7 @@ test('the alternate heroes remain independent library examples',()=>{
   for(const page of [stack,merged]){
     assert.doesNotMatch(page,/class="shore"|id="about"|>About me</)
     assert.equal(page.match(/Senior Software Developer at Eupry · Denmark/g)?.length,1)
-    assert.equal(page.match(/I work with PHP, Laravel, MySQL and Redis/g)?.length,1)
+    assert.equal(page.match(/These days I work across stacks/g)?.length,1)
     assert.match(page,/class="orbit-photo"><img src="\/work\/mark-topper-avatar.jpg"/)
     assert.match(page,/>View résumé /)
     assert.match(page,/aria-label="Mark Topper Diderichsen">Mark Topper/)

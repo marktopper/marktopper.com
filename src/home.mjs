@@ -22,7 +22,7 @@ export function homeComponents({projectCount,articleCount}){
 <div class="actions"><a href="#work" class="pill dark">Explore work <span aria-hidden="true">↓</span></a><a href="https://github.com/marktopper">GitHub ${arrow}</a></div>`
   const profile={
     role:'Senior Software Developer at Eupry · Denmark',
-    bio:'I work with PHP, Laravel, MySQL and Redis on the backend, and TypeScript and React on the frontend.'
+    bio:'I’ve spent years building software with PHP and Laravel. These days I work across stacks, from the APIs behind mobile apps to the tools developers use in their terminals.'
   }
   const parts={
     'portrait-hero':portraitHero(bio),
