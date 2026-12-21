@@ -8,7 +8,7 @@ export function statsMarkup({checkedAt,total,packages,fixes,versions,matrix,rece
     !versions.every(([name,n])=>typeof name==='string'&&/^(Ubuntu|Debian) [0-9.]+$/.test(name)&&Number.isSafeInteger(n)&&n>0)||
     versions.reduce((sum,[,n])=>sum+n,0)!==total)throw Error('Invalid release totals')
   const date=new Date(checkedAt)
-  const source=`<small>Checked ${date.toISOString().slice(0,16).replace('T',' ')} UTC · <a href="https://getpatched.dev/api/public-releases">GetPatched API ↗</a></small>`
+  const source=`<small>Checked ${date.toISOString().slice(0,16).replace('T',' ')} UTC · <a href="https://getpatched.dev/api/public-releases">GetPatched API →</a></small>`
   const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   if(matrix.length!==packages||!matrix.every(([,row])=>row.length===versions.length&&
     row.every(n=>Number.isSafeInteger(n)&&n>=0))||

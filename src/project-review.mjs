@@ -15,7 +15,7 @@ export function proposal(slug,media,esc){
   const related=after=>add('29A','companion',after,'Give readers a related project to explore.',`
     <a class="companion-link" href="/projects/${other}/">
       <img src="/panoramas/${other}.webp" loading="lazy" alt="">
-      <span><small>Related project</small><strong>${esc(companion.title)} ↗</strong>${esc(why)}</span>
+      <span><small>Related project</small><strong>${esc(companion.title)} →</strong>${esc(why)}</span>
     </a>`)
   if(slug==='copenhagen-airport'||slug==='getpatched'){
     related('reading')
@@ -44,7 +44,7 @@ export function proposal(slug,media,esc){
       <div class="night-copy"><small>HackerOS &nbsp; / &nbsp; Public beta</small>
       <h2>Night Shift</h2><p>Mira needs your help. Somewhere on a donation disk is a missing ledger. Who will you trust with the evidence?</p>
       <dl>${[['27','Cases'],['13','Tools'],['3','Endings']].map(([n,k])=>`<div><dt>${k}</dt><dd>${n}</dd></div>`).join('')}</dl>
-      <a href="https://play.hackeros.net/">Play free in Chrome on desktop ↗</a></div>`)
+      <a href="https://play.hackeros.net/">Play free in Chrome on desktop →</a></div>`)
   }else if(!media.length&&stages[slug]){
     cuts.systems='The three steps below can be read together without waiting for the orbit.'
     cuts.journey='The proposed sequence already includes each of these steps.'
@@ -55,7 +55,7 @@ export function proposal(slug,media,esc){
   }else if(media.length>0&&media.length<=2){
     add('32A','still','screens','Let visitors inspect the original artwork at their own pace.',`
       <h2>${esc(title)}</h2><div class="still-grid">${media.map(([url,alt])=>`
-        <a href="${esc(url)}"><img loading="lazy" src="${esc(url)}" alt=""><span>${esc(alt)} ↗</span></a>`).join('')}</div>`)
+        <a href="${esc(url)}"><img loading="lazy" src="${esc(url)}" alt=""><span>${esc(alt)} →</span></a>`).join('')}</div>`)
   }
   related('articles')
   return {cuts,additions}

@@ -38,7 +38,7 @@ export function casePage(props,ids){
   const blocks=projectSections({esc,articles,date,route})
   const symbol=story?story.symbol:plane
   const [url,label]=(story?story.mainLink:item.links[0])||[]
-  const store=url?`<a class="cph-store" href="${esc(url)}">${esc(label)} ↗</a>`:''
+  const store=url?`<a class="cph-store" href="${esc(url)}">${esc(label)} →</a>`:''
   const image=story?(story.media[0]||story.cover)[0]:'/showcase/cph/2.webp'
   const phone=device(esc(image),symbol)
   const longest=Math.max(...p.title.split(' ').map(word=>word.length))

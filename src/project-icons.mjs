@@ -19,7 +19,7 @@ export function iconPage(){
     `<li data-verified="${verified}" data-kind="${kind}" data-state="${highlight?'highlighted':included?'field':'excluded'}">
       <img width="58" height="58" alt="" src="${path}">
       <div><a href="/projects/${slug}/">${escape(title)}</a><br>
-      <a class="source" href="${escape(source)}">${icon?'Shared Larapack · ':''}${kind}${kind==='Illustration'?' fallback':''} ↗</a>
+      <a class="source" href="${escape(source)}">${icon?'Shared Larapack · ':''}${kind}${kind==='Illustration'?' fallback':''} →</a>
       <small>${verified?'✓ Verified':'Unverified'}</small></div>
       <span>Included <b>${included?'Yes':'No'}</b></span>
       <span>Highlighted <b>${highlight?'Yes':'No'}</b></span>
@@ -41,7 +41,7 @@ img{border-radius:23%}span{font-size:14px}input,select{font:inherit;border:1px s
 [hidden]{display:none}
 @media(max-width:680px){li{grid-template-columns:58px 1fr;gap:6px 12px}div{overflow-wrap:anywhere}span{grid-column:2}section{flex-direction:column}}
 </style></head>
-<body hidden><nav><a href="/components/">← Library</a><a href="/#explore">View Explorer ↗</a></nav>
+<body hidden><nav><a href="/components/">← Library</a><a href="/#explore">View Explorer →</a></nav>
 <h1>Project icons</h1>
 <p>${titles.size} projects · ${fieldIcons.length} distinct icons in the opening animation · ${entries.filter(e=>e.highlight).length} highlighted in the final ring</p>
 <p>Open a project by name or check the source below it. Illustrations stand in for missing icons.</p>

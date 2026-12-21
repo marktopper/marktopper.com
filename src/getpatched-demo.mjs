@@ -9,13 +9,13 @@ export const demos={
     ${checks.map(([name,question,answer],i)=>`<details ${i===0?'open':''}>
       <summary><span>0${i+1} / ${name}</span>${question}</summary><p>${answer}</p>
     </details>`).join('')}
-    <a href="https://getpatched.dev/method">Read the release method ↗</a></section>`,
+    <a href="https://getpatched.dev/method">Read the release method →</a></section>`,
   terminal:`<section class="gp-demo" id="terminal">
     <div><h2><span aria-hidden="true">&gt;_</span> Updating with APT</h2>
       <p>On Ubuntu 22.04 (Jammy, amd64), add the signed GetPatched repository once. APT can then select its packages during normal upgrades.</p>
       <p>Compare the primary fingerprint with a trusted copy of the <a href="https://github.com/getpatched/platform/blob/main/site/keys/getpatched-archive-key-fingerprint.txt">published fingerprint</a>. Stop if it differs or if APT proposes removals or downgrades.</p>
       <button type="button" hidden><span aria-hidden="true">↻</span> Replay</button>
-      <a href="https://github.com/getpatched/platform/blob/main/docs/public-apt.md#configure-the-signed-archive">Full setup instructions ↗</a>
+      <a href="https://github.com/getpatched/platform/blob/main/docs/public-apt.md#configure-the-signed-archive">Full setup instructions →</a>
     </div>
     <div class="gp-console">
       <div>Simulated session · Ubuntu 22.04</div>

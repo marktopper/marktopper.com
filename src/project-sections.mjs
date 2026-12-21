@@ -28,7 +28,7 @@ export function projectSections({esc,articles,date,route}){
           <a class="capture" href="${esc(url)}" aria-label="Open original image — ${esc(caption)}">
             ${media}</a>
           <figcaption><span class="stop-number">${String(index+1).padStart(2,'0')} / ${String(steps.length).padStart(2,'0')}</span><h3>${esc(title)}</h3>
-            <p>${esc(description)}</p><a class="original-shot" href="${esc(url)}">${card?'View illustration':label==='App walkthrough'?'View full screenshot':'View full image'} ↗</a></figcaption>
+            <p>${esc(description)}</p><a class="original-shot" href="${esc(url)}">${card?'View illustration':label==='App walkthrough'?'View full screenshot':'View full image'} →</a></figcaption>
         </figure>`
       }).join('')
       return `    <section class="cph-tour" id="screens${primary?'':'-'+layout}" data-layout="${layout}" aria-label="${esc(label)} · ${{a:'Fan',b:'Stage',c:'Strip'}[layout]}">
@@ -83,7 +83,7 @@ export function projectSections({esc,articles,date,route}){
           return `<a href="${esc(route('blog',post))}">
             <span class="case-doodle">${icon(symbol)}</span>
             <span><span class="mono">${esc(topic)} · <time datetime="${esc(post.date)}">${date(post)}</time></span>
-            <strong>${esc(post.title)}</strong></span><span aria-hidden="true">↗</span></a>`
+            <strong>${esc(post.title)}</strong></span><span aria-hidden="true">→</span></a>`
         }).join('')}</div>
       </section>`
   }

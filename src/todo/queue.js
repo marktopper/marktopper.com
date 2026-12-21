@@ -40,12 +40,12 @@
       if(option.value)option.textContent+=' · '+variants.find(v=>v.code===option.value).style
     }
     label.append(choice)
-    row.append(label,link('View saved choice ↗',page.path))
+    row.append(label,link('View saved choice →',page.path))
     const grid=node('div','','asset-grid')
     for(const code of item.choices){
       const entry=variants.find(v=>v.code===code)
       const card=node('div','','asset-tile')
-      const a=link(code+' · '+entry.style+' ↗','/components/examples/'+entry.example+'.html')
+      const a=link(code+' · '+entry.style+' →','/components/examples/'+entry.example+'.html')
       a.target='_blank'
       a.rel='noopener'
       const preview=node('div','','mini')
@@ -140,11 +140,11 @@
       frame.src=target.split('#')[0]
       preview.append(frame)
     }
-    preview.append(node('span',film?'▶ Play film ↗':item.url?'Full image ↗':item.check?'Open page ↗':'Open section ↗'))
+    preview.append(node('span',film?'▶ Play film →':item.url?'Full image →':item.check?'Open page →':'Open section →'))
     card.append(preview)
     const note=item.reason||item.artwork||item.origin
     if(note)card.append(node('p',note))
-    if(item.url)card.append(open('View on page ↗',target))
+    if(item.url)card.append(open('View on page →',target))
     const badge=node('b','','verdict')
     card.append(badge)
     stage.append(card)
@@ -265,7 +265,7 @@
         row.append(node('small',source.code+' · '+source.title))
         if(item.choices)designPicker(row,page,item)
         else if(item.url){
-          row.append(tile(page,item,refresh),link('Review page ↗',source.path+'?review=review'))
+          row.append(tile(page,item,refresh),link('Review page →',source.path+'?review=review'))
         }else row.append(decisionLine(page,item))
         fragment.append(row)
       }
@@ -294,7 +294,7 @@
           if(row.children.length>1)return
           if(list[0]?.choices)return designPicker(row,page,list[0])
           const links=node('div','','links')
-          links.append(link('Open page ↗',path+'?review=review'),link('Preview decisions ↗',path+'?review=proposed'))
+          links.append(link('Open page →',path+'?review=review'),link('Preview decisions →',path+'?review=proposed'))
           row.append(links)
           for(const item of [...(page.checks||[]),...list])row.append(decisionLine(page,item))
           if(assets.length){

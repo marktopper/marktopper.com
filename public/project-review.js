@@ -40,7 +40,7 @@
   if(state.queueEnabled){
     const todo=document.createElement('a')
     todo.href='/todo/#'+code
-    todo.textContent='Review queue ↗'
+    todo.textContent='Review queue →'
     bar.querySelector('button').after(todo)
   }
   for(const a of root.querySelectorAll('#outline a[data-destination]'))a.href=a.dataset.destination

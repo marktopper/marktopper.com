@@ -108,7 +108,7 @@
     counter-increment:entry;gap:.56em;text-decoration:none
   }
   #directory[data-layout=i] .more a:nth-child(-n+8)::before{content:counter(entry,decimal-leading-zero);color:var(--highlight);font:500 .56em monospace;letter-spacing:0}
-  #directory[data-layout=i] .more a:nth-child(-n+8)::after{content:'↗';margin-left:auto;font-size:.72em}
+  #directory[data-layout=i] .more a:nth-child(-n+8)::after{content:'→';margin-left:auto;font-size:.72em}
   #directory[data-layout=i] .more .return-top{grid-column:auto;position:absolute;bottom:var(--pad);left:var(--pad);color:#c5d2e7}
   #directory[data-layout=i] .more [data-component-library]{margin-top:10px}
   #directory[data-layout=i] .footer-art{display:none}

@@ -120,11 +120,11 @@ function example(item){
   const cells=(row,tag)=>'<tr>'+row.map(x=>`<${tag}>${esc(x)}</${tag}>`).join('')+'</tr>'
   return `<h2>${esc(heading)}</h2>${para(text)}
     ${images.length?`<div class="gallery">${images.map(([file,caption])=>`
-      <a href="${esc(file)}"><img loading="lazy" src="${esc(file)}" alt=""><span>${esc(caption)} ↗</span></a>`).join('')}</div>`:''}
+      <a href="${esc(file)}"><img loading="lazy" src="${esc(file)}" alt=""><span>${esc(caption)} →</span></a>`).join('')}</div>`:''}
     ${video?`<video controls muted playsinline preload="none" aria-label="Sample iced tea campaign clip" src="${esc(video)}"></video>`:''}
     ${table?`<table><thead>${cells(table[0],'th')}</thead><tbody>${table.slice(1).map(row=>cells(row,'td')).join('')}</tbody></table>`:''}
     ${steps?steps.map(([name,command,label,sample,note])=>`<details class="step"><summary><span aria-hidden="true"></span>${esc(name)} · ${esc(label)}</summary><pre><code>${esc(command?command+'\n'+sample:sample)}</code></pre>${para(note)}</details>`).join(''):''}
-    ${links.length?'<div class="related">'+links.map(([href,label])=>link(href,label+' ↗')).join('')+'</div>':''}`
+    ${links.length?'<div class="related">'+links.map(([href,label])=>link(href,label+' →')).join('')+'</div>':''}`
 }
 function visibleExample(slug,omit){
   const item=examples[slug]
@@ -165,9 +165,9 @@ function projectBody(p,omit=[],story){
   const studio=p.studio
   const github='https://github.com/'+p.repository
   const actions=[
-    p.repository && link(github,'Source on GitHub ↗'),
-    p.link && p.link!==github && link(p.link,'Visit '+p.title+' ↗'),
-    p.video && link(p.video.url,p.video.title+' · '+p.video.duration+' ↗')
+    p.repository && link(github,'Source on GitHub →'),
+    p.link && p.link!==github && link(p.link,'Visit '+p.title+' →'),
+    p.video && link(p.video.url,p.video.title+' · '+p.video.duration+' →')
   ].filter(Boolean)
   const practice=omit.includes('practice')?'':`${p.context||p.details.length?'<h2>'+esc(p.detailsHeading||'In practice')+'</h2>':''}
     ${para(p.context)}${list(p.details.map(x=>x.replace('For the checkout example above','For a checkout issue')))}`
@@ -176,7 +176,7 @@ function projectBody(p,omit=[],story){
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
     ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
-    ${p.original===false?'':`<p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`}`
+    ${p.original===false?'':`<p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page →')}</p>`}`
   if(p.slug==='copenhagen-airport')return details
   return `${compact?(p.slug==='getpatched'?para(p.description):''):projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
@@ -193,12 +193,12 @@ function achievementBody(m){
   return `<p class="lead">${esc(m.description)}</p>${picture(m,true)}
     ${m.story.split('\n\n').map(para).join('')}
     ${certificate(m)}
-    ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile ↗'):''}
+    ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile →'):''}
     ${['open-source','package-downloads'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
     ${related(m.projects.map(slug=>'/projects/'+slug+'/'),'Related work')}`
 }
 const registry=(name,id,groups,url)=>`<h2 id="${id}">${name}</h2>`+groups.map(g=>`<h3>${esc(g.title)}</h3>`+g.entries.map(([pkg,info,slug])=>
-    `<div class="package">${link(url+pkg,pkg+' ↗')}<span>${esc(info)} ${slug?link('/projects/'+slug+'/','Project →'):''}</span></div>`).join('')).join('')
+    `<div class="package">${link(url+pkg,pkg+' →')}<span>${esc(info)} ${slug?link('/projects/'+slug+'/','Project →'):''}</span></div>`).join('')).join('')
 function packagePage(){
   return heading('Open source',packages.length+' PHP and JavaScript packages I’ve published or helped maintain.')+
     '<div class="prose"><p>As a '+link('/projects/laravel-voyager/','Laravel Voyager maintainer')+', I wanted developers to extend the admin panel without maintaining a private copy. That’s where the first two packages come in.</p>'+
@@ -206,7 +206,7 @@ function packagePage(){
     registry('npm','npm',javascript,'https://www.npmjs.com/package/')+
     link('/achievements/package-downloads/','The 1.8 million download milestone →')+'</div>'
 }
-const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub ↗</a></div>'
+const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub →</a></div>'
 const employment=jobs.map(j=>`
     <h3 id="${esc(j.slug)}">${esc(j.position)} · ${link(route('resume',j),j.company)}</h3>
     <div class="mono">${esc(j.start+' – '+j.end)}</div>${list(j.details)}`).join('')
@@ -320,7 +320,7 @@ export function buildArchive(home){
   page('/projects/','Projects',projectDirectory(sorted)+legacy)
   page(route('archive',archived),archived.title,'<article class="reader">'+backLink('projects','Projects')+'<div class="mono">Archive</div><h1>'+esc(archived.title)+'</h1><div class="prose">'+para(archived.description)+para(archived.detail)+'</div></article>',archived)
   sorted.forEach((p,i)=>detail('projects','Projects',p,p.category,projectBody(p,omittedProjectBlocks[p.slug]),nextLink(sorted,i,'projects')))
-  page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS ↗</a>')+
+  page('/blog/','Writing',heading('Writing',articleCount+' posts on software engineering, developer tools and security.','<a class="rss" href="/feed.xml">Subscribe via RSS →</a>')+
     filters(true)+'<div class="posts">'+writing(articles)+'</div>')
   articles.forEach((post,i)=>{
     const body=articleText(post)
@@ -334,7 +334,7 @@ export function buildArchive(home){
     cards(projects.filter(p=>p.category==='Security'),'projects')+
     related(milestones.filter(m=>m.slug==='cybersecurity'||m.issuer.startsWith('Security')).map(m=>route('achievements',m)),'Milestones')+
     '<div class="more"><a href="/blog/">Read the engineering archive →</a></div>')
-  page('/career/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride ↗</a>')+
+  page('/career/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride →</a>')+
     chapterRows(chapters))
   chapters.forEach((ch,i)=>{
     const job=jobs.find(j=>j.chapter===ch.slug)

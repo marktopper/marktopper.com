@@ -26,7 +26,7 @@ const stops={
         <small>01 &nbsp; / &nbsp; Aviation</small>
         <h3>Copenhagen<br>Airport</h3>
         <p>I ran the APIs and infrastructure that kept passengers up to date on flight changes and security wait times.</p>
-        <a href="/projects/copenhagen-airport/">Explore the app <span>↗</span></a>
+        <a href="/projects/copenhagen-airport/">Explore the app <span>→</span></a>
       </div>
     </article>`,
   food:`<article id="food">
@@ -38,7 +38,7 @@ const stops={
         <small>02 &nbsp; / &nbsp; Food delivery</small>
         <h3>Meal4U</h3>
         <p>A postcode brings up nearby restaurants. Diners can compare delivery times, pick a pizza and choose the toppings.</p>
-        <a href="/projects/meal4u/">See the ordering flow <span>↗</span></a>
+        <a href="/projects/meal4u/">See the ordering flow <span>→</span></a>
       </div>
     </article>`,
   grocery:`<article id="grocery">
@@ -50,7 +50,7 @@ const stops={
         <small>03 &nbsp; / &nbsp; Groceries</small>
         <h3>REMA 1000<br>with Vigo</h3>
         <p>I built services for grocery orders, in-store purchase checks and customer support across Denmark.</p>
-        <a href="/projects/rema-1000-med-vigo-online-shop/">View the project <span>↗</span></a>
+        <a href="/projects/rema-1000-med-vigo-online-shop/">View the project <span>→</span></a>
       </div>
     </article>`,
 }
@@ -114,7 +114,7 @@ ${ids.map(id=>stops[id]).join('\n')}
     <div class="coast" aria-hidden="true"></div>
     <div class="arrival" id="arrival">
       <h2>Get in touch</h2>
-      <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com <span>↗</span></a>
+      <a class="email" href="mailto:mark@diderichsen.com">mark@diderichsen.com <span>→</span></a>
     </div>
     <div class="links"><a href="/">← Portfolio</a><a href="/projects/">All projects</a><a href="#top">Back to top ↑</a></div>
   </footer>

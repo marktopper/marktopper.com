@@ -29,7 +29,7 @@ export function filmArt(plane){
     g:'<b>CPH</b><span>Copenhagen Airport</span>',
     h:'<span>01 &nbsp; / &nbsp; CPH</span>Copenhagen<br><em>Airport</em>',
     i:`${plane}<b>CPH</b><span>Copenhagen Airport</span>`,
-    j:`<strong>↗</strong><b>Copenhagen<br>Airport</b>${plane}`,
+    j:`<strong>→</strong><b>Copenhagen<br>Airport</b>${plane}`,
     k:`<i>${plane}</i><span>Copenhagen Airport</span>`
   }
   return Object.keys(titles).map(key=>`<template data-cut="${key}"><div>${artwork[key]}</div><div>${titles[key]}</div></template>`).join('')

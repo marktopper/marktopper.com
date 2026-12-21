@@ -1,8 +1,8 @@
 import {writeFileSync} from 'node:fs'
 
-const home='<a class="home" href="/">Back home <span>↗</span></a>'
-const work='<a href="/projects/">Projects ↗</a>'
-const writing='<a href="/blog/">Writing ↗</a>'
+const home='<a class="home" href="/">Back home <span>→</span></a>'
+const work='<a href="/projects/">Projects →</a>'
+const writing='<a href="/blog/">Writing →</a>'
 const actions='<nav>'+home+work+'</nav>'
 const designs={
   A:`<div class="orbit" aria-hidden="true">4<img src="/footer/orbit.svg" alt="">4</div>
@@ -16,8 +16,8 @@ const designs={
     <p>Page not found. Try one of these paths.</p>
     <nav><a href="/">~/home</a><a href="/projects/">~/projects</a><a href="/blog/">~/blog</a></nav></section></article>`,
   D:`<article><section><small>Index &nbsp; / &nbsp; Error 404</small><h1>Page<br>missing<span>.</span></h1></section>
-    <nav><a href="/"><small>01</small>Home ↗</a><a href="/projects/"><small>02</small>Projects ↗</a>
-    <a href="/resume/"><small>03</small>Experience ↗</a><a href="/blog/"><small>04</small>Writing ↗</a></nav></article>`,
+    <nav><a href="/"><small>01</small>Home →</a><a href="/projects/"><small>02</small>Projects →</a>
+    <a href="/resume/"><small>03</small>Experience →</a><a href="/blog/"><small>04</small>Writing →</a></nav></article>`,
   E:`<article><small>404 &nbsp; / &nbsp; Off the map</small>
     <h1>Lost in the valley?</h1><p>There’s no page here, but the view’s worth a stop.</p>
     <nav>${home}${writing}</nav></article>`

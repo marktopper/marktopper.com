@@ -398,7 +398,7 @@ function showSection(i,scroll=true){
   const label=sectionLabel(i)
   const names=sections[i].slice(2)
   choices.setAttribute('aria-label',label+' layout')
-  jump.textContent=choiceCode(i)+' ↗'
+  jump.textContent=choiceCode(i)+' →'
   choices.dataset.count=names.length
   Array.from(choices.children).forEach((b,j)=>{
     b.hidden=j>=names.length

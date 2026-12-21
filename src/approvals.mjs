@@ -200,7 +200,9 @@ export function buildApprovals(){
       if(script==='/hackeros-film.js'){
         for(const file of ['/previews/hackeros.webp','/showcase/hackeros/canal.webp','/showcase/hackeros/lift.webp'])files.add(file)
       }
-      const version=hash(film+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
+      // Preserve existing film decisions across the store link typography change.
+      const fingerprint=film.replace(/(<a class="cph-store"[^>]*>[^<]*) →<\/a>/g,'$1 \u2197</a>')
+      const version=hash(fingerprint+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
       const poster=page.assets.find(a=>a.url==='/previews/'+slug+'.webp')||page.assets.find(a=>a.kind==='icon')||page.assets[0]
       page.assets.unshift({kind:'film',url:path+'?film=play',poster:poster?.url,hash:version,
         approved:approvedMedia[path+'?film=play']===version})

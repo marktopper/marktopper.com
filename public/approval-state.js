@@ -58,7 +58,7 @@ const approvalState=(()=>{
       image.src=film?item.poster:item.url
       link.append(image)
     }
-    if(film)link.append('▶ Play film ↗')
+    if(film)link.append('▶ Play film →')
     const name=document.createElement('span')
     name.textContent=film?page.code+' · '+page.title:item.kind+' · '+item.url.split('/').pop()
     card.append(link,name)

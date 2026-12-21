@@ -125,7 +125,7 @@
 #directory[data-layout=d]{border:0;border-radius:16px;padding:4%;background:var(--tint)}
 #directory[data-layout=e] .more{display:grid;gap:0}
 #directory[data-layout=e] .more a{border-top:1px solid var(--line);font-size:20px}
-#directory[data-layout=e] .more a:after{content:"↗";float:right}
+#directory[data-layout=e] .more a:after{content:"→";float:right}
 #main .package,#main .prose,#main .prose :is(pre,table,img){max-width:100%}
 #main .prose{max-width:min(100%,74ch)}
 #main .line>span{min-width:0}
