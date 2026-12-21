@@ -201,3 +201,17 @@
   .profile-hero .ride-actions a{font-size:13px;gap:4px}
   .profile-hero .ride-actions a:first-child{padding-inline:.8em}
 }
+
+.stack-hero .orbit svg{width:16%;height:16%;margin:-8% 0 0 -8%}
+.stack-hero .orbit-photo{width:62%}
+@container(max-width:735px){
+  .stack-hero .orbit{width:min(69cqw,278px)}
+  .stack-hero .orbit-photo{width:min(44cqw,178px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  /* Match the parent rotation exactly, including its paused state. */
+  .stack-hero .coast.running .orbit svg:nth-child(n){
+    animation:wheel-drift 64s linear infinite reverse;
+    animation-play-state:inherit
+  }
+}

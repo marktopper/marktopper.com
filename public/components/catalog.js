@@ -41,6 +41,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     'Hover over Diderichsen or tap the name to animate the letters. Press the center of the orbit to pause or resume it.')
   add('Home','P01 01J','Introduction + About','Profile in motion','home-profile-hero','#intro',
     'Hover or tap Diderichsen to animate the letters. Pause the shapes beside the photo. The portrait stays still.')
+  add('Home','P01 01K','Introduction + About','Stack orbit','home-stack-hero','#intro',
+    'Watch twelve technology icons circle the portrait. Pause or resume beside the photo. Tap the surname to replay the letters.')
 
   orbitEffects.forEach(([style,hint],i)=>add('Home','P01 13A'+(i+1),'Orbit',style,
     'home-apps','#apps',hint+' Use the gallery pause button to hold the scene.',{fall:String(i+1)}))

@@ -56,9 +56,9 @@ On phones, tap **Browse components** to open the full-screen list. The current r
 
 Follow [AGENTS.md](AGENTS.md) when adding or changing any component, section or motion. Run `node tests/components.cjs` with the browser setup below and the local preview running.
 
-## Profile in motion preview
+## Stack orbit preview
 
-[View the alternate homepage](https://marktopper-com-2027.vercel.app/hero-test/) or [open P01 01J in the library](https://marktopper-com-2027.vercel.app/components/#P01-01J). The introduction combines the name, role, About text and résumé link with the original profile photo inside a rotating ring. It replaces the separate Studio, About and Code in motion sections on the preview only. The preview has a noindex directive and stays outside the sitemap and page directory.
+[View the alternate homepage](https://marktopper-com-2027.vercel.app/hero-test/) or [open P01 01K in the library](https://marktopper-com-2027.vercel.app/components/#P01-01K). The twelve icons represent PHP, Laravel, TypeScript, Redis, React, Docker, Vite, AWS, Stripe, Nginx, Composer and MySQL. They stay upright as they rotate. [Profile in motion (P01 01J)](https://marktopper-com-2027.vercel.app/components/#P01-01J) retains the geometric shapes. The introduction combines the name, role, About text and résumé link with the original profile photo inside a rotating ring. It replaces the separate Studio, About and Code in motion sections on the preview only. The preview has a noindex directive and stays outside the sitemap and page directory.
 
 Hover over the surname to lift the letters. Click, tap or press Enter to replay the wave. The button beside the portrait pauses the orbit. Reduced motion keeps the shapes and lettering still. [Open orbit (P01 01I)](https://marktopper-com-2027.vercel.app/components/#P01-01I) keeps the unboxed introduction without the portrait. [Name in motion (P01 01H)](https://marktopper-com-2027.vercel.app/components/#P01-01H) keeps the original tilted card and coastal background.
 

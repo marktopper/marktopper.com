@@ -28,8 +28,13 @@ test('the preview merges the introduction, About and journey and stays out of di
   assert.match(open,/id="intro" data-layout="i" class="motion-hero open-hero"/)
   assert.match(open,/Software engineer <span>\/ Denmark<\/span>/)
   const merged=read('components/examples/home-profile-hero.html')
-  for(const page of [preview,merged]){
-    assert.match(page,/id="intro" data-layout="j" class="motion-hero open-hero profile-hero"/)
+  assert.match(merged,/id="intro" data-layout="j" class="motion-hero open-hero profile-hero"/)
+  const stack=read('components/examples/home-stack-hero.html')
+  for(const page of [preview,stack]){
+    assert.match(page,/id="intro" data-layout="k" class="motion-hero open-hero profile-hero stack-hero"/)
+    for(const tech of ['PHP','Laravel','MySQL','Redis','TypeScript','React','Docker','Vite','AWS','Stripe','Nginx','Composer'])assert.ok(page.includes('<title>'+tech+'</title>'))
+  }
+  for(const page of [preview,stack,merged]){
     assert.doesNotMatch(page,/class="shore"|id="about"|>About me</)
     assert.equal(page.match(/Senior Software Developer at Eupry · Denmark/g)?.length,1)
     assert.equal(page.match(/I work with PHP, Laravel, MySQL and Redis/g)?.length,1)
