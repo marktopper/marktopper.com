@@ -7,6 +7,11 @@ import {previewSection} from './project-review.mjs'
 import {homeSections} from './placements.mjs'
 import MarkdownIt from 'markdown-it'
 
+const approvedSections={
+  P03:['07A','12D','13A','15A','09E'],
+  P12:['07A','22A','24A','26A','15A','23A','25A','09E']
+}
+
 const esc=new MarkdownIt().utils.escapeHtml
 const children=n=>n.childNodes.filter(c=>c.tagName)
 const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value
@@ -123,7 +128,7 @@ export function buildApprovals(){
     if(plan){
       for(const [id,key,reason] of JSON.parse(attr(plan,'data-plan'))) {
         const item={id,key,reason,name:sectionNames[id]||id}
-        if(code==='P03'&&['07A','12D','13A','15A','09E'].includes(key))item.approved=true
+        if(approvedSections[code]?.includes(key))item.approved=true
         list.push(item)
       }
       for(const option of children(plan.content).filter(n=>n.tagName==='template')){

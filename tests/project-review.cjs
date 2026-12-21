@@ -11,9 +11,10 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     for(const {slug} of projects){
       await page.goto(base+'/projects/'+slug+'/?review=review',{waitUntil:'domcontentloaded'})
       const view=page.locator('.plan-bar select')
+      const settled=slug==='copenhagen-airport'||slug==='getpatched'
       assert.equal(await view.inputValue(),'review')
-      assert.equal(await page.isVisible('#companion'),slug!=='copenhagen-airport',slug)
-      if(slug==='copenhagen-airport'){
+      assert.equal(await page.isVisible('#companion'),!settled,slug)
+      if(settled){
         for(const width of [390,820,961,1100,1440]){
           await page.setViewportSize({width,height:860})
           await page.waitForSelector('#systems.is-orbit')
@@ -46,7 +47,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       assert.equal(await page.locator('.plan-tag:visible').count(),0)
       if(slug==='applicator-dev')assert.ok(await page.isHidden('#reading-e'))
       for(const id of cuts)assert.ok(await page.isHidden('#'+id),slug+' '+id)
-      assert.equal(await page.isVisible('#companion'),slug!=='copenhagen-airport',slug)
+      assert.equal(await page.isVisible('#companion'),!settled,slug)
       const explore=page.locator('.cph-actions a')
       if(await explore.isVisible())assert.ok(await page.isVisible(await explore.getAttribute('href')),slug)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug)

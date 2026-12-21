@@ -11,7 +11,7 @@ export function proposal(slug,media,esc){
   const companion=bySlug.get(other)
   const cuts={}
   const additions=[]
-  if(slug==='copenhagen-airport')return {cuts,additions}
+  if(slug==='copenhagen-airport'||slug==='getpatched')return {cuts,additions}
   const add=(code,id,after,reason,body)=>additions.push({code,id,after,reason,body})
   const beta=slug==='hackeros',pending=slug==='applicator-dev'
   if(layout==='none'){
@@ -44,7 +44,7 @@ export function proposal(slug,media,esc){
       <h2>${esc(title)}</h2><ol>${stages[slug].stages.map(([label,copy],i)=>`
         <li><small>0${i+1}</small><h3>${esc(label)}</h3><p>${esc(copy)}</p></li>`).join('')}</ol>
       ${bySlug.get(slug).tech?.length<=4?`<p class="sequence-tech">${esc(bySlug.get(slug).tech.join(' · '))}</p>`:''}`)
-  }else if(media.length>0&&media.length<=2&&slug!=='getpatched'){
+  }else if(media.length>0&&media.length<=2){
     add('32A','still','screens','Let visitors inspect the original artwork at their own pace.',`
       <h2>${esc(title)}</h2><div class="still-grid">${media.map(([url,alt])=>`
         <a href="${esc(url)}"><img loading="lazy" src="${esc(url)}" alt=""><span>${esc(alt)} ↗</span></a>`).join('')}</div>`)

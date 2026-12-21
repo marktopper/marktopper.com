@@ -151,13 +151,16 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.ok(body.includes('data-project-sections="'+codes[path]+'"'),path)
     const patched=p.slug==='getpatched'
     if(patched){
-      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates)"|class="cph-tour"/)
+      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles|companion)"|class="cph-tour"/)
+      const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
+      assert.deepEqual(data.list.filter(i=>i.approved).map(i=>i.key),['07A','22A','24A','26A','15A','23A','25A','09E'])
+      assert.deepEqual(data.list.filter(i=>!i.approved).map(i=>i.key),['09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
       for(const id of ['screens','screens-b','screens-c','journey','role','gates'])assert.ok(example.includes('id="'+id+'"'))
     }
     let last=-1
-    const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e','articles']:
+    const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e']:
       p.slug==='copenhagen-airport'?['heading','role','screens','systems','reading','reading-e']:
       ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
     for(const id of order){
@@ -265,7 +268,7 @@ test('each project has a numbered review and a distinct related project',()=>{
     assert.ok(title&&why&&other!==slug&&plans[other],slug)
     const page=read('dist/projects/'+slug+'/index.html')
     const template=page.split('<template id="project-plan"')[1].split('</main>')[0]
-    if(slug==='copenhagen-airport'){
+    if(slug==='copenhagen-airport'||slug==='getpatched'){
       assert.ok(!template.includes('data-number="29A"'))
       continue
     }

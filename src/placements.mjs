@@ -5,7 +5,7 @@ export const caseSections=['hero','role','screens','screens-b','screens-c','syst
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={
   'copenhagen-airport':['hero','role','screens','systems','files'],
-  getpatched:['hero','releases','feed','terminal','systems','distribution','coverage','files','articles']
+  getpatched:['hero','releases','feed','terminal','systems','distribution','coverage','files']
 }
 
 // Apply Classic to entire archive families, including future entries, and three standalone pages.
