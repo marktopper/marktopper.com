@@ -213,6 +213,6 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [letter,style] of Object.entries({A:'Orbit',B:'Boarding pass',C:'Terminal',D:'Index',E:'Valley'})){
     add('Error pages','404'+letter,'Page not found',style,'missing-'+letter.toLowerCase(),'#missing','Compare this 404 layout at desktop and phone widths. Use the links to return to the portfolio.')
   }
-  add('Motion & controls','M12','Swipe review','Practice cards','swipe','#deck','Swipe right to approve, left to replace, or try Skip and Undo. Decisions here are temporary.')
+  add('Motion & controls','M12','Swipe review','Practice cards','swipe','#deck','Review the outlined section. Swipe right to keep or approve, left to remove or replace. Try Skip and Undo. Decisions here are temporary.')
   return entries
 }

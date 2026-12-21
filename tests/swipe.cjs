@@ -18,6 +18,20 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       await send('touchEnd',[])
       await page.waitForTimeout(100)
     }
+    async function checkOutline(key){
+      await page.waitForFunction(key=>{
+        const frame=document.querySelector('.focus-viewport iframe')
+        const view=frame.parentElement.getBoundingClientRect()
+        const bounds=document.querySelector('.section-outline').getBoundingClientRect()
+        const scale=frame.getBoundingClientRect().width/frame.offsetWidth
+        const rects=[...frame.contentDocument.querySelectorAll('[data-review-section="'+key+'"]')].flatMap(el=>[...el.getClientRects()])
+        const near=(a,b)=>Math.abs(a-b)<2
+        return near(bounds.top-view.top,Math.max(3,Math.min(...rects.map(r=>r.top))*scale-4))&&
+          near(bounds.bottom-view.top,Math.min(view.height-3,Math.max(...rects.map(r=>r.bottom))*scale+4))&&
+          near(bounds.left-view.left,Math.max(3,Math.min(...rects.map(r=>r.left))*scale-4))&&
+          near(bounds.right-view.left,Math.min(view.width-3,Math.max(...rects.map(r=>r.right))*scale+4))
+      },key)
+    }
     const card=()=>page.locator('.swipe-card').innerText()
     const saved=()=>page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('project-')).map(k=>localStorage[k]))
     await page.goto(base+'/todo/')
@@ -46,7 +60,12 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     assert.deepEqual(await saved(),[])
     await page.selectOption('#kind','Keep')
     await page.waitForSelector('.swipe-preview iframe')
+    await page.waitForSelector('[data-focus=ready] .focus-viewport .section-outline')
+    assert.match(await page.innerText('.section-code'),/^07A/)
+    assert.equal(await page.frameLocator('.swipe-preview iframe').locator('[data-review-section="07A"]').count(),1)
     assert.match(await page.getAttribute('.swipe-preview','href'),/#review-/)
+    await swipe(38)
+    await checkOutline('07A')
     const [opened]=await Promise.all([page.waitForEvent('popup'),page.tap('.swipe-preview')])
     await opened.waitForSelector('#review-07A')
     await opened.close()
@@ -72,7 +91,14 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       await page.goBack()
       await page.waitForSelector(selector)
     }
+    await page.goto(base+'/todo/#swipe')
+    await page.fill('input[type=search]','09A-02')
+    await page.waitForSelector('[data-focus=ready] .focus-viewport .section-outline')
+    assert.match(await page.innerText('.section-code'),/^09A-02/)
+    assert.ok(await page.frameLocator('.swipe-preview iframe').locator('[data-review-section="09A-02"]').count()>1)
+    await checkOutline('09A-02')
     await page.goto(base+'/components/examples/swipe.html')
+    await page.waitForSelector('[data-focus=ready] .focus-viewport .section-outline')
     await page.click('#positive')
     await page.click('#negative')
     assert.deepEqual(await saved(),[])

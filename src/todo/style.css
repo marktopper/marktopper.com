@@ -105,3 +105,13 @@ button:disabled{opacity:.5;cursor:default}
  .asset-tile img{height:110px}
  .asset-tile select{width:100%;padding:8px 3px;min-height:44px}
 }
+.swipe-preview[data-focus]{margin:0;isolation:isolate;height:calc(clamp(155px,32dvh,350px) + 35px)}
+.swipe-preview[data-focus] iframe{border-radius:0}
+.focus-viewport{position:absolute;inset:35px 0 0;overflow:hidden}
+.swipe-preview[data-focus] span{z-index:2;bottom:auto;top:2px;right:3px;font-size:13px}
+.swipe-preview[data-focus=loading] iframe,.swipe-preview[data-focus=missing] iframe{visibility:hidden}
+.swipe-preview[data-focus=loading]::before{content:'Locating section…'}
+.swipe-preview[data-focus=missing]::before{content:'Open the page to review this section'}
+.section-outline{position:absolute;border:3px solid #ffda64;border-radius:8px;box-shadow:0 0 0 1px #201d13,0 0 0 700px #070d20bd;z-index:1}
+.section-code{position:absolute;left:9px;top:7px;background:#ffda64;color:#151c2d;font:700 12px/22px monospace;padding:0 8px;border-radius:5px;white-space:nowrap}
+.section-outline.continues{border-bottom-style:dashed}

@@ -47,6 +47,9 @@
   for(const record of records){
     const {item,nodes}=record
     if(item.added)nodes.push(document.getElementById(item.id))
+    if(state.queueEnabled&&window!==window.top){
+      for(const node of nodes)node.dataset.reviewSection=item.key
+    }
     const target=nodes[0]
     if(!target)throw Error('Missing approval target '+code+' '+item.key)
     const tag=document.createElement('div')

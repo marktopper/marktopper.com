@@ -83,6 +83,53 @@
   const deck=$('#deck'),stage=$('#stage'),back=$('#undo')
   const historyStack=[],skipped=new Set()
   let current
+  function focusSection(frame,item){
+    const doc=frame.contentDocument
+    if(!doc)return
+    const win=frame.contentWindow
+    const style=doc.createElement('style')
+    style.textContent='body>header,.plan-bar,.plan-tag,.asset-review,.story-review,.launch,#mixer{display:none!important}'
+    doc.head.append(style)
+    if(item.check)return
+    const nodes=demo?[doc.getElementById('work')]:[...doc.querySelectorAll('[data-review-section]')].filter(el=>el.dataset.reviewSection===item.key)
+    const preview=frame.closest('.swipe-preview')
+    const viewport=frame.parentElement
+    const outline=node('div','','section-outline')
+    const label=node('b',item.key,'section-code')
+    preview.append(label)
+    viewport.append(outline)
+    function align(){
+      if(!frame.isConnected)return
+      const rects=nodes.flatMap(el=>[...el.getClientRects()]).filter(r=>r.height&&r.width)
+      if(!rects.length){
+        outline.hidden=true
+        preview.dataset.focus='missing'
+        return
+      }
+      const top=Math.min(...rects.map(r=>r.top))
+      const bottom=Math.max(...rects.map(r=>r.bottom))
+      const height=win.innerHeight
+      const margin=Math.max(52,(height-(bottom-top))/2)
+      const before=win.scrollY
+      win.scrollTo({top:before+top-margin,behavior:'instant'})
+      const offset=before-win.scrollY
+      const scale=viewport.clientWidth/frame.offsetWidth
+      const left=Math.max(3,Math.min(...rects.map(r=>r.left))*scale-4)
+      const right=Math.max(3,(win.innerWidth-Math.max(...rects.map(r=>r.right)))*scale-4)
+      const y=Math.max(3,(top+offset)*scale-4)
+      const end=(bottom+offset)*scale+4
+      const more=end>viewport.clientHeight-3
+      outline.hidden=false
+      preview.dataset.focus='ready'
+      label.textContent=item.key+(more?' ↓ More':'')
+      outline.classList.toggle('continues',more)
+      Object.assign(outline.style,{left:left+'px',right:right+'px',top:y+'px',bottom:Math.max(3,viewport.clientHeight-end)+'px'})
+    }
+    const observer=new win.ResizeObserver(align)
+    for(const el of [...nodes,doc.body])observer.observe(el)
+    win.addEventListener('resize',align)
+    align()
+  }
   function renderDeck(tasks){
     const cards=tasks.filter(({page,item})=>!item.choices&&!read(page,item)&&
       (!filter.value||category(item)===filter.value)&&matchingSource(page,item))
@@ -100,7 +147,7 @@
     }
     const {page,item}=next,source=matchingSource(page,item)
     const film=item.kind==='film'
-    const target=source.path+'?review=review'+(item.url||item.check?'':'#review-'+item.key)
+    const target=demo?source.path+'#work':source.path+'?review=review'+(item.url||item.check?'':'#review-'+item.key)
     const open=(label,url)=>{
       const a=link(label,url)
       a.target='_blank'
@@ -127,18 +174,15 @@
       const frame=document.createElement('iframe')
       frame.title='Section preview'
       frame.inert=true
-      frame.onload=()=>{
-        const doc=frame.contentDocument
-        const tag=doc?.getElementById('review-'+item.key)
-        if(!doc)return
-        const style=doc.createElement('style')
-        style.textContent='header,.plan-bar,.plan-tag,.launch,#mixer{display:none!important}'
-        doc.head.append(style)
-        const target=tag?.nextElementSibling
-        if(target)frame.contentWindow.scrollTo({top:target.getBoundingClientRect().top+frame.contentWindow.scrollY,behavior:'instant'})
-      }
+      if(!item.check)preview.dataset.focus='loading'
+      frame.onload=()=>focusSection(frame,item)
       frame.src=target.split('#')[0]
-      preview.append(frame)
+      if(item.check)preview.append(frame)
+      else{
+        const viewport=node('div','','focus-viewport')
+        viewport.append(frame)
+        preview.append(viewport)
+      }
     }
     preview.append(node('span',film?'▶ Play film →':item.url?'Full image →':item.check?'Open page →':'Open section →'))
     card.append(preview)
@@ -347,7 +391,7 @@
     results.replaceChildren(fragment)
   }
   const source=demo?Promise.resolve([{
-    title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[],
+    title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[{key:'03G',name:'Selected work'}],
     assets:['/showcase/cph/0.webp','/project-icons/getpatched.webp','/showcase/letterstack/home.webp']
       .map(url=>({url,kind:url.includes('icons')?'icon':'image',hash:'sample'}))
   }]):fetch('/todo/index.json').then(r=>r.json())
