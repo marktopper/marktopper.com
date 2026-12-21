@@ -71,8 +71,7 @@ function cards(records,section,href=p=>route(section,p),style=''){
     const summary=esc(captions[p.slug]||p.description)
     let content=`<span class="mono">${category}</span><h2>${title}</h2><p>${summary}</p>`
     if(picker||mosaic){
-      const initials=esc(p.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase())
-      const frame=previewFrame(p.slug,title,arrow,picture(p),initials)
+      const frame=previewFrame(p.slug,title,arrow,picture(p))
       content=`${picker?`<template>${frame}</template>`:frame}
         <div class="project-copy">
           <span class="mono"><span class="project-number" aria-hidden="true" data-number="${String(i+1).padStart(2,'0')}"></span>${category}</span>

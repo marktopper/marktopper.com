@@ -1,24 +1,8 @@
 import {entries} from './project-icons.mjs'
 
-const appIcons=new Map(entries
-  .filter(({slug})=>['outcall','copenhagen-airport','rema-1000-med-vigo-online-shop'].includes(slug))
-  .map(({slug,path})=>[slug,path]))
+// Key by registry ID so the ABOUT YOU highlight cannot replace SCAYLE.
+const appIcons=new Map(entries.map(({id,path})=>[id,path]))
 
-// Decorative marks for the collapsed cards.
-const marks={
-  shipper:'<path fill="#193d82" d="m12 26 20 9v23l-20-9z"/><path fill="#3378ea" d="m52 26-20 9v23l20-9z"/><path fill="#6ba6ff" d="m12 26-10-9 20-9 10 9zM32 17l10-9 20 9-10 9z"/><path fill="#a5ceff" d="m12 26 20 9-9 10-20-9zm40 0-20 9 9 10 20-9z"/>',
-  sir:'<path fill="#123d34" d="M5 13q13 2 27 13 14-11 27-13v38q-13-2-27-13Q18 49 5 51z"/><rect x="26" y="23" width="12" height="18" rx="4" fill="#c49a46"/>',
-  getpatched:'<g transform="rotate(-42 32 32)"><rect x="2" y="20" width="60" height="24" rx="12" fill="#ff6022"/><rect x="22" y="22" width="20" height="20" rx="5" fill="#152744"/><path stroke="white" stroke-width="4" d="M26 32h12m-6-6v12"/></g>',
-  hackeros:'<path fill="#112e48" d="m32 3 24 10v17Q54 49 32 61 10 49 8 30V13z"/><path fill="none" stroke="#38dfbc" stroke-width="5" d="m20 20 10 10-10 10m12 0h12"/>',
-  testparity:'<path fill="#007d8a" d="M8 52V26h10v26zm19 0V10h10v42zm19 0V19h10v33z"/><path fill="#27c4c5" d="M8 26h10v14H8zm19-16h10v14H27zm19 9h10v17H46z"/>',
-  'vulns-cc':'<path fill="#18202c" d="M3 9h14l16 35-6 13z"/><path fill="#fb493f" d="M46 9h15L38 57H27z"/>',
-  'dots-to':'<circle cx="16" cy="32" r="9" fill="#4a3294"/><circle cx="37" cy="21" r="9" fill="#f06465"/><circle cx="45" cy="43" r="9" fill="#ffaf42"/>',
-  'brawl-dots-to':'<path stroke="#63371e" stroke-width="6" stroke-linecap="round" d="M10 55 48 9m6 46L16 9"/><path fill="#c56c17" d="M8 13 20 4q6 13 13 14L18 31zm48 0L44 4q-6 13-13 14l15 13z"/>',
-  mathphp:'<path fill="#6e42d5" d="M10 6h44v13h-7v-5H24l17 18-17 18h23v-5h7v13H10v-6l19-20-19-20z"/>',
-  'laravel-voyager':'<path fill="#1c679e" d="M5 42h54L47 54H16zM29 5v33H9z"/><path fill="#39bad1" d="M34 10v28h22z"/><path fill="none" stroke="#195d93" stroke-width="4" d="M9 58q6-5 12 0t12 0 12 0 12 0"/>',
-  autoagents:'<path fill="none" stroke="#085432" stroke-width="4" d="M12 47 32 12l20 35z"/><g fill="#159758"><circle cx="32" cy="12" r="9"/><circle cx="12" cy="47" r="9"/><circle cx="52" cy="47" r="9"/></g><circle cx="32" cy="35" r="9" fill="#073b28" stroke="#bbf596" stroke-width="4"/>',
-  autoskills:'<path fill="#381e91" d="m3 41 29 15 29-15v5L32 62 3 46z"/><path fill="#7750e9" d="m3 29 29 15 29-15v6L32 51 3 35z"/><path fill="#9172ff" d="m3 18 29-16 29 16-29 16z"/><path fill="#4021ae" d="M3 18l29 16v6L3 24z"/><path fill="#6640e0" d="M61 18 32 34v6l29-16z"/><path fill="white" d="m32 7 3 8 11 3-11 3-3 8-3-8-11-3 11-3z"/>'
-}
 const image=(src,width,height)=>`<img loading="lazy" src="${src}" width="${width}" height="${height}" alt="">`
 const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
 const sample=slug=>image('/previews/'+slug+'.webp',1536,1024)
@@ -47,15 +31,15 @@ const selectedWork=[
   ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir-tall',1800)],
   ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched-tall',2548)],
 ]
-// The project directory can also supply a panorama and initials for older work.
-export function previewFrame(slug,name,arrow,panorama='',initials=''){
+// The project directory can also supply a panorama for older work.
+export function previewFrame(slug,name,arrow,panorama=''){
   const selected=selectedWork.find(project=>project[0]===slug)?.[4]
   const media=panorama?directoryMedia.get(slug)??selected:selected
   const still=!media||['dots-to','brawl-dots-to','getpatched'].includes(slug)&&!!panorama
   const icon=appIcons.get(slug)
-  const mark=marks[slug]?`<svg viewBox="0 0 64 64" width="44" height="44">${marks[slug]}</svg>`:initials
+  if(!icon)throw Error('Missing project card icon for '+slug)
   return `<span class="preview-frame" aria-hidden="true">
-        <span class="preview-brand"><span class="preview-mark"${icon?` style="background-image:url(${icon})"`:''}>${icon?'':mark}</span><b>${name}</b></span>
+        <span class="preview-brand"><span class="preview-mark" style="background-image:url(${icon})"></span><b>${name}</b></span>
         <span class="preview-window"><span class="preview-scroll${still?' still':''}">${media||panorama}</span></span>
         ${still?'':'<span class="preview-track"></span>'}<span class="preview-open">${arrow}</span>
       </span>`
