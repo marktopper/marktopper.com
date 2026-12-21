@@ -1,8 +1,12 @@
 ;(()=>{
-  if(!approvalState.queueEnabled)return
+  const demo=document.documentElement.dataset.example==='swipe'
+  if(!demo&&!approvalState.queueEnabled)return
   document.body.hidden=false
   const $=s=>document.querySelector(s)
-  const {pending,decisions,done,read,save,valid,storage,select,tile}=approvalState
+  const {pending,decisions,done,valid,storage,select,tile}=approvalState
+  const sample=new Map()
+  const read=demo?((page,item)=>sample.get(item.url)||''):approvalState.read
+  const save=demo?((page,item,value)=>sample.set(item.url,value)):approvalState.save
   const results=$('#results'),search=$('input[type=search]'),status=$('#status'),family=$('#family')
   const variants=componentCatalog(portfolioReview)
   const node=(type,value,cls='')=>{
@@ -74,7 +78,163 @@
     if(item.reason)line.append(node('small',item.reason))
     return line
   }
+  // Only undecided binary choices belong in the deck. Replace and Revise
+  // stay in the regular queue until a new version is available.
+  const deck=$('#deck'),stage=$('#stage'),back=$('#undo')
+  const historyStack=[],skipped=new Set()
+  let current
+  function renderDeck(tasks){
+    const cards=tasks.filter(({page,item})=>!item.choices&&!read(page,item)&&
+      (!filter.value||category(item)===filter.value)&&matchingSource(page,item))
+    const next=cards.find(({page,item})=>!skipped.has(storage(page,item)))
+    current=next
+    stage.replaceChildren()
+    back.disabled=!historyStack.length
+    $('#actions').hidden=!next
+    $('#again').hidden=!!next||!cards.length
+    $('#left-count').textContent=cards.length+' undecided'
+    if(!next){
+      stage.append(node('h2',cards.length?'End of this round':'No undecided cards'),
+        node('p',cards.length?'Skipped cards still need a decision.':'Check your filters or open Decisions for flagged items and design choices.'))
+      return
+    }
+    const {page,item}=next,source=matchingSource(page,item)
+    const film=item.kind==='film'
+    const target=source.path+'?review=review'+(item.url||item.check?'':'#review-'+item.key)
+    const open=(label,url)=>{
+      const a=link(label,url)
+      a.target='_blank'
+      a.rel='noopener'
+      return a
+    }
+    const card=node('article','','swipe-card')
+    const negative=item.url?'Replace':item.check?'Revise':'Remove'
+    const positive=item.url||item.check?'Approve':'Keep'
+    $('#negative').textContent='← '+negative
+    $('#positive').textContent=positive+' →'
+    card.append(node('small',source.code+' · '+(item.key||item.kind)+' · '+source.title),
+      node('h2',item.name|| (film?'Project film':item.url.split('/').pop())))
+    const preview=open('',item.url||target)
+    preview.className='swipe-preview'
+    const src=film?item.poster:item.url
+    if(src){
+      const image=document.createElement('img')
+      image.alt=''
+      image.draggable=false
+      image.src=src
+      preview.append(image)
+    }else if(!film){
+      const frame=document.createElement('iframe')
+      frame.title='Section preview'
+      frame.inert=true
+      frame.onload=()=>{
+        const doc=frame.contentDocument
+        const tag=doc?.getElementById('review-'+item.key)
+        if(!doc)return
+        const style=doc.createElement('style')
+        style.textContent='header,.plan-bar,.plan-tag,.launch,#mixer{display:none!important}'
+        doc.head.append(style)
+        const target=tag?.nextElementSibling
+        if(target)frame.contentWindow.scrollTo({top:target.getBoundingClientRect().top+frame.contentWindow.scrollY,behavior:'instant'})
+      }
+      frame.src=target.split('#')[0]
+      preview.append(frame)
+    }
+    preview.append(node('span',film?'▶ Play film ↗':item.url?'Full image ↗':item.check?'Open page ↗':'Open section ↗'))
+    card.append(preview)
+    const note=item.reason||item.artwork||item.origin
+    if(note)card.append(node('p',note))
+    if(item.url)card.append(open('View on page ↗',target))
+    const badge=node('b','','verdict')
+    card.append(badge)
+    stage.append(card)
+    let drag,blockClick=false
+    const reset=()=>{
+      drag=null
+      card.style.transform=''
+      card.removeAttribute('data-side')
+      badge.textContent=''
+    }
+    card.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return
+      blockClick=false
+      drag={x:e.clientX,y:e.clientY,id:e.pointerId}
+    }
+    card.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId)return
+      const x=e.clientX-drag.x,y=e.clientY-drag.y
+      if(!blockClick){
+        if(Math.max(Math.abs(x),Math.abs(y))<9)return
+        if(Math.abs(x)<Math.abs(y)*1.25)return reset()
+        blockClick=true
+        card.setPointerCapture(e.pointerId)
+      }
+      drag.side=Math.abs(x)>=Math.min(96,card.clientWidth*.25)?Math.sign(x):0
+      card.dataset.side=drag.side>0?'yes':drag.side<0?'no':'moving'
+      badge.textContent=drag.side?(x>0?positive:negative):''
+      card.style.transform='translateX('+Math.max(-125,Math.min(125,x*.6))+'px) rotate('+Math.max(-6,Math.min(6,x/26))+'deg)'
+    }
+    card.onpointercancel=reset
+    card.onlostpointercapture=e=>{if(e.target===card)reset()}
+    card.onpointerup=e=>{
+      if(!drag||drag.id!==e.pointerId)return
+      const side=drag.side
+      reset()
+      if(side&&current===next)act(side)
+    }
+    card.addEventListener('click',e=>{if(blockClick&&e.detail)e.preventDefault()},true)
+    card.ondragstart=()=>false
+  }
+  function act(direction){
+    if(!current)return
+    const {page,item}=current,key=storage(page,item)
+    if(read(page,item))return refresh()
+    const value=direction===0?'':direction>0?(item.url||item.check?'approve':'keep'):
+      item.url?'replace':item.check?'revise':'remove'
+    if(value&&!save(page,item,value))return alert('Could not save your decision.')
+    if(!value)skipped.add(key)
+    historyStack.push({page,item,key,value})
+    $('#notice').textContent=(value||'Skipped')+' · '+(item.key||item.kind)
+    refresh()
+  }
+  $('#negative').onclick=()=>act(-1)
+  $('#positive').onclick=()=>act(1)
+  $('#skip').onclick=()=>act(0)
+  $('#again').onclick=()=>{skipped.clear();historyStack.length=0;refresh()}
+  back.onclick=()=>{
+    const last=historyStack.at(-1)
+    if(!last)return
+    const {page,item,key,value}=last
+    if(read(page,item)!==value){
+      historyStack.pop()
+      $('#notice').textContent='Changed elsewhere. Undo skipped.'
+    }else{
+      if(value&&!save(page,item,''))return alert('Could not undo.')
+      historyStack.pop()
+      skipped.delete(key)
+      $('#notice').textContent='Undone'
+    }
+    refresh()
+  }
+  function resetRound(){
+    skipped.clear()
+    historyStack.length=0
+    $('#notice').textContent=''
+  }
   function refresh(){
+    const swiping=tab==='Swipe'
+    document.body.classList.toggle('swiping',swiping)
+    deck.hidden=!swiping
+    $('#mode').textContent=swiping?'← List':'Swipe review →'
+    $('#mode').href=swiping?'#pages':'#swipe'
+    for(const option of filter.options)option.hidden=swiping&&['Design','changes'].includes(option.value)
+    filter.hidden=!swiping&&tab!=='Decisions'
+    status.hidden=swiping||tab==='Variants'
+    family.hidden=tab==='Variants'
+    if(swiping){
+      results.replaceChildren()
+      return renderDeck([...items.values()])
+    }
     const remaining=new Map(pages.map(page=>[page,pending(page)]))
     const count=pages.filter(page=>!remaining.get(page).length).length
     $('progress').max=pages.length
@@ -89,9 +249,6 @@
       button.textContent=button.name+' '+totals[button.name]
       button.setAttribute('aria-pressed',String(tab===button.name))
     }
-    filter.hidden=tab!=='Decisions'
-    status.hidden=tab==='Variants'
-    family.hidden=tab==='Variants'
     const fragment=document.createDocumentFragment()
     let shown=0
     if(tab==='Decisions'){
@@ -189,7 +346,12 @@
     $('#help').textContent=shown+' results · '+(tab==='Decisions'?'Each shared asset counts once. Needs changes and Replace stay open.':tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'Play a film in a new tab. Replace keeps it in the queue.':'Open an image at full size. Replace keeps it in the queue.')
     results.replaceChildren(fragment)
   }
-  fetch('/todo/index.json').then(r=>r.json()).then(data=>{
+  const source=demo?Promise.resolve([{
+    title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[],
+    assets:['/showcase/cph/0.webp','/project-icons/getpatched.webp','/showcase/letterstack/home.webp']
+      .map(url=>({url,kind:url.includes('icons')?'icon':'image',hash:'sample'}))
+  }]):fetch('/todo/index.json').then(r=>r.json())
+  source.then(data=>{
     pages=data
     for(const page of pages){
       for(const item of decisions(page)){
@@ -206,14 +368,25 @@
       button.onclick=()=>{tab=name;limit=40;filter.value='';status.value='open';family.value='';search.value='';refresh()}
       $('nav').append(button)
     }
-    for(const el of [search,status,family,filter])el.oninput=refresh
-    const code=location.hash.slice(1)
-    if(pages.some(p=>p.code===code)){expanded.add(code);status.value='all'}
-    if(code==='films')tab='Films'
-    if(code==='decisions')tab='Decisions'
-    refresh()
-    document.getElementById(code)?.scrollIntoView()
-    window.addEventListener('storage',refresh)
+    for(const el of [search,status,family,filter])el.oninput=()=>{resetRound();refresh()}
+    function route(){
+      const code=location.hash.slice(1)
+      const pageLink=pages.some(p=>p.code===code)
+      if(pageLink)expanded.add(code)
+      tab=demo||code==='swipe'?'Swipe':code==='films'?'Films':code==='decisions'?'Decisions':'Pages'
+      filter.value=family.value=search.value=''
+      status.value=pageLink?'all':'open'
+      resetRound()
+      refresh()
+      if(pageLink)document.getElementById(code)?.scrollIntoView()
+      else if(!demo)window.scrollTo(0,0)
+    }
+    route()
+    if(demo)return
+    window.addEventListener('hashchange',route)
+    window.addEventListener('storage',event=>{
+      if(event.key===null||items.has(event.key))refresh()
+    })
     window.addEventListener('pageshow',refresh)
     $('#reset-browser').onclick=()=>{
       if(!confirm('Reset this browser’s portfolio decisions, theme and layout preferences? Saved site approvals will be restored. Export first to keep a copy of your changes.'))return
@@ -245,7 +418,7 @@
           if(!save(page,item,value))throw Error('Storage unavailable')
         }
       }catch{alert('Could not import all decisions. Check the backup and browser storage.')}
-      finally{refresh()}
+      finally{resetRound();refresh()}
       e.target.value=''
     }
   }).catch(err=>{$('#progress').textContent='Queue unavailable. '+err.message})

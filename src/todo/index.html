@@ -11,7 +11,7 @@
 <body hidden>
 <header><a href="/"><img src="/kiln.png" width="36" height="36" alt="Portfolio"></a><b>PORTFOLIO REVIEW</b><a href="/components/">Component library ↗</a></header>
 <main>
-<h1>Review queue</h1>
+<div class="top"><h1>Review queue</h1><a id="mode" href="#swipe">Swipe review →</a></div>
 <p>Decisions stay in this browser. Use export and import to move them between devices.</p>
 <button type="button" id="reset-browser">Reset browser state</button>
 <p id="progress"  role="status">Loading pages…</p>
@@ -26,6 +26,14 @@
 <select id="family"  aria-label="Page family"><option value="">All page types</option></select>
 <select id="status" aria-label="Decision status"><option value="open">Unfinished</option><option value="done">Completed</option><option value="all">All decisions</option></select>
 </div>
+<section id="deck" hidden aria-label="Swipe review">
+<div class="round"><strong id="left-count"></strong><button id="undo">↶ Undo</button></div>
+<div id="stage" aria-live="polite"></div>
+<div id="actions"><button id="negative"></button><button id="skip">Skip</button><button id="positive"></button></div>
+<button id="again" hidden>Review skipped cards</button>
+<p id="notice" role="status"></p>
+<small>Swipe left to remove or request changes. Swipe right to keep or approve. Skip saves no decision.</small>
+</section>
 <p id="help"></p>
 <div id="results"></div>
 <footer>Decisions stay in this browser on this host. Shared images use one decision everywhere. <button id="backup">Export decisions</button> <label>Import decisions <input type="file" id="restore" accept=".json"></label></footer>

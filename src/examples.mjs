@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {homePage} from './home.mjs'
 import {archiveExamples} from './archive.mjs'
@@ -7,6 +8,11 @@ import {flightPage} from './flight.mjs'
 // assets are common to these examples and the compositions in placements.mjs.
 export function exampleDocuments(shell,parts){
   const docs=archiveExamples(shell)
+  docs.swipe=readFileSync('src/todo/index.html','utf8')
+    .replace('<head>','<head>@metadata')
+    .replace('<title>Review queue · Mark Topper</title>','')
+    .replace('<h1>Review queue</h1>','<h1>Practice · No changes saved</h1>')
+    .replace('</head>','<style>#mode,footer,.tools{display:none!important}</style></head>')
   for(const id of Object.keys(parts))docs['home-'+id]=homePage(shell,parts,[id])
   docs['home-writing']=homePage(shell,parts,['type','writing'])
   docs.header=homePage(shell,parts,[])
