@@ -37,6 +37,14 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isVisible('.story-review'))
     assert.equal(await page.locator('.story-review a').count(),10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
+    const centered=()=>page.evaluate(()=>{
+      const center=selector=>{
+        const box=document.querySelector(selector).getBoundingClientRect()
+        return box.left+box.width/2
+      }
+      return ['.case-tiles','.case-caption'].every(selector=>Math.abs(center(selector)-center('.cph-reader'))<1)
+    })
+    assert.ok(await centered(),slug+' orbit center with mixer open')
     const target=patched?'#distribution':'#screens-b'
     await page.locator(`.story-review a[href="${target}"]`).click()
     for(const action of ['#picks','#copy']){
@@ -88,7 +96,9 @@ async function verify(browser,width,colorScheme,reducedMotion){
       await next.press('ArrowLeft')
       assert.equal(await selected(),first)
     }
+    assert.ok(await centered(),slug+' orbit center')
     await page.locator('.case-tiles button').nth(3).press('Enter')
+    assert.ok(await centered(),slug+' selected caption center')
     assert.equal(await page.locator('.case-caption strong').innerText(),'Project')
     await page.locator('.file-nav button').last().click()
     assert.equal(await page.locator('.file-nav span').textContent(),'02 / 04')
