@@ -371,6 +371,7 @@
   },
   "ai-mastery": {
     "heading": "Pick a field guide",
+    "layout": "field-guides",
     "text": "Each guide starts with a specific task.",
     "images": [
       [

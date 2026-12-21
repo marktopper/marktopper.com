@@ -170,3 +170,19 @@
   .role-art{grid-column:1/-1}
   .prose .role-project img{aspect-ratio:1024/376}
 }
+
+/* AR21 · Each portrait and its description share a single product link. */
+.field-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin:24px 0;container-type:inline-size}
+.prose .field-guides a{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:16px;text-decoration:none;color:var(--muted);font-size:16px;line-height:1.4;text-wrap:pretty}
+.prose .field-guides img{width:100%;margin:0;border-radius:3px 8px 8px 3px;box-shadow:0 6px 12px #0002,0 1px 3px #0002}
+.field-guides strong{display:block;color:var(--ink);font-weight:600;letter-spacing:-.03em;font-size:1.2em;line-height:1.15;margin-bottom:8px}
+.field-guides strong span{color:var(--blue)}
+.field-guides a:is(:hover,:focus-visible) strong{color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){
+  .field-guides img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .field-guides a:is(:hover,:focus-visible) img{transform:translateY(-4px) rotate(-2deg)}
+}
+@container(max-width:610px){
+  .prose .field-guides a{grid-template-columns:1fr;align-content:start;gap:12px;font-size:15px}
+  .prose .field-guides img{max-width:205px}
+}

@@ -282,3 +282,18 @@ test('each project has a numbered review and a distinct related project',()=>{
     for(const [,after] of template.matchAll(/data-after="([^"]+)"/g))assert.ok(page.includes('id="'+after+'"'),slug)
   }
 })
+
+test('AI Mastery links all four ebook covers and requires their review in Resources',()=>{
+  const html=read('dist/projects/ai-mastery/index.html')
+  const shelf=html.split('class="prose project-extras"')[1].split('<h2>Pick a field guide</h2>')[1].split('</div>')[0]
+  const guides=json('examples')['ai-mastery']
+  const page=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
+  const media=page.list.find(item=>item.key==='09R').media
+  assert.equal(shelf.match(/<img /g).length,4)
+  for(const [file,title] of guides.images){
+    const [url]=guides.links.find(([,label])=>label.startsWith(title+' · '))
+    const card=shelf.split('<a href="'+url+'">')[1].split('</a>')[0]
+    assert.ok(card.includes('src="'+file+'"')&&card.includes(title),title)
+    assert.ok(media.includes(file),file)
+  }
+})
