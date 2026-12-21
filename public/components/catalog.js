@@ -19,7 +19,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   const homeHints={
     intro:'Watch the computer type, smile at the code bubble and glance at the coffee. Pause or replay the scene in either theme.',
     about:'Portrait, short biography and external profile links.',
-    source:'Hover or tap “open source” to reveal the year. Select any of the eight badges to read about the project.',
+    source:'Scroll to drift the faint stars. Hover or tap “open source” to reveal the year. Select any of the eight badges to read about the project.',
     work:'Explore six projects, including five CPH app screens and longer Sir and GetPatched captures. Hover to expand. Pan up to one frame, or half a frame on touch. Move toward the top or bottom to scroll, or to the middle to stop. Use ↑ and ↓ on the keyboard.',
     apps:'Swipe or use the arrows to slide the screens in either direction. Choose a device to see the full screenshot.',
     experience:'Hover or focus a row, then open the full role and use Experience to return.',

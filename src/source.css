@@ -39,17 +39,22 @@
 .rack img{width:1.55em;height:1.55em;border-radius:26%;object-fit:contain}
 .folio :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .anecdote :focus-visible{outline:2px solid currentColor;outline-offset:0}
-.floret,.spark{
-  position:absolute;pointer-events:none;aspect-ratio:1;width:8cqw;
-  background:url(/work/mark-topper-avatar.jpg) center/cover
+.repo-stars{
+  position:absolute;inset:0;pointer-events:none;color:#ffd675;
+  mask-image:linear-gradient(#000 9%,transparent 23% 77%,#000 91%)
 }
-.floret{
-  right:4%;top:0;visibility:hidden;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 20Q50-19 60 20Q91-6 76 30Q116 26 82 49Q119 67 78 68Q97 105 63 81Q51 120 40 81Q7 106 23 69Q-17 68 17 50Q-17 28 23 30Q8-7 40 20'/%3E%3C/svg%3E") center/contain
+.repo-stars svg{
+  position:absolute;width:clamp(10px,calc(var(--size)*.1cqw),40px);aspect-ratio:1;
+  translate:-50% -50%;rotate:var(--tilt);opacity:.16;
+  fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round
 }
-.spark{
-  bottom:0;left:-1.6%;transform:translateY(110%) rotate(-12deg);
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0Q55 44 100 50Q55 55 50 100Q45 55 0 50Q45 45 50 0'/%3E%3C/svg%3E") center/contain
+.repo-stars svg:nth-child(3n){fill:currentColor;opacity:.1}
+.repo-stars svg:nth-child(even){color:#9edbff;opacity:.13}
+@media(prefers-reduced-motion:no-preference){
+  .repo-stars svg{
+    transform:translateY(calc(var(--drift,0) * var(--size) * 1px)) rotate(calc(var(--drift,0) * 20deg));
+    transition:transform .32s ease-out
+  }
 }
 @container (max-width:1060px){
   .valley{padding:10cqw 5%}
@@ -75,12 +80,8 @@
   #source[data-layout] .rack{width:100%;height:auto;max-height:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,6cqw,28px) 2cqw;max-width:390px}
   .rack a:nth-child(even){top:6px}
   .rack span{font-size:clamp(12px,3.8cqw,17px);padding:.5em .55em}
-  .spark,.floret{width:14cqw;opacity:.72}
-  .spark{left:-6%}
-  .floret{right:-6%}
-}
-@media(prefers-reduced-motion:reduce){
-  .floret,.spark{display:none}
+  .repo-stars svg{width:calc(var(--size)*.65px)}
+  .repo-stars{opacity:.75}
 }
 @media(prefers-reduced-motion:no-preference){
   .folio{transition:transform .75s var(--ease)}

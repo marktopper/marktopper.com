@@ -4,7 +4,7 @@
   const copy=panel.querySelector('.anecdote')
   const year=copy.querySelector('.year')
   const note=copy.querySelector('#year-note')
-  const spark=panel.querySelector('.spark')
+  const stars=panel.querySelector('.repo-stars')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const badges=[...panel.querySelectorAll('.rack a')]
   const words=[...copy.querySelectorAll('p span,button,a')]
@@ -87,20 +87,13 @@
     {opacity:1,translate:'0 -6px',scale:1.04,offset:.7},
     {opacity:1,translate:'0 0',scale:1}
   ],{duration:760,easing:'cubic-bezier(.22,.62,.34,1)',fill:'backwards'}),()=>parseFloat(badge.style.getPropertyValue('--delay')))
-  // Measure the floret at the top edge of the panel, even when scrolling up.
-  const floret=panel.querySelector('.floret')
-  enter(floret,()=>floret.animate([
-    {visibility:'visible',transform:'translateY(45%) rotate(-32deg)'},
-    {visibility:'visible',transform:'translateY(-110%) rotate(18deg)'}
-  ],{duration:1100,easing:'cubic-bezier(.42,0,.2,1)'}))
-  // Native page scrolling carries the portrait out through the top of the panel.
   function draw(){
     frame=0
     if(!visible||reduced.matches)return
     const rect=section.getBoundingClientRect()
     const progress=Math.min(1,Math.max(0,(innerHeight*.28-rect.top)/(innerHeight*.28+rect.height*.62)))
-    const lift=progress*(panel.offsetHeight+spark.offsetHeight*2.15)
-    spark.style.transform='translateY(calc(110% - '+lift+'px)) rotate('+(-12+progress*84)+'deg)'
+    const passage=(innerHeight-rect.top)/(innerHeight+rect.height)
+    stars.style.setProperty('--drift',(.5-passage)*2)
     const drift=rect.width>1060?progress*7:0
     badges.forEach((el,i)=>el.style.translate='0 '+((i%3-1)*drift)+'px')
   }
@@ -121,7 +114,7 @@
   }).observe(panel)
   reduced.addEventListener('change',()=>{
     finish()
-    spark.style.transform=''
+    stars.style.removeProperty('--drift')
     badges.forEach(el=>el.style.translate='')
     request()
   })

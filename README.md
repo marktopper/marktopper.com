@@ -119,7 +119,7 @@ The gallery uses the existing public images, captions and project links. Orbit a
 
 ## Open source
 
-The illustrated story before Selected work is based on the [open-source vignette reference](https://x.com/javiiarchive/status/2048677546632351853). Open `/?edit=1#source` to review the selected layout. Hover, tap or activate “open source” with the keyboard to see the year. Escape closes the note. The eight badges use the Explorer artwork. Each opens its portfolio project page for background and relevant links. Larapack opens Larapack Hooks. The landscape is original SVG artwork. Reduced motion keeps the date and project links available without the zoom, staged reveal or scrolling portrait.
+The illustrated story before Selected work is based on the [open-source vignette reference](https://x.com/javiiarchive/status/2048677546632351853). Open `/?edit=1#source` to review the selected layout. Hover, tap or activate “open source” with the keyboard to see the year. Escape closes the note. The eight badges use the Explorer artwork. Each opens its portfolio project page for background and relevant links. Larapack opens Larapack Hooks. The landscape is original SVG artwork. Reduced motion keeps the date and project links available without the zoom, staged reveal or drifting stars.
 
 ## Interactive project previews
 
