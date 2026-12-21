@@ -19,6 +19,12 @@ test('content and projects work without script rendering',()=>{
 test('the preview merges the introduction, About and journey and stays out of discovery',()=>{
   const read=file=>readFileSync('dist/'+file,'utf8')
   const preview=read('hero-test/index.html')
+  const story=preview.split('<section id="source"')[1].split('</section>')[0]
+  const projects=JSON.parse(readFileSync('content/projects.json','utf8'))
+  const links=[...story.matchAll(/<a href="\/projects\/([^/]+)\/" style=/g)].map(match=>match[1])
+  assert.equal(new Set(links).size,8)
+  for(const slug of links)assert.ok(projects.find(p=>p.slug===slug)?.tags.includes('source'),slug)
+  assert.doesNotMatch(story,/<\/svg>(PHP|Laravel|MySQL|React|Docker|Composer)<\/span>/)
   const sample=read('components/examples/home-portrait-hero.html')
   const intro=page=>page.split('<div id="intro"')[1].split('</main>')[0].split('<section id="about"')[0]
   const card=read('components/examples/home-motion-hero.html')
