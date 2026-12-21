@@ -20,6 +20,12 @@ const image=(src,width,height)=>`<img loading="lazy" src="${src}" width="${width
 const screen=(slug,height)=>image('/previews/'+slug+'.webp',1280,height)
 const sample=slug=>image('/previews/'+slug+'.webp',1536,1024)
 const directoryMedia=new Map([
+  ['hackeros',screen('hackeros',832)],
+  ['testparity',sample('testparity')],
+  ['vulns-cc',sample('vulns-cc')],
+  ['dots-to',image('/panoramas/dots-to.webp',1536,564)],
+  ['brawl-dots-to',image('/previews/brawl.svg',1280,832)],
+  ['mathphp',sample('mathphp')],
   ['autoagents',screen('autoagents',2476)],
   ['autoskills',screen('autoskills',2356)]
 ])
@@ -32,13 +38,6 @@ const selectedWork=[
   ['shipper','Shipper CLI','Developer tools','Preview a Laravel deployment from a YAML file before making changes.',screen('shipper',2803)],
   ['sir','Sir.sh','Personal AI','I’m building a local AI assistant that brings decisions back to you.',screen('sir',832)],
   ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched',845)],
-  ['hackeros','HackerOS','Browser game','Investigate cybersecurity cases on a simulated desktop.',screen('hackeros',832)],
-  ['testparity','TestParity','Developer tools','See which lines a file’s own tests cover and which other tests reach by accident.',sample('testparity')],
-  ['vulns-cc','Vulns.cc','Security','Compare what different sources say about the same vulnerability.',sample('vulns-cc')],
-  ['dots-to','Dots.to','Subdomains','Free subdomains for personal projects, set up by email.',image('/panoramas/dots-to.webp',1536,564)],
-  ['brawl-dots-to','brawl.dots.to','Browser game','Wildwood Arena, a WebGL duel in a woodland ring.',
-    image('/previews/brawl.svg',1280,832)],
-  ['mathphp','MathPHP','PHP library','Evaluate formulas written as text and limit how much work a calculation can take.',sample('mathphp')],
   ['laravel-voyager','Laravel Voyager','Open source','I maintained this Laravel admin panel and added multilingual support and Composer plugins.',sample('voyager')]
 ]
 // The project directory can also supply a panorama and initials for older work.
