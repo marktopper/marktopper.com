@@ -564,7 +564,7 @@ async function copySelection(button,includePicks){
       return prefix+choiceCode(i)+' — '+entry[fixed(i)?2:2+variants.indexOf(picked(i))]
     }).filter((_,i)=>!projectPage||i<17||projectIndices.includes(i))
     if(projectDirectory||!portfolioReview.inLibrary){
-      codes.push('P04 07A · Heading — Classic','P04 08J + P04 08A · Collection — Mosaic + Classic')
+      codes.push('P04 07A · Heading — Classic',projectDirectory?.querySelector('.cards:not(.showcase)')?'P04 08J + P04 08A · Collection — Mosaic + Classic':'P04 08J-P · Collection — Mosaic then pairs')
     }
     if(airportRole||!projectPage)codes.push('P03 BG'+cphbg+' · Engineering background — '+portfolioReview.airportBackgrounds[Number(cphbg)])
     if(!projectPage||$('.cph-hero'))codes.push(projectCode+' 07A · Heading — Classic')

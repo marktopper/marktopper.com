@@ -226,7 +226,7 @@ test('selected work cards use local media and link to project pages',()=>{
   const samples=readFileSync('dist/components/examples/archive-projects.html','utf8')
   for(const slug of ['autoagents','autoskills']){
     assert.ok(directory.includes('href="/projects/'+slug+'/"'))
-    assert.ok(!directory.includes('src="/previews/'+slug+'.webp"'))
+    assert.ok(directory.includes('src="/previews/'+slug+'.webp"'))
     assert.ok(samples.includes('src="/previews/'+slug+'.webp"'))
   }
   assert.match(directory,/src="\/previews.js"/)

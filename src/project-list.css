@@ -65,12 +65,12 @@
   [data-style=i] p{grid-area:1/2/3/3}
 }
 /* J · Mosaic starts each group with a full-width feature. */
-[data-style=j] .entry:nth-child(3n+1 of :not([hidden])){
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])){
   grid-column:1/-1;--ratio:.39;position:relative
 }
-[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-brand b{font-size:3.5cqw}
-[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-mark{width:8cqw}
-[data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-window{translate:0 44%}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])) .preview-brand b{font-size:3.5cqw}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])) .preview-mark{width:8cqw}
+[data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])) .preview-window{translate:0 44%}
 [data-style=j] [data-project=getpatched] .preview-scroll img{object-position:center top}
 /* K · Posters puts type over a dark, fixed-contrast lower edge. */
 [data-style=k]{--ratio:.86;gap:clamp(15px,2vw,30px)}
@@ -137,13 +137,13 @@
   [data-style=i]{row-gap:0}
   [data-style=i] .entry{grid-template-columns:28% 1fr}
   [data-style=i] .preview-open,[data-style=l] .preview-open{display:none}
-  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])){--ratio:.6}
-  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-brand b{font-size:5cqw}
-  [data-style=j] .entry:nth-child(3n+1 of :not([hidden])) .preview-mark{width:12cqw}
-  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))){grid-template-columns:39fr 56fr;align-items:center}
-  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))) .preview-brand b{display:none}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])){--ratio:.6}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])) .preview-brand b{font-size:5cqw}
+  [data-style=j] .entry:nth-child(3n+1 of :not([hidden],[data-paired])) .preview-mark{width:12cqw}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden],[data-paired]))){grid-template-columns:39fr 56fr;align-items:center}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden],[data-paired]))) .preview-brand b{display:none}
   [data-style=j] .preview-brand{justify-content:center}
-  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden]))) .preview-mark{width:26cqw}
+  [data-style=j] .entry:not(:nth-child(3n+1 of :not([hidden],[data-paired]))) .preview-mark{width:26cqw}
   [data-style=l]{--ratio:1.27;row-gap:12px}
   [data-style=l] .entry{grid-template-columns:30fr 64fr}
   [data-style=m] .project-copy{display:block}

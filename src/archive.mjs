@@ -79,19 +79,19 @@ function cards(records,section,href=p=>route(section,p),style=''){
           <h2>${title} ${arrow}</h2><p>${summary}</p>
         </div>`
     }
-    return `<a class="entry${mosaic?' work-preview':''}" href="${href(p)}"${style?' data-project="'+esc(p.slug)+'"':''}
+    return `<a class="entry${mosaic?' work-preview':''}"${mosaic&&i>=6?' data-paired':''} href="${href(p)}"${style?' data-project="'+esc(p.slug)+'"':''}
       data-category="${esc(p.category||'')}" data-filter="${esc(p.tags?.join(' ')||'')}"
       data-extra="${esc([p.role,p.tech?.join(' '),p.description].join(' '))}">
       <div class="crop">${picture(p)}</div>${content}</a>`
   }).join('')+'</div>'
 }
-// 08J repeats in threes. Keep two complete groups, then continue with 08A.
-function projectDirectory(records){
-  const first=6
+// Only the original library combination switches to Classic after Vulns.
+function projectDirectory(records,classicTail=false){
+  const first=classicTail?6:records.length
   return heading('Projects',records.length+' projects across developer tools, open source, security, platforms and apps.','','heading')+
     filters(false,records)+'<div id="catalog" class="project-directory">'+
     cards(records.slice(0,first),'projects',undefined,'j')+
-    cards(records.slice(first),'projects',undefined,'a')+'</div>'
+    (classicTail?cards(records.slice(first),'projects',undefined,'a'):'')+'</div>'
 }
 const writing = records=>records.map(p=>`<a class="entry line" href="${route('blog',p)}" data-category="${kind(p)}" data-filter="${p.date.slice(0,4)}">
   <time class="mono" datetime="${p.date}">${date(p)}</time><span>${esc(p.title)}</span><span aria-hidden="true">→</span></a>`).join('')
@@ -358,7 +358,8 @@ export function archiveExamples(shell){
     covers:'<div class="cover-collection">'+covers('Projects',projects)+covers('Achievements',milestones)+'</div>',
     heading:heading('Projects','Selected software projects and development tools.'),
     projects:cards(projectSamples,'projects',undefined,'picker'),
-    'project-directory':projectDirectory(projectSamples),
+    'project-directory':projectDirectory(projectSamples,true),
+    'project-paired':projectDirectory(projectSamples),
     catalog:cards(sorted.slice(0,6),'projects'),
     reading:reader('blog',post,date(post),articleText(post)),
     directory:'',

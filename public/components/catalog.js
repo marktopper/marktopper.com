@@ -158,6 +158,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
       'Read about the role, explore the project links or use Experience to return to the timeline.')
   }
 
+  add('Project lists','P04 08J-P','Collection','Mosaic then pairs','archive-project-paired','#heading',
+    'Scroll past Vulns.cc to see paired previews. Hover or focus a card to expand it.')
   add('Project lists','P04 08J+08A','Collection','Mosaic + Classic','archive-project-directory','#heading',
     '07A leads into six Mosaic previews and a Classic grid. Search across both groups or reset to see all examples.')
   projectStyles.forEach((style,index)=>{
