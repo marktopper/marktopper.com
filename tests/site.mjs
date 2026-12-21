@@ -77,6 +77,7 @@ test('page codes stay unique across menu groups and project additions',()=>{
   assert.equal(codes.get('/resume/novasa/'),'P308')
   assert.equal(codes.get('/projects/brawl-dots-to/'),'P309')
   assert.equal(codes.get('/projects/checklist-dots-to/'),'P315')
+  assert.equal(codes.get('/projects/letterstack-app/'),'P316')
 })
 
 test('every page is selectable and has one shared mixer',()=>{

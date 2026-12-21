@@ -652,5 +652,20 @@
         "The App Router skill brings routing, server-side data fetching and caching conventions to the task."
       ]
     ]
+  },
+  "letterstack-app": {
+    "heading": "From inbox to calendar",
+    "text": "The public tour uses sample data to show how the three web apps work together and how Gateway connects a mail client.",
+    "images": [
+      ["/showcase/letterstack/home.webp", "Letterstack · Public preview"],
+      ["/showcase/letterstack/mailbox.webp", "Mailbox · Reading a message"],
+      ["/showcase/letterstack/contacts.webp", "Contacts · Address book"],
+      ["/showcase/letterstack/calendar.webp", "Calendar · Month view"],
+      ["/showcase/letterstack/gateway.webp", "Gateway · Account setup"]
+    ],
+    "links": [
+      ["https://letterstack.app/docs/", "Letterstack documentation"]
+    ],
+    "table": null
   }
 }

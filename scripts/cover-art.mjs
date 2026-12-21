@@ -264,6 +264,12 @@ cover('checklist-dots-to','jade',5,at(-10,1,5,card(-73,-88,146,176,10,paper)+
     (i<2?line('M-6-2l7 7 15-19',ink,5):'')+bars(28,-6,66,2,12))))+
   tick(75,41,43,gold)+rays(130,-11,53)+star(-154,11,22,paper))
 
+// Three letters, one inbox.
+cover('letterstack-app','ice',3,cloud(-164,-45,.87)+cloud(161,23,.68)+
+  at(-20,-26,-16,card(-74,-45,148,90,8,blue))+
+  at(-3,-8,-4,card(-76,-46,152,92,8,mint))+
+  at(8,19,7,mail+heart(0,12,16,red))+star(128,-46,22,gold)+star(-134,32,14,paper))
+
 // Milestones. Draw symbolic awards instead of fabricating credentials or seals.
 const laurel=repeat(2,i=>`<g transform="scale(${i?-1:1} 1)">`+
   line('M-51 85Q-167 52-125-61',ink,3)+

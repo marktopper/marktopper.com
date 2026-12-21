@@ -596,5 +596,22 @@
       ["Evidence", "Review each result and confirm a check to update progress."],
       ["Export", "Export the checklist to share the plan with the team."]
     ]
+  },
+  "letterstack-app": {
+    "from": "Domain",
+    "to": "Devices",
+    "reading": "php",
+    "stages": [
+      ["Domain", "Set up Mailbox on a PHP host with MySQL and connect your domain to Mailgun."],
+      ["Web apps", "Read mail, look up a contact and send a calendar invitation from the browser."],
+      ["Gateway", "Connect a phone or desktop client to the same account through Gateway."]
+    ],
+    "captions": [
+      "The public demo lets you search sample mail and open a conversation.",
+      "Turn a message’s sender and subject into a rule for future mail.",
+      "Find a person in the address book and start a message from their contact details.",
+      "Schedule a recurring event, invite guests and track their replies.",
+      "A compatible mail client can discover server settings from the mailbox address."
+    ]
   }
 }

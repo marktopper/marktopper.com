@@ -4,6 +4,7 @@ const stories=JSON.parse(readFileSync('content/project-stories.json','utf8'))
 const previews=['autoagents','autoskills','getpatched','hackeros','outcall','shipper','sir']
 const samples=['laravel-voyager','vulns-cc','testparity','mathphp']
 const disclosures={
+  'letterstack-app':'Screenshots from Letterstack’s public demo with sample data.',
   'laravel-voyager':'AI-generated cover with sample data. Screenshots from the Voyager 1.8 documentation.',
   eventcloud:'Fictional listings, sample prices and AI-generated profile photos.',
   corescue:'Campaign concept with AI-generated mockup and portraits.',
@@ -45,7 +46,7 @@ function mediaFor(p,item){
   if(p.image&&!['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug))media.push([p.image,p.imageAlt||p.title+' preview'])
   return media.map(([url,alt])=>{
     const tall=/\/(eventcloud-marketplace|corescue|autoagents|autoskills|shipper|outcall|mobile)\.webp$/.test(url)
-    const wide=/\/(voyager|uptimemonitor|sms-frl|hackeros|lick)\/|\/(rema-(home|list|web|basket)|gallery|spread|desktop|larapack|sir|pricehunter)\.webp$|^\/previews\//.test(url)
+    const wide=/\/(voyager|uptimemonitor|sms-frl|hackeros|lick|letterstack)\/|\/(rema-(home|list|web|basket)|gallery|spread|desktop|larapack|sir|pricehunter)\.webp$|^\/previews\//.test(url)
     return [url,alt,null,null,tall?'tall':wide?'wide':'']
   })
 }

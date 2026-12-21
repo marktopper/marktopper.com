@@ -11,7 +11,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
-  const samples=['laravel-voyager','eupry-compliance-platform','applicator-dev','rema-1000-med-vigo-online-shop']
+  const samples=['laravel-voyager','eupry-compliance-platform','applicator-dev','rema-1000-med-vigo-online-shop','letterstack-app']
   const all=!process.argv[2]&&[320,1280].includes(width)
   let count=0
   for(const {slug} of projects){

@@ -37,7 +37,7 @@ test('all pages opt into the shared navigation styles',()=>{
 })
 
 test('source collections each have an index and unique local detail pages',()=>{
-  for(const [section,file,count] of [['projects','projects',55],['blog','articles',223],['achievements','achievements',15],['career','chapters',9]]){
+  for(const [section,file,count] of [['projects','projects',56],['blog','articles',223],['achievements','achievements',15],['career','chapters',9]]){
     const records=json(file)
     const index=read('dist/'+section+'/index.html')
     assert.ok(records.length>=count)
@@ -67,13 +67,13 @@ test('source collections each have an index and unique local detail pages',()=>{
 
 test('new project domains appear once each and only link to available destinations',()=>{
   const directory=read('dist/projects/index.html')
-  for(const domain of ['brawl.dots.to','avatar.dots.to','icons.dots.to','applicator.dev','ulties.com','ui.dots.to','checklist.dots.to']){
+  for(const domain of ['brawl.dots.to','avatar.dots.to','icons.dots.to','applicator.dev','ulties.com','ui.dots.to','checklist.dots.to','letterstack.app']){
     const slug=domain.replaceAll('.','-')
     assert.equal(directory.split('data-project="'+slug+'"').length,2,domain)
     const page=read('dist/projects/'+slug+'/index.html')
     assert.ok(page.includes('<h1>'+domain+'</h1>'))
     assert.ok(!page.includes('View the original project page'))
-    if(domain==='applicator.dev')assert.ok(page.includes('In development'))
+    if(domain==='applicator.dev'||domain==='letterstack.app')assert.ok(page.includes('In development'))
     const live=!['applicator.dev','brawl.dots.to'].includes(domain)
     assert.equal(page.includes('href="https://'+domain+'/'),live,domain)
   }
@@ -136,7 +136,7 @@ test('every project uses the complete case study, with airport-specific footage 
     }
   }
   const disclosures={
-    eventcloud:'AI-generated profile photos',corescue:'AI-generated mockup',
+    'letterstack-app':'sample data',eventcloud:'AI-generated profile photos',corescue:'AI-generated mockup',
     'sms-frl':'sample data',uptimemonitor:'sample data','laravel-voyager':'Voyager 1.8 documentation',
     'vulns-cc':'sample data',mathphp:'sample data',testparity:'sample data'
   }

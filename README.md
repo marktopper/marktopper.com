@@ -18,6 +18,8 @@ Edit the introduction, featured articles and contact links in `src/home.mjs`. Th
 
 Add new projects to `content/projects.json` and short list captions to `content/catalog.json`. Set `"original": false` on entries with no counterpart on the original portfolio. Omit `link` until a public site is available. The project list, filters, page directory and sitemap use the same records.
 
+[Letterstack](https://letterstack.app/) is P316 with cover PR56. The five screenshots in `public/showcase/letterstack/` show the public homepage and product tour with sample data. The apps are in private preview.
+
 ## Project and achievement artwork
 
 [AR20 · Cover collection](https://marktopper-com-2027.vercel.app/components/#AR20) shows all project and achievement covers. Select a thumbnail to open the full image. Use the PR or AC number and title when discussing a cover.
@@ -157,7 +159,7 @@ Run npm ci, npm run build, npm run lint and npm test after content changes. The 
 
 ## Shared project template and Copenhagen Airport
 
-[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) provides the template for all 55 project pages. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
+[Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/) provides the template for all project pages. The 18-second silent film takes inspiration from [Anton Osika’s app trailer](https://x.com/antonosika/status/2133563301040963760). Its phone, light and camera movement are rendered locally. The film and the walkthrough use the five existing CPH screenshots in content/examples.json. The flight is an example from those images.
 
 [Copenhagen Airport](https://marktopper-com-2027.vercel.app/projects/copenhagen-airport/#role) uses **P03 12D Drift with BG08 Parking P5** and **P03 15A Orbit**. The project keeps these choices even with an older link or saved mix. Copy picks includes the settled choices. The first five characters of `case` represent 12, 13, 15, 11 and 05 in order, with `daaba` as the default. Try the other layouts in the component library.
 

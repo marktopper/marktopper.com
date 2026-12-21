@@ -1302,5 +1302,30 @@
     "details": [],
     "link": "https://checklist.dots.to/",
     "original": false
+  },
+  {
+    "title": "letterstack.app",
+    "slug": "letterstack-app",
+    "category": "Websites & apps",
+    "tags": [
+      "development"
+    ],
+    "role": "Letterstack · Self-hosted email",
+    "description": "Letterstack brings mail, contacts and calendars to your own domain. The apps are in private preview. You can try the sample inbox on the public site.",
+    "detailsHeading": "One login, separate inboxes",
+    "context": "Link a second mailbox to switch accounts without signing out. Each account keeps its own messages, contacts and events.",
+    "details": [
+      "Mailbox stores messages and attachments on your server. Mailgun handles delivery in both directions.",
+      "Contacts and Calendar each use a separate PostgreSQL database.",
+      "Gateway connects desktop and mobile mail clients over IMAP, POP3 and SMTP. It syncs address books over CardDAV and calendars over CalDAV."
+    ],
+    "tech": [
+      "PHP",
+      "MySQL",
+      "PostgreSQL",
+      "Mailgun"
+    ],
+    "link": "https://letterstack.app/",
+    "original": false
   }
 ]
