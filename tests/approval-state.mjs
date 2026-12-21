@@ -32,6 +32,10 @@ test('all local content images and picture sources have approval records',()=>{
     for(const [,source] of main.matchAll(/<(?:img|source) [^>]*?src(?:set)?="(\/[^"]+)"/g)){
       for(const file of source.split(',')){
         const url=file.trim().split(/\s/)[0]
+        if(url.startsWith('/film-stills/')){
+          assert.ok(page.assets.some(a=>a.kind==='film'&&a.approved))
+          continue
+        }
         assert.ok(page.assets.some(asset=>asset.url===url),path+' '+url)
       }
     }

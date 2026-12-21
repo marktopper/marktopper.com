@@ -1,3 +1,5 @@
+import artwork from '../content/artwork-sources.json' with {type:'json'}
+import approvedMedia from '../content/approved-media.json' with {type:'json'}
 import {missingPage} from './not-found.mjs'
 import {parse,serializeOuter} from 'parse5'
 import {createHash} from 'node:crypto'
@@ -24,7 +26,6 @@ const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',
 const sectionNames={heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
 const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}
 const cross={
-  '/':['/open-source/','Browse the packages behind the open source story.'],
   '/projects/':['/open-source/','Explore individual packages alongside the larger projects.'],
   '/blog/':['/projects/','See the projects behind the writing.'],
   '/career/':['/resume/','Compare the chapters with the employment timeline.'],
@@ -105,6 +106,7 @@ export function sections(main,path,posts,pages){
     }
     if(article&&anchors.length>=3)propose('33A','outline','On this page',anchors,'Jump straight to a section of this article.',true)
   }
+  if(path==='/')return {list,additions} // 35A declined on the homepage.
   if(posts.get(path)?.length)propose('34A','more-reading','Related reading',posts.get(path).map(p=>[p.path,p.title]),'Continue with posts on overlapping topics.')
   else{
     const fallback=article?'/blog/':path.startsWith('/career/')?'/resume/':path.startsWith('/achievements/')?'/career/':'/projects/'
@@ -149,12 +151,15 @@ export function buildApprovals(){
       list.push(...data.list)
       html=html.replace('</main>',()=>'</main><template id="page-options">'+data.additions.join('')+'</template>')
     }
+    if(path==='/')for(const item of list)if(['01F','02E','12A','03G','15A','04A','14A','05D','06D'].includes(item.key))item.approved=true
     if(new Set(list.map(x=>x.key)).size!==list.length)throw Error('Duplicate section '+path)
     const slug=path.split('/')[2]
     const refs=new Set()
     function add(url){
-      if(!existsSync('dist'+url))return
+      if(url.startsWith('/film-stills/')||!existsSync('dist'+url))return
       if(!assets.has(url))assets.set(url,{url,kind:icons.has(url)?'icon':'image',hash:hash(readFileSync('dist'+url))})
+      if(approvedMedia[url]===assets.get(url).hash)assets.get(url).approved=true
+      if(artwork[url])assets.get(url).artwork=artwork[url]
       const entry=iconSources.get(url)
       if(entry)Object.assign(assets.get(url),{origin:entry.kind,verified:!!entry.verified})
       refs.add(url)
@@ -190,7 +195,7 @@ export function buildApprovals(){
     const film=html.match(/<dialog class="cph-reel"[\s\S]*?<\/dialog>/)?.[0]
     if(film){
       const script=html.match(/src="(\/[\w-]+-film\.js)"/)?.[1]
-      const files=new Set([...film.matchAll(/src="(\/[^"]+)"/g)].map(m=>m[1]))
+      const files=new Set([...film.matchAll(/(?:src|data-art)="(\/[^"]+)"/g)].map(m=>m[1]))
       if(script)files.add(script)
       if(script==='/hackeros-film.js'){
         for(const file of ['/previews/hackeros.webp','/showcase/hackeros/canal.webp','/showcase/hackeros/lift.webp'])files.add(file)
@@ -198,7 +203,7 @@ export function buildApprovals(){
       const version=hash(film+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
       const poster=page.assets.find(a=>a.url==='/previews/'+slug+'.webp')||page.assets.find(a=>a.kind==='icon')||page.assets[0]
       page.assets.unshift({kind:'film',url:path+'?film=play',poster:poster?.url,hash:version,
-        approved:slug==='copenhagen-airport'&&version==='06ff965cb0d2'})
+        approved:approvedMedia[path+'?film=play']===version})
     }
     index.push(page)
     const data=JSON.stringify(page).replaceAll('<','\\u003c')

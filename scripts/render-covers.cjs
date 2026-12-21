@@ -10,6 +10,7 @@ async function render(){
   try{
     const page=await browser.newPage()
     for(const [slug,svg] of Object.entries(covers)){
+      if(require('../content/artwork-sources.json')['/panoramas/'+slug+'.webp'])continue
       const data=await page.evaluate(async svg=>{
         const image=new Image()
         image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)

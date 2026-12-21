@@ -1,3 +1,5 @@
+import filmStories from '../content/film-stories.json' with {type:'json'}
+import approvedMedia from '../content/approved-media.json' with {type:'json'}
 import {reviewTemplate} from './project-review.mjs'
 import {demos} from './getpatched-demo.mjs'
 import snapshot from '../content/getpatched-stats.json' with {type:'json'}
@@ -53,7 +55,12 @@ export function casePage(props,ids){
   const inline=ids.includes('film')
   const exploreTarget=firstTour||ids.find(id=>id==='releases')
   const film=p.slug==='hackeros'?'hackeros':p.slug==='getpatched'?'patch':null
-  const player=()=>film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched adapts a security fix for an older Ubuntu or Debian package, publishes the build recipe, compares builds and tests installation and dependent software. Approved updates go to a signed APT repository.'}</p>
+  const scenes=filmStories[p.slug]
+  const player=()=>scenes?`<p class="sr" id="film-description">An 18-second silent film. ${filmTitle}. ${esc(scenes.slice(1).join('. '))}.</p>
+    <div class="reel-player">
+      <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.svg':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
+      ${controls}
+    </div>`:film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched adapts a security fix for an older Ubuntu or Debian package, publishes the build recipe, compares builds and tests installation and dependent software. Approved updates go to a signed APT repository.'}</p>
     <div class="reel-player">
       <canvas data-${film}-film aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
       ${controls}
@@ -153,7 +160,8 @@ export function casePage(props,ids){
     ${next?`<div class="prose">${next}</div>`:''}
     ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
-      ${inline?'':player()}
+      ${inline?'':approvedMedia['/projects/'+p.slug+'/?film=play']?
+        player().replaceAll('/panoramas/','/film-stills/'):player()}
     </dialog>`:''}
   </article>`
 }

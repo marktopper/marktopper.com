@@ -98,7 +98,7 @@ test('library references are unique and have independent noindex examples',()=>{
 test('404 fallback works without scripts and all five designs stay out of public navigation',()=>{
   const html=read('dist/404.html')
   assert.match(html,/<meta name="robots" content="noindex">/)
-  assert.match(html.split('<template')[0],/<main id="missing" class="A">[\s\S]*href="\/"/)
+  assert.match(html.split('<template')[0],/<main id="missing" class="E">[\s\S]*href="\/"/)
   const designs=library('localhost').entries.filter(e=>e.group==='Error pages')
   assert.deepEqual(Array.from(designs,e=>e.code),['404A','404B','404C','404D','404E'])
   for(const entry of designs){

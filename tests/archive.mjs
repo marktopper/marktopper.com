@@ -178,7 +178,7 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
     if(disclosures[p.slug]){
       const credits=[...body.matchAll(/class="(?:story|film)-credit">([^<]+)/g)]
-      assert.equal(credits.length,5,path)
+      assert.equal(credits.length,body.includes("data-story-film=")?4:5,path)
       assert.ok(credits.every(match=>match[1].includes(disclosures[p.slug])),path)
     }
     assert.equal(body.includes('data-hackeros-film'),p.slug==='hackeros')

@@ -1,45 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 832" width="1280" height="832">
-  <title>Brawl · Wildwood Arena</title>
-  <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="#09252e"/><stop offset=".46" stop-color="#28615e"/><stop offset=".76" stop-color="#f4a54c"/><stop offset="1" stop-color="#44281a"/>
-    </linearGradient>
-    <linearGradient id="gold" x2="0" y2="1">
-      <stop stop-color="#fff5c3"/><stop offset=".45" stop-color="#ffd267"/><stop offset="1" stop-color="#ec7d24"/>
-    </linearGradient>
-    <radialGradient id="glow"><stop stop-color="#fffba9"/><stop offset="1" stop-color="#ffc03b" stop-opacity="0"/></radialGradient>
-    <path id="pine" d="M0 0-19 60-10 56-41 110-23 103-59 160-35 151-75 216-41 200-91 265-8 246-8 300H8V246L91 265 41 200 75 216 35 151 59 160 23 103 41 110 10 56 19 60Z"/>
-    <g id="wood">
-      <use href="#pine" transform="translate(0 70) scale(1.7)"/>
-      <use href="#pine" transform="translate(80 220) scale(1.35)"/>
-      <use href="#pine" transform="translate(210 305)"/>
-      <use href="#pine" transform="translate(320 390) scale(.75)"/>
-      <use href="#pine" transform="translate(395 382) scale(.7)"/>
-      <use href="#pine" transform="translate(458 465) scale(.53)"/>
-      <use href="#pine" transform="translate(505 474) scale(.43)"/>
-    </g>
-    <g id="axe">
-      <path d="M0 0V360" stroke="#291a19" stroke-width="28" stroke-linecap="round"/>
-      <path d="M-6 0V353" stroke="#a05422" stroke-width="7" stroke-linecap="round"/>
-      <path d="M-54-16H18Q82-12 103-57Q123 17 81 97Q47 15-54 32Z" fill="#192c30" stroke="#ffd368" stroke-width="6"/>
-      <path d="M103-57Q123 17 81 97L70 78Q101 22 103-57" fill="#fff3bd"/>
-      <path d="M-19-22H18V43H-19Z" fill="#c87431" stroke="#fde19c" stroke-width="4"/>
-    </g>
-  </defs>
-  <path fill="url(#sky)" d="M0 0h1280v832H0z"/>
-  <circle cx="640" cy="594" r="358" fill="url(#glow)"/>
-  <circle cx="640" cy="598" r="132" fill="#ffe697"/>
-  <path fill="#a26132" d="M0 610 326 404 444 528 507 477 643 607 772 490 884 554 1086 358 1280 473V832H0Z"/>
-  <g fill="#114044"><use href="#wood"/><use href="#wood" transform="translate(1280 -33) scale(-1 1.06)"/></g>
-  <g fill="#09232a"><use href="#wood" transform="translate(0 170) scale(.91)"/><use href="#wood" transform="translate(1280 100) scale(-.84 1.03)"/></g>
-  <path fill="#071d22" d="M0 558 184 624 276 613 455 702 617 671 850 711 1043 605 1160 634 1280 530V832H0Z"/>
-  <g text-anchor="middle" font-family="Georgia,serif" font-weight="bold">
-    <text x="640" y="286" font-size="216" fill="#082029" stroke="#082029" stroke-width="8">BRAWL</text>
-    <text x="640" y="273" font-size="216" fill="url(#gold)">BRAWL</text>
-    <text x="646" y="356" font-size="41" letter-spacing="12" fill="#ffefbe">WILDWOOD ARENA</text>
-  </g>
-  <use href="#axe" transform="translate(770 464) rotate(44)"/>
-  <use href="#axe" transform="translate(510 464) scale(-1 1) rotate(44)"/>
-  <path d="M309 344h49m564 0h49M540 89h85m30 0h85" stroke="#fdd16a" stroke-width="3"/>
-  <path fill="#ffe285" d="m640 72 12 17-12 17-12-17Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="832" viewBox="0 0 1280 832">
+<title>Wildwood Arena · concept poster</title>
+<defs>
+<radialGradient id="forest"><stop stop-color="#75926b"/><stop offset="1" stop-color="#09252c"/></radialGradient>
+<path id="pine" d="M0 0l-54 132h22l-58 110h41l-66 131h230L49 242h41L32 132h22z"/>
+</defs>
+<rect width="1280" height="832" fill="url(#forest)"/>
+<circle cx="912" cy="374" r="290" fill="#ffb459"/>
+<g fill="#983926"><use href="#pine" x="735" y="306"/><use href="#pine" x="1120" y="260"/></g>
+<path fill="#192321" d="M0 655l756-84q40-160 145-178l-9-66 70 42 94-55-27 79 82 88-26 52-83 12-55-30-4 86 337-74v305H0z"/>
+<path fill="#fffada" d="M1002 428l39 10-25 8zm39 73l51-35-23 42z"/>
+<g fill="#071b1c"><use href="#pine" x="32" y="130"/><use href="#pine" x="1227" y="126"/><use href="#pine" x="650" y="439"/></g>
+<text x="113" y="380" font-family="Georgia,serif" font-size="134" font-weight="bold" fill="#fff0b5">Brawl</text>
+<text x="123" y="453" font-family="Arial,sans-serif" letter-spacing="7" font-size="33" fill="white">WILDWOOD ARENA</text>
 </svg>

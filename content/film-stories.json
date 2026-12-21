@@ -1,0 +1,17 @@
+{
+  "dots-to": ["#78ceff","A name for your project","Choose a name","Email your request","I set it up by hand","Free subdomains"],
+  "poker-engine-saas": ["#6df0ba","One table, many players","React at the table","Laravel behind the scenes","WebSockets sync the seats","White-label poker"],
+  "hack-it": ["#ffa473","A community competition","Pick a category","Choose a challenge","Stuck? Switch tracks.","Capture the flag"],
+  "ai-mastery": ["#ff9078","Practical AI field guides","Start with a task","Pick a field guide","Practice the workflow","From reading to doing"],
+  "pricehunter": ["#e8afff","Across European shops","Find the same product","Include delivery","Compare the total","The full price"],
+  "bravefilemanager": ["#ffcc6d","A cloud storage prototype","Connect cloud accounts","One dashboard","Browse across providers","A shared view of files"],
+  "designdrop": ["#fca5df","A library for designers","Browse the collection","Preview a resource","Download your pick","Design resources"],
+  "lick": ["#ff8baf","From chat to forum","Ask in live chat","Start a forum thread","Pin the answer","A conversation that lasts"],
+  "sorgen": ["#9be5de","A Danish app about grief","For young people","And their friends","An introduction on mobile","Space for grief"],
+  "sms-frl": ["#a9b5ff","One message, many people","Write one message","Queue the recipients","Check each send","Bulk text messaging"],
+  "pixit": ["#fca9fa","A collection of photos","Choose your photos","Follow each upload","Open the gallery","One shared album"],
+  "trackerlie": ["#aeb4ff","A self-hosted issue tracker","Assign an issue","Request a review","Keep a human in control","Your team decides"],
+  "brawl-dots-to": ["#ffb369","Wildwood Arena","Face Briarback","One minute per round","Two wins take the match","Wildwood Arena"],
+  "applicator-dev": ["#b2b7ff","Work in progress","The name is set","Development is underway","The site is not live yet","More at launch"],
+  "checklist-dots-to": ["#77f1cf","Before a release","Select your platforms","Confirm each check","Export the checklist","Ready for review"]
+}

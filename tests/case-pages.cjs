@@ -61,8 +61,8 @@ async function verify(browser,width,colorScheme,reducedMotion){
       el.value='8'
       el.dispatchEvent(new Event('input'))
     })
-    if(patched||slug==='hackeros'){
-      const film=page.locator(patched?'[data-patch-film]':'[data-hackeros-film]')
+    if(patched||slug==='hackeros'||await page.locator('[data-story-film]').count()){
+      const film=page.locator(patched?'[data-patch-film]':slug==='hackeros'?'[data-hackeros-film]':'[data-story-film]')
       assert.ok(await film.isVisible())
       const snapshot=()=>film.evaluate(canvas=>{
         const layers=[...canvas.parentElement.querySelectorAll('canvas')]
@@ -98,7 +98,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
       assert.notEqual(await snapshot(),build,'Closing frame should differ from the middle shot')
       assert.equal(await page.locator('.reel-play').getAttribute('aria-label'),'Replay film')
     }else assert.equal(await page.locator('.film-fleet>*').count(),5)
-    if(!patched&&slug!=='hackeros'&&reducedMotion==='reduce'){
+    if(!patched&&slug!=='hackeros'&&!await page.locator('[data-story-film]').count()&&reducedMotion==='reduce'){
       assert.ok(await page.locator('.film-fleet>*').evaluateAll(nodes=>nodes.every(el=>{
         const box=el.getBoundingClientRect()
         return box.width>0&&box.left>=0&&box.right<=innerWidth&&box.top>=0&&box.bottom<=innerHeight

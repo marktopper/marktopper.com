@@ -22,7 +22,7 @@
   const splash=get('.film-camera .splash')
   const word=get('.film-word')
   const art=get('.film-art')
-  const canvasFilm=get('[data-patch-film],[data-hackeros-film]')
+  const canvasFilm=get('[data-patch-film],[data-hackeros-film],[data-story-film]')
   const original=word?.cloneNode(true)
   const fleet=get('.film-fleet')
   const info=get('.film-info')

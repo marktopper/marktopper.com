@@ -56,7 +56,7 @@
     }
     row.append(grid)
   }
-  const description=item=>[item.key,item.name,item.reason,item.url,item.origin,item.verified?'verified':item.origin?'unverified':'',item.origin==='Illustration'?'fallback':'',...(item.choices||[])].join(' ')
+  const description=item=>[item.key,item.name,item.reason,item.url,item.artwork,item.origin,item.verified?'verified':item.origin?'unverified':'',item.origin==='Illustration'?'fallback':'',...(item.choices||[])].join(' ')
   const pageText=p=>[p.code,p.title,p.path].join(' ')
   const category=item=>item.check?'Content':item.choices?'Design':item.url?item.kind:item.added?'Add':item.reason?'Remove':'Keep'
   function matchingSource(page,item){
@@ -215,6 +215,13 @@
     document.getElementById(code)?.scrollIntoView()
     window.addEventListener('storage',refresh)
     window.addEventListener('pageshow',refresh)
+    $('#reset-browser').onclick=()=>{
+      if(!confirm('Reset this browser’s portfolio decisions, theme and layout preferences? Saved site approvals will be restored. Export first to keep a copy of your changes.'))return
+      try{
+        approvalState.reset()
+        location.replace('/todo/')
+      }catch{alert('Could not reset browser storage. Check your browser settings.')}
+    }
     $('#backup').onclick=()=>{
       const values={}
       for(const [key,{page,item}] of items)if(read(page,item)||item.approved)values[key]=read(page,item)

@@ -106,14 +106,14 @@
     "highlight": null
   },
   "poker-engine-saas": {
-    "kind": "Illustration",
-    "source": "/panoramas/poker-engine-saas.webp",
+    "kind": "Concept",
+    "source": "/project-icons/poker-engine-saas.webp",
     "included": true,
     "highlight": null
   },
   "capture-it": {
-    "kind": "Illustration",
-    "source": "/panoramas/capture-it.webp",
+    "kind": "Concept",
+    "source": "/project-icons/capture-it.webp",
     "included": true,
     "highlight": null
   },
@@ -125,37 +125,37 @@
   },
   "autoagents": {
     "kind": "Website",
-    "source": "https://autoagents.dev/icon.png?0338fc2fcd99abdb",
+    "source": "https://autoagents.dev/autoagents-icon.png",
     "included": true,
     "highlight": null
   },
   "autoskills": {
     "kind": "Website",
-    "source": "https://autoskills.dev/icon.png?icon.13dw4joy_n8g0.png",
+    "source": "https://autoskills.dev/autoskills-icon.png",
     "included": true,
     "highlight": null
   },
   "sir": {
     "kind": "Website",
-    "source": "https://www.sir.sh/apple-icon.png?apple-icon.1pxwuvsbgse0g.png",
+    "source": "https://www.sir.sh/icon.svg",
     "included": true,
     "highlight": null
   },
   "hackertxt": {
-    "kind": "Illustration",
-    "source": "/panoramas/hackertxt.webp",
+    "kind": "Concept",
+    "source": "/project-icons/hackertxt.webp",
     "included": true,
     "highlight": null
   },
   "hack-it": {
-    "kind": "Illustration",
-    "source": "/panoramas/hack-it.webp",
+    "kind": "Concept",
+    "source": "/project-icons/hack-it.webp",
     "included": true,
     "highlight": null
   },
   "vulns-cc": {
     "kind": "Website",
-    "source": "https://vulns.cc/images/favicon.svg",
+    "source": "https://vulns.cc/images/vulns-cc.svg",
     "included": true,
     "highlight": null
   },
@@ -186,8 +186,8 @@
     "format": "svg"
   },
   "pricehunter": {
-    "kind": "Illustration",
-    "source": "/panoramas/pricehunter.webp",
+    "kind": "Concept",
+    "source": "/project-icons/pricehunter.webp",
     "included": true,
     "highlight": null
   },
@@ -198,8 +198,8 @@
     "highlight": null
   },
   "eventcloud": {
-    "kind": "Website",
-    "source": "https://eventcloud.com.au/",
+    "kind": "Concept",
+    "source": "/project-icons/eventcloud.svg",
     "included": true,
     "highlight": null,
     "format": "svg"
@@ -235,14 +235,14 @@
     "highlight": null
   },
   "bravefilemanager": {
-    "kind": "Illustration",
-    "source": "/panoramas/bravefilemanager.webp",
+    "kind": "Concept",
+    "source": "/project-icons/bravefilemanager.webp",
     "included": true,
     "highlight": null
   },
   "designdrop": {
-    "kind": "Illustration",
-    "source": "/panoramas/designdrop.webp",
+    "kind": "Concept",
+    "source": "/project-icons/designdrop.webp",
     "included": true,
     "highlight": null
   },
@@ -253,32 +253,32 @@
     "highlight": null
   },
   "lick": {
-    "kind": "Illustration",
-    "source": "/panoramas/lick.webp",
+    "kind": "Concept",
+    "source": "/project-icons/lick.webp",
     "included": true,
     "highlight": null
   },
   "sorgen": {
-    "kind": "App",
-    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d6/01/b4d60144-190c-19f5-a4b4-23c38b81f6e0/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+    "kind": "Concept",
+    "source": "/project-icons/sorgen.webp",
     "included": true,
     "highlight": null
   },
   "sms-frl": {
-    "kind": "Illustration",
-    "source": "/panoramas/sms-frl.webp",
+    "kind": "Concept",
+    "source": "/project-icons/sms-frl.webp",
     "included": true,
     "highlight": null
   },
   "pixit": {
-    "kind": "Illustration",
-    "source": "/panoramas/pixit.webp",
+    "kind": "Concept",
+    "source": "/project-icons/pixit.webp",
     "included": true,
     "highlight": null
   },
   "uptimemonitor": {
-    "kind": "Illustration",
-    "source": "/panoramas/uptimemonitor.webp",
+    "kind": "Concept",
+    "source": "/project-icons/uptimemonitor.webp",
     "included": true,
     "highlight": null
   },
@@ -289,8 +289,8 @@
     "highlight": null
   },
   "trackerlie": {
-    "kind": "Illustration",
-    "source": "/panoramas/trackerlie.webp",
+    "kind": "Concept",
+    "source": "/project-icons/trackerlie.webp",
     "included": true,
     "highlight": null
   },
@@ -301,14 +301,14 @@
     "highlight": null
   },
   "dots-to": {
-    "kind": "Illustration",
-    "source": "/panoramas/dots-to.webp",
+    "kind": "Concept",
+    "source": "/project-icons/dots-to.webp",
     "included": true,
     "highlight": null
   },
   "brawl-dots-to": {
-    "kind": "Illustration",
-    "source": "/panoramas/brawl-dots-to.webp",
+    "kind": "Concept",
+    "source": "/project-icons/brawl-dots-to.webp",
     "included": true,
     "highlight": null
   },
@@ -325,8 +325,8 @@
     "highlight": null
   },
   "applicator-dev": {
-    "kind": "Illustration",
-    "source": "/panoramas/applicator-dev.webp",
+    "kind": "Concept",
+    "source": "/project-icons/applicator-dev.webp",
     "included": true,
     "highlight": null
   },
@@ -343,8 +343,8 @@
     "highlight": null
   },
   "checklist-dots-to": {
-    "kind": "Illustration",
-    "source": "/panoramas/checklist-dots-to.webp",
+    "kind": "Concept",
+    "source": "/project-icons/checklist-dots-to.webp",
     "included": true,
     "highlight": null
   },
