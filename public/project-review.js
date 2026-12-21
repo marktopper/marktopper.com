@@ -92,7 +92,7 @@
     if(gallery){
       gallery.hidden=!review
       for(const [i,input] of [...gallery.querySelectorAll('select')].entries())input.value=state.read(page,page.assets[i])
-      gallery.firstChild.textContent='Images & icons · '+remaining.filter(item=>item.url).length+' of '+page.assets.length+' pending'
+      gallery.firstChild.textContent=(page.assets.some(item=>item.kind==='film')?'Film, images & icons · ':'Images & icons · ')+remaining.filter(item=>item.url).length+' of '+page.assets.length+' pending'
     }
     for(const {item,target,nodes,tag,action} of records){
       const value=state.read(page,item)
@@ -140,4 +140,7 @@
   window.addEventListener('storage',update)
   window.addEventListener('pageshow',update)
   update()
+  if(params.get('film')==='play'){
+    window.addEventListener('load',()=>root.querySelector('.watch')?.click(),{once:true})
+  }
 })()

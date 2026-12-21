@@ -118,6 +118,7 @@ export function buildApprovals(){
   const posts=relatedPosts(pages)
   const index=[],assets=new Map()
   const icons=new Set(entries.map(e=>e.path))
+  const playerHash=hash(['cph.js','cph.css','film.css'].map(name=>readFileSync('src/'+name,'utf8')).join('\n'))
   for(const [path,title,code] of pages){
     const file='dist'+path+'index.html'
     let html=readFileSync(file,'utf8')
@@ -170,6 +171,19 @@ export function buildApprovals(){
     }
     if(path==='/')for(const entry of entries.filter(e=>e.included))add(entry.path)
     const page={path,title,code,list,assets:[...refs].map(url=>assets.get(url))}
+    const film=html.match(/<dialog class="cph-reel"[\s\S]*?<\/dialog>/)?.[0]
+    if(film){
+      const script=html.match(/src="(\/[\w-]+-film\.js)"/)?.[1]
+      const files=new Set([...film.matchAll(/src="(\/[^"]+)"/g)].map(m=>m[1]))
+      if(script)files.add(script)
+      if(script==='/hackeros-film.js'){
+        for(const file of ['/previews/hackeros.webp','/showcase/hackeros/canal.webp','/showcase/hackeros/lift.webp'])files.add(file)
+      }
+      const version=hash(film+playerHash+[...files].filter(file=>existsSync('dist'+file)).map(file=>hash(readFileSync('dist'+file))).join(''))
+      const poster=page.assets.find(a=>a.url==='/previews/'+slug+'.webp')||page.assets.find(a=>a.kind==='icon')||page.assets[0]
+      page.assets.unshift({kind:'film',url:path+'?film=play',poster:poster?.url,hash:version,
+        approved:slug==='copenhagen-airport'&&version==='06ff965cb0d2'})
+    }
     index.push(page)
     const data=JSON.stringify(page).replaceAll('<','\\u003c')
     const scripts=`<script type="application/json" id="approval-data">${data}</script><script defer src="/approval-state.js"></script><script defer src="/project-review.js"></script>`

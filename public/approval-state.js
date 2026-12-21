@@ -5,7 +5,7 @@ const approvalState=(()=>{
   function read(page,item){
     try{
       const value=localStorage.getItem(storage(page,item))
-      if(value===null&&item.approved)return 'keep'
+      if(value==null&&item.approved)return item.url?'approve':'keep'
       return options(item).some(([v])=>v===value)?value:''
     }catch{return ''}
   }
@@ -43,12 +43,16 @@ const approvalState=(()=>{
     link.target='_blank'
     link.rel='noopener'
     const image=document.createElement('img')
-    image.alt=item.url
+    const film=item.kind==='film'
+    image.alt=film?'Play '+page.title+' film':item.url
     image.loading='lazy'
-    image.src=item.url
-    link.append(image)
+    if(!film||item.poster){
+      image.src=film?item.poster:item.url
+      link.append(image)
+    }
+    if(film)link.append('▶ Play film ↗')
     const name=document.createElement('span')
-    name.textContent=item.kind+' · '+item.url.split('/').pop()
+    name.textContent=film?page.code+' · '+page.title:item.kind+' · '+item.url.split('/').pop()
     card.append(link,name,select(page,item,refresh))
     return card
   }

@@ -217,6 +217,11 @@ directory, project media registry and rendered page content to identify review
 items. Component examples are references, not extra approval tasks. The queue
 is excluded from Vercel builds and routes.
 
+Open [Films](http://127.0.0.1:4173/todo/#films) to play each project film in a new tab.
+Film decisions are independent of hero approvals. Copenhagen Airport starts approved
+for the reviewed version. When changing a custom film, include any new external
+artwork in its fingerprint in `src/approvals.mjs`.
+
 Review every section with Keep or Remove. Approve an image or icon once across
 all pages that reference it. Replace flags it for follow-up. A new asset at the
 same URL has a different content fingerprint and requires a fresh decision.

@@ -32,7 +32,7 @@
     $('#progress').textContent=count+' of '+pages.length+' pages complete · '+(pages.length-count)+' unfinished'
     const entries=[...media.values()]
     const open=kind=>entries.filter(({page,item})=>item.kind===kind&&!done(page,item)).length
-    const totals={Pages:pages.length-count,Images:open('image'),Icons:open('icon'),Variants:variants.length}
+    const totals={Pages:pages.length-count,Images:open('image'),Icons:open('icon'),Films:open('film'),Variants:variants.length}
     for(const button of $('nav').children){
       button.textContent=button.name+' '+totals[button.name]
       button.setAttribute('aria-pressed',String(tab===button.name))
@@ -51,9 +51,10 @@
         row.id=code
         const heading=document.createElement('summary')
         const sections=todo.filter(x=>!x.url).length
+        const films=todo.filter(x=>x.kind==='film').length
         const images=todo.filter(x=>x.kind==='image').length
         heading.append(node('small',code),document.createTextNode(title),node('span',todo.length?
-          sections+' sections · '+images+' images · '+(todo.length-sections-images)+' icons pending':'Complete · Set any decision to Undecided to reopen'))
+          sections+' sections · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Set any decision to Undecided to reopen'))
         row.append(heading)
         const fill=()=>{
           if(row.children.length>1)return
@@ -103,17 +104,17 @@
     }else{
       const grid=node('div','','asset-grid')
       for(const {page,item,uses} of entries){
-        if(item.kind!==(tab==='Icons'?'icon':'image')||!accepts(done(page,item))||!uses.some(included)||
+        if(item.kind!==tab.slice(0,-1).toLowerCase()||!accepts(done(page,item))||!uses.some(included)||
           !matches(item.url+' '+uses.map(p=>p.title+' '+p.code).join(' ')))continue
         const card=tile(page,item,refresh)
         const source=uses.find(p=>p.path.startsWith('/projects/')&&p.path!=='/projects/')||page
-        card.append(link(source.title,source.path+'?review=review'),node('small',uses.map(p=>p.code).join(' · ')))
+        if(item.kind!=='film')card.append(link(source.title,source.path+'?review=review'),node('small',uses.map(p=>p.code).join(' · ')))
         grid.append(card)
         shown++
       }
       fragment.append(grid)
     }
-    $('#help').textContent=shown+' results · '+(tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':'Open an image at full size. Replace keeps it in the queue.')
+    $('#help').textContent=shown+' results · '+(tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'Play a film in a new tab. Replace keeps it in the queue.':'Open an image at full size. Replace keeps it in the queue.')
     results.replaceChildren(fragment)
   }
   fetch('/todo/index.json').then(r=>r.json()).then(data=>{
@@ -127,7 +128,7 @@
       }
     }
     for(const value of new Set(pages.map(group)))family.add(new Option(value,value))
-    for(const name of ['Pages','Images','Icons','Variants']){
+    for(const name of ['Pages','Images','Icons','Films','Variants']){
       const button=node('button',name)
       button.name=name
       button.onclick=()=>{tab=name;status.value='open';family.value='';search.value='';refresh()}
@@ -136,13 +137,14 @@
     for(const el of [search,status,family])el.oninput=refresh
     const code=location.hash.slice(1)
     if(pages.some(p=>p.code===code)){expanded.add(code);status.value='all'}
+    if(code==='films')tab='Films'
     refresh()
     document.getElementById(code)?.scrollIntoView()
     window.addEventListener('storage',refresh)
     window.addEventListener('pageshow',refresh)
     $('#backup').onclick=()=>{
       const values={}
-      for(const [key,{page,item}] of items)if(read(page,item))values[key]=read(page,item)
+      for(const [key,{page,item}] of items)if(read(page,item)||item.approved)values[key]=read(page,item)
       const url=URL.createObjectURL(new Blob([JSON.stringify(values,null,2)],{type:'application/json'}))
       const a=link('Download',url)
       a.download='portfolio-decisions.json'
@@ -156,7 +158,7 @@
         const data=JSON.parse(await file.text())
         if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid file')
         const changes=Object.entries(data).filter(([key])=>items.has(key))
-        if(!changes.length||changes.some(([key,value])=>!value||!valid(items.get(key).item,value)))throw Error('Invalid decisions')
+        if(!changes.length||changes.some(([key,value])=>(!value&&!items.get(key).item.approved)||!valid(items.get(key).item,value)))throw Error('Invalid decisions')
         if(!confirm('Merge '+changes.length+' saved decisions? Imported choices will overwrite matching decisions.'))return
         for(const [key,value] of changes){
           const {page,item}=items.get(key)
