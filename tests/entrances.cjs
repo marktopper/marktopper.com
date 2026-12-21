@@ -99,7 +99,6 @@ async function verify(browser){
   await scroll('.cph-copy h1')
   await started('.cph-copy h1','lift')
   await page.goto(base+'/projects/autoagents/')
-  await page.click('.brief-details>summary')
   const summary=page.locator('details.step summary').first()
   await summary.click()
   // The expanding disclosure can move the browser's scroll anchor until its height settles.

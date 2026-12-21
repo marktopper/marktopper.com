@@ -133,7 +133,7 @@ export function casePage(props,ids){
   const stories=ids.filter(id=>['files','details'].includes(id))
   const stats=p.slug==='getpatched'?statsMarkup(snapshot):{}
   const content=ids.map(id=>{
-    if(stories.includes(id))return id===stories[0]?cphBrief({plane:symbol,details,esc,notes:story?.files,project:story&&p.title},stories):''
+    if(stories.includes(id))return id===stories[0]?cphBrief({plane:symbol,details,extras:props.extras?.(story),esc,notes:story?.files,project:story&&p.title},stories):''
     if(Object.hasOwn(demos,id))return demos[id]
     if(Object.hasOwn(stats,id)){
       return `<section id="${id}" data-release-stats="${id}" data-checked="${snapshot.checkedAt}">${stats[id]}</section>`

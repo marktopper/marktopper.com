@@ -136,7 +136,29 @@ function projectLead(p){
   return `<p class="lead">${inline(intro)}</p>${picture(p,true)}
     <div class="meta">${esc(p.role||'')}${p.tags.includes('development')?' · In development':''}${p.tags.includes('archived')?' · Archived':''}</div>`
 }
-function projectBody(p,omit=[]){
+// The library still renders the complete archive disclosure. On case pages
+// keep only material the hero, walkthroughs and note cards don't already show.
+function projectBody(p,omit=[],story){
+  const compact=story!==undefined
+  let item=visibleExample(p.slug,omit)
+  if(story){
+    const shown=new Set(story.files.map(([, ,title,text],i)=>i?[title,text].filter(Boolean).join(' '):text))
+    const remaining=text=>!shown.has(text)
+    const primary=story.mainLink?.[0]
+    const fullStack=story.systems.topics.some(([,label,text])=>label==='Stack'&&text===p.tech?.join(' · '))
+    p={...p,tech:fullStack?[]:p.tech,
+      context:remaining(p.context)?p.context:'',details:p.details.filter(remaining),
+      sections:p.sections?.map(s=>({...s,paragraphs:s.paragraphs.filter(remaining)})).filter(s=>s.href||s.paragraphs.length),
+      repository:primary==='https://github.com/'+p.repository?null:p.repository,
+      link:primary===p.link?null:p.link,video:primary===p.video?.url?null:p.video}
+    if(item){
+      const seen=new Set(['a','b'].flatMap(layout=>story.tour(layout).item.images.map(([src])=>src)))
+      item={...item,text:remaining(item.text)?item.text:'',images:item.images?.filter(([src])=>!seen.has(src)),
+        links:item.links?.filter(([href])=>href!==primary)}
+      if(!item.text&&!item.images?.length&&!item.links?.length&&!item.video&&!item.steps&&!item.table)item=null
+    }
+    if(p.slug==='getpatched')item=null // Live release stats replace the dated snapshot.
+  }
   const screen=p.image && !['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug)
   const studio=p.studio
   const github='https://github.com/'+p.repository
@@ -154,10 +176,10 @@ function projectBody(p,omit=[]){
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
     ${p.original===false?'':`<p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page ↗')}</p>`}`
   if(p.slug==='copenhagen-airport')return details
-  return `${projectLead(p)}
+  return `${compact?(p.slug==='getpatched'?para(p.description):''):projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
-    ${screen?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
-    ${example(visibleExample(p.slug,omit))}
+    ${screen&&!compact?`<img src="${p.image}" alt="${esc(p.imageAlt||p.title+' preview')}" loading="lazy">`:''}
+    ${example(item)}
     ${details}`
 }
 function certificate(m){
@@ -287,7 +309,7 @@ export function buildArchive(home){
       // The CPH film and tours own their media, independently of archive prose.
       const item=p.slug==='copenhagen-airport'?examples[p.slug]:visibleExample(p.slug,omit)
       const study=casePage({p,articles,date,route,next,item,esc,back:backLink(section,label),
-        details:body,code:codes[path],caption:captions[p.slug]},projectOverrides[p.slug]||caseSections)
+        details:body,extras:story=>projectBody(p,omit,story),code:codes[path],caption:captions[p.slug]},projectOverrides[p.slug]||caseSections)
       return page(path,p.title,study,p)
     }
     page(route(section,p),p.title,reader(section,p,meta,body+next,backLink(section,label)),p)

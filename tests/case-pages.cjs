@@ -35,7 +35,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),10)
+    assert.equal(await page.locator('.story-review a').count(),9)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const centered=()=>page.evaluate(()=>{
       const center=selector=>{
@@ -102,8 +102,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.equal(await page.locator('.case-caption strong').innerText(),'Project')
     await page.locator('.file-nav button').last().click()
     assert.equal(await page.locator('.file-nav span').textContent(),'02 / 04')
-    await page.locator('.brief-details>summary').click()
-    assert.ok(await page.isVisible('.brief-details .prose'))
+    assert.equal(await page.locator('.brief-details').count(),0)
     assert.equal(await page.locator('#articles a').count(),slug==='applicator-dev'?1:3)
     if(patched){
       const choice=page.locator('#coverage select')

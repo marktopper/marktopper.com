@@ -35,7 +35,7 @@ async function verify(browser){
   assert.doesNotMatch(picks,/P03 09A/)
   assert.ok(picks.includes('09E · Reading — Large'))
   await page.emulateMedia({media:'print'})
-  assert.equal(await visible.count(),0)
+  assert.equal(await files.locator('.file-note:visible').count(),4)
   assert.ok(await root.locator('.prose p').first().isVisible())
   await page.emulateMedia({media:'screen'})
   await page.goto(url)
@@ -52,7 +52,7 @@ async function verify(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const archivePicks=await page.inputValue('#link')
-  for(const key of ['07A','12D','13A','13B','13C','15A','11B','09E','21A','05A']){
+  for(const key of ['07A','12D','13A','13B','13C','15A','11B','09E','05A']){
     assert.ok(archivePicks.includes(code+' '+key),key)
   }
   assert.doesNotMatch(archivePicks,/P03 /)
@@ -70,7 +70,6 @@ async function verify(browser){
   await files.getByRole('button',{name:'Previous note'}).press('Enter')
   assert.ok(await files.locator('.file-note').last().isVisible())
   assert.equal(await root.evaluate(el=>el.getAnimations({subtree:true}).length),0)
-  await root.locator('summary').click()
   assert.equal(await root.locator('.related a:visible').count(),3)
   await page.emulateMedia({reducedMotion:'no-preference'})
   await page.goto(url+'?brief=a')
@@ -81,10 +80,9 @@ async function verify(browser){
   await page.waitForFunction(()=>!document.querySelector('.file-note').getAnimations().length)
   const fallback=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:680}})
   await fallback.goto(url+'#reading')
-  assert.ok(await fallback.isVisible('.brief-files .file-note'))
+  assert.equal(await fallback.locator('.brief-files .file-note:visible').count(),4)
   assert.ok(!await fallback.isVisible('.file-nav'))
-  await fallback.click('.brief-details summary')
-  assert.ok(await fallback.isVisible('.brief-details .original a'))
+  assert.ok(await fallback.isVisible('.project-extras .original a'))
   assert.deepEqual(errors,[])
   console.log('CPH backend notes, mixer links, responsive controls, visible entry, reduced motion and static details passed')
 }

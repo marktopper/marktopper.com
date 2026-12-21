@@ -5,6 +5,7 @@
   const nav=files.querySelector('.file-nav')
   const cards=[...files.querySelectorAll('.file-note')]
   let card=0
+  cards.forEach((note,i)=>note.hidden=i!==card)
   nav.hidden=false
   let cancelEntry,animation
   function stop(){

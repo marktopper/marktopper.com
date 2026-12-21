@@ -20,6 +20,7 @@
 .brief-files :is(button,input,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .file-nav button:hover{background:var(--accent);color:var(--fill);border-color:var(--accent)}
 .file-note strong{display:block;font-size:clamp(28px,3.55cqw,48px);font-weight:550;line-height:1.04;letter-spacing:-.05em;margin-bottom:12px}
+.project-extras{padding-block:24px}
 .brief-details{border-bottom:1px solid var(--line);margin-top:10px}
 .brief-details summary{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,1.6cqw,21px);line-height:1.2;min-height:64px}
 .brief-details summary span{font-size:26px}
@@ -54,7 +55,10 @@
   .note-stack{margin:20px 2cqw 30px}
 }
 @media print{
-  .cph-brief .brief-files,.brief-details summary{display:none}
+  .cph-brief .brief-files{display:block}
+  .cph-brief .file-note[hidden]{display:flex!important}
+  .file-note{rotate:none;min-height:auto;break-inside:avoid}
+  .file-nav,.note-stack:before,.note-stack:after,.brief-details summary{display:none}
   .cph-brief .brief-details:not([open])::details-content{content-visibility:visible;display:block}
   .brief-details>.prose{display:block}
 }

@@ -54,7 +54,9 @@ test('source collections each have an index and unique local detail pages',()=>{
       if(section==='projects'){
         const practice=entry.slug==='copenhagen-airport'?[]:entry.details
         for(const text of [...practice,...(entry.studio?.details||[]),...(entry.sections||[]).flatMap(s=>s.paragraphs)]){
-          assert.ok(html.includes(md.renderInline(text.replace('For the checkout example above','For a checkout issue'))),path)
+          const expected=md.renderInline(text.replace('For the checkout example above','For a checkout issue'))
+          const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
+          assert.ok(html.includes(expected)||plain(html).includes(plain(expected)),path+' '+text)
         }
       }
     }
@@ -104,7 +106,8 @@ test('project galleries, samples and credits are present on their project pages'
   assert.ok(Object.keys(examples).length>=27)
   for(const [slug,example] of Object.entries(examples)){
     const html=read('dist/projects/'+slug+'/index.html')
-    assert.ok(html.includes(md.utils.escapeHtml(example.heading)),slug)
+    if(slug==='getpatched')assert.doesNotMatch(html,/16 December 2026 snapshot/)
+    else assert.ok(html.includes(md.utils.escapeHtml(example.heading)),slug)
     for(const [url] of [...example.images,...example.links]){
       assert.ok(html.includes('href="'+md.utils.escapeHtml(url)+'"'),slug+' '+url)
     }
@@ -120,7 +123,8 @@ test('the flight time narrative is library-only while CPH keeps its technical de
     assert.ok(!page.includes(content),text)
     assert.ok(sample.includes(content),text)
   }
-  const disclosure=page.match(/<details class="brief-details">[\s\S]*?<\/details>/)[0]
+  assert.match(sample,/class="brief-details"/)
+  const disclosure=page.split('class="prose project-extras"')[1]
   assert.ok(disclosure.includes(project.tech.join(' · ')))
   assert.match(disclosure,/<h2>Milestones<\/h2>/)
   assert.match(disclosure,/View the original project page/)
@@ -164,7 +168,7 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.match(body,/class="story-review"/,path)
     assert.equal((body.match(/class="capture"/g)||[]).length,patched?0:15,path)
     assert.equal(body.match(/class="file-note"/g)?.length,4,path)
-    assert.match(body,/class="brief-details"/)
+    assert.doesNotMatch(body,/class="brief-details"|Technical details &amp; milestones|href="#technical"/,path)
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
     if(disclosures[p.slug]){
       const credits=[...body.matchAll(/class="(?:story|film)-credit">([^<]+)/g)]
@@ -174,8 +178,12 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.equal(body.includes('data-patch-film'),p.slug==='getpatched')
     assert.equal(body.includes('src="/getpatched-film.js"'),p.slug==='getpatched')
     if(p.slug==='copenhagen-airport')continue
+    if(p.tech?.length){
+      const line='<p class="meta">'+md.utils.escapeHtml(p.tech.join(' · '))+'</p>'
+      assert.equal(body.includes(line),p.tech.length>4,path)
+    }
     assert.doesNotMatch(body,/\/showcase\/cph\/|SK1585|CPH Airport product film|Behind the departures board|Example flight from the app|data-cph-bg=/,path)
-    assert.ok(body.includes('src="/panoramas/'+p.slug+'.webp"'),path)
+    if(!patched)assert.ok(body.includes('src="/panoramas/'+p.slug+'.webp"'),path)
     assert.ok(!body.includes('undefined'),path)
   }
   const html=read('dist/'+airport)
@@ -234,7 +242,7 @@ test('every project and achievement has distinct cover art in the archive, libra
       images.add(data)
       for(const doc of [index,gallery])assert.ok(doc.includes('src="'+url+'"'),slug)
       const artwork=slug==='copenhagen-airport'?'/showcase/cph/backgrounds/08.webp':url
-      assert.ok(detail.includes('src="'+artwork+'"'),slug)
+      if(slug!=='getpatched')assert.ok(detail.includes('src="'+artwork+'"'),slug)
       assert.ok(detail.includes('property="og:image" content="'+origin+url+'"'),slug)
     }
   }
