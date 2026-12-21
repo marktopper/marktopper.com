@@ -11,10 +11,12 @@ export const demos={
     </details>`).join('')}
     <a href="https://getpatched.dev/method">Read the release method ↗</a></section>`,
   terminal:`<section class="gp-demo" id="terminal">
-    <h2>Updating with APT</h2>
+    <div><h2><span aria-hidden="true">&gt;_</span> Updating with APT</h2>
     <p>Once the signed repository is configured, teams can update a package with the tools they already use.</p>
+      <button type="button" hidden><span aria-hidden="true">↻</span> Replay</button>
+    </div>
     <div class="gp-console">
-      <div>Simulated session <button type="button" hidden>Replay ↻</button></div>
+      <div>Simulated session</div>
       <code><span>$ sudo apt update</span><span>Reading package lists… Done</span><span>$ sudo apt install --only-upgrade libxml2</span><span>Unpacking libxml2…</span><span>Setting up libxml2…</span><span>✓ Package updated</span></code>
     </div></section>`
 }

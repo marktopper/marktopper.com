@@ -108,12 +108,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS04','getpatched','GetPatched film','Play the backport film. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
-  add('Case studies','P12 22A','GetPatched','Public releases','case-getpatched','#releases','Compare release, package and unique CVE totals. Check the timestamp and source.')
-  add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Compare public release counts across Ubuntu and Debian versions.')
+  add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Compare release, package and unique CVE totals. Check the timestamp and source.')
+  add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Compare Ubuntu and Debian releases above the filterable package matrix.')
   for(const [code,id,title,hint] of [
     ['24A','feed','Latest public releases','Check the latest package versions and UTC publication times.'],
     ['25A','coverage','Package coverage','Choose a distribution to show packages with published releases.'],
-    ['26A','terminal','APT terminal','Scroll into view or replay the simulated update.'],
+    ['26A','terminal','APT terminal','Scroll to play the simulated update. Use Replay beside the console to repeat it.'],
     ['28A','gates','Quality gates','Expand a stage to see how Mark reviews a backport.']
   ])add('Case studies','P12 '+code,'GetPatched',title,'case-getpatched','#'+id,hint)
   const archive='Archive'

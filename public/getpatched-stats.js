@@ -43,7 +43,7 @@ document.addEventListener('change',event=>{
 const terminal=document.querySelector('.gp-console')
 if(terminal){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  const button=terminal.querySelector('button')
+  const button=document.querySelector('#terminal button')
   const lines=terminal.querySelectorAll('code span')
   function play(){
     observer.disconnect()

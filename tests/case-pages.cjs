@@ -102,7 +102,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
       assert.ok(await page.locator('#coverage tbody tr:visible').count()>0)
       await choice.selectOption({index:0})
       assert.ok(await page.locator('#coverage thead th:visible').count()>2)
-      const replay=page.locator('.gp-console button')
+      const replay=page.locator('#terminal button')
       assert.equal(await replay.isHidden(),reducedMotion==='reduce')
       if(reducedMotion!=='reduce'){
         await replay.press('Enter')
