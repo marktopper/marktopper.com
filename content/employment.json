@@ -12,12 +12,12 @@
     ],
     "slug": "eupry",
     "title": "Eupry",
-    "description": "I work on backend services for temperature monitoring, calibration and validation. I also look after deployments, reliability and security.",
+    "description": "I build and maintain the backend services and infrastructure that support temperature monitoring, calibration and validation.",
     "intro": "At Eupry, I build software that helps life science teams document the conditions in which they store temperature-sensitive products.",
     "heading": "Making sense of a temperature reading",
     "story": [
       "To check a storage room, a team needs to know where temperatures vary and how accurately each sensor measures them. I work on the PHP and Laravel services behind temperature monitoring, sensor calibration, mapping and validation.",
-      "I also look after the systems that run those services. I maintain deployment pipelines, monitor production, manage access and keep dependencies up to date."
+      "I also maintain the infrastructure behind those services. I manage deployment pipelines, monitor production, control access and keep dependencies up to date."
     ],
     "work": [
       [
@@ -39,12 +39,12 @@
     ],
     "slug": "scayle",
     "title": "ABOUT YOU / SCAYLE",
-    "description": "I led full-stack work on commerce systems and took responsibility for deployment pipelines and production reliability on my projects.",
+    "description": "I led full-stack development on the commerce platform and took responsibility for the infrastructure behind my projects.",
     "intro": "I joined ABOUT YOU in 2022 to lead full-stack development on its commerce platform. I continued in the same role when the B2B technology unit became SCAYLE.",
     "heading": "From code review to production",
     "story": [
       "Our team built software that brands and retailers use to run their online stores. I led work on the Laravel backend and the frontend built with React and TypeScript. We used code reviews and automated tests to check changes before release.",
-      "Over time I took responsibility for running the projects I led. That included the pipelines that deployed our changes, the monitoring we used to follow a release and the security of the applications and infrastructure."
+      "Over time, I took responsibility for the infrastructure behind my projects. I managed deployment pipelines, monitored releases and looked after application and infrastructure security."
     ],
     "work": [
       [
