@@ -19,6 +19,18 @@ async function verify(browser){
     return missing
   })
   assert.deepEqual(blank,[])
+  await page.addInitScript(()=>{
+    const draw=CanvasRenderingContext2D.prototype.drawImage
+    window.larapackCells=new Set()
+    CanvasRenderingContext2D.prototype.drawImage=function(image,x,y,...rest){
+      if(this.canvas.dataset.icons && image.src.endsWith('/larapack.webp')){
+        window.larapackCells.add(x+','+y)
+        requestAnimationFrame(()=>window.larapackCells.clear())
+        window.maxLarapack=Math.max(window.maxLarapack||0,window.larapackCells.size)
+      }
+      return draw.call(this,image,x,y,...rest)
+    }
+  })
   for(const id of ['type','explore']){
     const section=page.locator('#'+id)
     const stage=section.locator('[data-playback]')
@@ -38,6 +50,7 @@ async function verify(browser){
     },'#'+id,{polling:250,timeout:14000})
     await section.locator('[data-playback=finished]').waitFor({timeout:11000})
     if(id==='explore'){
+      assert.equal(await page.evaluate(()=>window.maxLarapack),1)
       const tile=section.locator('.project-tiles a').first()
       const x=async()=>(await tile.boundingBox()).x
       const start=await x()
@@ -82,7 +95,7 @@ async function verify(browser){
   // Tap the moving tile directly. Locator.tap waits for stationary elements.
   const tile=await phone.locator('.project-tiles a:first-child').boundingBox()
   await phone.touchscreen.tap(tile.x+tile.width/2,tile.y+tile.height/2)
-  await phone.waitForURL('**/projects/laravel-voyager/')
+  await phone.waitForURL('**/projects/copenhagen-airport/')
   await phone.emulateMedia({reducedMotion:'reduce'})
   for(const id of ['type','explore']){
     await phone.goto(base+'/?edit=1#'+id)

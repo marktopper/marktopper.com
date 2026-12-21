@@ -173,11 +173,17 @@
     const preload=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)return
       preload.disconnect()
-      for(const src of box.querySelector('canvas').dataset.icons.split(' ')){
+      const {icons,once}=box.querySelector('canvas').dataset
+      const single=new Set(once.split(' '))
+      const repeat=[]
+      for(const src of icons.split(' ')){
         const image=new Image()
         image.src=src
         samples.push(image)
+        if(!single.has(src))repeat.push(image)
       }
+      // Fill the remaining letter cells without repeating shared package marks.
+      for(let i=0;repeat.length&&samples.length<dots.length;i++)samples.push(repeat[i%repeat.length])
     },{rootMargin:'500px'})
     preload.observe(box)
     const home=[]
@@ -219,7 +225,7 @@
         if(side<.3)return
         const left=w/2+a*size-side/2,top=h/2+b*size-side/2
         ctx.globalAlpha=fade*(.65+.35*shrink)*zoom
-        const img=samples[i%samples.length]
+        const img=samples[i]
         if(!img?.naturalWidth)return
         ctx.save()
         ctx.beginPath()

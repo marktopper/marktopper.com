@@ -1,21 +1,29 @@
 {
-  "laravel-voyager": {
-    "kind": "Website",
-    "source": "https://voyager.devdojo.com/assets/images/apple-touch-icon-114x114.png",
-    "included": true,
-    "highlight": "Voyager"
-  },
   "copenhagen-airport": {
     "kind": "App",
     "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/2d/db/a02ddb8c-05ad-c799-8c48-10201705822e/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
     "included": true,
     "highlight": "CPH Airport"
   },
-  "puzzible": {
-    "kind": "Illustration",
-    "source": "/panoramas/puzzible.webp",
+  "rema-1000-med-vigo-online-shop": {
+    "kind": "App",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/45/b1/2645b15c-737c-be68-613b-f28812180c7e/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
     "included": true,
-    "highlight": "Puzzible"
+    "highlight": "REMA 1000"
+  },
+  "about-you": {
+    "project": "scayle-commerce-engine",
+    "title": "ABOUT YOU",
+    "kind": "Website",
+    "source": "https://www.aboutyou.de/apple-touch-icon.png",
+    "included": true,
+    "highlight": "ABOUT YOU"
+  },
+  "laravel-voyager": {
+    "kind": "Website",
+    "source": "https://voyager.devdojo.com/assets/images/apple-touch-icon-114x114.png",
+    "included": true,
+    "highlight": "Voyager"
   },
   "eupry-compliance-platform": {
     "kind": "Website",
@@ -23,27 +31,34 @@
     "included": true,
     "highlight": "Eupry"
   },
-  "outcall": {
+  "meal4u": {
     "kind": "Website",
-    "source": "https://www.outcall.dev/icon.svg?b8ab330ac9411e3b",
+    "source": "https://www.meal4u.dk/images/logo.svg",
     "included": true,
-    "highlight": "Outcall"
-  },
-  "rema-1000-med-vigo-online-shop": {
-    "kind": "App",
-    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/45/b1/2645b15c-737c-be68-613b-f28812180c7e/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-    "included": true,
-    "highlight": "Vigo"
-  },
-  "cloudcollect": {
-    "kind": "Illustration",
-    "source": "/panoramas/cloudcollect.webp",
-    "included": true,
-    "highlight": "CloudCollect"
+    "highlight": "Meal4U"
   },
   "scayle-commerce-engine": {
     "kind": "Website",
     "source": "https://www.scayle.com/apple-touch-icon.png",
+    "included": true,
+    "highlight": "SCAYLE",
+    "title": "SCAYLE"
+  },
+  "puzzible": {
+    "kind": "Illustration",
+    "source": "/panoramas/puzzible.webp",
+    "included": true,
+    "highlight": null
+  },
+  "outcall": {
+    "kind": "Website",
+    "source": "https://www.outcall.dev/icon.svg?b8ab330ac9411e3b",
+    "included": true,
+    "highlight": null
+  },
+  "cloudcollect": {
+    "kind": "Illustration",
+    "source": "/panoramas/cloudcollect.webp",
     "included": true,
     "highlight": null
   },
@@ -51,25 +66,29 @@
     "kind": "Publisher",
     "source": "https://avatars.githubusercontent.com/u/11421150?s=280",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "icon": "larapack"
   },
   "larapack-dd": {
     "kind": "Publisher",
     "source": "https://avatars.githubusercontent.com/u/11421150?s=280",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "icon": "larapack"
   },
   "larapack-mobiledetect": {
     "kind": "Publisher",
     "source": "https://avatars.githubusercontent.com/u/11421150?s=280",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "icon": "larapack"
   },
   "voyager-hooks": {
     "kind": "Publisher",
     "source": "https://avatars.githubusercontent.com/u/11421150?s=280",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "icon": "larapack"
   },
   "doctrine-dbal-timestamp-type": {
     "kind": "Illustration",
@@ -236,12 +255,6 @@
   "sorgen": {
     "kind": "Illustration",
     "source": "/panoramas/sorgen.webp",
-    "included": true,
-    "highlight": null
-  },
-  "meal4u": {
-    "kind": "Website",
-    "source": "https://www.meal4u.dk/images/favicon/favicon.ico",
     "included": true,
     "highlight": null
   },

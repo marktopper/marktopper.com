@@ -23,7 +23,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     work:'Explore 13 projects. Hover to expand. Move toward the top or bottom to scroll, or to the middle to stop. Use ↑ and ↓ on the keyboard. Vulns.cc, TestParity, MathPHP and Voyager show sample data.',
     apps:'Swipe or use the arrows to slide the screens in either direction. Choose a device to see the full screenshot.',
     experience:'Hover or focus a row, then open the full role and use Experience to return.',
-    explore:'Watch the project icons spell “Mark”, then explore seven highlighted projects. Hover to pause or use the playback controls.',
+    explore:'Watch the icons spell “Mark” with one shared Larapack icon. Explore seven highlights including separate ABOUT YOU and SCAYLE links. Hover to pause or use the playback controls.',
     journey:'Move across the word “motion” or press it to replay the lettering.',
     writing:'Illustrated links with dates and a link to the full writing archive.',
     type:'Replay, pause or skip the kinetic typography sequence.',

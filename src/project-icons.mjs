@@ -4,19 +4,22 @@ import MarkdownIt from 'markdown-it'
 const escape=new MarkdownIt().utils.escapeHtml
 const read=name=>JSON.parse(readFileSync('content/'+name+'.json','utf8'))
 const titles=new Map(read('projects').map(p=>[p.slug,p.title]))
-export const entries=Object.entries(read('project-icons')).map(([slug,item])=>{
-  const title=titles.get(slug)
-  if(!titles.delete(slug) || (item.highlight&&!item.included))throw Error('Invalid Explorer entry '+slug)
-  return {slug,title,...item,path:'/project-icons/'+slug+'.webp'}
+export const entries=Object.entries(read('project-icons')).map(([id,item])=>{
+  const slug=item.project??id
+  const title=item.title??titles.get(slug)
+  if(!titles.has(slug)||(item.highlight&&!item.included))throw Error('Invalid Explorer entry '+id)
+  return {slug,title,...item,path:'/project-icons/'+(item.icon??id)+'.webp'}
 })
-if(titles.size)throw Error('Missing Explorer entries '+[...titles.keys()])
+const covered=new Set(entries.map(e=>e.slug))
+if(covered.size!==titles.size)throw Error('Missing Explorer entries')
+export const fieldIcons=[...new Set(entries.filter(e=>e.included).map(e=>e.path))]
 
 export function iconPage(){
-  const rows=entries.map(({slug,title,path,source,kind,included,highlight})=>
+  const rows=entries.map(({slug,title,path,source,kind,included,highlight,icon})=>
     `<li data-kind="${kind}" data-state="${highlight?'highlighted':included?'field':'excluded'}">
       <img width="58" height="58" alt="" src="${path}">
       <div><a href="/projects/${slug}/">${escape(title)}</a><br>
-      <a class="source" href="${escape(source)}">${kind}${kind==='Illustration'?' fallback':''} ↗</a></div>
+      <a class="source" href="${escape(source)}">${icon?'Shared Larapack · ':''}${kind}${kind==='Illustration'?' fallback':''} ↗</a></div>
       <span>Included <b>${included?'Yes':'No'}</b></span>
       <span>Highlighted <b>${highlight?'Yes':'No'}</b></span>
     </li>`).join('')
@@ -36,7 +39,7 @@ img{border-radius:23%}span{font-size:14px}input,select{font:inherit;border:1px s
 </style></head>
 <body hidden><nav><a href="/components/">← Library</a><a href="/#explore">View Explorer ↗</a></nav>
 <h1>Project icons</h1>
-<p>${entries.length} projects · ${entries.filter(e=>e.included).length} included in the opening animation · ${entries.filter(e=>e.highlight).length} highlighted in the final ring</p>
+<p>${titles.size} projects · ${fieldIcons.length} distinct icons in the opening animation · ${entries.filter(e=>e.highlight).length} highlighted in the final ring</p>
 <p>Open a project by name or check the source below it. Illustrations stand in for missing icons.</p>
 <section><input type="search" aria-label="Search projects" placeholder="Search projects">
 <select aria-label="Placement"><option value="">All placements</option><option value="highlighted">Highlighted</option><option value="field">Opening only</option><option value="excluded">Excluded</option></select>

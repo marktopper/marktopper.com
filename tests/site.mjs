@@ -56,10 +56,12 @@ test('the Explorer and icon review share one catalog',()=>{
   const review=readFileSync('dist/components/project-icons.html','utf8')
   assert.match(review,/portfolioReview.showLibrary/)
   assert.match(review,/name="robots" content="noindex"/)
-  assert.deepEqual(Object.keys(icons).sort(),projects.map(p=>p.slug).sort())
+  assert.deepEqual([...new Set(Object.entries(icons).map(([id,item])=>item.project??id))].sort(),projects.map(p=>p.slug).sort())
   const field=html.split('data-icons="')[1].split('"')[0].split(' ')
+  assert.equal(new Set(field).size,field.length)
+  assert.equal(field.filter(path=>path.includes('larapack')).length,1)
   for(const [slug,item] of Object.entries(icons)){
-    const path='/project-icons/'+slug+'.webp'
+    const path='/project-icons/'+(item.icon??slug)+'.webp'
     assert.ok(statSync('dist'+path).size>0)
     assert.equal(field.includes(path),item.included)
     assert.equal(html.includes('src="'+path+'"'),!!item.highlight)
@@ -186,8 +188,8 @@ test('Lettering and Explorer provide real links before scripts run',()=>{
   assert.match(section('type'),/aria-label="I write about software, from PHP to AI\."/)
   const projects=JSON.parse(readFileSync('content/projects.json','utf8'))
   const targets=[...section('explore').matchAll(/href="\/projects\/([^/]+)\/" aria-label="([^"]+)"/g)]
-  assert.equal(new Set(targets.map(m=>m[1])).size,7)
-  for(const [,slug,title] of targets)assert.equal(projects.find(p=>p.slug===slug).title,title)
+  assert.deepEqual(targets.map(m=>m[2]),['Copenhagen Airport','REMA 1000 with Vigo','ABOUT YOU','Laravel Voyager','Eupry','Meal4U','SCAYLE'])
+  for(const [,slug,title] of targets)assert.ok(projects.find(p=>p.slug===slug).title.includes(title))
   assert.ok(section('explore').includes(`href="/projects/" class="explore-all">All ${projects.length} projects`))
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/features\.(css|js)/)
 })

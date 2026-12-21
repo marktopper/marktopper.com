@@ -31,10 +31,10 @@ export function typeFilm(){
     </div>
   </section>`
 }
-import {entries} from './project-icons.mjs'
+import {entries,fieldIcons} from './project-icons.mjs'
 export function explorer(){
   const tiles=entries.filter(item=>item.highlight)
-  const field=entries.filter(item=>item.included).map(item=>item.path).join(' ')
+  const field=fieldIcons.join(' ')
   const links=tiles.map(({slug,title:name,highlight:shortName,path},i)=>{
     const title=escape(name)
     const graphic=`<img loading="lazy" decoding="async" alt="" src="${path}">`
@@ -45,7 +45,7 @@ export function explorer(){
     <div class="explore-mat">
       <div class="project-field">
         <h2 id="explore-title" class="sr">Explore more projects</h2>
-        <canvas data-icons="${field}" aria-hidden="true"></canvas>
+        <canvas data-icons="${field}" data-once="${[...new Set(entries.filter(e=>e.icon).map(e=>e.path))].join(' ')}" aria-hidden="true"></canvas>
         <div class="split-word" aria-hidden="true"><span>wo</span><span>rk</span></div>
         <a href="/projects/" class="explore-all">All @projectCount projects @arrow</a>
         <div class="project-tiles">${links}</div>
