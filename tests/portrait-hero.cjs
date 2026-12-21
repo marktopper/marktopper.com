@@ -127,7 +127,7 @@ async function verify(browser){
   await ready()
   await page.frameLocator('iframe').locator('.constellation img').evaluate(el=>el.decode())
   await page.goto(base+'/')
-  assert.equal(await page.locator('#intro[data-layout=f],#journey[data-layout=a]').count(),2)
+  assert.equal(await page.locator('#intro[data-layout=f]').count(),1)
   assert.deepEqual(errors,[])
   console.log('Profile in motion, previous examples, lettering, touch, keyboard, fallbacks, responsive layouts, review links and original homepage passed')
 }

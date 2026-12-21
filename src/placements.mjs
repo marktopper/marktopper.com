@@ -1,5 +1,5 @@
 // Public page composition only. Removing a placement must never retire a component.
-export const homeSections=['intro','about','source','work','explore','experience','type','writing','journey','contact']
+export const homeSections=['intro','about','source','work','explore','experience','type','writing','contact']
 export const caseSections=['hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']
 
 // Each project starts with the same set. Use the slug for one-off changes.

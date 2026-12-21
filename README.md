@@ -131,7 +131,7 @@ Selected work includes 13 cards. AutoAgents and AutoSkills remain in the full Pr
 
 ## Code in motion
 
-The Journey section follows Writing on the homepage. Open `/?edit=1#journey` to review the selected layout. Move across the lettering or activate the word by touch, Enter or Space to replay it. The shapes stop when the section is offscreen. The pause button controls the orbit. With reduced motion, only the letter colors change on activation. The ride links to its separate public Vercel deployment. Career chapters open the local archive.
+Open [P01 11A · Journey · Orbit](/components/#P01-11A) in the component library to review this standalone section. Move across the lettering or activate the word by touch, Enter or Space to replay it. The shapes stop when the section is offscreen. The pause button controls the orbit. With reduced motion, only the letter colors change on activation. The ride links to its separate public Vercel deployment. Career chapters open the local archive.
 
 The lettering and orbit take inspiration from [Javi’s motion study](https://x.com/javiiarchive/status/2046879893980365197). The artwork and interactions are generated here. No video or external animation library is required.
 

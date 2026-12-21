@@ -44,7 +44,7 @@ test('the alternate heroes remain independent library examples',()=>{
     assert.doesNotMatch(page,/portrait-hero|mark-at-work|Copenhagen by bike|Take the ride/)
   }
   for(const page of [card,open])assert.doesNotMatch(page,/id="about"|id="journey"/)
-  assert.match(html,/id="journey"/)
+  assert.doesNotMatch(html,/id="journey"|journey\.(css|js)/)
   assert.doesNotMatch(html,/motion-hero|portrait-hero|mark-at-work/)
   assert.match(intro(sample),/mark-at-work.webp/)
   assert.doesNotMatch(sample,/id="about"|id="journey"/)
@@ -129,8 +129,8 @@ test('About defaults to the local profile and contact lists all original profile
   }
 })
 
-test('the homepage offers both the animated journey and text chapters without scripts',()=>{
-  const journey=html.split('<section id="journey"')[1].split('</section>')[0]
+test('the standalone Journey library example offers both the animated journey and text chapters without scripts',()=>{
+  const journey=readFileSync('dist/components/examples/home-journey.html','utf8').split('<section id="journey"')[1].split('</section>')[0]
   assert.doesNotMatch(readFileSync('dist/career/index.html','utf8'),/journey\.(css|js)/)
   assert.match(journey,/aria-label="Code in motion\."/)
   assert.match(journey,/href="https:\/\/journey-marktopper-com\.vercel\.app\/"/)
@@ -140,7 +140,7 @@ test('the homepage offers both the animated journey and text chapters without sc
 
 test('the project explorer follows Selected Work and the writing intro precedes Writing',()=>{
   const ids=[...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','journey','contact'])
+  assert.deepEqual(ids,['about','source','work','explore','experience','type','writing','contact'])
   assert.doesNotMatch(html,/id="apps"|src="\/apps\.js"/)
   assert.doesNotMatch(html,/paper-plane|fly\.js|flyers\.css|id="fly(ers)?"/)
 })

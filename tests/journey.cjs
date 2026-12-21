@@ -7,7 +7,13 @@ async function verify(browser){
   const page=await browser.newPage({viewport:{width:1440,height:950}})
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
-  await page.goto(base+'/',{waitUntil:'domcontentloaded'})
+  const example=base+'/components/examples/home-journey.html'
+  // Give the standalone preview enough scroll room to exercise viewport entry.
+  await page.route(example,async route=>{
+    const response=await route.fetch()
+    await route.fulfill({response,body:(await response.text()).replace('</head>','<style>body{padding-block:150vh}</style></head>')})
+  })
+  await page.goto(example,{waitUntil:'domcontentloaded'})
   const word=page.locator('.kinetic-word')
   await page.locator('.kinetic').evaluate(card=>{
     const rect=card.getBoundingClientRect()
@@ -45,15 +51,12 @@ async function verify(browser){
   await page.goto(base+'/?edit=1&mix=heaaaeddda#journey',{waitUntil:'domcontentloaded'})
   await page.waitForSelector('#intro[data-layout=f]')
   assert.ok(await page.isHidden('#header-position'))
-  assert.equal(await page.locator('#journey').getAttribute('data-layout'),'a')
+  assert.equal(await page.locator('#journey').count(),0)
   assert.equal(await page.locator('.choices button:visible').count(),0)
   assert.equal(new URL(page.url()).searchParams.get('mix'),'heaaaeddda')
-  assert.ok((await page.locator('.ride-actions a').last().getAttribute('href')).includes('mix=heaaaeddda'))
-  assert.equal(await page.locator('.ride-actions a').first().getAttribute('href'),'https://journey-marktopper-com.vercel.app/')
-
   const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},colorScheme:'dark'})
   phone.on('pageerror',error=>errors.push(error.message))
-  await phone.goto(base+'/#journey',{waitUntil:'domcontentloaded'})
+  await phone.goto(example+'#journey',{waitUntil:'domcontentloaded'})
   await phone.waitForSelector('.coast.entered')
   await phone.waitForSelector('.kinetic-word:not(.is-color)')
   await phone.tap('.kinetic-word')
@@ -62,8 +65,6 @@ async function verify(browser){
   await phone.tap('.orbit-control')
   await phone.waitForSelector('.coast.still')
   await phone.emulateMedia({reducedMotion:'reduce'})
-  await phone.goto(base+'/?edit=1#journey',{waitUntil:'domcontentloaded'})
-  await phone.waitForSelector('#mixer')
   for(const width of [320,390,540,768,1024,1440]){
     await phone.setViewportSize({width,height:844})
     {
@@ -76,7 +77,7 @@ async function verify(browser){
             return r.width>0&&r.left>=card.left&&r.right<=card.right&&r.bottom<=card.bottom
           })
       })
-      assert.ok(valid,width+'px '+await phone.inputValue('#sections'))
+      assert.ok(valid,width+'px')
     }
   }
   assert.deepEqual(errors,[])

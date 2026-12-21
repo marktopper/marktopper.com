@@ -101,7 +101,7 @@ async function verify(browser){
   await phone.emulateMedia({reducedMotion:'reduce'})
   await phone.goto(base+'/?edit=1&mix=heaaaedddad#source')
   assert.ok(await phone.isHidden('#header-position'))
-  assert.equal(await phone.locator('#journey').getAttribute('data-layout'),'a')
+  assert.equal(await phone.locator('#journey').count(),0)
   assert.equal(await phone.locator('#source').getAttribute('data-layout'),'a')
   assert.equal(await phone.locator('.choices button:visible').count(),0)
   for(const width of [320,390,472,600,768,820,1024,1440]){

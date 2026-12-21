@@ -41,13 +41,6 @@ async function verify(browser){
   await page.waitForTimeout(300)
   assert.equal(await page.evaluate(()=>starts.filter(e=>e.target===document.querySelector('.preview-copy')).length),1)
   await untouched('#contact .social a')
-  await scroll('.ride-actions')
-  await page.waitForFunction(()=>document.querySelector('.ride-actions.entry-wait'))
-  await scroll('#writing')
-  await page.waitForTimeout(300)
-  await untouched('.ride-actions')
-  await scroll('.ride-actions')
-  await started('.ride-actions','lift')
   await scroll('#contact')
   await started('#contact .social a','lift')
 

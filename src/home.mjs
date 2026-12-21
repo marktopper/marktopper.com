@@ -79,6 +79,7 @@ export function homePage(shell,parts,ids,directory=''){
   if(ids.includes('portrait-hero'))shell=shell.replace('/journey.css','/portrait-hero.css')
   const scripts={'stack-hero':'journey','profile-hero':'journey','open-hero':'journey','motion-hero':'journey','portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
   const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
+  if(!files.has('journey'))shell=shell.replace('<link rel="stylesheet" href="/journey.css">','')
   return shell.replace('@sections',()=>main.join('\n'))
     .replace('@directory',()=>directory)
     .replace('@scripts',()=>Array.from(files,file=>`<script defer src="/${file}.js"></script>`).join('\n'))
