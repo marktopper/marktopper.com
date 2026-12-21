@@ -36,7 +36,7 @@ buildArchive(shell)
 for(const file of ['components/examples/airport-board.html','fly.js','flyers.css','flyers.svg']){
   await rm('dist/'+file,{force:true})
 }
-for(const dir of ['flight','ride','hero-test','blog/interactive-bicycle-ride'])await rm('dist/'+dir,{recursive:true,force:true})
+for(const dir of ['flight','ride','career/working-with-teams','hero-test','blog/interactive-bicycle-ride'])await rm('dist/'+dir,{recursive:true,force:true})
 await buildExamples(shell,parts)
 await writeFile('dist/components/project-icons.html',iconPage())
 
