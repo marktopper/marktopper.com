@@ -64,7 +64,7 @@ test('the Explorer and icon review share one catalog',()=>{
     const path='/project-icons/'+(item.icon??slug)+'.'+(item.format??'webp')
     assert.ok(statSync('dist'+path).size>0)
     assert.equal(field.includes(path),item.included)
-    assert.equal(html.includes('src="'+path+'"'),!!item.highlight)
+    assert.equal(html.split('<section id="explore"')[1].split('</section>')[0].includes('src="'+path+'"'),!!item.highlight)
     assert.ok(review.includes('src="'+path+'"'))
   }
   assert.throws(()=>statSync('dist/hero-test'),{code:'ENOENT'})
@@ -145,14 +145,15 @@ test('the project explorer follows Selected Work and the writing intro precedes 
   assert.doesNotMatch(html,/paper-plane|fly\.js|flyers\.css|id="fly(ers)?"/)
 })
 
-test('Open source is readable without scripts and all badges point to project pages',()=>{
+test('Open source is readable without scripts and all badges point to the public projects',()=>{
   const section=html.split('<section id="source"')[1].split('</section>')[0]
   assert.ok(html.indexOf('id="source"')<html.indexOf('id="work"'))
   assert.match(section,/open source/)
   assert.match(section,/2012/)
-  const projects=[...section.matchAll(/href="(\/projects\/[^"]+\/)"/g)].map(m=>m[1])
-  assert.equal(new Set(projects).size,9)
-  for(const path of projects)assert.ok(statSync('dist'+path+'index.html').size>0)
+  const slugs=['laravel-voyager','larapack-hooks','mathphp','letterstack-app','getpatched','outcall','sir','testparity']
+  assert.deepEqual([...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),slugs.map(slug=>'/projects/'+slug+'/'))
+  for(const slug of slugs)assert.ok(statSync('dist/projects/'+slug+'/index.html').size>0)
+  assert.equal(section.match(/<img src="\/project-icons\//g).length,8)
   assert.doesNotMatch(readFileSync('dist/projects/index.html','utf8'),/\/(source\.(css|js)|valley.svg)/)
   assert.match(readFileSync('dist/source.css','utf8'),/prefers-reduced-motion:no-preference/)
 })

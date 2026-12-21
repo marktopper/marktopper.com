@@ -18,11 +18,11 @@
     panel.style.transformOrigin=(copy.offsetLeft+x)+'px '+(copy.offsetTop+y)+'px'
     copy.style.transformOrigin=x+'px '+y+'px'
     note.style.left=Math.max(0,Math.min(x-note.offsetWidth/2,copy.offsetWidth-note.offsetWidth))+'px'
-    note.style.setProperty('--gap',(year.offsetTop+11)+'px')
+    note.style.setProperty('--gap','11px')
     // Leave room for the enlarged label when the trigger is near the viewport edge.
-    const below=year.getBoundingClientRect().top<(year.offsetTop+note.offsetHeight+12)*1.3+12
+    const below=year.getBoundingClientRect().top<(note.offsetHeight+12)*1.3+12
     note.classList.toggle('below',below)
-    note.style.bottom=below?'auto':(copy.offsetHeight+10)+'px'
+    note.style.bottom=below?'auto':(copy.offsetHeight-year.offsetTop+10)+'px'
     note.style.top=below?(year.offsetTop+year.offsetHeight+10)+'px':'auto'
   }
   function detail(){
@@ -99,8 +99,8 @@
     if(!visible||reduced.matches)return
     const rect=section.getBoundingClientRect()
     const progress=Math.min(1,Math.max(0,(innerHeight*.28-rect.top)/(innerHeight*.28+rect.height*.62)))
-    const lift=progress*(panel.offsetHeight+spark.offsetHeight*1.1)
-    spark.style.transform='translateY(calc(40% - '+lift+'px)) rotate('+(-12+progress*84)+'deg)'
+    const lift=progress*(panel.offsetHeight+spark.offsetHeight*2.15)
+    spark.style.transform='translateY(calc(110% - '+lift+'px)) rotate('+(-12+progress*84)+'deg)'
     const drift=rect.width>1060?progress*7:0
     badges.forEach((el,i)=>el.style.translate='0 '+((i%3-1)*drift)+'px')
   }

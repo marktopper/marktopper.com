@@ -35,7 +35,7 @@ async function verify(browser){
   await note.waitFor()
   await page.keyboard.press('Tab')
   await note.waitFor({state:'hidden'})
-  assert.equal(await page.evaluate(()=>document.activeElement.className),'voyager')
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Voyager')
   const position=()=>page.locator('.spark').evaluate(el=>el.style.transform)
   const before=await position()
   await page.evaluate(()=>scrollBy({top:250,behavior:'instant'}))
@@ -124,7 +124,10 @@ async function verify(browser){
     }
   }
   assert.equal(new URL(phone.url()).searchParams.get('mix'),'heaaaedddad')
-  assert.match(await phone.locator('.voyager').getAttribute('href'),/mix=heaaaedddad/)
+  assert.match(await phone.locator('.rack a').first().getAttribute('href'),/mix=heaaaedddad/)
+  await phone.getByRole('link',{name:'Letterstack',exact:true}).first().tap()
+  await phone.waitForURL(u=>u.pathname==='/projects/letterstack-app/')
+  assert.ok(await phone.locator('a[href="https://letterstack.app/"]').count())
   assert.deepEqual(errors,[])
   console.log('Open source reveal, zoom, keyboard, touch, scroll, reduced motion and Alpine layout passed')
 }
