@@ -151,10 +151,10 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.ok(body.includes('data-project-sections="'+codes[path]+'"'),path)
     const patched=p.slug==='getpatched'
     if(patched){
-      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles|companion)"|class="cph-tour"/)
+      assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles)"|class="cph-tour"/)
       const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
       assert.deepEqual(data.list.filter(i=>i.approved).map(i=>i.key),['07A','22A','24A','26A','15A','23A','25A','09E'])
-      assert.deepEqual(data.list.filter(i=>!i.approved).map(i=>i.key),['09R','09N'])
+      assert.deepEqual(data.list.filter(i=>!i.approved).map(i=>i.key),['29A','09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
       for(const id of ['screens','screens-b','screens-c','journey','role','gates'])assert.ok(example.includes('id="'+id+'"'))
@@ -198,7 +198,7 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.doesNotMatch(html,/class="reel-hero"|id="film"/)
   assert.match(html,/<dialog class="cph-reel"[^>]*>[\s\S]*class="reel-player"/)
   assert.equal(html.match(/class="capture"/g)?.length,5)
-  assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles|companion)"/)
+  assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles)"/)
   const data=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
   assert.deepEqual(data.list.filter(i=>i.approved).map(i=>i.key),['07A','12D','13A','15A','09E'])
   for(const id of ['screens','reading','reading-e']){
@@ -269,8 +269,7 @@ test('each project has a numbered review and a distinct related project',()=>{
     const page=read('dist/projects/'+slug+'/index.html')
     const template=page.split('<template id="project-plan"')[1].split('</main>')[0]
     if(slug==='copenhagen-airport'||slug==='getpatched'){
-      assert.ok(!template.includes('data-number="29A"'))
-      continue
+      assert.ok(template.includes('data-after="reading" data-number="29A"'))
     }
     assert.ok(template.includes('href="/projects/'+other+'/"'),slug)
     assert.ok(template.includes('data-number="29A"'),slug)

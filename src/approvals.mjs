@@ -134,7 +134,10 @@ export function buildApprovals(){
       }
       for(const option of children(plan.content).filter(n=>n.tagName==='template')){
         const id=attr(children(option.content)[0],'id')
-        list.push({id,key:attr(option,'data-number'),added:true,reason:attr(option,'data-reason'),name:labels[id]})
+        const item={id,key:attr(option,'data-number'),added:true,reason:attr(option,'data-reason'),name:labels[id]}
+        // Reopened proposals must ignore decisions saved before their removal.
+        if(item.key==='29A'&&['P03','P12'].includes(code))item.identity='29A-reopened'
+        list.push(item)
       }
       if(html.includes('class="prose project-extras"'))list.push({key:'09R',name:'Resources',selector:'.project-extras'})
       list.push({key:'09N',name:'Next project',selector:'.prose > .next'})

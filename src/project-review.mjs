@@ -11,8 +11,16 @@ export function proposal(slug,media,esc){
   const companion=bySlug.get(other)
   const cuts={}
   const additions=[]
-  if(slug==='copenhagen-airport'||slug==='getpatched')return {cuts,additions}
   const add=(code,id,after,reason,body)=>additions.push({code,id,after,reason,body})
+  const related=after=>add('29A','companion',after,'Give readers a related project to explore.',`
+    <a class="companion-link" href="/projects/${other}/">
+      <img src="/panoramas/${other}.webp" loading="lazy" alt="">
+      <span><small>Related project</small><strong>${esc(companion.title)} ↗</strong>${esc(why)}</span>
+    </a>`)
+  if(slug==='copenhagen-airport'||slug==='getpatched'){
+    related('reading')
+    return {cuts,additions}
+  }
   const beta=slug==='hackeros',pending=slug==='applicator-dev'
   if(layout==='none'){
     const reason=media.length?'Show the available imagery once, without filler slides.':'There are no product screens for this walkthrough.'
@@ -49,11 +57,7 @@ export function proposal(slug,media,esc){
       <h2>${esc(title)}</h2><div class="still-grid">${media.map(([url,alt])=>`
         <a href="${esc(url)}"><img loading="lazy" src="${esc(url)}" alt=""><span>${esc(alt)} ↗</span></a>`).join('')}</div>`)
   }
-  add('29A','companion','articles','Give readers a related project to explore.',`
-    <a class="companion-link" href="/projects/${other}/">
-      <img src="/panoramas/${other}.webp" loading="lazy" alt="">
-      <span><small>Related project</small><strong>${esc(companion.title)} ↗</strong>${esc(why)}</span>
-    </a>`)
+  related('articles')
   return {cuts,additions}
 }
 
