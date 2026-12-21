@@ -175,8 +175,7 @@ function projectBody(p,omit=[],story){
     ${(p.sections||[]).map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(para).join('')+(s.href?link(s.href,s.action):'')).join('')}
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
     ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
-    ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}
-    ${p.original===false?'':`<p class="original">${link('https://marktopper.com'+route('projects',p),'View the original project page →')}</p>`}`
+    ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}`
   if(p.slug==='copenhagen-airport')return details
   return `${compact?(p.slug==='getpatched'?para(p.description):''):projectLead(p)}
     ${actions.length?'<div class="related">'+actions.join('')+'</div>':''}
@@ -242,7 +241,7 @@ const legacy='<div class="legacy"><h2>Archive</h2>'+link(route('archive',archive
 const chapterRows=records=>records.map((ch,i)=>`<a class="line" href="${route('career',ch)}"><span class="mono">Chapter ${i+1}</span><span>${esc(ch.title)}</span><span>→</span></a>`).join('')
 const articleText=post=>md.render(post.content.replace(/^# [^\n]+\n+/,''))
   .replaceAll('href="/"','href="https://marktopper.com/"')
-  .replaceAll('href="/#city"','href="https://marktopper.com/#city"')
+  .replaceAll('href="/#city"','href="/career/"')
 function reader(section,p,meta,body,back=''){
   const byline=section==='blog'?`<time datetime="${esc(p.date)}">${esc(meta)}</time> · ${link('/','Mark Topper Diderichsen')}`:esc(meta)
   return `<article class="reader">
@@ -334,7 +333,7 @@ export function buildArchive(home){
     cards(projects.filter(p=>p.category==='Security'),'projects')+
     related(milestones.filter(m=>m.slug==='cybersecurity'||m.issuer.startsWith('Security')).map(m=>route('achievements',m)),'Milestones')+
     '<div class="more"><a href="/blog/">Read the engineering archive →</a></div>')
-  page('/career/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.','<a class="rss" href="https://marktopper.com/#city">Take the original bicycle ride →</a>')+
+  page('/career/','Career chapters',heading('Career chapters','From my first open-source contributions to the systems I work on today.')+
     chapterRows(chapters))
   chapters.forEach((ch,i)=>{
     const job=jobs.find(j=>j.chapter===ch.slug)

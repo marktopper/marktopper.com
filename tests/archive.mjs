@@ -127,7 +127,7 @@ test('the flight time narrative is library-only while CPH keeps its technical de
   const disclosure=page.split('class="prose project-extras"')[1]
   assert.ok(disclosure.includes(project.tech.join(' · ')))
   assert.match(disclosure,/<h2>Milestones<\/h2>/)
-  assert.match(disclosure,/View the original project page/)
+  assert.doesNotMatch(disclosure,/View the original project page/)
 })
 
 test('every project uses the complete case study, with airport-specific footage only on P03',()=>{
