@@ -18,7 +18,7 @@
   "outcall":["none","Where an agent can go","trackerlie","Compare network permissions with the decisions an agent can make on a ticket."],
   "autoagents":["none","Choosing an agent","autoskills","After choosing a specialist, find instructions for the task."],
   "autoskills":["none","Choosing instructions","autoagents","Use the same project context to choose a specialist agent."],
-  "sir":["none","From request to approval","trackerlie","See how a team can keep a review step in an agent’s workflow."],
+  "sir":["none","Inside AgenticOS","trackerlie","See how Trackerlie brings agent decisions into a team’s issue tracker."],
   "hackertxt":["none","Reading a testing policy","outcall","Compare a written policy with a tool that limits outbound connections."],
   "hack-it":["none","Inside the competition","capture-it","See how players can get separate environments for their challenges."],
   "vulns-cc":["none","Comparing public reports","getpatched","Follow the release side of the story with public package updates."],

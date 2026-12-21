@@ -581,7 +581,7 @@
     "link": "https://autoskills.dev/"
   },
   {
-    "title": "Sir",
+    "title": "Sir AgenticOS",
     "slug": "sir",
     "category": "Developer tools",
     "tags": [
@@ -589,45 +589,43 @@
       "personal",
       "source"
     ],
-    "repository": "sir-sh/cli",
-    "role": "Creator · Sir AgenticOS",
-    "description": "“Sir, what needs my attention this morning?” That’s how I want to start my day. I’m building a personal AI assistant that can pick up work on my computer and bring the decisions back to me.",
-    "detailsHeading": "The assistant I want beside me",
-    "context": "The inspiration is JARVIS from Iron Man. What stuck with me was how naturally Tony could ask a question in the middle of a project. His assistant already knew what they were working on. That’s the feeling I want from Sir.",
+    "role": "Creator · System design",
+    "description": "When I close a chat, I still want Sir to keep an eye on my projects. I’m designing AgenticOS to coordinate agents on my computer and bring me a short list of decisions in the morning.",
+    "detailsHeading": "What survives a closed chat?",
+    "context": "I’m designing AgenticOS as a layer on top of the operating system I already use. My computer would keep the schedule, permissions and history for each project. I could close the conversation without stopping the work.",
     "details": [],
     "tech": [
-      "PHP",
-      "Laravel Zero",
-      "CLI"
+      "Local scheduling",
+      "Agent coordination",
+      "Access controls"
     ],
-    "link": "https://sir.sh/",
+    "link": "https://github.com/sir-sh/specs/tree/main/018-agentic-operating-system",
     "image": "/studio/sir.webp",
     "studio": {
-      "heading": "Designing Sir with Ulties",
-      "description": "We gave Sir the look of a traditional butler and used the website to show what working with a personal assistant could feel like.",
+      "heading": "Designing the inbox",
+      "description": "The most important screen in Sir AgenticOS might be an empty inbox. If every check passes, I want my morning back.",
       "details": [
-        "The dashboard concept puts the conversation beside the work. You can see what Sir is waiting for, what finished and what still needs your approval.",
-        "The quickstart shows how to try the local runner while the assistant and dashboard are in development."
+        "Show the evidence alongside each request for access.",
+        "Keep the history with the project so I can return to it later."
       ]
     },
     "sections": [
       {
-        "heading": "A morning with Sir",
+        "heading": "A morning with AgenticOS",
         "paragraphs": [
-          "Imagine opening your laptop to a short briefing. The overnight build passed, the documentation is out of date and a release is waiting for your approval. You ask, “Sir, what changed since yesterday?”",
-          "Sir walks you through the changes. You ask it to update the docs and check the release again, but hold off on publishing. When you come back, the draft is ready, the checks have finished and the decision to ship is still yours.",
-          "That’s my vision for **Sir AgenticOS**. The dashboard concept is a preview of where I’m heading."
+          "I’d ask once. “Check my projects every morning and tell me what needs attention.” Sir would show me which projects it found and ask me to confirm the schedule.",
+          "Most mornings would be quiet. A local timer could run the checks I approved without asking a language model to read every result.",
+          "Imagine a build fails three times. I’d see one item with all three attempts. I could let a specialist read the failure summary without giving it access to the rest of the project."
         ]
       },
       {
-        "heading": "What works today",
+        "heading": "Where the design stands",
         "paragraphs": [
-          "I started with a local command-line runner. You can define a task in YAML, preview the steps and run it on your own machine. A project can carry its own settings alongside your personal defaults.",
-          "That gives Sir a foundation for handling requests like “check this release”. The project defines what a release check involves, and you can inspect those steps before they run."
+          "Sir already has a scheduler, a local assistant and a history of past runs. The AgenticOS proposal describes how those pieces could share responsibility for a project across conversations. The screens here illustrate that proposal using sample data."
         ]
       }
     ],
-    "imageAlt": "Planned Sir AgenticOS dashboard showing Ask Sir, a release approval and completed build checks"
+    "imageAlt": "Needs Attention · A single incident with three failed checks and a request to share a summary"
   },
   {
     "title": "HackerTXT",

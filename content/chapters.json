@@ -84,7 +84,7 @@
     "slug": "developer-tools",
     "title": "Developer tools",
     "intro": "Three tools follow the path of a change from my laptop to a running service. They cover AI assistance, test coverage and deployment.",
-    "story": "I’m building Sir to be a personal AI assistant. I started with a runner that can carry out tasks on my computer. On TestParity I worked on how the coverage parser associates tests with source files. For Shipper, I put a deployment manifest alongside the terminal output so developers could see how the plan related to the file they wrote.",
+    "story": "I’m designing Sir AgenticOS to keep track of my projects between conversations and ask me when an agent needs more access. On TestParity I worked on how the coverage parser associates tests with source files. For Shipper, I put a deployment manifest alongside the terminal output so developers could see how the plan related to the file they wrote.",
     "links": [
       "/projects/sir/",
       "/projects/testparity/",

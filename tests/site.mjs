@@ -237,3 +237,12 @@ test('selected work cards use local media and link to project pages',()=>{
   assert.match(directory,/src="\/previews.js"/)
   assert.doesNotMatch(readFileSync('dist/blog/index.html','utf8'),/\/previews\.(css|js)/)
 })
+
+test('Sir presents AgenticOS and identifies the proposed interface',()=>{
+  const page=readFileSync('dist/projects/sir/index.html','utf8')
+  assert.match(page,/<h1>Sir AgenticOS<\/h1>/)
+  assert.match(page,/018-agentic-operating-system/)
+  assert.match(page,/The AgenticOS dashboard is a concept/)
+  assert.doesNotMatch(page,/sir-sh\/cli|command-line runner|local workflows/i)
+  assert.match(html,/Sir AgenticOS/)
+})

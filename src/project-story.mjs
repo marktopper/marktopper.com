@@ -39,7 +39,7 @@ const plain=value=>value.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|`/
   .replace('Pick a task below to explore examples from the registry.','Explore tasks in the AutoSkills registry.')
 function mediaFor(p,item){
   const media=[]
-  if(previews.includes(p.slug))media.push(['/previews/'+p.slug+'.webp',p.title+' website'])
+  if(previews.includes(p.slug))media.push(['/previews/'+p.slug+'.webp',p.slug==='sir'?'Morning briefing':p.title+' website'])
   if(samples.includes(p.slug))media.push(['/previews/'+(p.slug==='laravel-voyager'?'voyager':p.slug)+'.webp',p.title+' · Sample data'])
   if(p.slug==='brawl-dots-to')media.push(['/previews/brawl.svg','Wildwood Arena illustration'])
   media.push(...(item?.images||[]))
@@ -76,7 +76,7 @@ export function projectStory({p,item,caption}){
     return ['0'+(i+1),label,...(i===0?[title,text]:lead?[lead[1],lead[2]]:['',text])]
   })
   const mainLink=p.slug==='takfordinindsats'&&item?.links?.length?[item.links[0][0],'Tak For Din Indsats · Contact']:
-    p.video?[p.video.url,p.video.title]:p.link?[p.link,p.link.startsWith('https://github.com/')?'Source on GitHub':'Visit '+p.title]:
+    p.video?[p.video.url,p.video.title]:p.link?[p.link,p.slug==='sir'?'Read the AgenticOS proposal':p.link.startsWith('https://github.com/')?'Source on GitHub':'Visit '+p.title]:
     p.repository?['https://github.com/'+p.repository,'Source on GitHub']:item?.links?.[0]
   const label=pending?'In development':p.category
 

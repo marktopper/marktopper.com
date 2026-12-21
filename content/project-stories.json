@@ -198,17 +198,17 @@
     ]
   },
   "sir": {
-    "from": "Request",
-    "to": "Decision",
+    "from": "Morning checks",
+    "to": "One decision",
     "reading": "agents",
     "stages": [
-      ["Question", "My starting point is a morning question about what needs attention."],
-      ["Context", "I want Sir to remember the work already in progress."],
-      ["Approval", "The goal is to bring decisions back to me when the assistant needs input."]
+      ["Schedule", "The project would remember which checks I approved and when to run them."],
+      ["Delegate", "Sir would give a specialist a specific question and only the material it needs to answer."],
+      ["Review", "I’d see repeated failures together and decide whether to share more context."]
     ],
     "captions": [
-      "The website introduces the idea behind Sir.",
-      "This dashboard is a concept. The local command-line runner is the working starting point."
+      "A proposed morning briefing with the projects Sir checked while I was away.",
+      "Before a specialist can read the failure summary, I can see exactly what I’m sharing."
     ]
   },
   "hackertxt": {

@@ -72,7 +72,7 @@ const projectSummaries={
   'laravel-voyager':'Mark maintained the Laravel Voyager admin panel, adding multilingual support, Composer plugins and automated tests while managing releases and contributions.',
   outcall:'Outcall lets developers control which files and network destinations a coding agent can access while it works unattended.',
   autoskills:'AutoSkills matches the technologies in a repository with reusable instructions, rules and tools for AI coding assistants.',
-  sir:'Mark is building Sir, a personal AI assistant that can work on his computer and bring decisions back to him.',
+  sir:'Mark’s design for Sir AgenticOS connects local scheduling, specialist agents and human approvals across projects.',
   'vulns-cc':'Vulns.cc lets readers compare sources side by side when security reports describe the same vulnerability differently.',
   getpatched:'Mark is building GetPatched to bring security fixes from newer releases to selected Ubuntu and Debian packages while teams prepare for an upgrade.',
   pricehunter:'PriceHunter compares prices across EU countries, including shipping costs, so shoppers can see when buying abroad is cheaper.',
