@@ -33,7 +33,8 @@ test('all local content images and picture sources have approval records',()=>{
       for(const file of source.split(',')){
         const url=file.trim().split(/\s/)[0]
         if(url.startsWith('/film-stills/')){
-          assert.ok(page.assets.some(a=>a.kind==='film'&&a.approved))
+          assert.ok(page.assets.some(a=>a.kind==='film'))
+          assert.ok(JSON.parse(readFileSync('content/film-stills.json')).includes(path.split('/')[2]))
           continue
         }
         assert.ok(page.assets.some(asset=>asset.url===url),path+' '+url)

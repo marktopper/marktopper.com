@@ -23,7 +23,7 @@ const designs={
     <nav>${home}${writing}</nav></article>`
 }
 export const missingPage={code:'E404',title:'404 · Page not found',path:'/404.html',assets:[],
-  list:[{key:'design',approved:true,defaultChoice:'404E',name:'404 design',choices:Object.keys(designs).map(letter=>'404'+letter)}]}
+  list:[{key:'design',name:'404 design',choices:Object.keys(designs).map(letter=>'404'+letter)}]}
 
 function render(letter,example){
   const scene=id=>`<main id="missing" class="${id}">${designs[id]}</main>`

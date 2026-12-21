@@ -1,5 +1,5 @@
 import filmStories from '../content/film-stories.json' with {type:'json'}
-import approvedMedia from '../content/approved-media.json' with {type:'json'}
+import pinnedStills from '../content/film-stills.json' with {type:'json'}
 import {reviewTemplate} from './project-review.mjs'
 import {demos} from './getpatched-demo.mjs'
 import snapshot from '../content/getpatched-stats.json' with {type:'json'}
@@ -160,7 +160,7 @@ export function casePage(props,ids){
     ${next?`<div class="prose">${next}</div>`:''}
     ${ids.includes('hero')?`<dialog class="cph-reel" aria-label="${filmTitle} product film" aria-describedby="film-description">
       <button class="reel-close" type="button" aria-label="Close film" autofocus>×</button>
-      ${inline?'':approvedMedia['/projects/'+p.slug+'/?film=play']?
+      ${inline?'':pinnedStills.includes(p.slug)?
         player().replaceAll('/panoramas/','/film-stills/'):player()}
     </dialog>`:''}
   </article>`

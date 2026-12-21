@@ -10,10 +10,7 @@ import {previewSection} from './project-review.mjs'
 import {homeSections} from './placements.mjs'
 import MarkdownIt from 'markdown-it'
 
-const approvedSections={
-  P03:['07A','12D','13A','15A','09E'],
-  P12:['07A','22A','24A','26A','15A','23A','25A','09E']
-}
+const approvedSections={}
 
 const esc=new MarkdownIt().utils.escapeHtml
 const children=n=>n.childNodes.filter(c=>c.tagName)
@@ -151,7 +148,6 @@ export function buildApprovals(){
       list.push(...data.list)
       html=html.replace('</main>',()=>'</main><template id="page-options">'+data.additions.join('')+'</template>')
     }
-    if(path==='/')for(const item of list)if(['01F','02E','12A','03G','15A','04A','14A','05D','06D'].includes(item.key))item.approved=true
     if(new Set(list.map(x=>x.key)).size!==list.length)throw Error('Duplicate section '+path)
     const slug=path.split('/')[2]
     const refs=new Set()

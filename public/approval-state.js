@@ -1,7 +1,8 @@
 const approvalState=(()=>{
   const host=location.hostname.toLowerCase().replace(/\.$/,'')
   const queueEnabled=['localhost','127.0.0.1','[::1]'].includes(host)||host.endsWith('.vercel.app')
-  const storage=(page,item)=>(item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key))+(item.approved?':confirmed':'')
+  // A new review round must ignore earlier choices without wiping other browser data.
+  const storage=(page,item)=>(item.url?'project-asset:'+item.url+':'+item.hash:'project-feedback:'+page.code+':'+(item.identity||item.key))+(item.approved?':confirmed':'')+':round2'
   function reset(){
     for(const key of Object.keys(localStorage)){
       if(/^(project-asset:|project-feedback:|mt27\.)/.test(key))localStorage.removeItem(key)
