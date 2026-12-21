@@ -1,5 +1,6 @@
 {
   "copenhagen-airport": {
+    "verified": true,
     "kind": "App",
     "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/2d/db/a02ddb8c-05ad-c799-8c48-10201705822e/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
     "included": true,

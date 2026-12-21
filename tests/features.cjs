@@ -19,6 +19,17 @@ async function verify(browser){
     return missing
   })
   assert.deepEqual(blank,[])
+  const verification=page.getByLabel('Verification')
+  const cph=page.locator('li').filter({hasText:'Copenhagen Airport'})
+  await verification.selectOption('true')
+  assert.ok(await cph.isVisible())
+  assert.equal(await page.locator('li[data-verified=false]:visible').count(),0)
+  await page.getByLabel('Placement').selectOption('field')
+  assert.ok(await cph.isHidden())
+  await page.getByLabel('Placement').selectOption('')
+  await verification.selectOption('false')
+  assert.ok(await cph.isHidden())
+  assert.ok(await page.locator('li:visible').count()>0)
   await page.addInitScript(()=>{
     const draw=CanvasRenderingContext2D.prototype.drawImage
     window.larapackCells=new Set()
