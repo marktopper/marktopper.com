@@ -1,4 +1,5 @@
 """Serve the static build locally with the site's permanent redirects."""
+import io
 import json
 import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -13,6 +14,13 @@ redirects = [(re.compile(rule["src"]), rule["headers"]["Location"])
 class Preview(SimpleHTTPRequestHandler):
     def send_head(self):
         url = urlsplit(self.path)
+        if url.path == "/api/getpatched":
+            self.send_response(200)
+            data = Path("content/getpatched-stats.json").read_bytes()
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return io.BytesIO(data)
         for pattern, location in redirects:
             match = pattern.fullmatch(url.path)
             if match:

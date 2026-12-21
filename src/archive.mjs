@@ -266,7 +266,7 @@ export function buildArchive(home){
   cpSync('public','dist',{recursive:true})
   cpSync('src/archive.css','dist/archive.css')
   cpSync('src/project-list.css','dist/project-list.css')
-  for(const name of ['cph.css','film.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
+  for(const name of ['getpatched-stats.mjs','cph.css','film.css','cph.js','project-sections.css','project-sections.js'])cpSync('src/'+name,'dist/'+name)
   const frame=archiveFrame(home)
   const paths=['/']
   const directory=[['/','Home']]
@@ -401,7 +401,7 @@ export function archiveExamples(shell){
     const p=project(slug)
     const body=casePage({p,articles,date,route,esc,item:examples[slug],back:'',next:'',
       code:codes[route('projects',p)],caption:captions[slug],details:projectBody(p)},
-      ['hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
+      ['hero',...(slug==='getpatched'?['releases','distribution']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
     docs['case-'+slug]=frame(body,{caseStudy:true,footer:false})
   }
   const p=project('copenhagen-airport')

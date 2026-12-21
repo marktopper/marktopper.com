@@ -34,7 +34,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),10)
+    assert.equal(await page.locator('.story-review a').count(),slug==='getpatched'?12:10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     await page.locator('.story-review a[href="#screens-b"]').click()
     for(const action of ['#picks','#copy']){

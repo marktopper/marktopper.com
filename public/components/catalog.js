@@ -108,6 +108,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS04','getpatched','GetPatched film','Play the backport animation. Seek to 0:11 for package testing or 0:16 for signed APT delivery.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
   ])add('Case studies',code,'Project page',name,'case-'+slug,'.cph-hero',hint)
+  add('Case studies','P12 22A','GetPatched','Public releases','case-getpatched','#releases','Compare release, package and unique CVE totals. Check the timestamp and source.')
+  add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Compare public release counts across Ubuntu and Debian versions.')
   const archive='Archive'
   variants(6,archive,'','archive-heading','Archive title, summary and optional action. P05–P11 and all posts, achievements, career chapters and résumé roles use 07A Classic.')
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')

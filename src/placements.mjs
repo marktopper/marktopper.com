@@ -3,7 +3,9 @@ export const homeSections=['intro','about','source','work','explore','experience
 export const caseSections=['hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']
 
 // Each project starts with the same set. Use the slug for one-off changes.
-export const projectOverrides={}
+export const projectOverrides={
+  getpatched:caseSections.flatMap(id=>id==='hero'?[id,'releases']:id==='systems'?[id,'distribution']:[id])
+}
 
 // Apply Classic to entire archive families, including future entries, and three standalone pages.
 const classicFamilies=['/blog/','/achievements/','/career/','/resume/']
