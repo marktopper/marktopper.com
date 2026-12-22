@@ -50,7 +50,7 @@ test('content gaps block completion until explicitly approved and reopen indepen
   })
   const html=readFileSync('dist/projects/applicator-dev/index.html','utf8')
   const page=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
-  assert.deepEqual(page.checks.map(item=>item.key),['screenshots','details','writing'])
+  assert.deepEqual(page.checks.map(item=>item.key),['stack-details','screenshots','details','writing'])
   for(const item of page.checks){
     assert.ok(state.save(page,item,'revise'))
     assert.ok(state.pending(page).includes(item))

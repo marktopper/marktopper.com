@@ -21,7 +21,7 @@ const text=n=>n.value??n.childNodes.map(text).join('')
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14A',writing:'05D',contact:'06D'}
 const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',explore:'All projects',type:'Writing introduction'}
-const sectionNames={heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
+const sectionNames={stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
 const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}
 const cross={
   '/projects/':['/open-source/','Explore individual packages alongside the larger projects.'],
@@ -214,6 +214,7 @@ export function buildApprovals(){
     const review=plan&&children(children(main)[0]).find(n=>has(n,'story-review'))
     if(review){
       page.checks=[]
+      if(html.includes('data-stack="unconfirmed"'))page.checks.push({key:'stack-details',name:'Confirm the technology stack for this project',check:true})
       if(attr(review,'data-screens')==='0')page.checks.push({key:'screenshots',name:'Use illustrations without screenshots?',check:true})
       if(attr(review,'data-pending')==='true'){
         page.checks.push({key:'details',name:'Publish with the current project details?',check:true},

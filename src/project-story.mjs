@@ -67,7 +67,6 @@ export function projectStory({p,item,caption}){
   const glyphs=['box','tools','pulse']
   const stagesWithIcons=stages.map(([label,copy],i)=>[glyphs[i],label,copy])
   const topics=[...stagesWithIcons,['api','Project',caption],['server','Scope',p.role],
-    p.tech?.length?['tools','Stack',p.tech.slice(0,4).join(' · ')]:
     status?['clock','Status',status]:['box','Field',p.category]]
   const notes=[noteIntro||p.context,...p.details,...(p.sections||[]).flatMap(s=>s.paragraphs),
     p.studio?.description,item?.text,...stages.map(s=>s[1]),description].filter(Boolean).map(plain)
