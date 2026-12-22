@@ -59,7 +59,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     assert.equal(await card(),start)
     assert.deepEqual(await saved(),[])
     await page.selectOption('#kind','Keep')
-    await page.fill('input[type=search]','P04 07A')
+    await page.fill('input[type=search]','P05 07A')
     await page.waitForSelector('.swipe-preview iframe')
     await page.waitForSelector('[data-focus=ready] .focus-viewport .section-outline')
     assert.match(await page.innerText('.section-code'),/^07A/)

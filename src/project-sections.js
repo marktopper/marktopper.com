@@ -215,3 +215,12 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
   }
   playback()
 })()
+
+document.querySelectorAll('.provider-strip').forEach(strip=>{
+  const button=strip.querySelector('button')
+  button.hidden=false
+  button.onclick=()=>{
+    const paused=strip.toggleAttribute('data-paused')
+    button.textContent=paused?'Resume':'Pause'
+  }
+})

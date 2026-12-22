@@ -2,7 +2,7 @@ import {stackText} from './stack.mjs'
 import {filmMode} from './recordings.mjs'
 import filmStories from '../content/film-stories.json' with {type:'json'}
 import pinnedStills from '../content/film-stills.json' with {type:'json'}
-import {reviewTemplate} from './project-review.mjs'
+import {reviewTemplate,proposal,previewSection} from './project-review.mjs'
 import {demos} from './getpatched-demo.mjs'
 import snapshot from '../content/getpatched-stats.json' with {type:'json'}
 import {statsMarkup} from './getpatched-stats.mjs'
@@ -48,16 +48,16 @@ export function casePage(props,ids){
   const tour=layout=>blocks.tour({...(story?story.tour(layout,true):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
-  const reviewLinks=[['hero','heading','07A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
+  const reviewLinks=[['hero','heading','07A'],['providers','providers','37A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
     ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['stack','stack','36C'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
-    ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A']]
+    ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A'],['companion','companion','29A']]
   const count=story?story.media.length:airportSteps.length
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
   const firstTour=ids.find(id=>id.startsWith('screens'))
   const inline=ids.includes('film')
-  const exploreTarget=firstTour||ids.find(id=>id==='releases')
+  const exploreTarget=firstTour||ids.find(id=>['releases','providers','systems'].includes(id))
   const film=p.slug==='hackeros'?'hackeros':p.slug==='getpatched'?'patch':null
-  const mode=props.originalFilm?{}:filmMode(p.slug)
+  const mode=props.originalFilm?{}:filmMode(props.clip||p.slug)
   const scenes=filmStories[p.slug]
   const player=()=>scenes?`<p class="sr" id="film-description">An 18-second silent film. ${filmTitle}. ${esc(scenes.slice(1).join('. '))}.</p>
     <div class="reel-player">
@@ -90,6 +90,8 @@ export function casePage(props,ids){
         ${controls}
       </div>`
   const parts={
+    companion:()=>previewSection(proposal(p.slug,story.media,esc).additions.find(a=>a.id==='companion')),
+    providers:providerStrip,
     film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="${filmTitle} product film" aria-describedby="film-description">
       ${story?'':filmArt(symbol)}
       ${player()}
@@ -168,4 +170,19 @@ export function casePage(props,ids){
         player().replaceAll('/panoramas/','/film-stills/'):player()}
     </dialog>`:''}
   </article>`
+}
+
+// Provider names and artwork from https://shippercli.com/providers
+function providerStrip(){
+  const providers=[
+    ['coolify','Coolify',true],['ploi','Ploi'],['forge','Forge'],['easypanel','EasyPanel'],
+    ['cpanel','cPanel'],['vitodeploy','VitoDeploy',true],['ftp','FTP/FTPS',true]
+  ]
+  const logos=providers.map(([id,name,mark])=>`<li><img src="/providers/${id}.${id==='ploi'?'webp':'svg'}" alt="${mark?'':name}">${mark?name:''}</li>`).join('')
+  return `<section class="provider-strip" id="providers" aria-labelledby="provider-title">
+    <h2 id="provider-title">Supported providers</h2>
+    <a href="https://shippercli.com/providers">Compare providers →</a>
+    <button type="button" hidden>Pause</button>
+    <div><ul>${logos}</ul><ul aria-hidden="true">${logos}</ul></div>
+  </section>`
 }

@@ -258,8 +258,14 @@ The silent MP4 captures in `public/films/` use native playback and chapter
 buttons. Update chapter timestamps and text alternatives in `src/recordings.mjs`,
 then check playback with `npm run preview` so browser seeking works.
 The library includes Avatar (CS07), Sir’s sample release-notes tour (CS08),
-Shipper’s simulated deployment (CS09), Puzzible’s original YouTube link (CS10)
-and HackerOS introductory dialogue (CS11). CS01 and CS05 retain earlier cuts.
+Shipper’s configuration trace (CS15), Puzzible’s original YouTube link (CS10)
+and HackerOS Night Shift gameplay (CS14). Eupry (CS16) shows sample temperature
+data, Hack IT (CS17) shows the machine browser concept, and HackerTXT (CS13)
+shows an illustrative policy. CS11 and CS09 preserve the earlier HackerOS
+dialogue and simulated Shipper deployment. P16 37A uses local logos from
+the [Shipper provider catalog](https://shippercli.com/providers). Pause the
+marquee or enable reduced motion to view a static layout.
+CS01, CS02, CS05 and CS12 retain earlier cuts.
 CS12 shows the Hack IT console redesign with fictional machines and sample progress.
 The three Larapack pages, Voyager and Voyager Hooks omit playback.
 GetPatched (CS04) simulates installation on an Ubuntu server with the signed

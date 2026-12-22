@@ -130,39 +130,6 @@
           "Second test dependency for Composer hooks."
         ]
       ]
-    },
-    {
-      "title": "Fistlab",
-      "entries": [
-        [
-          "fistlab/php",
-          "The complete set of Fistlab PHP components."
-        ],
-        [
-          "fist/container",
-          "Resolve services and their dependencies."
-        ],
-        [
-          "fist/database",
-          "Connect to a database."
-        ],
-        [
-          "fist/facade",
-          "Access services through facades."
-        ],
-        [
-          "fist/repository",
-          "Organize data access with repositories."
-        ],
-        [
-          "fist/routing",
-          "Route incoming requests."
-        ],
-        [
-          "fist/testing",
-          "Test applications built with Fistlab."
-        ]
-      ]
     }
   ],
   "javascript": [
