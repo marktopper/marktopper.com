@@ -47,6 +47,16 @@ async function check(browser){
     await ready(code)
     assert.equal(new URL(await page.getAttribute('#open','href')).pathname,'/components/examples/'+entry.example+'.html',code)
     if(code!=='M08')assert.equal(await page.frameLocator('iframe').locator('body>aside').isVisible(),false,code)
+    if(code==='P39 13B'){
+      const covers=studio.locator('#screens-b.enhanced .capture>img')
+      const gaps=await covers.evaluateAll(async images=>{
+        for(const img of images)img.loading='eager'
+        await Promise.all(images.map(img=>img.decode()))
+        return images.map(img=>Math.abs(img.parentElement.clientWidth-img.parentElement.clientHeight*img.naturalWidth/img.naturalHeight))
+      })
+      assert.equal(gaps.length,4)
+      assert.ok(gaps.every(gap=>gap<=1), 'Each frame should fit its cover')
+    }
     if(code==='AR20'){
       const covers=page.frameLocator('iframe').locator('.cover-collection img')
       const dimensions=await covers.evaluateAll(async images=>{

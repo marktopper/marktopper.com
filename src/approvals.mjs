@@ -131,7 +131,7 @@ function attachMedia(page,main,filmFiles){
       nodes=children(parent).slice(item.start,item.start+item.count)
     }else if(item.selector){
       const cls=item.selector.split('.').pop()
-      nodes=children(prose).filter(n=>has(n,cls))
+      nodes=item.selector==='.project-extras'?children(ids.get('reading')).filter(n=>has(n,cls)):children(prose).filter(n=>has(n,cls))
     }else nodes=[ids.get(item.id)].filter(Boolean)
     const markup=nodes.map(serializeOuter).join('')
     const playsFilm=markup.includes('class="watch"')

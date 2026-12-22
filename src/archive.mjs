@@ -115,8 +115,22 @@ function nextLink(records,i,section){
   const next=records[(i+1)%records.length]
   return `<div class="next"><span class="mono">Next ${section==='blog'?'post':section==='career'?'chapter':'project'}</span>${link(route(section,next),next.title+' →')}</div>`
 }
+function fieldGuides({heading,text,images,links}){
+  const covers=new Map(images.map(([file,title])=>[title,file]))
+  return `<h2>${esc(heading)}</h2>${para(text)}
+    <div class="field-guides">${links.map(([href,label])=>{
+      const [title,summary]=label.split(' · ')
+      const cover=covers.get(title)
+      if(!cover)throw Error('Missing field guide cover for '+title)
+      return `<a href="${esc(href)}">
+        <img src="${esc(cover)}" width="432" height="648" alt="" loading="lazy">
+        <span><strong>${esc(title)}&nbsp;<span aria-hidden="true">→</span></strong>${esc(summary)}</span>
+      </a>`
+    }).join('')}</div>`
+}
 function example(item){
   if(!item)return ''
+  if(item.layout==='field-guides'&&item.images?.length&&item.links?.length)return fieldGuides(item)
   const {heading,text,images=[],links=[],table,steps,video}=item
   const cells=(row,tag)=>'<tr>'+row.map(x=>`<${tag}>${esc(x)}</${tag}>`).join('')+'</tr>'
   return `<h2>${esc(heading)}</h2>${para(text)}
@@ -155,7 +169,9 @@ function projectBody(p,omit=[],story){
       link:primary===p.link?null:p.link,video:primary===p.video?.url?null:p.video}
     if(item){
       const seen=new Set(['a','b'].flatMap(layout=>story.tour(layout).item.images.map(([src])=>src)))
-      item={...item,text:remaining(item.text)?item.text:'',images:item.images?.filter(([src])=>!seen.has(src)),
+      item={...item,text:remaining(item.text)?item.text:'',
+        // Book covers also identify the product links below the walkthrough.
+        images:item.layout==='field-guides'?item.images:item.images?.filter(([src])=>!seen.has(src)),
         links:item.links?.filter(([href])=>href!==primary)}
       if(!item.text&&!item.images?.length&&!item.links?.length&&!item.video&&!item.steps&&!item.table)item=null
     }
@@ -395,6 +411,7 @@ export function archiveExamples(shell){
     employment:prose(employment),
     panorama:'<article class="reader">'+prose(projectLead(project('shipper')))+'</article>',
     gallery:sample('meal4u','images'),
+    guides:prose(example(examples['ai-mastery'])),
     steps:sample('shipper','steps'),
     byline:reader('blog',post,date(post),''),
     next:prose(nextLink(articles,0,'blog')),
@@ -437,6 +454,8 @@ export function archiveExamples(shell){
       docs['proposal-'+option.id]=frame(`<article class="reader cph-reader">${previewSection(option)}</article>`,{caseStudy:true,footer:false})
     }
   }
+  docs['guide-stage']=frame(casePage({p:project('ai-mastery'),articles,date,route,esc,item:examples['ai-mastery'],
+    back:'',next:'',details:'',caption:captions['ai-mastery']},['screens-b']),{caseStudy:true,footer:false})
   for(const sample of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros','pricehunter','avatar-dots-to','sir','shipper','puzzible','hackeros-play']){
     const slug=sample==='hackeros-play'?'hackeros':sample
     const originalFilm=['laravel-voyager','hackeros'].includes(sample)
