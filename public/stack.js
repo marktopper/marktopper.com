@@ -42,6 +42,7 @@ for(const board of document.querySelectorAll('.stack-board')){
       const x=event.clientX-start.x,y=event.clientY-start.y
       if(!dragged&&Math.hypot(x,y)<7)return
       dragged=true
+      slot.style.setProperty('--pull',Math.min(68,32+Math.hypot(x,y)/button.offsetWidth*80)+'cqw')
       set(button,true)
       slot.classList.add('dragging')
       const limit=button.offsetWidth*.65
@@ -52,6 +53,7 @@ for(const board of document.querySelectorAll('.stack-board')){
       if(!start||!event.isPrimary)return
       if(event.type==='pointercancel')set(button,start.open)
       slot.classList.remove('dragging')
+      slot.style.removeProperty('--pull')
       start=null
     }
     button.addEventListener('lostpointercapture',end)

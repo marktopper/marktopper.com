@@ -3,8 +3,6 @@ import marks from './stack-marks.json' with {type:'json'}
 import symbols from './stack-symbols.json' with {type:'json'}
 import stories from '../content/project-stories.json' with {type:'json'}
 
-const lines=new Map(Object.entries(symbols).flatMap(([names,svg])=>names.split('|').map(name=>[name,svg])))
-
 // Named in the project narratives, outside the structured tech lists.
 const supplemental={
   shipper:['YAML','CLI'],
@@ -62,7 +60,26 @@ const notes={
   'Expression Evaluation':'Calculates a result from a formula.', 'E-commerce':'Supports online purchases.',
   'Microservices':'Splits work across smaller services.', 'API Development':'Connects the interface to backend services.'
 }
-const aliases={'Laravel 4':'laravel','Symfony VarDumper':'symfony','Doctrine DBAL':'doctrine','WebGL 2':'webgl',Vue:'vuedotjs','Laravel Nova':'laravelnova','Laravel Spark':'laravel'}
+// Full lockups already contain their label. Keep the name for assistive technology.
+const lockups={
+  PHP:'php',React:'react',MySQL:'mysql',TypeScript:'typescript',Vite:'vite',Docker:'docker',
+  'Mobile Detect':'/stack-logos/mobile-detect.png',Mailgun:'mailgun',PayPal:'paypal',PostgreSQL:'postgresql',Stripe:'stripe',
+  AWS:'aws',Debian:'debian-wordmark',Ubuntu:'ubuntu-wordmark',Redis:'redis-wordmark',
+  Vue:'vuejs-wordmark',Nginx:'nginx-wordmark',YAML:'yaml'
+}
+const icons={
+  'Laravel 4':'laravel','Laravel Spark':'spark','Symfony VarDumper':'symfony','Doctrine DBAL':'doctrine',
+  'WebGL 2':'webgl',MCP:'model-context-protocol-icon',OAuth:'oauth',WebSocket:'websocket',
+  SVG:'svg',Composer:'composer',Linux:'linux',Voyager:'/project-icons/laravel-voyager.webp'
+}
+function imprint(name){
+  const image=file=>`<img alt="" draggable="false" loading="lazy" src="${file.startsWith('/')?file:'/stack-logos/'+file+'.svg'}">`
+  if(name==='GitHub')return image('github-icon')+image('github')
+  if(name==='Laravel')return image('laravel')+image('laravel-type')
+  if(lockups[name]||icons[name])return image(lockups[name]||icons[name])
+  if(name==='Laravel Nova')return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${marks.laravelnova}"/></svg>`
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${symbols[name]||symbols.Engineering}</svg>`
+}
 const shapes={
   cloud:'M45 145C-5 149 -5 83 28 75C19 40 56 19 83 34C99 0 157 0 171 36C210 23 244 57 225 90C253 125 206 155 175 139C153 160 110 155 99 144Q65 163 45 145Z',
   ticket:'M20 20H220Q220 35 235 35V61C215 61 215 99 235 99V125Q220 125 220 140H20Q20 125 5 125V99C25 99 25 61 5 61V35Q20 35 20 20Z',
@@ -79,18 +96,21 @@ const styles=[
 const signature={React:0,Laravel:1,TypeScript:2,Vite:3,MySQL:4}
 function sticker([name,description],i,esc){
   const [cut,color,ink,angle]=styles[i%styles.length]
-  const path=marks[aliases[name]||name.toLowerCase()]
-  const symbol=path?`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg>`:
-    `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${lines.get(name)||lines.get('Engineering')}</svg>`
+  const full=lockups[name]||name==='Laravel'||name==='GitHub'
   return `<div class="stack-slot" style="--tilt:${angle}deg;--paper:${color};--print:${ink};--delay:${(i%6)*65}ms">
-    <button type="button" class="stack-peel" aria-expanded="false" aria-controls="stack-note-${i}">
+    <button type="button" class="stack-peel" aria-label="${esc(name)}" aria-expanded="false" aria-controls="stack-note-${i}">
       <span class="stack-face" data-cut="${cut}">
-        <svg class="stack-paper" viewBox="0 0 240 160" aria-hidden="true">
-          <path d="${shapes[cut]}" stroke="#fff8e9" stroke-linejoin="round" stroke-width="8" fill="var(--paper)"/>
-          ${cut==='ticket'?`<path d="${shapes[cut]}" transform="translate(12 8) scale(.9)" fill="none" stroke="#632d25" stroke-width="1.5"/>`:''}
-          <path d="${shapes[cut]}" fill="url(#stack-grain)"/>
+        <span class="stack-front">
+          <svg class="stack-paper" viewBox="0 0 240 160" aria-hidden="true">
+            <path d="${shapes[cut]}" stroke="#fff8e9" stroke-linejoin="round" stroke-width="8" fill="var(--paper)"/>
+            ${cut==='ticket'?`<path d="${shapes[cut]}" transform="translate(12 8) scale(.9)" fill="none" stroke="#632d25" stroke-width="1.5"/>`:''}
+            <path d="${shapes[cut]}" fill="url(#stack-grain)"/>
+          </svg>
+          <span class="stack-ink${full?' lockup':''}${(cut==='cloud'||cut==='ticket')&&name.length<=7?' side':''}${name.length>13?' compact':''}">${imprint(name)}<strong style="--letters:${Math.max(...name.split(' ').map(s=>s.length))}">${esc(name)}</strong></span>
+        </span>
+        <svg class="stack-back" viewBox="0 0 240 160" aria-hidden="true">
+          <path d="${shapes[cut]}" stroke="#fff8e9" stroke-linejoin="round" stroke-width="8" fill="url(#stack-liner)"/>
         </svg>
-        <span class="stack-ink${(cut==='cloud'||cut==='ticket')&&name.length<=7?' side':''}${name.length>13?' compact':''}">${symbol}<strong style="--letters:${Math.max(...name.split(' ').map(s=>s.length))}">${esc(name)}</strong></span>
       </span>
     </button>
     <span class="stack-note" id="stack-note-${i}">${esc(description)}</span>
@@ -102,6 +122,9 @@ export function stackBoard(p,esc){
   if(p.slug==='scayle-commerce-engine')cards.sort(([a],[b])=>(signature[a]??5)-(signature[b]??5))
   return `<section id="stack" class="stack-board" aria-labelledby="stack-title" data-stack="${tech?'tools':'notes'}">
     <svg class="stack-defs" width="0" height="0" aria-hidden="true"><defs>
+      <linearGradient id="stack-liner" x2="1" y2="1">
+        <stop stop-color="#b69d81"/><stop offset=".72" stop-color="#fffdf3"/><stop offset="1" stop-color="#dfceb3"/>
+      </linearGradient>
       <filter id="stack-noise"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
       <pattern id="stack-grain" width="96" height="96" patternUnits="userSpaceOnUse">
         <rect width="96" height="96" filter="url(#stack-noise)" opacity=".29"/>
@@ -109,7 +132,7 @@ export function stackBoard(p,esc){
       </pattern>
     </defs></svg>
     <div class="stack-heading"><small>${esc(p.title)}</small><h2 id="stack-title">${tech?'The stack':'Project notes'}</h2>
-      <span>Tap or drag a sticker.</span></div>
+      <span>Tap or drag to peel.</span></div>
     <button type="button" class="stack-reset" aria-label="Reset stickers">↺</button>
     ${cards.map((entry,i)=>sticker(entry,i,esc)).join('')}
     ${cards.length>5?'<button type="button" class="stack-more" aria-expanded="false">Show all '+cards.length+'</button>':''}
