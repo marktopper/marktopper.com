@@ -49,7 +49,7 @@ test('source collections each have an index and unique local detail pages',()=>{
       assert.ok(html.includes('<h1>'+md.utils.escapeHtml(entry.title)+'</h1>'),path)
       if(section==='blog'){
         const original=md.render(entry.content.replace(/^# [^\n]+\n+/,''))
-        assert.ok(html.replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
+        assert.ok(html.replace(/<h2 id="part-09A-\d+">/g,'<h2>').replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
       }
       if(section==='projects'){
         const practice=entry.slug==='copenhagen-airport'?[]:entry.details

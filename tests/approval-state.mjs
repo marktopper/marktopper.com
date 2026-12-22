@@ -104,3 +104,21 @@ test('film decisions and shared media gate only the sections using them',()=>{
     assert.equal(state.read(page,film),'')
   }
 })
+
+test('the approved article has working navigation without review scripts',()=>{
+  const pages=JSON.parse(readFileSync('dist/todo/index.json'))
+  const article=pages.find(p=>p.code==='P60')
+  assert.equal(article.path,'/blog/codex-vaultwarden-local-credential-approvals/')
+  assert.deepEqual(article.list.map(i=>i.key),['07A','09A-01','09A-02','09A-03','09A-04','33A','34A'])
+  assert.ok(article.list.every(i=>i.approved&&!i.added))
+  const main=readFileSync('dist'+article.path+'index.html','utf8').split('</main>')[0]
+  assert.doesNotMatch(main,/class="next"/)
+  assert.match(main,/id="outline"/)
+  assert.match(main,/id="more-reading"/)
+  for(const key of ['09A-02','09A-03','09A-04']){
+    assert.ok(main.includes('href="#part-'+key+'"'))
+    assert.ok(main.includes('id="part-'+key+'"'))
+  }
+  assert.deepEqual(pages.find(p=>p.code==='P01').list.filter(i=>i.approved).map(i=>i.key),
+    ['01F','02E','12A','04A','05D','06D'])
+})
