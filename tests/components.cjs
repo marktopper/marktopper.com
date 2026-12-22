@@ -54,7 +54,26 @@ async function check(browser){
         await Promise.all(images.map(img=>img.decode()))
         return images.map(img=>Math.abs(img.parentElement.clientWidth-img.parentElement.clientHeight*img.naturalWidth/img.naturalHeight))
       })
-      assert.equal(gaps.length,4)
+      assert.equal(gaps.length,5)
+      const tour=studio.locator('#screens-b')
+      assert.equal(await tour.locator('.tour-dots button').count(),4)
+      assert.equal(await tour.locator('.tour-repeat[aria-hidden=true]').count(),1)
+      for(let i=0;i<4;i++){
+        await tour.locator('.tour-dots button').nth(i).press('Enter')
+        const slots=await covers.evaluateAll(images=>Object.fromEntries(images.map(img=>[img.parentElement.style.getPropertyValue('--slot'),img.src])))
+        assert.equal(slots[-2],slots[2])
+        assert.equal(new Set(Object.values(slots)).size,4)
+        assert.equal(slots[0],await tour.locator('figure').nth(i).locator('img').evaluate(img=>img.src))
+      }
+      for(const key of ['ArrowRight','ArrowLeft']){
+        await tour.locator('.tour-dots button[aria-current=true]').press(key)
+        const edges=await tour.locator('.capture').evaluateAll(async frames=>{
+          await new Promise(resolve=>setTimeout(resolve,190))
+          const boxes=frames.map(el=>el.getBoundingClientRect()).sort((a,b)=>a.left-b.left)
+          return boxes.slice(1).map((box,i)=>Math.min(box.left-boxes[i].left,box.right-boxes[i].right))
+        })
+        assert.ok(edges.every(width=>width>1),'Both sides should remain visible during navigation')
+      }
       assert.ok(gaps.every(gap=>gap<=1), 'Each frame should fit its cover')
     }
     if(code==='AR20'){
