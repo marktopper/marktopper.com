@@ -265,7 +265,7 @@ repository already configured. No commands run on a live server.
 
 ### Project stack stickers (36A)
 
-Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. Tap, drag or press Enter to lift a sticker. Escape closes it. Reset restores the board. Show all opens longer lists. Each project has its own pending 36A decision in /todo.
+Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. All stickers start visible. Tap or press Enter to peel and drop, drag to layer, and use Escape or tap the exposed note to restore one. Reset restores the board. Compare 01 Vinyl (?stack=01, library 36B) and 02 Paper (?stack=02, library 36A) on preview hosts. The project approval stays pending while comparing styles. Each project has its own pending 36A decision in /todo.
 
 Use the project's verified `tech` list in `content/projects.json`. Add short explanations in `src/stack.mjs`. Its supplemental list comes from project descriptions. Without a list, the board uses the project's existing notes and adds a separate content check. Keep the example independent of placements.
 

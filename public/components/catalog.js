@@ -121,8 +121,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['31A','night-shift','HackerOS beta','Compare the case counts and open the beta link.'],
     ['32A','still','Image study','Open the full project image.']
   ])add('Case studies','CS '+code,'Proposed section',name,'proposal-'+id,'#'+id,hint)
-  add('Case studies','P03 36A','Project stack','Airport stickers','airport-stack','#stack','Drag to curl the paper and reveal a note. Show all opens the rest of the board.')
-  add('Case studies','P23 36A','Project stack','SCAYLE stickers','stack-stickers','#stack','Peel a brand sticker by dragging or pressing Enter. Reset to replay the entrance.')
+  for(const [code,name,sample] of [['P03','Airport','airport-stack'],['P23','SCAYLE','stack-stickers']]){
+    const hint='Tap to peel and drop, drag to layer stickers, or reset the sheet.'
+    add('Case studies',code+' 36A','Project stack',name+' · 02 Paper',sample,'#stack',hint,{stack:'02'})
+    add('Case studies',code+' 36B','Project stack',name+' · 01 Vinyl',sample,'#stack',hint,{stack:'01'})
+  }
   add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Scroll to the totals to see the release, package and CVE counts rise.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Scroll down to grow each distribution bar and count its releases.')
   for(const [code,id,title,hint] of [

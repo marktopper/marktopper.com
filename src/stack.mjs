@@ -95,9 +95,13 @@ const styles=[
 ]
 const signature={React:0,Laravel:1,TypeScript:2,Vite:3,MySQL:4}
 function sticker([name,description],i,esc){
-  const [cut,color,ink,angle]=styles[i%styles.length]
+  const [cut,color,ink,angle]=name==='TypeScript'?styles[2]:styles[i%styles.length]
   const full=lockups[name]||name==='Laravel'||name==='GitHub'
   return `<div class="stack-slot" style="--tilt:${angle}deg;--paper:${color};--print:${ink};--delay:${(i%6)*65}ms">
+    <span class="stack-note" id="stack-note-${i}">
+      <svg viewBox="0 0 240 160" aria-hidden="true"><path d="${shapes[cut]}" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <b>${esc(name)}</b> ${esc(description)}
+    </span>
     <button type="button" class="stack-peel" aria-label="${esc(name)}" aria-expanded="false" aria-controls="stack-note-${i}">
       <span class="stack-face" data-cut="${cut}">
         <span class="stack-front">
@@ -113,15 +117,22 @@ function sticker([name,description],i,esc){
         </svg>
       </span>
     </button>
-    <span class="stack-note" id="stack-note-${i}">${esc(description)}</span>
   </div>`
 }
 export function stackBoard(p,esc){
   const tech=p.tech?.length?p.tech:supplemental[p.slug]
   const cards=tech?tech.map(name=>[name,notes[name]||p.title]):stories[p.slug].stages
   if(p.slug==='scayle-commerce-engine')cards.sort(([a],[b])=>(signature[a]??5)-(signature[b]??5))
-  return `<section id="stack" class="stack-board" aria-labelledby="stack-title" data-stack="${tech?'tools':'notes'}">
+  return `<section id="stack" class="stack-board" data-style="02" aria-labelledby="stack-title" data-stack="${tech?'tools':'notes'}">
     <svg class="stack-defs" width="0" height="0" aria-hidden="true"><defs>
+      <filter id="stack-outline" x="-35%" y="-55%" width="170%" height="210%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="10"/>
+        <feGaussianBlur stdDeviation="3"/>
+        <feComponentTransfer result="cut"><feFuncA type="linear" slope="12" intercept="-3"/></feComponentTransfer>
+        <feFlood flood-color="#fffcf6"/>
+        <feComposite in2="cut" operator="in"/>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
       <linearGradient id="stack-liner" x2="1" y2="1">
         <stop stop-color="#b69d81"/><stop offset=".72" stop-color="#fffdf3"/><stop offset="1" stop-color="#dfceb3"/>
       </linearGradient>
@@ -131,10 +142,17 @@ export function stackBoard(p,esc){
         <path d="M0 75L65 0M0 82L69 0" stroke="white" opacity=".24" stroke-width=".8"/>
       </pattern>
     </defs></svg>
+    <svg class="stack-texture" aria-hidden="true"><rect width="100%" height="100%" fill="url(#stack-grain)"/></svg>
     <div class="stack-heading"><small>${esc(p.title)}</small><h2 id="stack-title">${tech?'The stack':'Project notes'}</h2>
-      <span>Tap or drag to peel.</span></div>
-    <button type="button" class="stack-reset" aria-label="Reset stickers">↺</button>
-    ${cards.map((entry,i)=>sticker(entry,i,esc)).join('')}
-    ${cards.length>5?'<button type="button" class="stack-more" aria-expanded="false">Show all '+cards.length+'</button>':''}
+      <span>Tap to peel. Drag to stack.</span>
+      <div class="stack-options" hidden role="group" aria-label="Sticker style">
+        <button type="button" data-choice="01" aria-pressed="false">01 Vinyl</button>
+        <button type="button" data-choice="02" aria-pressed="true">02 Paper</button>
+      </div>
+      <button type="button" class="stack-reset" aria-label="Reset stickers">↺ Reset</button>
+    </div>
+    <div class="stack-sheet" style="--columns:${cards.length<=3?cards.length:cards.length>9?4:3}">
+      ${cards.map((entry,i)=>sticker(entry,i,esc)).join('')}
+    </div>
   </section>`
 }
