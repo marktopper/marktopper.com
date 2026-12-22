@@ -28,7 +28,7 @@ const selectedWork=[
     phones([0,2,1,3,4])],
   ['rema-1000-med-vigo-online-shop','REMA 1000 with Vigo','Grocery delivery','APIs for grocery orders, local deliveries and customer support.',
     image('/showcase/rema-home.webp',990,688)+image('/showcase/rema-web.webp',1076,786)],
-  ['shipper','Shipper CLI','Developer tools','Preview a Laravel deployment from a YAML file before making changes.',screen('shipper',2803)],
+  ['shipper','Shipper CLI','Developer tools','Preview deployments from YAML for any language or framework.',screen('shipper',2803)],
   ['sir','Sir AgenticOS','Personal AI','I’m designing a local system that keeps watch over my projects between conversations.',screen('sir-tall',1800)],
   ['getpatched','GetPatched','Package maintenance','Backport security fixes to Ubuntu and Debian packages while teams prepare to upgrade.',screen('getpatched-tall',2548)],
 ]
