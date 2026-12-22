@@ -1,7 +1,7 @@
 {
   "dots-to": ["#78ceff","A name for your project","Choose a name","Email your request","I set it up by hand","Free subdomains"],
   "poker-engine-saas": ["#6df0ba","One table, many players","React at the table","Laravel behind the scenes","WebSockets sync the seats","White-label poker"],
-  "hack-it": ["#ffa473","A community competition","Pick a category","Choose a challenge","Stuck? Switch tracks.","Capture the flag"],
+  "hack-it": ["#ff8000","A community competition","Pick a category","Choose a challenge","Stuck? Switch tracks.","Capture the flag"],
   "ai-mastery": ["#ff9078","Practical AI field guides","Start with a task","Pick a field guide","Practice the workflow","From reading to doing"],
   "pricehunter": ["#e8afff","Across European shops","Find the same product","Include delivery","Compare the total","The full price"],
   "bravefilemanager": ["#ffcc6d","A cloud storage prototype","Connect cloud accounts","One dashboard","Browse across providers","A shared view of files"],

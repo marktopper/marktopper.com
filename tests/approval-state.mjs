@@ -90,7 +90,7 @@ test('film decisions and shared media gate only the sections using them',()=>{
       assert.ok(hero.media.includes('/project-icons/copenhagen-airport.webp'))
       for(let i=0;i<5;i++)assert.ok(hero.media.includes('/showcase/cph/'+i+'.webp'))
     }
-    const newCut=['shipper','sir','hackeros','puzzible','avatar-dots-to','getpatched'].includes(page.path.split('/')[2])
+    const newCut=['shipper','sir','hackeros','puzzible','avatar-dots-to','getpatched','hack-it'].includes(page.path.split('/')[2])
     assert.equal(state.read(page,film),film.approved?'approve':newCut?'':'replace')
     assert.ok(state.save(page,film,'none'))
     assert.ok(state.done(page,film))

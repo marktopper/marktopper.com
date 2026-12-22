@@ -32,7 +32,7 @@
     "doctrine-dbal-timestamp-type": "MySQL timestamps in Doctrine DBAL.",
     "capture-it": "Resettable containers for CTF challenges.",
     "outcall": "Run coding agents with limits on file and network access.",
-    "hack-it": "A Jeopardy-style CTF challenge board.",
+    "hack-it": "A community capture the flag competition.",
     "autoagents": "Discover AI agents by technology stack.",
     "autoskills": "A directory of skills for AI assistants.",
     "mathphp": "Evaluate mathematical expressions in PHP.",

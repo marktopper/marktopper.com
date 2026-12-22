@@ -682,7 +682,7 @@
       "personal"
     ],
     "role": "Co-creator",
-    "description": "I co-created Hack IT, a Jeopardy-style capture the flag competition for an online community.",
+    "description": "I co-created Hack IT so people in our online community could practice security skills together. Players chose their own challenges and compared progress as they went.",
     "detailsHeading": "A competition with several ways in",
     "context": "We wanted people in the community to be able to play together even if their interests were quite different. Two players could start in different corners of the board and compare progress later. The board gave each person a choice about what to learn next, and a difficult puzzle could stay open while they tried something else.",
     "details": [
@@ -693,7 +693,8 @@
       "Web Development",
       "Security Education"
     ],
-    "image": "/work/hack-it.webp"
+    "image": "/work/hack-it.webp",
+    "imageAlt": "Machine browser concept with Relay selected in the lab list"
   },
   {
     "title": "Vulns.cc",

@@ -229,6 +229,7 @@
     ]
   },
   "hack-it": {
+    "captions": ["In this redesign, players can filter machines by difficulty and see their progress without leaving the list. Selecting Relay opens its details alongside the other machines."],
     "from": "Board",
     "to": "Challenge",
     "reading": "security",

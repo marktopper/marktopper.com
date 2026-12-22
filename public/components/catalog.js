@@ -111,6 +111,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS07','avatar-dots-to','Avatar studio','Compare hairstyles, outfit and background in the recording.'],
     ['CS08','sir','Sir guided tour','Follow release notes from request to draft.'],
     ['CS09','shipper','Shipper deployment','Trace the YAML values through the simulated terminal.'],
+    ['CS12','hack-it','Hack IT operator console','Open the machine browser concept in the walkthrough to see the full design.'],
     ['CS10','puzzible','Original film','Open the original Puzzible video on YouTube.'],
     ['CS04','getpatched','GetPatched film','Watch the backport and simulated server install or select a topic in the centered Project breakdown orbit. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
