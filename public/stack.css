@@ -1,0 +1,135 @@
+.stack-board{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:25% 1fr;
+  padding:2.6cqw 3.2cqw;gap:2.6cqw;margin:5cqw 0 7cqw;overflow:clip;
+  border-radius:24px;color:#0738a5;background-color:#fff7eb;
+  background-image:linear-gradient(#507ac427 1px,transparent 1px),linear-gradient(90deg,#507ac427 1px,transparent 1px);
+  background-size:20px 20px;background-position:center;
+  mask:radial-gradient(circle at 0 50%,transparent 6px,black 7px) 0 0/51% 42px repeat-y,
+    radial-gradient(circle at 100% 50%,transparent 6px,black 7px) 100% 0/51% 42px repeat-y
+}
+.stack-defs{position:absolute}
+.stack-texture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3}
+.stack-board[data-style="01"] .stack-texture{opacity:.57}
+.stack-board::before,.stack-board::after{content:'⊕';position:absolute;left:2cqw;top:1cqw;font:24px/1 monospace;pointer-events:none}
+.stack-board::after{left:auto;top:auto;bottom:1cqw;right:2cqw}
+.stack-heading{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:3cqw 1cqw;border-right:2px dashed #144bae96;overflow-wrap:anywhere}
+.stack-heading::after{content:'';position:absolute;bottom:0;width:70px;height:13px;background:repeating-linear-gradient(90deg,transparent 0 13px,#fff7eb 13px 19px),linear-gradient(90deg,#01aeef 25%,#ef0084 25% 50%,#ffd500 50% 75%,#182333 75%)}
+.stack-heading small,.stack-heading span{font:clamp(12px,1.3cqw,18px)/1.4 ui-monospace,monospace}
+.stack-heading small{text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.stack-board .stack-heading h2{color:inherit;font-size:clamp(28px,4.35cqw,66px);margin:.35em 0;letter-spacing:-.06em;line-height:1}
+.stack-board button{border:0;background:none;color:inherit;padding:0;margin:0;cursor:pointer}
+.stack-board .stack-reset,.stack-options{margin-top:15px;border:1.5px solid currentColor;border-radius:28px;font:600 14px/1 system-ui}
+.stack-board .stack-reset{min-height:44px;padding:0 20px}
+.stack-options:not([hidden]){display:flex;flex-wrap:wrap;border:0;gap:2px}
+.stack-options button{min-height:40px;padding:0 10px;border-radius:24px;font-size:13px}
+.stack-options button[aria-pressed=true],.stack-reset:hover{background:#0738a5;color:white}
+.stack-board button:focus-visible{outline:3px solid #e65814;outline-offset:1px;border-radius:16px}
+.stack-sheet{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,292px));place-content:center;min-width:0}
+.stack-slot{position:relative;pointer-events:none;z-index:1;container-type:inline-size;min-width:0;display:grid;align-items:center}
+.stack-slot:has(:focus-visible),.stack-slot.dragging{z-index:10000!important}
+.stack-board .stack-peel{position:absolute;pointer-events:auto;inset:0;width:100%;height:100%;translate:var(--x,0px) var(--y,0px);cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stack-peel[aria-expanded=true]{cursor:pointer}
+.stack-face,.stack-paper,.stack-ink{position:absolute;pointer-events:none}
+.stack-face{inset:50% auto auto 50%;margin:-37.33% 0 0 -56%;width:112%;aspect-ratio:1.5;rotate:var(--tilt);filter:drop-shadow(0 1px 1px #684a3766) drop-shadow(0 2cqw 1.4cqw #54260a35)}
+.stack-paper{width:100%;height:100%;inset:0}
+.stack-ink{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;width:62%;color:#0a1021;line-height:1.04;text-align:center;letter-spacing:-.04em}
+/* Let transparent corners pass clicks through to the layer below. */
+.stack-board .stack-peel[aria-expanded=false]{pointer-events:none}
+.stack-peel[aria-expanded=false] .stack-paper path:first-child{pointer-events:visiblePainted}
+/* The printed area is a two-axis touch handle. The surrounding paper scrolls. */
+.stack-peel[aria-expanded=false] .stack-front .stack-ink{pointer-events:auto;touch-action:pinch-zoom}
+.stack-ink strong{font-size:min(11cqw,calc(92cqw / var(--letters)));font-weight:750;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.045em}
+.stack-ink :is(svg,img){object-fit:contain;width:24cqw;height:24cqw;color:var(--print)}
+.stack-ink.side{flex-direction:row;width:74%;gap:3cqw}
+.stack-ink.side :is(svg,img){width:21cqw;flex-shrink:0}
+.stack-ink.side strong{font-size:clamp(9cqw,calc(79cqw / var(--letters)),14cqw)}
+.stack-ink.compact :is(svg,img){width:16cqw;height:16cqw}
+.stack-ink.compact strong{font-size:min(8.4cqw,calc(92cqw / var(--letters)))}
+[data-cut=tag] .stack-ink{margin-left:9%}
+[data-cut=cloud] .stack-ink{margin-top:5%}
+.stack-front,.stack-back{position:absolute;inset:0;width:100%;height:100%}
+.stack-front{display:grid;place-items:center}
+.stack-back{display:none}
+.stack-ink.lockup{flex-direction:row;width:65%;gap:3%}
+.stack-ink.lockup strong{display:none}
+.stack-ink.lockup img{width:100%;height:auto;max-height:40cqw;max-width:100%;border-radius:0}
+.stack-ink.lockup img:first-child:not(:last-of-type){width:23%}
+.stack-ink.lockup img+img{width:74%}
+[data-cut=burst] .stack-ink.lockup{width:56%}
+[data-cut=ticket] .stack-ink.lockup{width:68%}
+.stack-ink img[src$=".webp"]{border-radius:18%}
+.stack-slot:has(.lockup){--stock:color-mix(in srgb,var(--paper) 50%,white)}
+.stack-paper path:first-child{fill:var(--stock,var(--paper))}
+.stack-slot:has([aria-label="TypeScript"]){--stock:#3178c6}
+.stack-note{display:grid;justify-items:center;align-content:center;min-height:60cqw;position:relative;visibility:hidden;padding:7cqw 8cqw;text-align:center;overflow-wrap:anywhere;font:500 clamp(12px,6cqw,17px)/1.2 system-ui}
+.stack-note b{font-size:1.08em;margin-bottom:.3em}
+.stack-note svg{position:absolute;width:100%;height:100%;inset:0;opacity:.24}
+.stack-slot:has([aria-expanded=true]) .stack-note,.dragging .stack-note{visibility:visible}
+.stack-slot:has([aria-expanded=true]){z-index:0}
+.stack-peel[aria-expanded=true] .stack-face{visibility:hidden}
+.dragging .stack-peel{cursor:grabbing}
+.stack-board[data-style="01"]{mask:none;background:radial-gradient(ellipse at 30% 0,#34425b,#101727 70%);color:#fff9ed}
+[data-style="01"] .stack-heading{border-color:transparent}
+[data-style="01"] .stack-heading small{color:#bbd3ff}
+[data-style="01"] .stack-heading::after{display:none}
+.stack-board[data-style="01"]::before,.stack-board[data-style="01"]::after{content:'✦';font-size:4cqw;color:#fff4db;text-shadow:0 3px 4px #000;left:26%;top:5%}
+.stack-board[data-style="01"]::after{left:92%;top:auto;bottom:4%}
+[data-style="01"] .stack-options button[aria-pressed=true],[data-style="01"] .stack-reset:hover{background:#faf8f1;color:#121d34}
+[data-style="01"] .stack-face{filter:drop-shadow(0 3px 0 #b5b1b1) drop-shadow(0 6px 6px #0009)}
+[data-style="01"] .stack-peel:not([aria-label="TypeScript"]) .stack-paper{display:none}
+[data-style="01"] .stack-peel:not([aria-label="TypeScript"]) .stack-ink{filter:url(#stack-outline);margin:0;width:76%}
+[data-style="01"] .stack-note{color:#112039;background:#fef2dc;clip-path:polygon(5% 10%,95% 5%,94% 90%,8% 95%);padding:11cqw}
+[data-style="01"] .stack-note svg{display:none}
+@container(max-width:850px){
+  .stack-board{grid-template-columns:1fr;padding:22px 6cqw 28px}
+  .stack-heading{display:grid;grid-template-columns:1fr auto;padding:0 0 14px;border:0;border-bottom:1px dashed;gap:6px 0}
+  .stack-heading::after,.stack-board::before{display:none}
+  .stack-heading small,.stack-heading span{grid-column:1/-1}
+  .stack-board .stack-heading h2{margin:0}
+  .stack-board .stack-reset{grid-column:2;grid-row:2;margin:0}
+  .stack-options{grid-column:1/-1;margin:0}
+  .stack-sheet{grid-template-columns:repeat(min(3,var(--columns)),minmax(0,244px))}
+}
+@container(max-width:560px){
+  .stack-sheet{grid-template-columns:repeat(min(2,var(--columns)),minmax(0,230px))}
+  .stack-note{min-height:68cqw;padding:7cqw 4cqw}
+  .stack-board .stack-heading h2{font-size:clamp(22px,7cqw,34px)}
+  .stack-board .stack-reset{padding:0 12px}
+  .stack-ink.compact strong{font-size:min(9.5cqw,calc(103cqw / var(--letters)))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .stack-face{
+    --lift:0px;
+    --edge:calc(100% - var(--lift));
+    transition:transform .35s,translate .52s cubic-bezier(.22,.82,.22,1.12),scale .4s,rotate .4s,filter .3s
+  }
+  /* Reflect the free corner across the diagonal crease. Both sides use the same die cut. */
+  .stack-front{clip-path:polygon(0 0,100% 0,100% var(--edge),var(--edge) 100%,0 100%)}
+  .stack-back{
+    display:block;clip-path:polygon(100% var(--edge),100% 100%,var(--edge) 100%);
+    transform-origin:bottom right;transform:translate(calc(-1 * var(--lift)),calc(-1 * var(--lift))) matrix(0,-1,-1,0,0,0)
+  }
+  .stack-back.vinyl-liner,[data-style="01"] .stack-peel:not([aria-label="TypeScript"]) svg.stack-back{display:none}
+  [data-style="01"] .stack-back.vinyl-liner{display:grid;place-items:center;filter:brightness(0) invert(.9) sepia(.18)}
+  .stack-front,.stack-back{transition:clip-path .38s cubic-bezier(.2,.8,.2,1),transform .38s cubic-bezier(.2,.8,.2,1)}
+  .stack-peel:focus-visible .stack-face{--lift:32cqw}
+  .arrive .stack-peel[aria-expanded=false] .stack-face{animation:stick .52s cubic-bezier(.22,.85,.28,1.13) var(--delay) backwards}
+  @keyframes stick{from{opacity:0;transform:translateY(-15%) rotate(-12deg) scale(1.13)}75%{transform:scale(.96)}}
+  .stack-peel[aria-expanded=true] .stack-face{--lift:42cqw;animation:detach .94s both}
+  /* Keep the falling face above the pile without trapping taps on the sheet. */
+  .stack-slot:has([aria-expanded=true]){animation:raise-drop .94s}
+  .stack-peel[aria-expanded=true]{animation:pass-through .94s}
+  @keyframes raise-drop{from,to{z-index:10001}}
+  @keyframes pass-through{from,to{pointer-events:none}}
+  @keyframes detach{
+    0%{visibility:visible;translate:var(--from-x) var(--from-y);animation-timing-function:ease-out}
+    28%{translate:var(--from-x) calc(var(--from-y) - 13cqw);transform:perspective(100cqw) rotateX(-20deg) rotateY(18deg);animation-timing-function:cubic-bezier(.4,0,.95,.6)}
+    99%{visibility:visible}
+    100%{visibility:hidden;translate:calc(var(--from-x) + 32cqw) var(--drop);transform:rotate(118deg) rotateX(56deg)}
+  }
+  .dragging .stack-peel .stack-face{--lift:var(--pull);scale:1.04}
+  .dragging :is(.stack-front,.stack-back){transition-duration:70ms}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .stack-slot:not(.dragging) .stack-peel[aria-expanded=false]:hover .stack-face{--lift:34cqw;translate:0 -4%}
+}

@@ -262,3 +262,17 @@ and HackerOS introductory dialogue (CS11). CS01 and CS05 retain earlier cuts.
 The three Larapack pages, Voyager and Voyager Hooks omit playback.
 GetPatched (CS04) simulates installation on an Ubuntu server with the signed
 repository already configured. No commands run on a live server.
+
+### Project stack (36C)
+
+Each project shows one plain, dot-separated line. Preview it at /components/#P23-36C. Projects without documented tools show their known scope and retain a stack confirmation in /todo. The interactive sticker sheets are library-only.
+
+### Archived stack stickers (36A and 36B)
+
+Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. All stickers start visible. Tap or press Enter to peel and drop, drag to layer, and use Escape or tap the exposed note to restore one. Reset restores the board. Compare 01 Vinyl (?stack=01, library 36B) and 02 Paper (?stack=02, library 36A) on preview hosts.
+
+Use the project's verified `tech` list in `content/projects.json`. Add short explanations in `src/stack.mjs`. Its supplemental list comes from project descriptions. Without a list, the board uses the project's existing notes and adds a separate content check. Keep the example independent of placements.
+
+Local wordmarks and icons in public/stack-logos/ come from [SVG Logos](https://github.com/gilbarbara/logos) (Iconify 1.2.21), [Devicon](https://github.com/devicons/devicon) (Iconify 1.2.94), [SVGL](https://svgl.app/) (React, GitHub, PayPal and PostgreSQL) [Laravel](https://laravel.com/img/logotype.min.svg), [Spark](https://spark.laravel.com/) and [Mobile Detect](https://demo.mobiledetect.net/logo-github.png). See [licenses](public/stack-logos/LICENSE.txt). Use a full wordmark when available, otherwise pair the symbol with a visible label. The folded underside mirrors the same paper shape as the front. Reduced motion keeps the note accessible without the peel.
+
+The Nova glyph uses [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (CC0). Concept symbols use [Lucide](https://lucide.dev/) 1.94.0 ([license](public/stack-icons-LICENSE.txt)). Both are inline SVG subsets. Brand marks belong to their owners.

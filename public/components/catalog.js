@@ -122,6 +122,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['32A','still','Image study','Open the full project image.']
   ])add('Case studies','CS '+code,'Proposed section',name,'proposal-'+id,'#'+id,hint)
   add('Case studies','P39 13B','AI Mastery','Field guide carousel','guide-stage','#screens-b','Use the arrows to browse four full-size ebook covers.')
+  add('Case studies','P23 36C','Project stack','Stack text','stack-text','#stack','Resize the preview to see the technology list wrap.')
+  for(const [code,name,sample] of [['P03','Airport','airport-stack'],['P23','SCAYLE','stack-stickers']]){
+    const hint='Tap to peel and drop, drag to layer stickers, or reset the sheet.'
+    add('Case studies',code+' 36A','Project stack',name+' · 02 Paper',sample,'#stack',hint,{stack:'02'})
+    add('Case studies',code+' 36B','Project stack',name+' · 01 Vinyl',sample,'#stack',hint,{stack:'01'})
+  }
   add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Scroll to the totals to see the release, package and CVE counts rise.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Scroll down to grow each distribution bar and count its releases.')
   for(const [code,id,title,hint] of [
