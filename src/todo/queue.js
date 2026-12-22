@@ -3,7 +3,7 @@
   if(!demo&&!approvalState.queueEnabled)return
   document.body.hidden=false
   const $=s=>document.querySelector(s)
-  const {pending,decisions,done,valid,storage,select,tile}=approvalState
+  const {pending,decisions,done,valid,storage,actions,tile}=approvalState
   const {read,save}=approvalState
   const results=$('#results'),search=$('input[type=search]'),status=$('#status'),family=$('#family')
   const variants=componentCatalog(portfolioReview)
@@ -32,9 +32,9 @@
   let pages,tab='Pages'
   const expanded=new Set()
   function designPicker(row,page,item){
-    const label=node('label','Choose one design · ')
-    const choice=select(page,item,refresh)
-    for(const option of choice.options){
+    const label=node('div','Choose one design')
+    const choice=actions(page,item,refresh)
+    for(const option of choice.children){
       if(option.value)option.textContent+=' · '+variants.find(v=>v.code===option.value).style
     }
     label.append(choice)
@@ -72,7 +72,7 @@
     const line=node('div','','decision')
     const action=category(item)
     const target=item.check?page.path+'?review=review':page.path+'?review=review#review-'+item.key
-    line.append(node('strong',action,action==='Remove'?'cut':''),link(item.key+' · '+item.name,target),select(page,item,refresh))
+    line.append(node('strong',action,action==='Remove'?'cut':''),link(item.key+' · '+item.name,target),actions(page,item,refresh))
     if(item.media)line.append(approvalState.relatedButton(page,item,refresh))
     if(item.reason)line.append(node('small',item.reason))
     return line
@@ -339,7 +339,7 @@
         const films=todo.filter(x=>x.kind==='film').length
         const images=todo.filter(x=>x.kind==='image').length
         heading.append(node('small',code),document.createTextNode(title),node('span',todo.length?
-          sections+' decisions · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Set any decision to Undecided to reopen'))
+          sections+' decisions · '+images+' images · '+(todo.length-sections-images-films)+' icons'+(films?' · 1 film':'')+' pending':'Complete · Reset a decision to reopen'))
         if(page.list[0]?.choices)heading.lastChild.textContent=read(page,page.list[0])||'Choose one of five designs'
         row.append(heading)
         const fill=()=>{
@@ -396,7 +396,19 @@
       fragment.append(grid)
     }
     $('#help').textContent=shown+' results · '+(tab==='Decisions'?'Each shared asset counts once. Needs changes and Replace stay open.':tab==='Variants'?'Open a live example in the component library.':tab==='Pages'?'Expand a page to review individual decisions and variants.':tab==='Films'?'No film resolves the film and blocks Keep on the current Play film section. Replace requests a new cut.':'Open an image at full size. Replace keeps it in the queue.')
+    // Preserve keyboard position when a decision rebuilds the filtered list.
+    const active=document.activeElement
+    const group=active.closest('.review-actions')
+    const index=group?[...results.querySelectorAll('.review-actions')].indexOf(group):-1
     results.replaceChildren(fragment)
+    if(index>=0){
+      const groups=results.querySelectorAll('.review-actions')
+      const next=groups[Math.min(index,groups.length-1)]
+      const same=next?.getAttribute('aria-label')===group.getAttribute('aria-label')
+      const button=same&&[...next.children].find(b=>b.value===active.value&&!b.hidden&&!b.disabled)
+      const target=button||next?.querySelector('button:enabled:not([hidden])')||status
+      target.focus({preventScroll:true})
+    }
   }
   const source=demo?Promise.resolve([{
     title:'Practice cards',code:'M12',path:'/components/examples/home-work.html',list:[{key:'03G',name:'Selected work',media:['/showcase/cph/0.webp']}],
