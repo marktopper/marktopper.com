@@ -2,7 +2,7 @@ import rejectedFilms from '../content/rejected-films.json' with {type:'json'}
 import artwork from '../content/artwork-sources.json' with {type:'json'}
 import approvedMedia from '../content/approved-media.json' with {type:'json'}
 import {missingPage} from './not-found.mjs'
-import {parse,serializeOuter} from 'parse5'
+import {parse,parseFragment,serializeOuter} from 'parse5'
 import {createHash} from 'node:crypto'
 import {readdirSync,readFileSync,writeFileSync,existsSync,cpSync} from 'node:fs'
 import {entries} from './project-icons.mjs'
@@ -11,7 +11,38 @@ import {previewSection} from './project-review.mjs'
 import {homeSections} from './placements.mjs'
 import MarkdownIt from 'markdown-it'
 
-const approvedSections={}
+const approvedSections={
+  P01:['01F','02E','12A','04A','05D','06D'],
+  P60:['07A','prose-232b8486d16b-1','prose-1465a25cc98a-1','prose-3b80ae5c4936-1','prose-d45753996948-1','33A','34A']
+}
+
+// Compose accepted article links after identifying the original prose groups.
+function publishArticleLinks(main,list,additions){
+  const prose=children(children(main)[0]).find(n=>has(n,'prose'))
+  const blocks=children(prose)
+  const next=list.find(item=>item.identity==='prose-a66d8719e16c-1')
+  if(next){
+    prose.childNodes.splice(prose.childNodes.indexOf(blocks[next.start]),next.count)
+    list.splice(list.indexOf(next),1)
+  }
+  for(const item of list.filter(i=>i.added&&i.approved)){
+    const index=additions.findIndex(html=>html.includes('id="'+item.id+'"'))
+    if(index<0)throw Error('Missing approved section '+item.id)
+    const [html]=additions.splice(index,1)
+    const section=parseFragment(html.replaceAll('data-destination=', 'href=')).childNodes[0]
+    section.parentNode=prose
+    if(item.top){
+      for(const group of list.filter(i=>i.parent?.endsWith('.prose'))){
+        const node=blocks[group.start]
+        if(node.tagName==='h2')node.attrs.push({name:'id',value:'part-'+group.key})
+        group.start++
+      }
+      prose.childNodes.unshift(section)
+    }else prose.childNodes.push(section)
+    delete item.added
+    delete item.reason
+  }
+}
 
 const esc=new MarkdownIt().utils.escapeHtml
 const children=n=>n.childNodes.filter(c=>c.tagName)
@@ -162,7 +193,6 @@ export function buildApprovals(){
     if(plan){
       for(const [id,key,reason] of JSON.parse(attr(plan,'data-plan'))) {
         const item={id,key,reason,name:sectionNames[id]||id}
-        if(approvedSections[code]?.includes(key))item.approved=true
         list.push(item)
       }
       for(const option of children(plan.content).filter(n=>n.tagName==='template')){
@@ -178,6 +208,11 @@ export function buildApprovals(){
     }else{
       const data=sections(main,path,posts,pages)
       list.push(...data.list)
+      for(const item of list)if(approvedSections[code]?.includes(item.identity||item.key))item.approved=true
+      if(code==='P60'){
+        publishArticleLinks(main,list,data.additions)
+        html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>serializeOuter(main))
+      }
       html=html.replace('</main>',()=>'</main><template id="page-options">'+data.additions.join('')+'</template>')
     }
     if(new Set(list.map(x=>x.key)).size!==list.length)throw Error('Duplicate section '+path)

@@ -17,11 +17,12 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     await page.waitForSelector('details')
     const pending=await page.evaluate(async()=>{
       const pages=await (await fetch('/todo/index.json')).json()
-      return pages.every(p=>approvalState.decisions(p).every(item=>approvalState.read(p,item)===(item.approved?'approve':item.defaultChoice||'')))
+      return pages.every(p=>approvalState.decisions(p).every(item=>approvalState.read(p,item)===(item.approved?(item.url?'approve':'keep'):item.defaultChoice||'')))
     })
     assert.ok(pending)
     await page.waitForSelector('details')
-    assert.equal(await page.locator('#results details').count(),pages.length)
+    const openPages=pages.filter(p=>p.code!=='P60').length
+    assert.equal(await page.locator('#results details').count(),openPages)
     await page.click('[name=Decisions]')
     const tasks=page.locator('.task')
     const kind=page.locator('#kind')
@@ -130,7 +131,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       await page.selectOption(option(item),'approve')
       assert.equal(await page.locator(option(item)).count(),1)
     }
-    const key=item=>'project-asset:'+item.url+':'+item.hash+':round2'
+    const key=item=>'project-asset:'+item.url+':'+item.hash+(item.approved?':confirmed':'')+':round2'
     const invalid={[key(icon)]:'replace',[key(image)]:'invalid'}
     page.on('dialog',dialog=>dialog.accept())
     await page.locator('#restore').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalid))})
@@ -153,7 +154,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     assert.equal(await page.getAttribute('#bio a','href'),'/resume/eupry/')
     await page.selectOption('.plan-bar select','review')
     assert.equal(await page.getAttribute('#bio a','href'),'#experience')
-    const post=pages.find(p=>p.list.some(s=>s.key==='33A'))
+    const post=pages.find(p=>p.list.some(s=>s.key==='33A'&&s.added))
     await page.goto(base+post.path+'?review=review&edit=1')
     const choices=page.locator('.plan-tag select')
     assert.equal(await choices.count(),post.list.length)
@@ -171,7 +172,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     assert.ok(await page.isHidden('.plan-bar'))
     await page.goto(base+'/todo/')
     await page.waitForSelector('details')
-    assert.equal(await page.locator('#results details').count(),pages.length-1)
+    assert.equal(await page.locator('#results details').count(),openPages-1)
     await page.selectOption('#status','done')
     await page.click('#'+post.code+' summary')
     await page.locator('#'+post.code+' .decision select').first().selectOption('')
