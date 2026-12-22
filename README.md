@@ -259,6 +259,7 @@ then check playback with `npm run preview` so browser seeking works.
 The library includes Avatar (CS07), Sir’s sample release-notes tour (CS08),
 Shipper’s simulated deployment (CS09), Puzzible’s original YouTube link (CS10)
 and HackerOS introductory dialogue (CS11). CS01 and CS05 retain earlier cuts.
+CS12 shows the Hack IT console redesign with fictional machines and sample progress.
 The three Larapack pages, Voyager and Voyager Hooks omit playback.
 GetPatched (CS04) simulates installation on an Ubuntu server with the signed
 repository already configured. No commands run on a live server.

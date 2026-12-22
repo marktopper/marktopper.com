@@ -5,6 +5,7 @@ const stories=JSON.parse(readFileSync('content/project-stories.json','utf8'))
 const previews=['autoagents','autoskills','getpatched','hackeros','outcall','shipper','sir']
 const samples=['laravel-voyager','vulns-cc','testparity','mathphp']
 const disclosures={
+  'hack-it':'AI-generated redesign concept with sample machines and player progress.',
   puzzible:'Illustrated screens inspired by the final seconds of the Puzzible film.',
   'letterstack-app':'Screenshots from Letterstack’s public demo with sample data.',
   'laravel-voyager':'AI-generated cover with sample data. Screenshots from the Voyager 1.8 documentation.',
@@ -103,7 +104,8 @@ export function projectStory({p,item,caption}){
   }
   return {
     media,cover,caption,files,tour,mainLink,from,to,label,portrait,pending,disclosure,
-    symbol:icon('box'),credit:[p.role,status].filter(Boolean).join(' · '),
+    symbol:p.slug==='hack-it'?'<img class="hack-mark" src="/project-icons/hack-it.webp" width="32" height="32" alt="">':icon('box'),
+    credit:[p.role,status].filter(Boolean).join(' · '),
     role:{layout:'d',art,title,summary:description,badges:[...stagesWithIcons,['api',p.tech?.[0]||label]]},
     systems:{title:pending?'Open questions':plans[p.slug][1],topics},
     journey:{eyebrow:p.title+(pending?' · In development':' · At a glance'),start:from,end:to,transport:icon(group==='visual'?'pulse':group==='shop'?'box':'api'),

@@ -686,3 +686,22 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 
 .cph-reader .project-stack{border:0;padding:0;margin:clamp(24px,4cqw,56px) auto;max-width:74ch}
 .cph-reader .project-stack p{margin:0;color:var(--muted);font-size:clamp(17px,1.65vw,23px);line-height:1.6;letter-spacing:-.02em;overflow-wrap:anywhere}
+
+/* Hack IT · Operator console */
+[data-story=hack-it] .runway div{background:radial-gradient(ellipse at 68% 63%,#ff800078,transparent 39%)}
+[data-story=hack-it] .cph-hero,[data-story=hack-it] .film-set,[data-story=hack-it] .splash{background:#060606}
+[data-story=hack-it] .cph-copy h1{background:none;-webkit-text-fill-color:white}
+[data-story=hack-it] .cph-copy .cph-label{color:#ffa348}
+[data-story=hack-it] .hack-mark{border-radius:20%;flex:none}
+[data-story=hack-it] .cph-copy .hack-mark{width:44px;height:44px}
+[data-story=hack-it] .display .splash .hack-mark{position:static;width:100%;height:auto}
+[data-story=hack-it] .hero-product .handset{aspect-ratio:1.5}
+[data-story=hack-it] .hero-product .display img{object-fit:contain;background:#060606}
+[data-story=hack-it] #role.case-role:before{background:linear-gradient(90deg,#060606 33%,#060606cf 46%,transparent 73%)}
+[data-story=hack-it] #role img{width:100%;object-position:72% center}
+[data-story=hack-it] #role{background:#060606}
+[data-story=hack-it] #role .case-badges span{background:#251709;color:#ffb868;border:1px solid #914905;border-radius:8px;rotate:none}
+[data-story=hack-it] .splash span{rotate:none;filter:none}
+@container(max-width:690px){
+  [data-story=hack-it] #role.case-role:before{background:linear-gradient(to top,#060606,transparent 25cqw,transparent 49cqw,#060606 73cqw)}
+}
