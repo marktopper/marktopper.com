@@ -199,7 +199,7 @@ The paper plane takes inspiration from [Ben Breslow’s scroll interaction](http
 On preview hosts, each project opens with numbered suggestions. Use
 `?review=review`, `?review=current` or `?review=proposed` to choose a view.
 The view follows the tab. Keep and Remove overrides stay in this browser on this
-hostname. Choose Undecided to clear an override. Copy feedback exports this
+hostname. Choose Reset to clear an override. Copy feedback exports this
 page’s choices and opens a text field for manual copying. No choice publishes a change.
 The review interface and additions stay off marktopper.com and www.marktopper.com.
 
@@ -219,6 +219,8 @@ is public on Vercel preview hosts. Both portfolio domains block the queue and
 its JSON. Only put public material in the build. Use Decisions to filter by
 section action, design, content gap, media type or requested changes. Projects
 without screenshots and those with incomplete details have content checks.
+Tap a decision button to save immediately. The filled button shows the saved
+choice. Choose Reset beside a decision to return only that item to pending.
 Approve as is resolves a check. Needs changes leaves it open.
 
 Open [Films](http://127.0.0.1:4173/todo/#films) to play each project film in a new tab.
@@ -233,8 +235,7 @@ Review every section with Keep or Remove. Approve an image or icon once across
 all pages that reference it. Replace flags it for follow-up. A new asset at the
 same URL has a different content fingerprint and requires a fresh decision.
 When nothing remains pending, the page displays the chosen sections and hides
-the review controls. In Completed, change any decision back to Undecided or
-Pending to reopen it. The Variants tab opens live examples and does not add
+the review controls. In Completed, use Reset beside any decision to reopen it. The Variants tab opens live examples and does not add
 approval requirements.
 
 Use the same browser and origin throughout. Local storage on localhost,

@@ -65,16 +65,16 @@
       why.textContent=item.reason
       tag.append(why)
     }
-    tag.append(state.select(page,item,update))
+    tag.append(state.actions(page,item,update))
     target.before(tag)
     if(item.key.startsWith('09A-')&&!target.id)target.id='part-'+item.key
     Object.assign(record,{target,tag,action})
   }
   records.sort((a,b)=>a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1)
   const checks=(page.checks||[]).map(item=>{
-    const label=document.createElement('label')
+    const label=document.createElement('div')
     label.textContent=item.name+' '
-    const input=state.select(page,item,update)
+    const input=state.actions(page,item,update)
     label.append(input)
     bar.after(label)
     return {item,label,input}
@@ -104,16 +104,16 @@
     bar.querySelector('b').textContent=code+' · '+remaining.length+' pending'
     for(const {item,label,input} of checks){
       label.hidden=!review
-      input.value=state.read(page,item)
+      state.sync(page,item,input)
     }
     if(gallery){
       gallery.hidden=!review
-      for(const [i,input] of [...gallery.querySelectorAll('select')].entries())input.value=state.read(page,page.assets[i])
+      for(const [i,input] of [...gallery.querySelectorAll('.review-actions')].entries())state.sync(page,page.assets[i],input)
       gallery.firstChild.textContent=(page.assets.some(item=>item.kind==='film')?'Film, images & icons · ':'Images & icons · ')+remaining.filter(item=>item.url).length+' of '+page.assets.length+' pending'
     }
     for(const {item,target,nodes,tag,action} of records){
       const value=state.read(page,item)
-      state.lock(page,item,tag.querySelector('select'))
+      state.sync(page,item,tag.querySelector('.review-actions'))
       if(item.media){
         tag.querySelector('.related-media')?.remove()
         tag.append(state.relatedButton(page,item,update))

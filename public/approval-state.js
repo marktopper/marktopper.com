@@ -41,10 +41,13 @@ const approvalState=(()=>{
   const done=(page,item)=>item.kind==='film'?['approve','none'].includes(read(page,item)):item.url||item.check?read(page,item)==='approve':!!read(page,item)
   const decisions=page=>[...page.list,...(page.checks||[]),...page.assets]
   const pending=page=>decisions(page).filter(item=>!done(page,item))
-  function lock(page,item,input){
-    const keep=input.querySelector('option[value="keep"]')
-    if(keep)keep.disabled=!!blocked(page,item).length
-    input.value=read(page,item)
+  function sync(page,item,group){
+    const value=read(page,item)
+    for(const button of group.children){
+      if(!button.value)button.hidden=!value
+      else button.setAttribute('aria-pressed',String(value===button.value))
+      if(button.value==='keep')button.disabled=blocked(page,item).length>0
+    }
   }
   function relatedButton(page,item,refresh){
     const button=document.createElement('button')
@@ -75,20 +78,35 @@ const approvalState=(()=>{
     }
     return button
   }
-  function select(page,item,onchange){
-    const input=document.createElement('select')
-    input.setAttribute('aria-label','Decision for '+(item.url||page.code+' '+item.key))
-    for(const [v,label] of options(item))input.add(new Option(label,v))
-    lock(page,item,input)
-    input.onchange=()=>{
-      if(!save(page,item,input.value)){
-        input.value=read(page,item)
-        alert('Could not save your decision. Check that site storage is enabled.')
-        return
+  function actions(page,item,onchange){
+    const group=document.createElement('div')
+    group.className='review-actions'
+    group.setAttribute('role','group')
+    group.setAttribute('aria-label','Decision for '+(item.url||page.code+' '+item.key))
+    const [reset,...choices]=options(item)
+    for(const [value,label] of [...choices,reset]){
+      const button=document.createElement('button')
+      button.type='button'
+      button.value=value
+      button.textContent=value?label:'Reset'
+      if(!value)button.title='Return to pending'
+      button.onclick=()=>{
+        if(!save(page,item,value)){
+          sync(page,item,group)
+          alert('Could not save your decision. Check that site storage is enabled.')
+          return
+        }
+        // Reset disappears when the decision becomes pending.
+        if(!value&&document.activeElement===button){
+          group.querySelector('button:enabled:not([value=""])').focus({preventScroll:true})
+        }
+        sync(page,item,group)
+        onchange()
       }
-      onchange()
+      group.append(button)
     }
-    return input
+    sync(page,item,group)
+    return group
   }
   function tile(page,item,refresh){
     const card=document.createElement('div')
@@ -119,8 +137,8 @@ const approvalState=(()=>{
       source.textContent=item.origin+(item.verified?' · Verified':item.origin==='Illustration'?' · Fallback':' · Unverified')
       card.append(source)
     }
-    card.append(select(page,item,refresh))
+    card.append(actions(page,item,refresh))
     return card
   }
-  return {blocked,lock,relatedButton,queueEnabled,reset,storage,read,save,valid,done,decisions,pending,select,tile}
+  return {blocked,sync,relatedButton,queueEnabled,reset,storage,read,save,valid,done,decisions,pending,actions,tile}
 })()
