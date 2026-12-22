@@ -6,13 +6,31 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
   const dots=[...controls.querySelectorAll('.tour-dots button')]
   const status=tour.querySelector('[role=status]')
   const labels=shots.map(shot=>shot.getAttribute('aria-label'))
+  // Fill the five visual slots without inventing captions, dots or tab stops.
+  const half=Math.floor(shots.length/2)
+  const edges=[]
+  for(let offset=-2;offset<=2;offset++){
+    if(offset>=-half&&offset<shots.length-half)continue
+    const edge=document.createElement('span')
+    edge.className='capture tour-repeat'
+    edge.setAttribute('aria-hidden','true')
+    edge.style.setProperty('--slot',offset)
+    edge.style.setProperty('--level',Math.abs(offset))
+    edge.onclick=()=>select(current+offset)
+    deck.insertBefore(edge,controls)
+    edges.push({edge,offset})
+  }
   let current=0,cancelCaption
   function select(index,announce=true){
     cancelCaption?.()
     shots[current].nextElementSibling.classList.remove('revealed')
-    current=(index+shots.length)%shots.length
+    const previous=current
+    current=(index%shots.length+shots.length)%shots.length
+    for(const {edge,offset} of edges){
+      const source=shots[(current+offset+shots.length)%shots.length]
+      edge.replaceChildren(source.firstElementChild.cloneNode(true))
+    }
     shots.forEach((shot,i)=>{
-      const half=Math.floor(shots.length/2)
       const offset=(i-current+shots.length+half)%shots.length-half
       shot.style.setProperty('--slot',offset)
       shot.style.setProperty('--level',Math.abs(offset))
@@ -21,6 +39,17 @@ document.querySelectorAll('.cph-tour').forEach(tour=>{
       shot.tabIndex=i===current?0:-1
       dots[i].setAttribute('aria-current',String(i===current))
     })
+    // Keep the five frames in place during wraparound. Move the artwork
+    // inside them so a back cover never crosses behind the center one.
+    if(edges.length&&announce&&previous!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const direction=Math.sign(index-previous)
+      for(const frame of deck.querySelectorAll('.capture')){
+        frame.firstElementChild.animate([
+          {opacity:.65,translate:direction*7+'% 0'},
+          {opacity:1,translate:'0 0'}
+        ],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})
+      }
+    }
     const caption=shots[current].nextElementSibling
     cancelCaption=window.onPortfolioEntry?.(caption,el=>el.classList.add('revealed'))
     if(announce)status.textContent=dots[current].getAttribute('aria-label')+'. '+shots[current].nextElementSibling.querySelector('p').textContent

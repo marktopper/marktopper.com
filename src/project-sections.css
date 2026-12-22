@@ -84,7 +84,9 @@
   .case-role[data-layout=f] span.in-view{animation:flip-badge .7s var(--change) backwards}
 }
 
-/* 13 · Retain the same five accessible figures, controls and touch gestures. */
+/* Print only the original walkthrough figures. */
+@media print{.cph-tour .tour-repeat{display:none}}
+.cph-tour.enhanced:has(.tour-repeat) .capture{transition-property:transform}
 @media screen{
   .cph-tour.enhanced[data-layout=b]{background:radial-gradient(ellipse at 30% 65%,#2157a2,#071633 54%);--ink:white;--muted:#d4e4ff;--paper:#0e1e3c;--blue:#8fdfff;--line:#58759d;color:white;border:0;border-radius:24px}
   .enhanced[data-layout=b] .capture{rotate:0deg;translate:calc(var(--slot)*35%) calc(var(--level)*-6%);scale:calc(1 - var(--level)*.12)}
