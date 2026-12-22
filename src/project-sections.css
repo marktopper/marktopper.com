@@ -680,3 +680,6 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 /* Keep all six puzzle tiles and the timer visible inside the phone. */
 [data-story=puzzible] .hero-product.tall-device .handset{aspect-ratio:46/100;width:21cqw}
 @container(max-width:690px){[data-story=puzzible] .hero-product.tall-device .handset{width:38cqw}}
+
+.cph-reader .project-stack{border:0;padding:0;margin:clamp(24px,4cqw,56px) auto;max-width:74ch}
+.cph-reader .project-stack p{margin:0;color:var(--muted);font-size:clamp(17px,1.65vw,23px);line-height:1.6;letter-spacing:-.02em;overflow-wrap:anywhere}

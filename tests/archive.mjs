@@ -125,7 +125,7 @@ test('the flight time narrative is library-only while CPH keeps its technical de
   }
   assert.match(sample,/class="brief-details"/)
   const disclosure=page.split('class="prose project-extras"')[1]
-  assert.ok(disclosure.includes(project.tech.join(' · ')))
+  assert.ok(!disclosure.includes(project.tech.join(' · ')))
   assert.match(disclosure,/<h2>Milestones<\/h2>/)
   assert.doesNotMatch(disclosure,/View the original project page/)
 })
@@ -154,7 +154,7 @@ test('every project uses the complete case study, with airport-specific footage 
     if(patched){
       assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles)"|class="cph-tour"/)
       const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
-      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36A','23A','25A','09E'])
+      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36C','23A','25A','09E'])
       assert.deepEqual(data.list.filter(i=>!i.id||i.added).map(i=>i.key),['29A','09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
@@ -193,7 +193,7 @@ test('every project uses the complete case study, with airport-specific footage 
     if(p.slug==='copenhagen-airport')continue
     if(p.tech?.length){
       const line='<p class="meta">'+md.utils.escapeHtml(p.tech.join(' · '))+'</p>'
-      assert.equal(body.includes(line),p.tech.length>4,path)
+      assert.ok(!body.includes(line),path)
     }
     assert.doesNotMatch(body,/\/showcase\/cph\/|SK1585|CPH Airport product film|Behind the departures board|Example flight from the app|data-cph-bg=/,path)
     if(!patched)assert.ok(body.includes('src="/panoramas/'+p.slug+'.webp"'),path)
@@ -205,7 +205,7 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.equal(html.match(/class="capture"/g)?.length,5)
   assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles)"/)
   const data=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
-  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','36A','09E'])
+  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','36C','09E'])
   for(const id of ['screens','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)
   }
@@ -283,17 +283,17 @@ test('each project has a numbered review and a distinct related project',()=>{
   }
 })
 
-test('each project has its own pending 36A board and missing stacks flag a content check',()=>{
+test('each project has a single plain stack section and no sticker assets',()=>{
   const queue=JSON.parse(read('dist/todo/index.json'))
   for(const p of json('projects')){
     const page=queue.find(row=>row.path==='/projects/'+p.slug+'/')
-    const sticker=page.list.filter(item=>item.key==='36A')
-    assert.equal(sticker.length,1,p.slug)
-    assert.equal(sticker[0].id,'stack')
-    assert.ok(!sticker[0].approved&&!sticker[0].defaultChoice)
-    const board=read('dist'+page.path+'index.html').match(/<section id="stack".*?<\/section>/s)[0]
-    assert.doesNotMatch(board,/undefined|<strong[^>]*><\/strong>/)
-    assert.equal(page.checks.some(c=>c.key==='stack-details'),board.includes('data-stack="notes"'))
-    for(const name of p.tech||[])assert.ok(board.includes('>'+name+'</strong>'),p.slug+' '+name)
+    assert.deepEqual(page.list.filter(item=>item.id==='stack').map(item=>item.key),['36C'])
+    const html=read('dist'+page.path+'index.html')
+    assert.doesNotMatch(html,/stack-board|stack-peel|stack-logos|\/stack\.(css|js)/)
+    const sections=[...html.matchAll(/<section id="stack"[^>]*><p>([^<]+)<\/p><\/section>/g)]
+    assert.equal(sections.length,1,p.slug)
+    if(p.tech?.length)assert.equal(sections[0][1],md.utils.escapeHtml(p.tech.join(' · ')),p.slug)
+    if(p.slug==='dots-to')assert.match(sections[0][0],/data-stack="unconfirmed"/)
+    assert.equal(page.checks.some(c=>c.key==='stack-details'),sections[0][0].includes('data-stack="unconfirmed"'))
   }
 })

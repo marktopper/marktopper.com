@@ -121,6 +121,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['31A','night-shift','HackerOS beta','Compare the case counts and open the beta link.'],
     ['32A','still','Image study','Open the full project image.']
   ])add('Case studies','CS '+code,'Proposed section',name,'proposal-'+id,'#'+id,hint)
+  add('Case studies','P23 36C','Project stack','Stack text','stack-text','#stack','Resize the preview to see the technology list wrap.')
   for(const [code,name,sample] of [['P03','Airport','airport-stack'],['P23','SCAYLE','stack-stickers']]){
     const hint='Tap to peel and drop, drag to layer stickers, or reset the sheet.'
     add('Case studies',code+' 36A','Project stack',name+' · 02 Paper',sample,'#stack',hint,{stack:'02'})

@@ -50,8 +50,7 @@ export function proposal(slug,media,esc){
     cuts.journey='The proposed sequence already includes each of these steps.'
     add('30A','sequence','systems','Let readers compare all three steps at once.',`
       <h2>${esc(title)}</h2><ol>${stages[slug].stages.map(([label,copy],i)=>`
-        <li><small>0${i+1}</small><h3>${esc(label)}</h3><p>${esc(copy)}</p></li>`).join('')}</ol>
-      ${bySlug.get(slug).tech?.length<=4?`<p class="sequence-tech">${esc(bySlug.get(slug).tech.join(' · '))}</p>`:''}`)
+        <li><small>0${i+1}</small><h3>${esc(label)}</h3><p>${esc(copy)}</p></li>`).join('')}</ol>`)
   }else if(media.length>0&&media.length<=2){
     add('32A','still','screens','Let visitors inspect the original artwork at their own pace.',`
       <h2>${esc(title)}</h2><div class="still-grid">${media.map(([url,alt])=>`

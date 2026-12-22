@@ -263,9 +263,13 @@ The three Larapack pages, Voyager and Voyager Hooks omit playback.
 GetPatched (CS04) simulates installation on an Ubuntu server with the signed
 repository already configured. No commands run on a live server.
 
-### Project stack stickers (36A)
+### Project stack (36C)
 
-Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. All stickers start visible. Tap or press Enter to peel and drop, drag to layer, and use Escape or tap the exposed note to restore one. Reset restores the board. Compare 01 Vinyl (?stack=01, library 36B) and 02 Paper (?stack=02, library 36A) on preview hosts. The project approval stays pending while comparing styles. Each project has its own pending 36A decision in /todo.
+Each project shows one plain, dot-separated line. Preview it at /components/#P23-36C. Projects without documented tools show their known scope and retain a stack confirmation in /todo. The interactive sticker sheets are library-only.
+
+### Archived stack stickers (36A and 36B)
+
+Open `/components/#P23-36A` for SCAYLE or `/components/#P03-36A` for Copenhagen Airport. Run `node tests/stack.cjs` with the local preview running. All stickers start visible. Tap or press Enter to peel and drop, drag to layer, and use Escape or tap the exposed note to restore one. Reset restores the board. Compare 01 Vinyl (?stack=01, library 36B) and 02 Paper (?stack=02, library 36A) on preview hosts.
 
 Use the project's verified `tech` list in `content/projects.json`. Add short explanations in `src/stack.mjs`. Its supplemental list comes from project descriptions. Without a list, the board uses the project's existing notes and adds a separate content check. Keep the example independent of placements.
 

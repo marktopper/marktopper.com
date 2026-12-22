@@ -8,13 +8,12 @@ async function verify(browser,width,colorScheme,reducedMotion){
   page.setDefaultTimeout(5000)
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
-  await page.goto(base+'/projects/scayle-commerce-engine/?review=review#review-36A')
+  await page.goto(base+'/components/examples/stack-stickers.html#stack')
   const board=page.locator('#stack')
   const first=board.getByRole('button',{name:'React',exact:true})
   const note=board.locator('#stack-note-0')
   await board.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   await page.waitForSelector('#stack.arrive')
-  assert.equal(await page.inputValue('#review-36A select'),'')
   assert.equal(await board.locator('.stack-peel:visible').count(),9)
   assert.ok((await board.boundingBox()).height<(hasTouch?800:650))
   const logos=board.locator('.stack-front .stack-ink.lockup img:visible')
@@ -120,7 +119,6 @@ async function verify(browser,width,colorScheme,reducedMotion){
       assert.ok(await z(upper)<await z(lower))
     }
   }
-  assert.equal(await page.inputValue('#review-36A select'),'')
   assert.deepEqual(errors,[])
   await page.close()
 }
@@ -128,6 +126,6 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
   try{
     await verify(browser,390,'light','reduce')
     await verify(browser,1280,'dark','no-preference')
-    console.log('Sticker board touch, keyboard, drag, reset and pending review passed')
+    console.log('Library sticker board touch, keyboard, drag and reset passed')
   }finally{await browser.close()}
 })

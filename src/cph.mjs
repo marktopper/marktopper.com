@@ -1,4 +1,4 @@
-import {stackBoard} from './stack.mjs'
+import {stackText} from './stack.mjs'
 import {filmMode} from './recordings.mjs'
 import filmStories from '../content/film-stories.json' with {type:'json'}
 import pinnedStills from '../content/film-stills.json' with {type:'json'}
@@ -49,7 +49,7 @@ export function casePage(props,ids){
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
   const reviewLinks=[['hero','heading','07A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
-    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['stack','stack','36A'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
+    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['stack','stack','36C'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
     ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A']]
   const count=story?story.media.length:airportSteps.length
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
@@ -121,7 +121,7 @@ export function casePage(props,ids){
     screens:()=>tour('a'),
     'screens-b':()=>tour('b'),
     'screens-c':()=>tour('c'),
-    stack:()=>stackBoard(p,esc),
+    stack:()=>stackText(p,esc),
     systems:()=>blocks.systems(story?.systems||{
       title:'What I worked on',
       topics:[

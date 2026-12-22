@@ -1,4 +1,4 @@
-import {stackBoard} from './stack.mjs'
+import {stackBoard,stackText} from './stack.mjs'
 import {suggestion} from './approvals.mjs'
 import {proposal,previewSection} from './project-review.mjs'
 import {previewFrame} from './previews.mjs'
@@ -148,8 +148,7 @@ function projectBody(p,omit=[],story){
     const shown=new Set(story.files.map(([, ,title,text],i)=>i?[title,text].filter(Boolean).join(' '):text))
     const remaining=text=>!shown.has(text)
     const primary=story.mainLink?.[0]
-    const fullStack=story.systems.topics.some(([,label,text])=>label==='Stack'&&text===p.tech?.join(' · '))
-    p={...p,tech:fullStack?[]:p.tech,
+    p={...p,
       context:remaining(p.context)?p.context:'',details:p.details.filter(remaining),
       sections:p.sections?.map(s=>({...s,paragraphs:s.paragraphs.filter(remaining)})).filter(s=>s.href||s.paragraphs.length),
       repository:primary==='https://github.com/'+p.repository?null:p.repository,
@@ -175,7 +174,7 @@ function projectBody(p,omit=[],story){
   const details=`${practice}
     ${(p.sections||[]).map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(para).join('')+(s.href?link(s.href,s.action):'')).join('')}
     ${studio?'<h2>'+esc(studio.heading||'At Ulties')+'</h2>'+para(studio.description)+list(studio.details):''}
-    ${p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
+    ${!compact&&p.tech?.length?'<p class="meta">'+esc(p.tech.join(' · '))+'</p>':''}
     ${related(milestones.filter(m=>m.projects.includes(p.slug)).map(m=>route('achievements',m)),'Milestones')}`
   if(p.slug==='copenhagen-airport')return details
   return `${compact?(p.slug==='getpatched'?para(p.description):''):projectLead(p)}
@@ -278,8 +277,9 @@ function archiveFrame(home){
   return (body,{caseStudy=false,footer=true,classic}={})=>{
     const film=body.includes('class="recording"')?'recording':body.includes('data-story-film')?'story':body.includes('data-hackeros-film')?'hackeros':body.includes('data-patch-film')?'getpatched':null
     const caseShell=film?shell.replace('</head>',`${film==='recording'?'<link rel="stylesheet" href="/recording.css">':''}<script defer src="/${film}-film.js"></script></head>`):shell
+    const caseHead=body.includes('class="stack-board"')?caseShell.replace('</head>','<link rel="stylesheet" href="/stack.css"><script defer src="/stack.js"></script></head>'):caseShell
     const pageHead=caseStudy?
-      caseShell.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/stack.css"><script defer src="/stack.js"></script><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
+      caseHead.replace('</head>','<link rel="stylesheet" href="/cph.css"><link rel="stylesheet" href="/film.css"><link rel="stylesheet" href="/project-sections.css"><link rel="stylesheet" href="/cph-brief.css"><script defer src="/cph-brief.js"></script><script defer src="/project-sections.js"></script><script defer src="/cph.js"></script></head>'):shell
     const head=body.includes('data-project-list')?pageHead.replace('</head>',
       '<link rel="stylesheet" href="/previews.css"><link rel="stylesheet" href="/project-list.css"><script defer src="/previews.js"></script></head>'):pageHead
     const layout=classic?` data-classic="${classic}" data-heading="a" data-layout="a"`:''
@@ -446,10 +446,13 @@ export function archiveExamples(shell){
       ['hero',...(slug==='getpatched'?['releases','feed','terminal','distribution','coverage','gates']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
     docs['case-'+sample]=frame(body,{caseStudy:true,footer:false})
   }
-  docs['stack-stickers']=frame('<article class="reader cph-reader">'+stackBoard(project('scayle-commerce-engine'),esc)+'</article>',{caseStudy:true,footer:false})
+  const stackExample=content=>frame('<article class="reader cph-reader">'+content+'</article>',{caseStudy:true,footer:false})
+  docs['stack-stickers']=stackExample(stackBoard(project('scayle-commerce-engine'),esc))
+  docs['airport-stack']=stackExample(stackBoard(project('copenhagen-airport'),esc))
+  docs['stack-text']=stackExample(stackText(project('scayle-commerce-engine'),esc))
   const p=project('copenhagen-airport')
   const props={p,articles,date,route,esc,item:examples[p.slug],back:'',next:'',details:projectBody(p)}
-  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','stack','journey','files','details','articles']){
+  for(const id of ['film','hero','role','screens','screens-b','screens-c','systems','journey','files','details','articles']){
     docs['airport-'+id]=frame(casePage(props,[id]),{caseStudy:true,footer:false})
   }
   return docs

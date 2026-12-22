@@ -9,9 +9,39 @@ const supplemental={
   designdrop:['Laravel Spark','Laravel Nova'],
   uptimemonitor:['Vue','Laravel'],
   getpatched:['Ubuntu','Debian','APT'],
-  trackerlie:['PostgreSQL','REST APIs','MCP'],
-  'dots-to':['Subdomains','Email']
+  trackerlie:['PostgreSQL','REST APIs','MCP']
 }
+// These projects document the work but don't name the underlying tools.
+// Keep their stack confirmation in /todo until a tech list is supplied.
+const areas={
+  'dots-to':['Subdomains','Email Requests'],
+  virket:['Frontend','Commerce UX'],
+  pricehunter:['Product Search','Price Comparison','Shipping Costs'],
+  takfordinindsats:['Frontend Design','Conversion UX'],
+  eventcloud:['Marketplace UX','Booking Flow','Payments'],
+  essencius:['Website Design','Service Navigation'],
+  corescue:['Website','SEO'],
+  hospitalsklovne:['Campaign Website','Content Design'],
+  fuzetea:['Web Application','Vending Machine Activation'],
+  solarpolaris:['Website Design','Conversion UX'],
+  bravefilemanager:['Cloud Storage','File Management','UI Prototyping'],
+  musicbingo:['Web Application','Game Logic','Admin Tools'],
+  lick:['Live Chat','Discussion Forum'],
+  sorgen:['Responsive Web Design','Single-page Website'],
+  meal4u:['Mobile','Web','Restaurant Ordering'],
+  'sms-frl':['Bulk SMS','Message Queue','Dashboard Prototype'],
+  pixit:['Image Uploads','Photo Sharing','Privacy Controls'],
+  hackeros:['Browser Game','Interactive Storytelling'],
+  'ulties-com':['Studio Website','Project Portfolio'],
+  'ui-dots-to':['UI Components','Motion Design','Interactive Previews'],
+  'checklist-dots-to':['Release Checklists','Website Scans','Manual Testing']
+}
+export function stackText(p,esc){
+  const tech=p.tech?.length?p.tech:supplemental[p.slug]
+  const text=(tech||areas[p.slug])?.join(' · ')||'Stack details coming soon.'
+  return `<section id="stack" class="project-stack" data-stack="${tech?'tools':'unconfirmed'}" aria-label="${tech?'Technology stack':'Project scope'}"><p>${esc(text)}</p></section>`
+}
+
 const notes={
   Mobile:'Connects the app to its backend.', 'Image Processing':'Turns a photo into puzzle pieces.',
   'Load Balancing':'Shares traffic across servers.',Failover:'Keeps a backup ready if a server fails.',
