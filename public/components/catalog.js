@@ -121,6 +121,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['31A','night-shift','HackerOS beta','Compare the case counts and open the beta link.'],
     ['32A','still','Image study','Open the full project image.']
   ])add('Case studies','CS '+code,'Proposed section',name,'proposal-'+id,'#'+id,hint)
+  add('Case studies','P39 13B','AI Mastery','Field guide carousel','guide-stage','#screens-b','Use the arrows to browse four full-size ebook covers.')
   add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Scroll to the totals to see the release, package and CVE counts rise.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Scroll down to grow each distribution bar and count its releases.')
   for(const [code,id,title,hint] of [

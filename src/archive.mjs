@@ -453,6 +453,8 @@ export function archiveExamples(shell){
       docs['proposal-'+option.id]=frame(`<article class="reader cph-reader">${previewSection(option)}</article>`,{caseStudy:true,footer:false})
     }
   }
+  docs['guide-stage']=frame(casePage({p:project('ai-mastery'),articles,date,route,esc,item:examples['ai-mastery'],
+    back:'',next:'',details:'',caption:captions['ai-mastery']},['screens-b']),{caseStudy:true,footer:false})
   for(const sample of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros','pricehunter','avatar-dots-to','sir','shipper','puzzible','hackeros-play']){
     const slug=sample==='hackeros-play'?'hackeros':sample
     const originalFilm=['laravel-voyager','hackeros'].includes(sample)

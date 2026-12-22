@@ -471,6 +471,7 @@
 [data-story] .enhanced:has(img.wide):not(:has(img.tall)) .capture:has(.story-card){aspect-ratio:1.45}
 [data-story] .enhanced:has(img.wide):not(:has(img.tall)) .story-card{aspect-ratio:1.45}
 [data-story] .enhanced:has(img.wide) .story-card>span{font-size:clamp(13px,1.8cqw,26px)}
+[data-story="ai-mastery"] .enhanced .capture:has(>img[src^="/field-guides/"]){aspect-ratio:2/3}
 [data-story] .enhanced .capture>img.tall{object-fit:cover;object-position:top}
 [data-story] figure:nth-child(2n) .story-card img{object-position:25% center}
 [data-story] figure:nth-child(3n) .story-card img{object-position:75% center}
