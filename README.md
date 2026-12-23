@@ -263,7 +263,7 @@ and HackerOS Night Shift gameplay (CS14). Eupry (CS16) shows sample temperature
 data, Hack IT (CS17) shows the machine browser concept, and HackerTXT (CS13)
 shows an illustrative policy. CS11 and CS09 preserve the earlier HackerOS
 dialogue and simulated Shipper deployment. P16 37A uses local logos from
-the [Shipper provider catalog](https://shippercli.com/providers). Pause the
+the [Shipper provider catalog](https://shippercli.com/providers). Ploi, Forge and EasyPanel switch to their upstream logo-dark assets with the site theme. Pause the
 marquee or enable reduced motion to view a static layout.
 CS01, CS02, CS05 and CS12 retain earlier cuts.
 CS12 shows the Hack IT console redesign with fictional machines and sample progress.

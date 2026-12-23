@@ -178,7 +178,11 @@ function providerStrip(){
     ['coolify','Coolify',true],['ploi','Ploi'],['forge','Forge'],['easypanel','EasyPanel'],
     ['cpanel','cPanel'],['vitodeploy','VitoDeploy',true],['ftp','FTP/FTPS',true]
   ]
-  const logos=providers.map(([id,name,mark])=>`<li><img src="/providers/${id}.${id==='ploi'?'webp':'svg'}" alt="${mark?'':name}">${mark?name:''}</li>`).join('')
+  const logos=providers.map(([id,name,mark])=>{
+    const night=['ploi','forge','easypanel'].includes(id)
+    const logo=(theme,ext)=>`<img data-logo="${theme}" src="/providers/${id}${theme==='dark'?'-dark':''}.${ext}" alt="${mark?'':name}">`
+    return `<li>${logo(night?'light':'both',id==='ploi'?'webp':'svg')}${night?logo('dark',id==='ploi'?'png':'svg'):''}${mark?name:''}</li>`
+  }).join('')
   return `<section class="provider-strip" id="providers" aria-labelledby="provider-title">
     <h2 id="provider-title">Supported providers</h2>
     <a href="https://shippercli.com/providers">Compare providers →</a>

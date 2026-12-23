@@ -32,8 +32,10 @@ async function verify(browser,width,colorScheme,reducedMotion){
     })
     if(result[0]||result[1].length||result[2].length)errors.push([slug,result])
     if(slug==='shipper'){
-      const logos=page.locator('#providers ul:first-child img')
+      const logos=page.locator('#providers ul:first-child img:visible')
       assert.equal(await logos.count(),7)
+      assert.equal(await logos.evaluateAll(images=>images.filter(i=>i.dataset.logo===document.documentElement.dataset.theme).length),3)
+      assert.equal(await page.locator('#providers>div').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)')
       const pause=page.locator('#providers button')
       assert.equal(await pause.isVisible(),reducedMotion!=='reduce')
       if(reducedMotion!=='reduce'){

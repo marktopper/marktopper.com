@@ -711,10 +711,13 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 .provider-strip h2{margin:0 auto 0 0;font-size:clamp(26px,3.8cqw,52px)}
 .provider-strip a,.provider-strip button{color:var(--blue);font-size:16px}
 .provider-strip button{background:transparent;border:1px solid var(--line);border-radius:24px;min-height:44px;width:92px;cursor:pointer}
-.provider-strip>div{flex:0 0 100%;min-width:0;display:flex;overflow:hidden;background:#fff;border-radius:20px}
+.provider-strip>div{flex:0 0 100%;min-width:0;display:flex;overflow:hidden}
 .provider-strip ul{width:100%;margin:0;padding:16px 0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center}
-.provider-strip li{box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:10px;width:190px;height:76px;color:#101827;font:650 21px system-ui}
+.provider-strip li{box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:10px;width:185px;height:76px;color:inherit;font:650 21px system-ui}
 .provider-strip img{max-width:145px;max-height:38px;object-fit:contain}
+.provider-strip img[src="/providers/ploi-dark.png"]{max-width:174px;max-height:62px;filter:brightness(1.7) saturate(.7)}
+:root:not([data-theme=dark]) .provider-strip [data-logo=dark],
+[data-theme=dark] .provider-strip [data-logo=light],
 .provider-strip ul[aria-hidden]{display:none}
 @keyframes providers-scroll{to{transform:translateX(-100%)}}
 @media screen and (prefers-reduced-motion:no-preference){
