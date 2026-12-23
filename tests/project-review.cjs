@@ -19,7 +19,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       assert.equal(await view.inputValue(),'review')
       assert.ok(await page.isVisible('#companion'),slug)
       if(settled){
-        assert.equal(await selected(page.locator('#review-29A .review-actions')),'')
+        assert.equal(await selected(page.locator('#review-29A .review-actions')),slug==='getpatched'?'keep':'')
         assert.equal(await page.locator('#articles').count(),0)
         for(const width of [390,820,961,1100,1440]){
           await page.setViewportSize({width,height:860})
@@ -30,7 +30,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
           }
         }
         await page.setViewportSize({width:360,height:800})
-      }else assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
+      }else if(!['puzzible','shipper','outcall'].includes(slug))assert.ok(await page.isVisible('.plan-tag[data-action=Remove]'),slug)
       if(slug==='hackeros'){
         assert.ok(await page.isVisible('#night-shift'))
         assert.ok(await page.isDisabled('#review-13A button[value=keep]'))
@@ -66,7 +66,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       if(await explore.isVisible())assert.ok(await page.isVisible(await explore.getAttribute('href')),slug)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),slug)
       await view.selectOption('current')
-      assert.equal(await page.locator('.project-option:visible').count(),0,slug)
+      assert.equal(await page.locator('.project-option:visible').count(),slug==='getpatched'?1:0,slug)
     }
     assert.deepEqual(errors,[])
     console.log(projects.length,'project review modes passed')

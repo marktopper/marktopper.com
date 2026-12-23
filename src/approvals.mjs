@@ -12,13 +12,23 @@ import {homeSections} from './placements.mjs'
 import MarkdownIt from 'markdown-it'
 
 const approvedSections={
+  P04:['07A','08F','35A'],
+  P12:['07A','22A','24A','26A','15A','23A','25A','09E','29A-reopened','09N'],
+  P22:['09N'],
+  P34:['15A'],
+  P06:['07A'],
+  P07:['prose-8d66af0636b0-1','35A'],
+  P09:['07A'],
+  P298:['07A','prose-f1e344b2400c-1','35A'],
+  P307:['07A','prose-7beded852cf5-1'],
   P01:['01F','02E','12A','04A','05D','06D'],
   P60:['07A','prose-232b8486d16b-1','prose-1465a25cc98a-1','prose-3b80ae5c4936-1','prose-d45753996948-1','33A','34A']
 }
 
 // Compose accepted article links after identifying the original prose groups.
 function publishArticleLinks(main,list,additions){
-  const prose=children(children(main)[0]).find(n=>has(n,'prose'))
+  const reader=children(main).find(n=>has(n,'reader'))
+  const prose=children(reader||main).find(n=>has(n,'prose'))||main
   const blocks=children(prose)
   const next=list.find(item=>item.identity==='prose-a66d8719e16c-1')
   if(next){
@@ -52,7 +62,7 @@ const text=n=>n.value??n.childNodes.map(text).join('')
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14A',writing:'05D',contact:'06D'}
 const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',explore:'All projects',type:'Writing introduction'}
-const sectionNames={stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
+const sectionNames={providers:'Supported providers',companion:'Related project',stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
 const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}
 const cross={
   '/projects/':['/open-source/','Explore individual packages alongside the larger projects.'],
@@ -199,17 +209,21 @@ export function buildApprovals(){
         const id=attr(children(option.content)[0],'id')
         const item={id,key:attr(option,'data-number'),added:true,reason:attr(option,'data-reason'),name:labels[id]}
         // Reopened proposals must ignore decisions saved before their removal.
-        if(item.key==='29A'&&['P03','P12'].includes(code))item.identity='29A-reopened'
+        if(item.key==='29A'&&code==='P03')item.identity='29A-reopened'
         list.push(item)
       }
       if(html.includes('class="prose project-extras"'))list.push({key:'09R',name:'Resources',selector:'.project-extras'})
       list.push({key:'09N',name:'Next project',selector:'.prose > .next'})
+      for(const item of list){
+        if(code==='P12'&&item.key==='29A')item.identity='29A-reopened'
+        if(approvedSections[code]?.includes(item.identity||item.key))item.approved=true
+      }
       html=html.replace('<script defer src="/project-review.js"></script>','')
     }else{
       const data=sections(main,path,posts,pages)
       list.push(...data.list)
       for(const item of list)if(approvedSections[code]?.includes(item.identity||item.key))item.approved=true
-      if(code==='P60'){
+      if(code==='P60'||list.some(item=>item.added&&item.approved)){
         publishArticleLinks(main,list,data.additions)
         html=html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>serializeOuter(main))
       }

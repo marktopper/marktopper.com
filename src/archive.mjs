@@ -456,13 +456,14 @@ export function archiveExamples(shell){
   }
   docs['guide-stage']=frame(casePage({p:project('ai-mastery'),articles,date,route,esc,item:examples['ai-mastery'],
     back:'',next:'',details:'',caption:captions['ai-mastery']},['screens-b']),{caseStudy:true,footer:false})
-  for(const sample of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros','pricehunter','avatar-dots-to','sir','shipper','puzzible','hackeros-play','hack-it']){
-    const slug=sample==='hackeros-play'?'hackeros':sample
-    const originalFilm=['laravel-voyager','hackeros'].includes(sample)
+  for(const sample of ['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros','pricehunter','avatar-dots-to','sir','shipper','puzzible','hackeros-play','hack-it','hackertxt','hackeros-current','shipper-current','eupry-compliance-platform-current','hack-it-current']){
+    const clip=sample==='hackeros-play'?'hackeros-original':sample==='shipper'?'shipper-original':undefined
+    const slug=sample==='hackeros-play'?'hackeros':sample.replace(/-current$/,'')
+    const originalFilm=['laravel-voyager','hackeros','eupry-compliance-platform','hack-it'].includes(sample)
     const p=project(slug)
-    const body=casePage({p,originalFilm,articles,date,route,esc,item:examples[slug],back:'',next:'',
+    const body=casePage({p,clip,originalFilm,articles,date,route,esc,item:examples[slug],back:'',next:'',
       code:codes[route('projects',p)],caption:captions[slug],details:projectBody(p)},
-      ['hero',...(slug==='getpatched'?['releases','feed','terminal','distribution','coverage','gates']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
+      ['hero',...(sample==='shipper-current'?['providers']:[]),...(slug==='getpatched'?['releases','feed','terminal','distribution','coverage','gates']:[]),'role','screens','screens-b','screens-c','systems','journey','files','details','articles'])
     docs['case-'+sample]=frame(body,{caseStudy:true,footer:false})
   }
   const stackExample=content=>frame('<article class="reader cph-reader">'+content+'</article>',{caseStudy:true,footer:false})

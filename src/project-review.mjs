@@ -68,6 +68,8 @@ export function reviewTemplate({p,story,esc,code,links}){
   const {cuts,additions}=proposal(p.slug,story?.media||[],esc)
   const items=links.map(([,id,key])=>[id,key,cuts[id]||''])
   const plan=JSON.stringify(items)
+  const anchor=id=>links.some(([,target])=>target===id||id==='reading')?id:id==='articles'?'reading':'role'
+  const proposed=additions.filter(a=>!links.some(([,id])=>id===a.id))
   return `<template id="project-plan" data-plan="${esc(plan)}">
     <div class="plan-bar"><b>${code} · Section review</b>
       <label>View <select aria-label="Project view"><option value="review">Review</option><option value="proposed">Proposed</option><option value="current">Current</option></select></label>
@@ -75,6 +77,6 @@ export function reviewTemplate({p,story,esc,code,links}){
       <details><summary>Jump to project</summary><div>${projects.map(project=>`<a href="/projects/${project.slug}/">${esc(project.title)}</a>`).join('')}</div></details>
       <textarea hidden readonly aria-label="Project feedback"></textarea>
     </div>
-    ${additions.map(a=>`<template data-after="${a.after}" data-number="${a.code}" data-reason="${esc(a.reason)}">${previewSection(a)}</template>`).join('')}
+    ${proposed.map(a=>`<template data-after="${anchor(a.after)}" data-number="${a.code}" data-reason="${esc(a.reason)}">${previewSection(a)}</template>`).join('')}
   </template><script defer src="/project-review.js"></script>`
 }

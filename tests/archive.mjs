@@ -62,6 +62,7 @@ test('source collections each have an index and unique local detail pages',()=>{
     }
   }
   assert.ok(read('dist/projects/index.html').includes(json('archive').slug))
+  assert.doesNotMatch(read('dist/open-source/index.html'),/fistlab|fist\//i)
   for(const group of Object.values(json('packages')).flat()){
     for(const [pkg] of group.entries)assert.ok(read('dist/open-source/index.html').includes(pkg))
   }
@@ -154,8 +155,8 @@ test('every project uses the complete case study, with airport-specific footage 
     if(patched){
       assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles)"|class="cph-tour"/)
       const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
-      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36C','23A','25A','09E'])
-      assert.deepEqual(data.list.filter(i=>!i.id||i.added).map(i=>i.key),['29A','09R','09N'])
+      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36C','23A','25A','09E','29A'])
+      assert.deepEqual(data.list.filter(i=>!i.id||i.added).map(i=>i.key),['09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
       for(const id of ['screens','screens-b','screens-c','journey','role','gates'])assert.ok(example.includes('id="'+id+'"'))
@@ -164,7 +165,13 @@ test('every project uses the complete case study, with airport-specific footage 
     const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e']:
       p.slug==='copenhagen-airport'?['heading','role','screens','systems','reading','reading-e']:
       ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
-    for(const id of order){
+    const removed={
+      shipper:['screens','screens-b','screens-c','journey'],
+      outcall:['screens','screens-b','screens-c','journey'],
+      puzzible:['screens-b','screens-c','journey','articles']
+    }[p.slug]||[]
+    for(const id of removed)assert.ok(!body.includes('id="'+id+'"'),path+id)
+    for(const id of order.filter(id=>!removed.includes(id))){
       const token='id="'+id+'"'
       assert.equal(body.split(token).length,2,path+id)
       assert.ok(body.indexOf(token)>last,path+id)
@@ -173,16 +180,16 @@ test('every project uses the complete case study, with airport-specific footage 
     assert.match(body,/class="story-review"/,path)
     const captures=(body.match(/class="capture"/g)||[]).length
     const gallerySizes={'laravel-voyager':4,'ai-mastery':4,sorgen:3,meal4u:3,'sms-frl':3,uptimemonitor:4,hackeros:3}
-    assert.equal(captures,patched?0:p.slug==='copenhagen-airport'?5:10+(gallerySizes[p.slug]||5),path)
+    assert.equal(captures,patched||removed.includes('screens')?0:['copenhagen-airport','puzzible'].includes(p.slug)?5:10+(gallerySizes[p.slug]||5),path)
     assert.equal(body.match(/class="file-note"/g)?.length,4,path)
     assert.doesNotMatch(body,/class="brief-details"|Technical details &amp; milestones|href="#technical"/,path)
     assert.ok(body.includes(md.utils.escapeHtml(p.role)),path)
     if(disclosures[p.slug]){
       const credits=[...body.matchAll(/class="(?:story|film)-credit">([^<]+)/g)]
-      assert.equal(credits.length,body.includes('class="film-credit"')?5:4,path)
+      assert.equal(credits.length,p.slug==='puzzible'?2:body.includes('class="film-credit"')?5:4,path)
       assert.ok(credits.every(match=>match[1].includes(disclosures[p.slug])),path)
     }
-    if(['hackeros','shipper','sir','avatar-dots-to'].includes(p.slug)){
+    if(['hackeros','shipper','sir','avatar-dots-to','eupry-compliance-platform','hackertxt','hack-it'].includes(p.slug)){
       assert.match(body,/<video src="\/films\/.+?\.mp4" preload="none"/)
       assert.match(body,/src="\/recording-film.js"/)
     }
@@ -273,11 +280,14 @@ test('each project has a numbered review and a distinct related project',()=>{
     assert.ok(title&&why&&other!==slug&&plans[other],slug)
     const page=read('dist/projects/'+slug+'/index.html')
     const template=page.split('<template id="project-plan"')[1].split('</main>')[0]
-    if(slug==='copenhagen-airport'||slug==='getpatched'){
+    if(slug==='copenhagen-airport'){
       assert.ok(template.includes('data-after="reading" data-number="29A"'))
     }
     assert.ok(template.includes('href="/projects/'+other+'/"'),slug)
-    assert.ok(template.includes('data-number="29A"'),slug)
+    if(slug==='getpatched'){
+      assert.ok(template.includes('id="companion"'))
+      assert.ok(!template.includes('data-number="29A"'))
+    }else assert.ok(template.includes('data-number="29A"'),slug)
     assert.doesNotMatch(template,/undefined|<div class="still-grid"><\/div>/)
     for(const [,after] of template.matchAll(/data-after="([^"]+)"/g))assert.ok(page.includes('id="'+after+'"'),slug)
   }

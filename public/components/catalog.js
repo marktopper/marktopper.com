@@ -111,7 +111,12 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['CS07','avatar-dots-to','Avatar studio','Compare hairstyles, outfit and background in the recording.'],
     ['CS08','sir','Sir guided tour','Follow release notes from request to draft.'],
     ['CS09','shipper','Shipper deployment','Trace the YAML values through the simulated terminal.'],
+    ['CS13','hackertxt','HackerTXT policy','Play the film and compare the two policy readers.'],
     ['CS12','hack-it','Hack IT operator console','Open the machine browser concept in the walkthrough to see the full design.'],
+    ['CS16','eupry-compliance-platform-current','Eupry monitoring','Play the sample temperature trace and jump to the dashboard.'],
+    ['CS15','shipper-current','Shipper configuration','Follow the four highlighted settings from shipper.yml into the plan.'],
+    ['CS14','hackeros-current','HackerOS gameplay','Watch the Lost and found case and jump to the report.'],
+    ['CS17','hack-it-current','Hack IT film','Play the animated machine browser concept.'],
     ['CS10','puzzible','Original film','Open the original Puzzible video on YouTube.'],
     ['CS04','getpatched','GetPatched film','Watch the backport and simulated server install or select a topic in the centered Project breakdown orbit. The backport illustration, walkthroughs, Patch → Package summary and quality gates remain in this library example.'],
     ['CS03','applicator-dev','Work in progress','Check the open questions and reading placeholder on a project awaiting material.']
@@ -129,6 +134,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     add('Case studies',code+' 36A','Project stack',name+' · 02 Paper',sample,'#stack',hint,{stack:'02'})
     add('Case studies',code+' 36B','Project stack',name+' · 01 Vinyl',sample,'#stack',hint,{stack:'01'})
   }
+  add('Case studies','P16 37A','Shipper CLI','Supported providers','case-shipper-current','#providers','Pause or resume the moving provider logos. Reduced motion displays a static list.')
   add('Case studies','P12 22A','GetPatched','Release overview','case-getpatched','#releases','Scroll to the totals to see the release, package and CVE counts rise.')
   add('Case studies','P12 23A','GetPatched','Distribution breakdown','case-getpatched','#distribution','Scroll down to grow each distribution bar and count its releases.')
   for(const [code,id,title,hint] of [

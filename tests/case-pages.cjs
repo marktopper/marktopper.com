@@ -12,7 +12,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
   page.on('pageerror',err=>errors.push(err.message))
   page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
   const libraryCases=['laravel-voyager','eupry-compliance-platform','applicator-dev','getpatched','hackeros']
-  const samples=[...libraryCases,'avatar-dots-to','sir','shipper','puzzible','rema-1000-med-vigo-online-shop','letterstack-app']
+  const samples=[...libraryCases,'avatar-dots-to','sir','shipper','hackertxt','hack-it','outcall','puzzible','rema-1000-med-vigo-online-shop','letterstack-app']
   const all=!process.argv[2]&&[320,1280].includes(width)
   let count=0
   for(const {slug} of projects){
@@ -21,21 +21,35 @@ async function verify(browser,width,colorScheme,reducedMotion){
     const path='/projects/'+slug+'/'
     await page.goto(base+path,{waitUntil:'domcontentloaded'})
     const patched=slug==='getpatched'
-    await page.waitForSelector(patched?'html.ready #releases':'html.ready .cph-tour.enhanced',{state:'attached'})
+    const tours=patched||['shipper','outcall'].includes(slug)?0:['copenhagen-airport','puzzible'].includes(slug)?1:3
+    await page.waitForSelector(tours?'html.ready .cph-tour.enhanced':'html.ready #systems',{state:'attached'})
     assert.equal(await page.getAttribute('.cph-reader','data-project-sections'),codes[path])
-    assert.equal(await page.locator('.enhanced.cph-tour').count(),patched?0:slug==='copenhagen-airport'?1:3)
+    assert.equal(await page.locator('.enhanced.cph-tour').count(),tours)
     const result=await page.evaluate(()=>{
       const broken=[...document.querySelectorAll('img')].filter(el=>el.complete&&!el.naturalWidth)
       const over=[...document.querySelectorAll('.case-stages strong,.case-badges span,.case-tiles button,h1,.cph-deck h3,.file-note,.tour-controls')].filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3)
       return [document.documentElement.scrollWidth-innerWidth,broken.map(img=>img.src),over.map(el=>el.textContent.slice(0,40))]
     })
     if(result[0]||result[1].length||result[2].length)errors.push([slug,result])
+    if(slug==='shipper'){
+      const logos=page.locator('#providers ul:first-child img:visible')
+      assert.equal(await logos.count(),7)
+      assert.equal(await logos.evaluateAll(images=>images.filter(i=>i.dataset.logo===document.documentElement.dataset.theme).length),3)
+      assert.equal(await page.locator('#providers>div').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)')
+      const pause=page.locator('#providers button')
+      assert.equal(await pause.isVisible(),reducedMotion!=='reduce')
+      if(reducedMotion!=='reduce'){
+        await pause.click()
+        assert.equal(await page.locator('#providers ul').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused')
+        await pause.click()
+      }
+    }
     if(!samples.includes(slug))continue
     assert.equal(await page.locator('.hero-product').evaluate(el=>getComputedStyle(el).overflow),'visible')
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),patched?8:9)
+    assert.equal(await page.locator('.story-review a').count(),({getpatched:10,shipper:7,puzzible:6,outcall:6})[slug]||10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const centered=()=>page.evaluate(()=>{
       const center=selector=>{
@@ -45,7 +59,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
       return ['.case-tiles','.case-caption'].every(selector=>Math.abs(center(selector)-center('.cph-reader'))<1)
     })
     assert.ok(await centered(),slug+' orbit center with mixer open')
-    const target=patched?'#distribution':'#screens-b'
+    const target=patched?'#distribution':tours===1?'#screens':tours?'#screens-b':'#systems'
     await page.locator(`.story-review a[href="${target}"]`).click()
     for(const action of ['#picks','#copy']){
       await page.click(action)
@@ -105,7 +119,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
       await page.waitForSelector('.cph-reel[data-closed=yes]',{state:'attached'})
       await page.waitForSelector('.watch:focus')
     }
-    for(const id of patched?[]:['#screens','#screens-b','#screens-c']){
+    for(const id of ['#screens','#screens-b','#screens-c'].slice(0,tours)){
       const loc=page.locator(id)
       const selected=()=>loc.locator('.tour-dots button[aria-current=true]').getAttribute('aria-label')
       const first=await selected()
@@ -123,7 +137,7 @@ async function verify(browser,width,colorScheme,reducedMotion){
     await page.locator('.file-nav button').last().click()
     assert.equal(await page.locator('.file-nav span').textContent(),'02 / 04')
     assert.equal(await page.locator('.brief-details').count(),0)
-    assert.equal(await page.locator('#articles a').count(),patched?0:slug==='applicator-dev'?1:3)
+    assert.equal(await page.locator('#articles a').count(),patched||slug==='puzzible'?0:slug==='applicator-dev'?1:3)
     if(patched){
       const choice=page.locator('#coverage select')
       await choice.selectOption({index:1})

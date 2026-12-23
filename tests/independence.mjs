@@ -75,7 +75,13 @@ test('removing public placements leaves every library example unchanged',t=>{
   assert.doesNotMatch(airport,/class="reel-hero"/)
   assert.match(read(examples+'/case-laravel-voyager.html'),/class="cph-reel"/)
   assert.match(read(examples+'/case-hackeros.html'),/data-hackeros-film/)
-  assert.match(read(examples+'/case-hackeros-play.html'),/hackeros\.mp4/)
+  assert.match(read(examples+'/case-hackeros-play.html'),/hackeros-original\.mp4/)
+  assert.match(read(examples+'/case-shipper.html'),/shipper-original\.mp4/)
+  for(const slug of ['hackeros','shipper','eupry-compliance-platform','hack-it']){
+    const sample=read(examples+'/case-'+slug+'-current.html')
+    assert.ok(sample.includes('/films/'+slug.split('-compliance')[0]+'.mp4'))
+    if(slug==='shipper')assert.match(sample,/id="providers"/)
+  }
   const film=read(examples+'/airport-film.html')
   assert.match(film,/class="reel-hero"/)
   for(const key of 'bcdefghijk')assert.ok(film.includes('<template data-cut="'+key+'">'))

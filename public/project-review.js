@@ -138,7 +138,7 @@
     for(const a of root.querySelectorAll('.story-review a'))a.hidden=hidden.has(a.hash.slice(1))
     if(jump&&original?.startsWith('#')){
       const first=records.filter(r=>r.target.id&&r.target.id!=='heading'&&!hidden.has(r.target.id))
-      const next=first.find(r=>r.target.id.startsWith('screens')||r.target.id==='still'||r.target.id==='releases')||first[0]
+      const next=first.find(r=>r.target.id.startsWith('screens')||r.target.id==='still'||r.target.id==='releases'||r.target.id==='providers'||r.target.id==='systems')||first[0]
       jump.hidden=preview&&!next
       jump.setAttribute('href',preview&&next?'#'+next.target.id:original)
     }
