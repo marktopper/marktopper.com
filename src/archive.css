@@ -15,7 +15,6 @@
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}
 .crop{border-radius:12px;overflow:hidden;background:var(--tint);margin-bottom:18px}
 .panorama{display:block;width:100%;height:auto}
-.crop img{height:auto;aspect-ratio:2.08;object-fit:cover}
 .cards .mono,.reader>.mono{color:var(--blue);text-transform:uppercase;letter-spacing:.07em}
 .cards h2,.legacy h2{margin:8px 0 10px;font-size:clamp(24px,2.1vw,36px);line-height:1.13;letter-spacing:-.045em;overflow-wrap:anywhere}
 .cards p{color:var(--muted);line-height:1.45}
@@ -65,8 +64,8 @@
 }
 @media(prefers-reduced-motion:no-preference){
 .mast>.revealed,.reader>h1.revealed{animation:lift .48s var(--ease)}
-.crop img,.line span:last-child{transition:transform .55s var(--ease)}
-.entry:is(:hover,:focus-visible) .crop img{transform:scale(1.055)}
+.crop,.line span:last-child{transition:transform .55s var(--ease)}
+.entry:is(:hover,:focus-visible) .crop{transform:translateY(-3px)}
 .line:hover span:last-child{transform:translateX(4px)}
 }
 @media print{
@@ -113,7 +112,6 @@
 #main[data-layout=e] :is(.line,.package){display:flex;flex-direction:column;gap:7px;align-items:flex-start}
 #main[data-layout=e] .line span:last-child{display:none}
 #main[data-layout=e] .cards{grid-template-columns:1fr}
-#main[data-layout=e] .crop img{aspect-ratio:auto}
 #main[data-layout=e]>.prose{margin-inline:auto;font-size:clamp(19px,1.8vw,26px)}
 #main[data-layout=b] .reader .prose{font:clamp(19px,1.7vw,23px)/1.65 Georgia,serif;letter-spacing:0}
 #main[data-layout=c] .reader .prose{max-width:54ch;margin:auto}
@@ -157,10 +155,10 @@
 }
 .reader:has(.role-project)>.mono{text-wrap:balance}
 .role-art{overflow:hidden;border-radius:9px}
-.prose .role-project img{margin:0;aspect-ratio:2.08;object-fit:cover;border-radius:0}
+.prose .role-project img{margin:0;width:100%;height:auto;border-radius:0}
 @media(prefers-reduced-motion:no-preference){
-  .role-project img{transition:transform .55s var(--ease)}
-  .role-project:is(:hover,:focus-visible) img{transform:scale(1.055)}
+  .role-project .role-art{transition:transform .55s var(--ease)}
+  .role-project:is(:hover,:focus-visible) .role-art{transform:translateY(-3px)}
 }
 .role-project small{display:block;color:var(--muted);font-size:max(15px,.73em);line-height:1.4;font-weight:400;letter-spacing:-.01em;margin-top:5px}
 .prose .role-project:is(:hover,:focus-visible),.role-project .arrow{color:var(--blue)}
@@ -168,7 +166,6 @@
 @media(max-width:540px){
   .prose a.role-project{grid-template-columns:1fr auto;font-size:1.12em}
   .role-art{grid-column:1/-1}
-  .prose .role-project img{aspect-ratio:1024/376}
 }
 
 /* AR21 · Each portrait and its description share a single product link. */

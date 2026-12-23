@@ -201,7 +201,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   add('Project lists','P04 08J-P','Collection','Mosaic then pairs','archive-project-paired','#heading',
     'Scroll past Vulns.cc to see paired previews with icons from the project catalog. Hover or focus a card to expand it.')
   add('Project lists','P04 08J+08A','Collection','Mosaic + Classic','archive-project-directory','#heading',
-    '07A leads into six Mosaic previews and a Classic grid. Search across both groups or reset to see all examples.')
+    '07A leads into six Mosaic previews and a Classic grid. Resize the Classic grid to check that each illustration stays fully visible.')
   projectStyles.forEach((style,index)=>{
     const letter=key(index+5)
     add('Project lists','P04 08'+letter.toUpperCase(),'Collection',style,'archive-projects','#catalog',

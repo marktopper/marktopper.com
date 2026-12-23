@@ -26,6 +26,8 @@ Add new projects to `content/projects.json` and short list captions to `content/
 
 The original vector drawings in `scripts/cover-art.mjs` extend the homepage Studio illustration. Keep the main subject legible in a centered square crop. Each project and achievement slug has its own composition. Screenshots, certificates and documentary images stay separate.
 
+Keep archive and employer cards at the natural image ratio. Fixed frames should contain the entire still image. Run `node tests/image-fit.cjs` against the local preview to check all indexed pages at seven widths.
+
 To publish a new drawing, add its slug and artwork, assign the next unused PR or AC reference in `content/cover-codes.json`, then run `node scripts/render-covers.cjs` using the Chrome and Playwright setup below. Keep each code tied to its slug across reorders and never reuse retired codes. Commit the 1536 × 564 WebP exports under `public/panoramas/`. The normal build copies these files without requiring Chrome. Rebuild and check AR20, the archive grids, detail pages and social previews. Check Dots.to on the homepage, the Explorer tiles and P03 12A–F when their artwork changes.
 
 ## Deployment

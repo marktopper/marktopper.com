@@ -36,7 +36,8 @@
 .work-previews .preview-scroll{translate:0 calc(-1 * var(--preview-limit, 0px) * var(--page))}
 .preview-scroll>img{display:block;width:100%;height:auto}
 .preview-scroll.still{height:100%;translate:none}
-.preview-scroll.still>img{height:100%;object-fit:cover}
+.preview-scroll.still>img{height:100%;object-fit:contain}
+[data-theme=dark] .preview-window:has(.still){background:var(--deep)}
 .work-preview{--frame-height:52.36cqw}
 .window-phones{display:flex;gap:2.25%;background:linear-gradient(155deg,#1d366a,#0b1633);padding:4% 3.5%}
 .window-phones img{display:block;flex:1;min-width:0;height:auto;border-radius:2cqw;box-shadow:0 2cqw 4cqw #07112d66}
