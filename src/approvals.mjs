@@ -1,3 +1,4 @@
+import rejectedIcons from '../content/rejected-icons.json' with {type:'json'}
 import rejectedFilms from '../content/rejected-films.json' with {type:'json'}
 import artwork from '../content/artwork-sources.json' with {type:'json'}
 import approvedMedia from '../content/approved-media.json' with {type:'json'}
@@ -16,12 +17,29 @@ const approvedSections={
   P12:['07A','22A','24A','26A','15A','23A','25A','09E','29A-reopened','09N'],
   P22:['09N'],
   P34:['15A'],
-  P06:['07A'],
+  P06:['07A','08A','35A'],
   P07:['prose-8d66af0636b0-1','35A'],
   P09:['07A'],
   P298:['07A','prose-f1e344b2400c-1','35A'],
   P307:['07A','prose-7beded852cf5-1'],
-  P01:['01F','02E','12A','04A','05D','06D'],
+  P01:['01F','02E','12A','04A','05D','06D','03G'],
+  P16:['07A','37A'],
+  P05:['08F'],
+  P282:['07A','prose-ac1414ffcfd0-1','prose-b732129f4bab-1','35A'],
+  P283:['07A','prose-3d40c14207a3-1','prose-24b1482e7996-1','35A'],
+  P284:['07A','prose-3fdbc87eeef2-1','prose-ee5be28a96e5-1','35A'],
+  P285:['07A','prose-0d0c6410eab5-1','prose-2bb7ae67b798-1','35A'],
+  P286:['07A','prose-781458cf1689-1','prose-9fa603328039-1','35A'],
+  P287:['07A','prose-ec8d47e28c49-1','prose-7c5d8f3c55ac-1','35A'],
+  P288:['07A','prose-de192455ebae-1','prose-7725a44a923a-1','35A'],
+  P289:['07A','prose-01eb926ea92a-1','prose-6bebc67f6714-1','35A'],
+  P290:['07A','prose-72cc14ca4785-1','prose-56c55c5914e4-1','35A'],
+  P291:['07A','prose-522bb32de9e9-1','prose-2492ad4d82fc-1','35A'],
+  P292:['07A','prose-14f79c8ea09b-1','prose-b036af3207ce-1','35A'],
+  P293:['07A','prose-01efe9f89549-1','prose-c2a069b11dda-1','35A'],
+  P294:['07A','prose-d41f5bb06856-1','prose-7725a44a923a-1','35A'],
+  P295:['07A','prose-6277e4a8399d-1','prose-a0b8c4838c14-1','35A'],
+  P296:['07A','prose-148cf63b9a56-1','prose-66fffbab4532-1','35A'],
   P60:['07A','prose-232b8486d16b-1','prose-1465a25cc98a-1','prose-3b80ae5c4936-1','prose-d45753996948-1','33A','34A']
 }
 
@@ -236,6 +254,7 @@ export function buildApprovals(){
       if(url.startsWith('/film-stills/')||!existsSync('dist'+url))return
       if(!assets.has(url))assets.set(url,{url,kind:icons.has(url)?'icon':'image',hash:hash(readFileSync('dist'+url))})
       if(approvedMedia[url]===assets.get(url).hash)assets.get(url).approved=true
+      if(rejectedIcons[url]===assets.get(url).hash)assets.get(url).defaultChoice='replace'
       if(artwork[url])assets.get(url).artwork=artwork[url]
       const entry=iconSources.get(url)
       if(entry)Object.assign(assets.get(url),{origin:entry.kind,verified:!!entry.verified})
