@@ -164,11 +164,12 @@ test('every project uses the complete case study, with airport-specific footage 
     let last=-1
     const order=patched?['heading','releases','feed','terminal','systems','distribution','coverage','reading','reading-e']:
       p.slug==='copenhagen-airport'?['heading','role','screens','systems','reading','reading-e']:
-      ['heading','role','screens','screens-b','screens-c','systems','journey','reading','reading-e','articles']
+      ['heading','role','screens','screens-b','screens-c','systems','reading','reading-e','articles']
+    if(p.slug!=='copenhagen-airport')assert.doesNotMatch(body,/id="journey"|href="#journey"|review-11B/,path)
     const removed={
-      shipper:['screens','screens-b','screens-c','journey'],
-      outcall:['screens','screens-b','screens-c','journey'],
-      puzzible:['screens-b','screens-c','journey','articles']
+      shipper:['screens','screens-b','screens-c'],
+      outcall:['screens','screens-b','screens-c'],
+      puzzible:['screens-b','screens-c','articles']
     }[p.slug]||[]
     for(const id of removed)assert.ok(!body.includes('id="'+id+'"'),path+id)
     for(const id of order.filter(id=>!removed.includes(id))){
