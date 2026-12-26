@@ -42,7 +42,7 @@
 .project-option img{display:block;width:100%;border-radius:14px;margin-bottom:12px}
 .still-grid img{max-height:58vh;object-fit:contain;background:#090e18}
 .companion-link{align-items:center}
-.companion-link img{margin:0;aspect-ratio:1.8;object-fit:cover}
+.companion-link img{margin:0;width:100%;height:auto;object-fit:contain}
 .review-complete body>aside,.review-complete .story-review,.review-complete .case-code,.plan-bar[hidden],.plan-tag[hidden],.asset-review[hidden]{display:none!important}
 .plan-bar,.plan-tag,.asset-review,.project-option{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .plan-bar select{max-width:100%}
