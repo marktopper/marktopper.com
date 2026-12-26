@@ -120,5 +120,5 @@ test('the approved article has working navigation without review scripts',()=>{
     assert.ok(main.includes('id="part-'+key+'"'))
   }
   assert.deepEqual(pages.find(p=>p.code==='P01').list.filter(i=>i.approved).map(i=>i.key),
-    ['01F','02E','12A','04A','05D','06D'])
+    ['01F','02E','12A','03G','04A','05D','06D'])
 })

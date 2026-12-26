@@ -52,10 +52,10 @@ async function verify(browser){
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await page.click('#picks')
   const archivePicks=await page.inputValue('#link')
-  for(const key of ['07A','12D','13A','13B','13C','15A','11B','09E','05A']){
+  for(const key of ['07A','12D','13A','13B','13C','15A','09E','05A']){
     assert.ok(archivePicks.includes(code+' '+key),key)
   }
-  assert.doesNotMatch(archivePicks,/P03 /)
+  assert.doesNotMatch(archivePicks,/P03 | 11B/)
   await page.selectOption('#pages','/projects/copenhagen-airport/')
   await page.waitForSelector('html.ready #reading.cph-brief')
   assert.equal(await visible.count(),1)

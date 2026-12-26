@@ -42,7 +42,7 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
     await page.setViewportSize({width:375,height:812})
-    await page.selectOption('#kind','icon')
+    await page.selectOption('#kind','image')
     const start=await card()
     await swipe(28)
     assert.equal(await card(),start)

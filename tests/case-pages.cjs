@@ -44,12 +44,12 @@ async function verify(browser,width,colorScheme,reducedMotion){
         await pause.click()
       }
     }
+    assert.equal(await page.locator('.story-review a').count(),({'copenhagen-airport':6,getpatched:10,shipper:7,puzzible:6,outcall:6})[slug]||9)
     if(!samples.includes(slug))continue
     assert.equal(await page.locator('.hero-product').evaluate(el=>getComputedStyle(el).overflow),'visible')
     assert.ok(await page.isHidden('.launch'))
     await page.goto(base+path+'?edit=1',{waitUntil:'domcontentloaded'})
     assert.ok(await page.isVisible('.story-review'))
-    assert.equal(await page.locator('.story-review a').count(),({getpatched:10,shipper:7,puzzible:6,outcall:6})[slug]||10)
     await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
     const centered=()=>page.evaluate(()=>{
       const center=selector=>{

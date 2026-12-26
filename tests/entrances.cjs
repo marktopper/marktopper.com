@@ -72,8 +72,8 @@ async function verify(browser){
   await started('.app-fan','launch-phones')
 
   // Loading at a fragment must leave skipped reveals available for scrolling up.
-  // Test the public layout. The preview launcher covers the tour button at this scroll offset.
-  await page.goto(base+'/projects/outcall/?edit=0#articles')
+  // The library keeps the full walkthrough and 11B after public placements are removed.
+  await page.goto(base+'/components/examples/case-laravel-voyager.html#articles')
   await started('#articles h2','appear')
   await untouched('.cph-copy h1,.hero-product .handset,.case-stages>div')
   await scroll('.case-journey h2 svg',545)
