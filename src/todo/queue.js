@@ -348,10 +348,13 @@
           const links=node('div','','links')
           links.append(link('Open page →',path+'?review=review'),link('Preview decisions →',path+'?review=proposed'))
           row.append(links)
-          for(const item of [...(page.checks||[]),...list])row.append(decisionLine(page,item))
-          if(assets.length){
+          for(const item of [...(page.checks||[]),...list]){
+            if(status.value!=='open'||todo.includes(item))row.append(decisionLine(page,item))
+          }
+          const visibleAssets=status.value==='open'?assets.filter(item=>todo.includes(item)):assets
+          if(visibleAssets.length){
             const grid=node('div','','asset-grid')
-            for(const item of assets)grid.append(tile(page,item,refresh))
+            for(const item of visibleAssets)grid.append(tile(page,item,refresh))
             row.append(grid)
           }
           const related=variants.filter(v=>{
@@ -435,11 +438,11 @@
     for(const el of [search,status,family,filter])el.oninput=()=>{resetRound();refresh()}
     function route(){
       const code=location.hash.slice(1)
-      const pageLink=pages.some(p=>p.code===code)
+      const pageLink=pages.find(p=>p.code===code)
       if(pageLink)expanded.add(code)
       tab=demo||code==='swipe'?'Swipe':code==='films'?'Films':code==='decisions'?'Decisions':'Pages'
       filter.value=family.value=search.value=''
-      status.value=pageLink?'all':'open'
+      status.value=pageLink&&!pending(pageLink).length?'done':'open'
       resetRound()
       refresh()
       if(pageLink)document.getElementById(code)?.scrollIntoView()

@@ -17,10 +17,10 @@ const directoryMedia=new Map([
   ['testparity',sample('testparity')],
   ['vulns-cc',sample('vulns-cc')],
   ['dots-to',image('/panoramas/dots-to.webp',1536,564)],
-  ['brawl-dots-to',image('/previews/brawl.svg',1280,832)],
+  ['brawl-dots-to',image('/previews/brawl.webp',1280,832)],
   ['mathphp',sample('mathphp')],
-  ['autoagents',screen('autoagents',2476)],
-  ['autoskills',screen('autoskills',2356)]
+  ['autoagents',screen('autoagents',2500)],
+  ['autoskills',screen('autoskills',2303)]
 ])
 const selectedWork=[
   ['outcall','Outcall','Agent infrastructure','Choose which files and network destinations a coding agent can reach.',screen('outcall',3110)],

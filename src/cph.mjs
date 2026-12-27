@@ -61,7 +61,7 @@ export function casePage(props,ids){
   const scenes=filmStories[p.slug]
   const player=()=>scenes?`<p class="sr" id="film-description">An 18-second silent film. ${filmTitle}. ${esc(scenes.slice(1).join('. '))}.</p>
     <div class="reel-player">
-      <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.svg':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
+      <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.webp':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
       ${controls}
     </div>`:film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched backports a fix, rebuilds and tests the package, then publishes a signed release. A simulated Ubuntu server refreshes APT, checks the candidate and upgrades libgit2.'}</p>
     <div class="reel-player">
