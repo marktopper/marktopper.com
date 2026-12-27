@@ -32,6 +32,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [id,hint] of Object.entries(homeHints)){
     variants(sections.findIndex(s=>s[0]===id),'Home','P01 ','home-'+id,hint)
   }
+  add('Home','P01 14B','Lettering','Gradient mosaic','home-type','#type',
+    'Replay the original animation with gradient tiles behind the tumbling PHP letters.',{writingMosaic:'1'})
 
   add('Home','P01 01G','Introduction','Portrait orbit','home-portrait-hero','#intro',
     'Hover over Diderichsen to lift the letters. Click, tap or press Enter to replay the wave. Pause the shapes beside the portrait.')

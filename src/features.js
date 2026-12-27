@@ -105,6 +105,7 @@
     const picked=find('.picked'), rainbow=find('.spectrum'), heading=find('h2')
     const chrome=[...heading.querySelectorAll('.chrome-type span')]
     const tumbling=find('.tumbling')
+    const showMosaic=new URLSearchParams(location.search).get("writingMosaic")==="1"
     // A repeatable, irregular mosaic of graduated squares.
     const colors=['#ff295b','#ffab26','#534eff','#f449d4','#9addff','#00ceb4','#b67aff','#171234']
     const cells=[]
@@ -115,7 +116,7 @@
         for(let i=0;i<4;i++)cut(x+(i%2)*size/2,y+Math.floor(i/2)*size/2,size/2)
       }else cells.push([x,y,size,Math.floor(random()*8),random()])
     }
-    for(let x=0;x<48;x+=8)for(let y=0;y<40;y+=8)cut(x,y,8)
+    if(showMosaic)for(let x=0;x<48;x+=8)for(let y=0;y<40;y+=8)cut(x,y,8)
     function mosaic(t,w,h){
       const unit=w/48
       for(const [x,y,size,tone,r] of cells){
@@ -151,7 +152,7 @@
         el.style.opacity=x*(1-smooth(t,5.53,5.82)+smooth(t,7.52,8.17))
         el.style.transform=last?'':'translateY('+((1-x)*.8-Math.sin(x*Math.PI)*.34)+'em) rotateX('+((1-x)*80)+'deg)'
       })
-      if(t>5.5&&t<8.4)mosaic(t,w,h)
+      if(showMosaic&&t>5.5&&t<8.4)mosaic(t,w,h)
       tumbling.style.display=t>5.5&&t<8.21?'block':'none'
       if(tumbling.style.display==='block'){
         Array.from(tumbling.children).forEach((el,i)=>{
