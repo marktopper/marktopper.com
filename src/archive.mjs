@@ -274,7 +274,20 @@ export const directoryFooter=`<footer id="directory" data-layout="f">
     <a href="/achievements/">Achievements</a><a href="/career/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
     <a href="/feed.xml">RSS</a><a class="return-top" href="#top">Back to top ↑</a></div>
-    <div class="footer-art" aria-hidden="true"></div>
+    <div class="footer-art" aria-hidden="true">
+      <svg class="harbour-lights" viewBox="0 115 800 152" fill="none">
+        <defs>
+          <linearGradient id="meteor-tail"><stop stop-color="#bceaff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <radialGradient id="mast-light"><stop stop-color="white"/><stop offset=".25" stop-color="#ffd59f"/><stop offset="1" stop-color="#ffac59" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="beacon" cx="616" cy="158" r="5" fill="url(#mast-light)"/>
+        <path class="meteor" d="M385 119l45 12" stroke="url(#meteor-tail)" stroke-linecap="round"/>
+        <g stroke="#c1ecff" stroke-width="1" stroke-linecap="round">
+          <path class="glints" d="M38 245h10m54 7h12m81-6h5m77 12h8m39-11h13m67 9h6m43-11h8m38 12h14m100-8h8m78 7h12m35-10h8"/>
+          <path class="glints late" d="M70 257h9m38-12h6m35 6h13m70 7h10m51-13h6m52 8h13m65-6h7m66 5h8m65-8h11m52 15h15m84-9h9"/>
+        </g>
+      </svg>
+    </div>
   </footer>`
 
 function archiveFrame(home){

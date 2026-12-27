@@ -167,3 +167,30 @@
   #directory[data-layout=i] .more a:is(:hover,:focus-visible)::after{translate:2px -2px}
   #directory[data-layout=j]:has(a:is(:hover,:focus-visible)) .footer-art{rotate:8deg}
 }
+
+.harbour-lights{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  #directory[data-layout=f] .footer-art{position:relative;overflow:hidden}
+  #directory[data-layout=f] .harbour-lights{
+    display:block;position:absolute;bottom:0;left:0;width:100%;height:auto;max-width:none;pointer-events:none
+  }
+  /* Match the mobile crop of the underlying harbour photograph. */
+  @media(max-width:800px){
+    #directory[data-layout=f] .harbour-lights{width:160%;left:-45.6%}
+  }
+  .harbour-lights .glints{animation:quay-glint 3.8s ease-in-out infinite alternate}
+  .harbour-lights .late{animation-duration:2.9s;animation-delay:-2.3s}
+  .harbour-lights .beacon{animation:mast-pulse 4s ease-in-out infinite}
+  .harbour-lights .meteor{animation:harbour-star 12s linear infinite;opacity:0}
+}
+@keyframes quay-glint{
+  from{opacity:.08;transform:translate(-3px,-1px)}
+  55%{opacity:.74}
+  to{opacity:.15;transform:translate(4px,1px)}
+}
+@keyframes mast-pulse{0%,40%,100%{opacity:.1}18%{opacity:1}}
+@keyframes harbour-star{
+  0%,10%{opacity:0;transform:translate(-45px,-12px)}
+  14%{opacity:.95}
+  21%,100%{opacity:0;transform:translate(100px,27px)}
+}

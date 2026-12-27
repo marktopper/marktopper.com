@@ -44,6 +44,16 @@ async function verify(browser,width,colorScheme){
     assert.ok(await page.isHidden('aside'))
     const art=await page.locator('.footer-art').evaluate(el=>getComputedStyle(el).backgroundImage)
     assert.match(art,/harbour.webp/)
+    if(path==='/'){
+      const lights=page.locator('#directory .harbour-lights')
+      assert.ok(await lights.isHidden())
+      await page.emulateMedia({reducedMotion:'no-preference'})
+      await lights.waitFor({state:'visible'})
+      const names=await lights.evaluate(el=>el.getAnimations({subtree:true}).map(a=>a.animationName))
+      for(const effect of ['mast-pulse','quay-glint','harbour-star'])assert.ok(names.includes(effect))
+      await page.emulateMedia({reducedMotion:'reduce'})
+      await lights.waitFor({state:'hidden'})
+    }
     await checkLinks(page.locator('#directory'),path+' '+width)
     await page.locator('.return-top').click()
     await page.waitForFunction(()=>scrollY===0)
