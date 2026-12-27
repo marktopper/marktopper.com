@@ -4,6 +4,7 @@ export const caseSections=['hero','role','screens','screens-b','screens-c','syst
 
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={
+  fuzetea:['hero','vending',...caseSections.slice(1)],
   shipper:['hero','providers','role','systems','files','stack','articles'],
   outcall:['hero','role','systems','files','stack','articles'],
   puzzible:['hero','role','screens','systems','files','stack'],

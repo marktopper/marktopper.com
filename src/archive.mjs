@@ -1,3 +1,4 @@
+import {teaMachine} from './tea.mjs'
 import {stackBoard,stackText} from './stack.mjs'
 import {suggestion} from './approvals.mjs'
 import {proposal,previewSection} from './project-review.mjs'
@@ -175,6 +176,7 @@ function projectBody(p,omit=[],story){
         links:item.links?.filter(([href])=>href!==primary)}
       if(!item.text&&!item.images?.length&&!item.links?.length&&!item.video&&!item.steps&&!item.table)item=null
     }
+    if(p.slug==='fuzetea')item=null // The vending machine plays the sample clip.
     if(p.slug==='getpatched')item=null // Live release stats replace the dated snapshot.
   }
   const screen=p.image && !['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug)
@@ -430,6 +432,7 @@ export function archiveExamples(shell){
     next:prose(nextLink(articles,0,'blog')),
     certificate:prose(certificate(milestones.find(m=>m.slug==='laravel-certification'))),
     related:prose(related(['/projects/laravel-voyager/','/open-source/'],'Related work')),
+    vending:teaMachine,
     video:sample('fuzetea','video'),
     table:sample('testparity','table'),
     single:sample('eventcloud','images'),

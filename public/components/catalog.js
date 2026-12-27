@@ -175,6 +175,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['10','Navigation','Next post','archive-next','.next','Continue reading from the end of the page.'],
     ['11','Milestone','Certificate','archive-certificate','.prose img[src^="/certificates/"]','Certificate preview with a link to the PDF.'],
     ['12','Links','Related work','archive-related','.related','Follow related resources from a project page.'],
+    ['22','Interactive','Fuze Tea vending machine','archive-vending','#vending','Press the screen or Play. Watch the sample clip to dispense a bottle, then replay.'],
     ['13','Media','Campaign video','archive-video','.prose video','Use the native playback controls to watch the embedded campaign clip.'],
     ['14','Data','Comparison table','archive-table','.prose table','Compare method coverage. Wide tables scroll horizontally on small screens.'],
     ['15','Gallery','Single image','archive-single','.gallery a:only-child','Open the full-size image from a single wide preview.'],

@@ -1,3 +1,4 @@
+import {teaMachine} from './tea.mjs'
 import {stackText} from './stack.mjs'
 import {filmMode} from './recordings.mjs'
 import filmStories from '../content/film-stories.json' with {type:'json'}
@@ -48,7 +49,7 @@ export function casePage(props,ids){
   const tour=layout=>blocks.tour({...(story?story.tour(layout,true):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
-  const reviewLinks=[['hero','heading','07A'],['providers','providers','37A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
+  const reviewLinks=[['hero','heading','07A'],['vending','vending','38A'],['providers','providers','37A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
     ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
     ['journey','journey','11B'],['files','reading-e','09E'],['stack','stack','36C'],['details','technical','21A'],['articles','articles','05A'],['companion','companion','29A']]
   const count=story?story.media.length:airportSteps.length
@@ -90,6 +91,7 @@ export function casePage(props,ids){
         ${controls}
       </div>`
   const parts={
+    vending:()=>teaMachine,
     companion:()=>previewSection(proposal(p.slug,story.media,esc).additions.find(a=>a.id==='companion')),
     providers:providerStrip,
     film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="${filmTitle} product film" aria-describedby="film-description">
