@@ -109,3 +109,9 @@ test('404 fallback works without scripts and all five designs stay out of public
   }
   for(const file of ['sitemap.xml','pages.json','feed.xml'])assert.doesNotMatch(read('dist/'+file),/\/404\.html/)
 })
+
+test('only the original lettering preview enables the gradient mosaic',()=>{
+  const {entries}=library('localhost')
+  const previews=entries.filter(entry=>entry.example==='home-type')
+  assert.deepEqual(Array.from(previews,entry=>entry.params.writingMosaic),[undefined,'1'])
+})

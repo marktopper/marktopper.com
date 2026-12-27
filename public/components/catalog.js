@@ -32,6 +32,8 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   for(const [id,hint] of Object.entries(homeHints)){
     variants(sections.findIndex(s=>s[0]===id),'Home','P01 ','home-'+id,hint)
   }
+  add('Home','P01 14B','Lettering','Gradient mosaic','home-type','#type',
+    'Replay the original animation with gradient tiles behind the tumbling PHP letters.',{writingMosaic:'1'})
 
   add('Home','P01 01G','Introduction','Portrait orbit','home-portrait-hero','#intro',
     'Hover over Diderichsen to lift the letters. Click, tap or press Enter to replay the wave. Pause the shapes beside the portrait.')
@@ -151,7 +153,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   variants(7,archive,'','archive-catalog','P05–P10 use 08A Classic. Compare card spacing here and rows under Archive layouts.')
   variants(8,archive,'','archive-reading','P11, posts, achievements, career chapters and résumé roles use 09A Classic. Compare article typography, line length and reading surface.')
   const footerHints={
-    f:'The shared footer on every page, including Home. Follow the Copenhagen skyline and use Back to top.',
+    f:'The shared footer on every page, including Home. Watch the reflections and mast light, then look for a shooting star. Reduced motion keeps the skyline still.',
     g:'Follow the oversized wordmark home. Compare the two colour schemes.',
     h:'Hover or focus Get in touch to tilt the bicycle stamp.',
     i:'Hover or focus a numbered link to turn the star.',
@@ -175,10 +177,11 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['10','Navigation','Next post','archive-next','.next','Continue reading from the end of the page.'],
     ['11','Milestone','Certificate','archive-certificate','.prose img[src^="/certificates/"]','Certificate preview with a link to the PDF.'],
     ['12','Links','Related work','archive-related','.related','Follow related resources from a project page.'],
+    ['22','Interactive','Fuze Tea vending machine','archive-vending','#vending','Press the screen or Play. Watch the sample clip to dispense a bottle, then replay.'],
     ['13','Media','Campaign video','archive-video','.prose video','Use the native playback controls to watch the embedded campaign clip.'],
     ['14','Data','Comparison table','archive-table','.prose table','Compare method coverage. Wide tables scroll horizontally on small screens.'],
     ['15','Gallery','Single image','archive-single','.gallery a:only-child','Open the full-size image from a single wide preview.'],
-    ['16','Article','Code block','archive-code','.prose pre','Read formatted sample code. Scroll horizontally for long lines.'],
+    ['16','Article','Code block','archive-code','.prose pre','Read syntax-highlighted sample code. Scroll horizontally for long lines.'],
     ['17','Navigation','Archive link','archive-legacy','.legacy','A separate link to older work below the project grid.'],
     ['18','Résumé','Download actions','archive-download','.more','Download the résumé PDF or open the email link.'],
     ['21','Gallery','Ebook covers','archive-guides','.field-guides','Select a cover or title to visit its field guide.'],

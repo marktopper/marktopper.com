@@ -1,14 +1,15 @@
 // Public page composition only. Removing a placement must never retire a component.
 export const homeSections=['intro','about','source','work','explore','experience','type','writing','contact']
-export const caseSections=['hero','role','screens','screens-b','screens-c','systems','stack','files','articles']
+export const caseSections=['hero','role','screens','screens-b','screens-c','systems','files','stack','articles']
 
 // Each project starts with the same set. Use the slug for one-off changes.
 export const projectOverrides={
-  shipper:['hero','providers','role','systems','stack','files','articles'],
-  outcall:['hero','role','systems','stack','files','articles'],
-  puzzible:['hero','role','screens','systems','stack','files'],
-  'copenhagen-airport':['hero','role','screens','systems','stack','files'],
-  getpatched:['hero','releases','feed','terminal','systems','stack','distribution','coverage','files','companion']
+  fuzetea:['hero','vending',...caseSections.slice(1)],
+  shipper:['hero','providers','role','systems','files','stack','articles'],
+  outcall:['hero','role','systems','files','stack','articles'],
+  puzzible:['hero','role','screens','systems','files','stack'],
+  'copenhagen-airport':['hero','role','screens','systems','files','stack'],
+  getpatched:['hero','releases','feed','terminal','systems','distribution','coverage','files','stack','companion']
 }
 
 // Apply Classic to entire archive families, including future entries, and three standalone pages.

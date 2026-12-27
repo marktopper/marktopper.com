@@ -125,13 +125,13 @@
   },
   "autoagents": {
     "kind": "Website",
-    "source": "https://autoagents.dev/autoagents-icon.png",
+    "source": "https://autoagents.dev/",
     "included": true,
     "highlight": null
   },
   "autoskills": {
     "kind": "Website",
-    "source": "https://autoskills.dev/autoskills-icon.png",
+    "source": "https://autoskills.dev/",
     "included": true,
     "highlight": null
   },
@@ -157,7 +157,8 @@
     "kind": "Website",
     "source": "https://vulns.cc/images/vulns-cc.svg",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "format": "svg"
   },
   "mathphp": {
     "kind": "Publisher",
@@ -232,7 +233,8 @@
     "kind": "Website",
     "source": "https://cdn-ilfajgl.nitrocdn.com/nNCZxMDZsEOnKfLRKDmbopuxzCAJLeME/assets/images/optimized/rev-fb3ea29/solarpolaris.dk/wp-content/uploads/2026/07/cropped-favicon-180x180.png",
     "included": true,
-    "highlight": null
+    "highlight": null,
+    "format": "svg"
   },
   "bravefilemanager": {
     "kind": "Concept",
@@ -307,8 +309,8 @@
     "highlight": null
   },
   "brawl-dots-to": {
-    "kind": "Concept",
-    "source": "/project-icons/brawl-dots-to.webp",
+    "kind": "Repository",
+    "source": "https://github.com/marktopper/brawl.dots.to",
     "included": true,
     "highlight": null
   },

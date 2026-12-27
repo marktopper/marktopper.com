@@ -1,3 +1,4 @@
+import {teaMachine} from './tea.mjs'
 import {stackText} from './stack.mjs'
 import {filmMode} from './recordings.mjs'
 import filmStories from '../content/film-stories.json' with {type:'json'}
@@ -48,9 +49,9 @@ export function casePage(props,ids){
   const tour=layout=>blocks.tour({...(story?story.tour(layout,true):{steps:airportSteps,item}),symbol,layout,primary:layout==='a'})
   const filmTitle=story?esc(p.title):'CPH Airport'
   const frames=story?story.tour('a').item.images:airportSteps.map(([i])=>item.images[i])
-  const reviewLinks=[['hero','heading','07A'],['providers','providers','37A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
-    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['stack','stack','36C'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
-    ['journey','journey','11B'],['files','reading-e','09E'],['details','technical','21A'],['articles','articles','05A'],['companion','companion','29A']]
+  const reviewLinks=[['hero','heading','07A'],['vending','vending','38A'],['providers','providers','37A'],['releases','releases','22A'],['feed','feed','24A'],['role','role','12D'],['terminal','terminal','26A'],['screens','screens','13A'],
+    ['screens-b','screens-b','13B'],['screens-c','screens-c','13C'],['systems','systems','15A'],['gates','gates','28A'],['distribution','distribution','23A'],['coverage','coverage','25A'],
+    ['journey','journey','11B'],['files','reading-e','09E'],['stack','stack','36C'],['details','technical','21A'],['articles','articles','05A'],['companion','companion','29A']]
   const count=story?story.media.length:airportSteps.length
   const mediaNote=count?count+(count===1?' project visual':' project visuals'):'Illustrations only · Screenshots needed'
   const firstTour=ids.find(id=>id.startsWith('screens'))
@@ -61,7 +62,7 @@ export function casePage(props,ids){
   const scenes=filmStories[p.slug]
   const player=()=>scenes?`<p class="sr" id="film-description">An 18-second silent film. ${filmTitle}. ${esc(scenes.slice(1).join('. '))}.</p>
     <div class="reel-player">
-      <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.svg':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
+      <canvas data-story-film="${esc(JSON.stringify({slug:p.slug,title:p.title,scenes}))}" data-art="${p.slug==='brawl-dots-to'?'/previews/brawl.webp':'/panoramas/'+p.slug+'.webp'}" aria-hidden="true" style="position:absolute;width:100%;height:calc(100% - 92px);top:0"></canvas>
       ${controls}
     </div>`:film?`<p class="sr" id="film-description">An 18-second silent film. ${film==='hackeros'?'HackerOS — The last lift. Copenhagen, 02:13. You’re alone, but a second user comes online. A lift camera reveals a courier holding an envelope. Do you open the doors?':'GetPatched backports a fix, rebuilds and tests the package, then publishes a signed release. A simulated Ubuntu server refreshes APT, checks the candidate and upgrades libgit2.'}</p>
     <div class="reel-player">
@@ -90,6 +91,7 @@ export function casePage(props,ids){
         ${controls}
       </div>`
   const parts={
+    vending:()=>teaMachine,
     companion:()=>previewSection(proposal(p.slug,story.media,esc).additions.find(a=>a.id==='companion')),
     providers:providerStrip,
     film:()=>`<section class="reel-hero" id="film" data-layout="a" hidden aria-label="${filmTitle} product film" aria-describedby="film-description">
@@ -147,8 +149,11 @@ export function casePage(props,ids){
   }
   const stories=ids.filter(id=>['files','details'].includes(id))
   const stats=p.slug==='getpatched'?statsMarkup(snapshot):{}
+  // Keep the stack between the notes and their resource links.
+  const embeddedStack=ids.includes('files')&&ids.includes('stack')
   const content=ids.map(id=>{
-    if(stories.includes(id))return id===stories[0]?cphBrief({plane:symbol,details,extras:props.extras?.(story),esc,notes:story?.files,project:story&&p.title},stories):''
+    if(id==='stack'&&embeddedStack)return ''
+    if(stories.includes(id))return id===stories[0]?cphBrief({stack:embeddedStack?parts.stack():'',plane:symbol,details,extras:props.extras?.(story),esc,notes:story?.files,project:story&&p.title},stories):''
     if(Object.hasOwn(demos,id))return demos[id]
     if(Object.hasOwn(stats,id)){
       return `<section id="${id}" data-release-stats="${id}" data-checked="${snapshot.checkedAt}">${stats[id]}</section>`

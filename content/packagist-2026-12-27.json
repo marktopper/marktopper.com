@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-27T09:02:22.642Z",
+  "downloads": {
+    "larapack/hooks": 1541326,
+    "larapack/voyager-hooks": 1531883,
+    "voyager/installer": 616,
+    "larapack/dd": 3081476,
+    "larapack/mobiledetect": 314,
+    "novasa/laravel-language-center": 19099,
+    "larapack/config-writer": 118943,
+    "larapack/newrelic-service-provider": 684,
+    "larapack/spark-diff": 8,
+    "larapack/command-validation": 4262,
+    "larapack/command-verification": 15,
+    "larapack/attribute-encryption": 1937,
+    "larapack/attribute-hashing": 1236,
+    "larapack/attribute-manipulation": 3191,
+    "larapack/attribute-purging": 748,
+    "larapack/attribute-slugging": 2045,
+    "larapack/doctrine-support": 2437396,
+    "marktopper/doctrine-dbal-timestamp-type": 882123,
+    "testparity/parity": 358,
+    "shippercli/cli": 496,
+    "shippercli/contracts": 3436,
+    "shippercli/provider-cpanel": 611,
+    "shippercli/provider-easypanel": 69,
+    "larapack/composer-hook-plugin": 8,
+    "marktopper/composer-hook-dependency-1": 1642,
+    "marktopper/composer-hook-dependency-2": 1468
+  },
+  "total": 9635390
+}

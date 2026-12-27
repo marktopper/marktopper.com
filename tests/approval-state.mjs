@@ -90,7 +90,7 @@ test('film decisions and shared media gate only the sections using them',()=>{
       assert.ok(hero.media.includes('/project-icons/copenhagen-airport.webp'))
       for(let i=0;i<5;i++)assert.ok(hero.media.includes('/showcase/cph/'+i+'.webp'))
     }
-    const newCut=['shipper','sir','hackeros','puzzible','avatar-dots-to','getpatched','hack-it','eupry-compliance-platform','hackertxt'].includes(page.path.split('/')[2])
+    const newCut=['shipper','sir','hackeros','puzzible','avatar-dots-to','getpatched','hack-it','eupry-compliance-platform','hackertxt','autoagents','autoskills','brawl-dots-to','rema-1000-med-vigo-online-shop','capture-it'].includes(page.path.split('/')[2])
     assert.equal(state.read(page,film),film.approved?'approve':newCut?'':'replace')
     assert.ok(state.save(page,film,'none'))
     assert.ok(state.done(page,film))
@@ -120,5 +120,5 @@ test('the approved article has working navigation without review scripts',()=>{
     assert.ok(main.includes('id="part-'+key+'"'))
   }
   assert.deepEqual(pages.find(p=>p.code==='P01').list.filter(i=>i.approved).map(i=>i.key),
-    ['01F','02E','12A','03G','04A','05D','06D'])
+    ['01F','02E','12A','04A','05D','06D'])
 })

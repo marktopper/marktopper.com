@@ -16,7 +16,7 @@ const disclosures={
   meal4u:'Sample menu and promotional offer.',
   sir:'The AgenticOS dashboard is a concept.',
   fuzetea:'The demonstration uses a replacement clip.',
-  'brawl-dots-to':'Illustration of Wildwood Arena.'
+  'brawl-dots-to':'Wildwood Arena title screen.'
 }
 const posts={
   php:['php-8-5-upgrade-guide','api','PHP'],
@@ -43,7 +43,7 @@ function mediaFor(p,item){
   const media=[]
   if(previews.includes(p.slug))media.push(['/previews/'+p.slug+'.webp',p.slug==='sir'?'Morning briefing':p.title+' website'])
   if(samples.includes(p.slug))media.push(['/previews/'+(p.slug==='laravel-voyager'?'voyager':p.slug)+'.webp',p.title+' · Sample data'])
-  if(p.slug==='brawl-dots-to')media.push(['/previews/brawl.svg','Wildwood Arena illustration'])
+  if(p.slug==='brawl-dots-to')media.push(['/previews/brawl.webp','Wildwood Arena title screen'],['/previews/brawl-arena.webp','Briarback entering the woodland arena'])
   media.push(...(item?.images||[]))
   if(p.image&&!['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug))media.push([p.image,p.imageAlt||p.title+' preview'])
   return media.map(([url,alt])=>{

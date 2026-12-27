@@ -1,0 +1,42 @@
+#vending{
+  display:grid;grid-template-columns:1fr minmax(230px,36%);align-items:center;
+  gap:5%;padding:clamp(24px,5vw,80px);border:0;border-radius:28px;
+  background:radial-gradient(ellipse at 82% 46%,#317344,transparent 58%),#052f24;
+  color:#fff9de
+}
+#vending h2{color:inherit;font-size:clamp(32px,5vw,76px);line-height:1.04;margin:0}
+#vending p{max-width:38ch;color:inherit;font-size:clamp(17px,1.6vw,23px);line-height:1.5;margin:1.2em 0}
+#vending output{display:block;color:#ffda8b;font-size:16px;min-height:3em}
+#vending .tea-machine{position:relative;container-type:inline-size;width:min(100%,360px);margin:auto;filter:drop-shadow(0 14px 18px #00190f80)}
+#vending img{display:block;margin:0;width:100%;height:auto;border-radius:0}
+#vending :is(video,.tea-screen){position:absolute;inset:23% auto auto 11.4%;width:77.2%;height:25.2%;margin:0;object-fit:contain;background:#081b18;border-radius:4px}
+#vending button{border:0;padding:0;cursor:pointer;font:bold 5cqw/1.2 system-ui}
+#vending .tea-start{position:absolute;left:50%;top:60.8%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;border-radius:50%;background:transparent;color:#633008;font-size:4.2cqw}
+#vending button:focus-visible{outline:3px solid white;outline-offset:3px}
+#vending .tea-start:hover{box-shadow:0 0 25px #ffda77}
+#vending .tea-screen{background:radial-gradient(ellipse at bottom,#226649,#04281e);color:#fff3c1;text-wrap:balance;padding:4%}
+#vending[data-state=playing] .tea-screen{color:transparent;background:transparent}
+#vending .tea-slot{position:absolute;overflow:hidden;left:13%;width:74%;top:78%;height:11%;display:grid;align-items:end}
+#vending .tea-drink{width:72%;aspect-ratio:384/112;margin:auto;background:center bottom/100% 3300%;visibility:hidden}
+#vending[data-state=served] .tea-drink{visibility:visible}
+@media(max-width:680px){
+  #vending{grid-template-columns:1fr;gap:12px}
+  #vending .tea-machine{max-width:270px}
+}
+#vending[data-state=served] .tea-drink{visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+ #vending[data-state=served] .tea-drink{animation:fuze-bottle-roll 2.8s both,fuze-dispense 2.8s ease-out both}
+}
+@keyframes fuze-bottle-roll{
+ 0%{background-position-y:0%;animation-timing-function:steps(20,end)}
+ 45%{background-position-y:62.5%;animation-timing-function:steps(10,end)}
+ 78%{background-position-y:93.75%;animation-timing-function:steps(2,end)}
+ 100%{background-position-y:100%}
+}
+@keyframes fuze-dispense{
+ 0%{transform:translateY(-105%) scale(.66)}
+ 22%{transform:translateY(-29%) scale(.76)}
+ 78%{transform:translateY(3%) scale(1)}
+ 87%{transform:translateY(-4%) scale(.99)}
+ 100%{transform:none}
+}

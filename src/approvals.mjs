@@ -1,3 +1,4 @@
+import {highlightBlocks} from './highlight.mjs'
 import rejectedIcons from '../content/rejected-icons.json' with {type:'json'}
 import rejectedFilms from '../content/rejected-films.json' with {type:'json'}
 import artwork from '../content/artwork-sources.json' with {type:'json'}
@@ -18,11 +19,11 @@ const approvedSections={
   P22:['09N'],
   P34:['15A'],
   P06:['07A','08A','35A'],
-  P07:['prose-8d66af0636b0-1','35A'],
-  P09:['07A'],
-  P298:['07A','prose-f1e344b2400c-1','35A'],
-  P307:['07A','prose-7beded852cf5-1'],
-  P01:['01F','02E','12A','04A','05D','06D','03G'],
+  P07:['prose-8d66af0636b0-1','35A','07A','prose-38fd9cfeac41-1','prose-5a617bee7ba0-1'],
+  P09:['07A','08B','08C','35A'],
+  P298:['07A','prose-f1e344b2400c-1','35A','prose-4f8fbecb270f-1','prose-90caaaa57108-1'],
+  P307:['07A','prose-7beded852cf5-1','prose-05c56a1fa6f2-1','prose-2529b225f709-1','35A'],
+  P01:['01F','02E','12A','04A','05D','06D'],
   P16:['07A','37A'],
   P05:['08F'],
   P282:['07A','prose-ac1414ffcfd0-1','prose-b732129f4bab-1','35A'],
@@ -40,7 +41,23 @@ const approvedSections={
   P294:['07A','prose-d41f5bb06856-1','prose-7725a44a923a-1','35A'],
   P295:['07A','prose-6277e4a8399d-1','prose-a0b8c4838c14-1','35A'],
   P296:['07A','prose-148cf63b9a56-1','prose-66fffbab4532-1','35A'],
-  P60:['07A','prose-232b8486d16b-1','prose-1465a25cc98a-1','prose-3b80ae5c4936-1','prose-d45753996948-1','33A','34A']
+  P60:['07A','prose-232b8486d16b-1','prose-1465a25cc98a-1','prose-3b80ae5c4936-1','prose-d45753996948-1','33A','34A'],
+  P11:['07A','prose-77cc1accc97e-1','35A'],
+  P183:['07A'],
+  P279:['07A','prose-93fd0dc5508d-1','prose-241f071799c0-1','prose-97f4c751fd44-1','35A'],
+  P281:['07A','prose-5fedef9661ea-1','prose-5b3ee9795a13-1','prose-aa0d78cdb4bc-1','35A'],
+  P08:['07A','prose-6804fce8152a-1','prose-e92f2c882e64-1','prose-ab2d8b81965a-1','prose-d3217d1ed738-1','prose-83e832796084-1','35A'],
+  P10:['07A','08A','35A'],
+  P297:['07A','prose-7acc7b95f6e8-1','prose-0dc6b24197de-1','prose-eb1626bdf833-1','35A'],
+  P299:['07A','prose-4bf55d35cfe3-1','prose-3f621201df1e-1','prose-22e648befa34-1','35A'],
+  P300:['07A','prose-0eb0c3c1f55c-1','prose-568fc800afe0-1','prose-d776dc71603e-1','prose-4373931d6884-1','35A'],
+  P301:['07A','prose-291129b132f9-1','prose-d35336723af5-1','prose-d5c0ed4af0ae-1','prose-dbcbefe73bed-1','35A'],
+  P302:['07A','prose-f427881f5be3-1','prose-f96ea5abf1df-1','prose-c513067e7133-1','35A'],
+  P303:['07A','prose-240246c82ba8-1','prose-b8583fb86a86-1','prose-6eae84ae71d3-1','35A'],
+  P304:['07A','prose-56f8ef535f56-1','prose-66520c56da9a-1','prose-c6edc123c9bf-1','35A'],
+  P305:['07A','prose-9de24e3be756-1','prose-5a47007e9828-1','prose-1f28840cac74-1','prose-8d080127cf77-1','35A'],
+  P306:['07A','prose-224f5c5e06d6-1','prose-1b29920e3cba-1','prose-bcf501b60ee0-1','35A'],
+  P308:['07A','prose-acb3b167c01e-1','prose-73340b258958-1','prose-2541097c6e8b-1','35A']
 }
 
 // Compose accepted article links after identifying the original prose groups.
@@ -80,7 +97,7 @@ const text=n=>n.value??n.childNodes.map(text).join('')
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14A',writing:'05D',contact:'06D'}
 const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',explore:'All projects',type:'Writing introduction'}
-const sectionNames={providers:'Supported providers',companion:'Related project',stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
+const sectionNames={vending:'Vending machine',providers:'Supported providers',companion:'Related project',stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
 const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}
 const cross={
   '/projects/':['/open-source/','Explore individual packages alongside the larger projects.'],
@@ -315,7 +332,7 @@ export function buildApprovals(){
     const scripts=`<script type="application/json" id="approval-data">${data}</script><script defer src="/approval-state.js"></script><script defer src="/project-review.js"></script>`
     html=html.replace('</body>',()=>scripts+'</body>')
     if(path==='/')html=html.replace('</head>','<link rel="stylesheet" href="/approval.css"></head>')
-    writeFileSync(file,html)
+    writeFileSync(file,highlightBlocks(html))
   }
   index.unshift(missingPage)
   cpSync('src/todo','dist/todo',{recursive:true})

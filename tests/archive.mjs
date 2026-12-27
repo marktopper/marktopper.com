@@ -49,7 +49,9 @@ test('source collections each have an index and unique local detail pages',()=>{
       assert.ok(html.includes('<h1>'+md.utils.escapeHtml(entry.title)+'</h1>'),path)
       if(section==='blog'){
         const original=md.render(entry.content.replace(/^# [^\n]+\n+/,''))
-        assert.ok(html.replace(/<h2 id="part-09A-\d+">/g,'<h2>').replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
+        const plain=html.replace(/<pre>[\s\S]*?<\/pre>/g,block=>block
+          .replace(/<span class="[^"]+">|<\/span>/g,'').replaceAll('&#x27;',"'"))
+        assert.ok(plain.replace(/<h2 id="part-09A-\d+">/g,'<h2>').replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
       }
       if(section==='projects'){
         const practice=entry.slug==='copenhagen-airport'?[]:entry.details
@@ -155,7 +157,7 @@ test('every project uses the complete case study, with airport-specific footage 
     if(patched){
       assert.doesNotMatch(body,/id="(?:screens|screens-b|screens-c|journey|role|gates|articles)"|class="cph-tour"/)
       const data=JSON.parse(body.split('id="approval-data">')[1].split('</script>')[0])
-      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','36C','23A','25A','09E','29A'])
+      assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','22A','24A','26A','15A','23A','25A','09E','36C','29A'])
       assert.deepEqual(data.list.filter(i=>!i.id||i.added).map(i=>i.key),['09R','09N'])
       assert.match(body,/href="#releases"/)
       const example=read('dist/components/examples/case-getpatched.html')
@@ -213,7 +215,7 @@ test('every project uses the complete case study, with airport-specific footage 
   assert.equal(html.match(/class="capture"/g)?.length,5)
   assert.doesNotMatch(html,/id="(?:screens-b|screens-c|journey|articles)"/)
   const data=JSON.parse(html.split('id="approval-data">')[1].split('</script>')[0])
-  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','36C','09E'])
+  assert.deepEqual(data.list.filter(i=>i.id&&!i.added).map(i=>i.key),['07A','12D','13A','15A','09E','36C'])
   for(const id of ['screens','reading','reading-e']){
     assert.equal(html.split('id="'+id+'"').length,2,id)
   }
@@ -316,10 +318,42 @@ test('each project has a single plain stack section and no sticker assets',()=>{
     assert.deepEqual(page.list.filter(item=>item.id==='stack').map(item=>item.key),['36C'])
     const html=read('dist'+page.path+'index.html')
     assert.doesNotMatch(html,/stack-board|stack-peel|stack-logos|\/stack\.(css|js)/)
+    const rendered=html.replace(/<template\b[\s\S]*?<\/template>/g,'')
+    const stackAt=rendered.indexOf('id="stack"')
+    assert.ok(rendered.indexOf('id="reading-e"')>=0&&rendered.indexOf('id="reading-e"')<stackAt,p.slug)
+    for(const ref of ['class="prose project-extras"','id="articles"','id="companion"']){
+      if(rendered.includes(ref))assert.ok(rendered.indexOf(ref)>stackAt,p.slug)
+    }
     const sections=[...html.matchAll(/<section id="stack"[^>]*><p>([^<]+)<\/p><\/section>/g)]
     assert.equal(sections.length,1,p.slug)
     if(p.tech?.length)assert.equal(sections[0][1],md.utils.escapeHtml(p.tech.join(' · ')),p.slug)
     if(p.slug==='dots-to')assert.match(sections[0][0],/data-stack="unconfirmed"/)
     assert.equal(page.checks.some(c=>c.key==='stack-details'),sections[0][0].includes('data-stack="unconfirmed"'))
   }
+})
+
+test('package counts, download snapshot and local article archive stay consistent',()=>{
+  const packages=json('packages')
+  const count=Object.values(packages).flatMap(groups=>groups.flatMap(g=>g.entries)).length
+  assert.ok(read('dist/open-source/index.html').includes(count+' PHP and JavaScript packages'))
+  const snapshot=json('packagist-2026-12-27')
+  assert.equal(Object.keys(snapshot.downloads).length,26)
+  assert.equal(Object.values(snapshot.downloads).reduce((a,b)=>a+b,0),snapshot.total)
+  assert.ok(read('dist/achievements/packagist-9-5-million/index.html').includes(snapshot.total.toLocaleString('en-US')))
+  for(const post of json('articles'))assert.doesNotMatch(post.content,/Original Webman article|Editor’s note\. This retrospective edition/)
+  assert.match(read('dist/blog/gta-5-secrets/index.html'),/src="\/showcase\/gta-5-secrets.png"/)
+})
+
+test('all published and library code blocks include static syntax highlighting',()=>{
+  let count=0
+  for(const file of readdirSync('dist',{recursive:true}).filter(name=>name.endsWith('.html'))){
+    const html=read('dist/'+file)
+    for(const [block] of html.matchAll(/<pre\b[^>]*>[\s\S]*?<\/pre>/g)){
+      assert.match(block,/class="hljs-/,file)
+      count++
+    }
+  }
+  assert.ok(count>0)
+  const article=read('dist/blog/make-custom-404-page-in-geekshop/index.html')
+  assert.match(article,/<span class="hljs-title class_">Route<\/span>::/)
 })

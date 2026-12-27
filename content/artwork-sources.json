@@ -50,8 +50,8 @@
   "/panoramas/cloudcollect.webp": "Concept",
   "/panoramas/laravel-voyager.webp": "Voyager admin",
   "/panoramas/poker-engine-saas.webp": "Concept",
-  "/panoramas/capture-it.webp": "Concept",
-  "/panoramas/hack-it.webp": "AI-generated server illustration for the Hack IT operator console concept",
+  "/panoramas/capture-it.webp": "AI-generated Capture IT flag illustration",
+  "/panoramas/hack-it.webp": "AI-generated Hack IT server illustration",
   "/work/hack-it.webp": "AI-generated operator console concept with fictional machine names and sample progress",
   "/panoramas/pricehunter.webp": "Archived website",
   "/panoramas/eventcloud.webp": "Archived marketplace",
@@ -67,7 +67,9 @@
   "/panoramas/pixit.webp": "Archived gallery",
   "/panoramas/uptimemonitor.webp": "Archived dashboard",
   "/panoramas/trackerlie.webp": "Concept",
-  "/panoramas/brawl-dots-to.webp": "Concept",
+  "/panoramas/brawl-dots-to.webp": "Game capture",
   "/panoramas/applicator-dev.webp": "Concept",
-  "/previews/brawl.svg": "Concept"
+  "/previews/brawl.webp": "Game capture",
+  "/previews/brawl-arena.webp": "Game capture",
+  "/showcase/gta-5-secrets.png": "Mark Topper · GTA 5 Interactive Map on Dribbble"
 }

@@ -1,3 +1,4 @@
+import {teaMachine} from './tea.mjs'
 import {stackBoard,stackText} from './stack.mjs'
 import {suggestion} from './approvals.mjs'
 import {proposal,previewSection} from './project-review.mjs'
@@ -175,6 +176,7 @@ function projectBody(p,omit=[],story){
         links:item.links?.filter(([href])=>href!==primary)}
       if(!item.text&&!item.images?.length&&!item.links?.length&&!item.video&&!item.steps&&!item.table)item=null
     }
+    if(p.slug==='fuzetea')item=null // The vending machine plays the sample clip.
     if(p.slug==='getpatched')item=null // Live release stats replace the dated snapshot.
   }
   const screen=p.image && !['eventcloud','rema-1000-med-vigo-online-shop'].includes(p.slug)
@@ -209,7 +211,7 @@ function achievementBody(m){
     ${m.story.split('\n\n').map(para).join('')}
     ${certificate(m)}
     ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile →'):''}
-    ${['open-source','package-downloads'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
+    ${['open-source','package-downloads','packagist-9-5-million'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
     ${related(m.projects.map(slug=>'/projects/'+slug+'/'),'Related work')}`
 }
 const registry=(name,id,groups,url)=>`<h2 id="${id}">${name}</h2>`+groups.map(g=>`<h3>${esc(g.title)}</h3>`+g.entries.map(([pkg,info,slug])=>
@@ -219,7 +221,8 @@ function packagePage(){
     '<div class="prose"><p>As a '+link('/projects/laravel-voyager/','Laravel Voyager maintainer')+', I wanted developers to extend the admin panel without maintaining a private copy. That’s where the first two packages come in.</p>'+
     registry('Packagist','composer',composer,'https://packagist.org/packages/')+
     registry('npm','npm',javascript,'https://www.npmjs.com/package/')+
-    link('/achievements/package-downloads/','The 1.8 million download milestone →')+'</div>'
+    link('/achievements/package-downloads/','The 1.8 million download milestone →')+
+    '<h2>Latest download count</h2>'+link('/achievements/packagist-9-5-million/','Over 9.5 million Packagist downloads →')+'</div>'
 }
 const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub →</a></div>'
 const employment=jobs.map(j=>`
@@ -274,7 +277,20 @@ export const directoryFooter=`<footer id="directory" data-layout="f">
     <a href="/achievements/">Achievements</a><a href="/career/">Career chapters</a>
     <a href="/open-source/">Open source</a><a href="/security-work/">Security work</a>
     <a href="/feed.xml">RSS</a><a class="return-top" href="#top">Back to top ↑</a></div>
-    <div class="footer-art" aria-hidden="true"></div>
+    <div class="footer-art" aria-hidden="true">
+      <svg class="harbour-lights" viewBox="0 115 800 152" fill="none">
+        <defs>
+          <linearGradient id="meteor-tail"><stop stop-color="#bceaff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <radialGradient id="mast-light"><stop stop-color="white"/><stop offset=".25" stop-color="#ffd59f"/><stop offset="1" stop-color="#ffac59" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="beacon" cx="616" cy="158" r="5" fill="url(#mast-light)"/>
+        <path class="meteor" d="M385 119l45 12" stroke="url(#meteor-tail)" stroke-linecap="round"/>
+        <g stroke="#c1ecff" stroke-width="1" stroke-linecap="round">
+          <path class="glints" d="M38 245h10m54 7h12m81-6h5m77 12h8m39-11h13m67 9h6m43-11h8m38 12h14m100-8h8m78 7h12m35-10h8"/>
+          <path class="glints late" d="M70 257h9m38-12h6m35 6h13m70 7h10m51-13h6m52 8h13m65-6h7m66 5h8m65-8h11m52 15h15m84-9h9"/>
+        </g>
+      </svg>
+    </div>
   </footer>`
 
 function archiveFrame(home){
@@ -417,6 +433,7 @@ export function archiveExamples(shell){
     next:prose(nextLink(articles,0,'blog')),
     certificate:prose(certificate(milestones.find(m=>m.slug==='laravel-certification'))),
     related:prose(related(['/projects/laravel-voyager/','/open-source/'],'Related work')),
+    vending:teaMachine,
     video:sample('fuzetea','video'),
     table:sample('testparity','table'),
     single:sample('eventcloud','images'),

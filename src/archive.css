@@ -183,3 +183,12 @@
   .prose .field-guides a{grid-template-columns:1fr;align-content:start;gap:12px;font-size:15px}
   .prose .field-guides img{max-width:205px}
 }
+
+/* Code panels use navy in both themes. Inline code retains the surrounding theme. */
+:is(pre,.gp-console) code .hljs-keyword,.hljs-selector-class,.hljs-meta,.hljs-tag{color:#ff9bcf}
+.hljs-name,.hljs-title,.hljs-section,.hljs-attr,.hljs-attribute{color:#83daff}
+.hljs-string,.hljs-addition,.hljs-regexp{color:#91efbf}
+.hljs-variable,.hljs-property,.hljs-built_in,.hljs-type{color:#d2baff}
+.hljs-number,.hljs-literal,.hljs-symbol,.hljs-params{color:#ffcd85}
+.hljs-comment,.hljs-quote{color:#a7bad4;font-style:italic}
+@media print{code [class^=hljs-]{color:inherit!important}}

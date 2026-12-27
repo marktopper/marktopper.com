@@ -129,7 +129,7 @@ Open [03G · Projects](https://marktopper-com-2027.vercel.app/?edit=1#work) for 
 
 Hold the pointer over a preview to expand it. Move toward the bottom or top edge to scroll down or up. The closer the pointer is to the edge, the faster the screenshot moves, up to 115 pixels per second in Selected Work and 300 in the project directory. Move back to the middle to stop and read. Keyboard users can focus a preview, use ↑ and ↓ to pan and press Enter to visit the project. On touchscreens, scrolling opens previews and one tap follows the link. Reduced motion shows the expanded images without the automatic movement.
 
-Selected work includes six cards. Each needs two frame heights of media. Sir and GetPatched use separate tall captures, and Copenhagen Airport arranges five app screens in two rows. Screenshots pan up to one frame height at 115 px/s on hover. Touch scrolling previews up to half a frame at 60 px/s or less. Voyager, Brawl, MathPHP, Dots, HackerOS, Vulns.cc and TestParity retain their directory previews. AutoAgents and AutoSkills remain in the full Projects directory and the app gallery. The website captures in `public/previews` come from [Outcall](https://www.outcall.dev/), [AutoAgents](https://autoagents.dev/), [AutoSkills](https://autoskills.dev/), [Shipper CLI](https://shippercli.com/), [Sir](https://www.sir.sh/), [HackerOS](https://hackeros.net/) and [GetPatched](https://getpatched.dev/). Copenhagen Airport and REMA 1000 reuse their project galleries. [TestParity](https://testparity.com/), [Vulns.cc](https://vulns.cc/), [MathPHP](https://mathphp.com/) and Laravel Voyager use single-screen ImageGen mockups with sample data. Dots.to uses the archive illustration. The [Brawl](https://github.com/marktopper/brawl.dots.to) card has original vector artwork and links to its project page, where visitors can open the public source. Edit the selection, illustrations and captions in src/previews.mjs. The grid lazy-loads the screenshots. Gallery layouts 13F–H reuse the three desktop images. Run node tests/previews.cjs with the browser setup below.
+Selected work includes six cards. Each needs two frame heights of media. Sir and GetPatched use separate tall captures, and Copenhagen Airport arranges five app screens in two rows. Screenshots pan up to one frame height at 115 px/s on hover. Touch scrolling previews up to half a frame at 60 px/s or less. Voyager, Brawl, MathPHP, Dots, HackerOS, Vulns.cc and TestParity retain their directory previews. AutoAgents and AutoSkills remain in the full Projects directory and the app gallery. The AutoAgents and AutoSkills marks come from the live site headers. The Brawl icon uses the game’s crossed axes. The website captures in `public/previews` come from [Outcall](https://www.outcall.dev/), [AutoAgents](https://autoagents.dev/), [AutoSkills](https://autoskills.dev/), [Shipper CLI](https://shippercli.com/), [Sir](https://www.sir.sh/), [HackerOS](https://hackeros.net/) and [GetPatched](https://getpatched.dev/). Copenhagen Airport and REMA 1000 reuse their project galleries. [TestParity](https://testparity.com/), [Vulns.cc](https://vulns.cc/), [MathPHP](https://mathphp.com/) and Laravel Voyager use single-screen ImageGen mockups with sample data. Dots.to uses the archive illustration. The [Brawl](https://github.com/marktopper/brawl.dots.to) card uses the Wildwood Arena title screen captured from the local game build and links to its project page, where visitors can open the public source. Edit the selection, illustrations and captions in src/previews.mjs. The grid lazy-loads the screenshots. Gallery layouts 13F–H reuse the three desktop images. Run node tests/previews.cjs with the browser setup below.
 
 ## Code in motion
 
@@ -286,3 +286,28 @@ Use the project's verified `tech` list in `content/projects.json`. Add short exp
 Local wordmarks and icons in public/stack-logos/ come from [SVG Logos](https://github.com/gilbarbara/logos) (Iconify 1.2.21), [Devicon](https://github.com/devicons/devicon) (Iconify 1.2.94), [SVGL](https://svgl.app/) (React, GitHub, PayPal and PostgreSQL) [Laravel](https://laravel.com/img/logotype.min.svg), [Spark](https://spark.laravel.com/) and [Mobile Detect](https://demo.mobiledetect.net/logo-github.png). See [licenses](public/stack-logos/LICENSE.txt). Use a full wordmark when available, otherwise pair the symbol with a visible label. The folded underside mirrors the same paper shape as the front. Reduced motion keeps the note accessible without the peel.
 
 The Nova glyph uses [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (CC0). Concept symbols use [Lucide](https://lucide.dev/) 1.94.0 ([license](public/stack-icons-LICENSE.txt)). Both are inline SVG subsets. Brand marks belong to their owners.
+
+### Checking archive totals
+
+Run `node scripts/check-packages.mjs > /tmp/portfolio-packagist.json` monthly and when
+publishing or retiring packages. Check the exit status before using the report.
+The script fetches lifetime Packagist totals and flags each additional 500,000
+downloads since the stored snapshot. Review the package list against the public
+Packagist and npm profiles first. Edit `content/packages.json` for newly verified
+work. The Open source count comes from both lists at build time. Never combine
+npm time-window counts with lifetime Packagist downloads. Count installations,
+including repeats, not unique users. Reconcile list changes and decreases manually.
+
+When a threshold is confirmed, save a new dated snapshot in content, update the
+script's baseline, add a dated achievement with its own page and cover codes,
+artwork and source link, and update the latest link in the Open source index.
+Preserve past snapshots and achievement dates. Use the observation date, since
+a cumulative counter cannot establish the date a threshold was crossed.
+
+Before releases run `npm run build && npm run lint && npm test`. Compare the
+project, writing, achievement and package lists with the displayed counts and
+check the review queue for new assets. Keep article bodies and images local.
+The Webman export at marktopper/webman.io (src/content/posts.json) contained
+213 published posts on 2026-12-27. Match by slug, preserve local editorial
+changes and the nine older archive posts, and avoid reintroducing outbound
+original-article links or retrospective notes.
