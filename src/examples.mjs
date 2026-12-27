@@ -1,3 +1,4 @@
+import {highlightBlocks} from './highlight.mjs'
 import {readFileSync} from 'node:fs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {homePage} from './home.mjs'
@@ -59,6 +60,6 @@ export async function buildExamples(shell,parts){
   const dir='dist/components/examples'
   await mkdir(dir,{recursive:true})
   for(const [key,doc] of Object.entries(exampleDocuments(shell,parts))){
-    await writeFile(dir+'/'+key+'.html',exampleDocument(key,doc))
+    await writeFile(dir+'/'+key+'.html',highlightBlocks(exampleDocument(key,doc)))
   }
 }

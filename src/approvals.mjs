@@ -1,3 +1,4 @@
+import {highlightBlocks} from './highlight.mjs'
 import rejectedIcons from '../content/rejected-icons.json' with {type:'json'}
 import rejectedFilms from '../content/rejected-films.json' with {type:'json'}
 import artwork from '../content/artwork-sources.json' with {type:'json'}
@@ -331,7 +332,7 @@ export function buildApprovals(){
     const scripts=`<script type="application/json" id="approval-data">${data}</script><script defer src="/approval-state.js"></script><script defer src="/project-review.js"></script>`
     html=html.replace('</body>',()=>scripts+'</body>')
     if(path==='/')html=html.replace('</head>','<link rel="stylesheet" href="/approval.css"></head>')
-    writeFileSync(file,html)
+    writeFileSync(file,highlightBlocks(html))
   }
   index.unshift(missingPage)
   cpSync('src/todo','dist/todo',{recursive:true})

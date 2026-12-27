@@ -632,10 +632,10 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
 .gp-console div{border-bottom:1px solid #7ba4e6;padding:12px 5%;color:white;font-size:.92em}
 .gp-console code{display:block;padding:3% 5%;font:inherit;overflow-wrap:anywhere}
 .gp-console code+code{border-top:1px solid #7ba4e644}
-.gp-console span{display:block;color:#bbcbee}
+.gp-console code>span{display:block;color:#bbcbee}
 .gp-console .gp-command{color:#ffae7a;margin-top:.35em}
 .gp-console .gp-step{font-weight:650;color:white;margin-bottom:.6em}
-.gp-console code:last-child span:last-child{color:#62efc6}
+.gp-console code:last-child>span:last-child{color:#62efc6}
 @container(max-width:800px){
   #terminal,#distribution{grid-template-columns:minmax(0,1fr)}
   #terminal{box-shadow:inset 0 52cqw 12cqw #09162c}
@@ -664,7 +664,7 @@ figure:nth-child(3n) .story-card{background:#bcedfc;color:#142241}
   #gates details p{margin-left:0}
 }
 
-.gp-console[data-waiting] code span:not(:first-child){opacity:0}
+.gp-console[data-waiting] code>span:not(:first-child){opacity:0}
 
 #night-shift{color:white;background:linear-gradient(90deg,#040c17 10%,#040c17ee 37%,#040c1700 80%),url('/showcase/hackeros/lift.webp') 5vw 46% / cover no-repeat,#040c17}
 .night-copy{max-width:48%}

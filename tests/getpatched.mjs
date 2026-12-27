@@ -30,6 +30,7 @@ test('APT example scopes the verified archive key to the Jammy source before the
     const html=readFileSync('dist/'+path+'.html','utf8')
     const demo=html.split('id="terminal"')[1].split('</section>')[0]
     assert.match(demo,/public-apt.md#configure-the-signed-archive/)
-    assert.match(demo,/--fingerprint archive.asc.*--dearmor.*getpatched.sources.*repo.getpatched.dev.*Suites: jammy.*Architectures: amd64.*Signed-By: \/etc\/apt\/keyrings\/getpatched.gpg.*apt-get update.*apt-cache policy.*--simulate.*--only-upgrade libgit2-1.1/s)
+    assert.match(demo,/class="hljs-keyword"/)
+    assert.match(demo.replace(/<[^>]+>/g,''),/--fingerprint archive.asc.*--dearmor.*getpatched.sources.*repo.getpatched.dev.*Suites: jammy.*Architectures: amd64.*Signed-By: \/etc\/apt\/keyrings\/getpatched.gpg.*apt-get update.*apt-cache policy.*--simulate.*--only-upgrade libgit2-1.1/s)
   }
 })

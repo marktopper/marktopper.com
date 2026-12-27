@@ -179,7 +179,7 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
     ['13','Media','Campaign video','archive-video','.prose video','Use the native playback controls to watch the embedded campaign clip.'],
     ['14','Data','Comparison table','archive-table','.prose table','Compare method coverage. Wide tables scroll horizontally on small screens.'],
     ['15','Gallery','Single image','archive-single','.gallery a:only-child','Open the full-size image from a single wide preview.'],
-    ['16','Article','Code block','archive-code','.prose pre','Read formatted sample code. Scroll horizontally for long lines.'],
+    ['16','Article','Code block','archive-code','.prose pre','Read syntax-highlighted sample code. Scroll horizontally for long lines.'],
     ['17','Navigation','Archive link','archive-legacy','.legacy','A separate link to older work below the project grid.'],
     ['18','Résumé','Download actions','archive-download','.more','Download the résumé PDF or open the email link.'],
     ['21','Gallery','Ebook covers','archive-guides','.field-guides','Select a cover or title to visit its field guide.'],

@@ -49,7 +49,9 @@ test('source collections each have an index and unique local detail pages',()=>{
       assert.ok(html.includes('<h1>'+md.utils.escapeHtml(entry.title)+'</h1>'),path)
       if(section==='blog'){
         const original=md.render(entry.content.replace(/^# [^\n]+\n+/,''))
-        assert.ok(html.replace(/<h2 id="part-09A-\d+">/g,'<h2>').replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
+        const plain=html.replace(/<pre>[\s\S]*?<\/pre>/g,block=>block
+          .replace(/<span class="[^"]+">|<\/span>/g,'').replaceAll('&#x27;',"'"))
+        assert.ok(plain.replace(/<h2 id="part-09A-\d+">/g,'<h2>').replaceAll('href="https://marktopper.com/','href="/').includes(original),path)
       }
       if(section==='projects'){
         const practice=entry.slug==='copenhagen-airport'?[]:entry.details
@@ -340,4 +342,18 @@ test('package counts, download snapshot and local article archive stay consisten
   assert.ok(read('dist/achievements/packagist-9-5-million/index.html').includes(snapshot.total.toLocaleString('en-US')))
   for(const post of json('articles'))assert.doesNotMatch(post.content,/Original Webman article|Editor’s note\. This retrospective edition/)
   assert.match(read('dist/blog/gta-5-secrets/index.html'),/src="\/showcase\/gta-5-secrets.png"/)
+})
+
+test('all published and library code blocks include static syntax highlighting',()=>{
+  let count=0
+  for(const file of readdirSync('dist',{recursive:true}).filter(name=>name.endsWith('.html'))){
+    const html=read('dist/'+file)
+    for(const [block] of html.matchAll(/<pre\b[^>]*>[\s\S]*?<\/pre>/g)){
+      assert.match(block,/class="hljs-/,file)
+      count++
+    }
+  }
+  assert.ok(count>0)
+  const article=read('dist/blog/make-custom-404-page-in-geekshop/index.html')
+  assert.match(article,/<span class="hljs-title class_">Route<\/span>::/)
 })
