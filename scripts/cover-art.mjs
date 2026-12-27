@@ -298,6 +298,7 @@ cover('company-growth','jade',5,repeat(4,i=>rect(-106+56*i,48-i*35,44,37+i*35,4,
   line('M-144 12l83-61 34 11 89-58m-37-2 37 2-8 32',ink,8)+at(123,36,0,coin,1.28)+star(-77,-86,17,paper))
 cover('hooks','rose',7,line('M-18 27Q-70 104 15 91Q126 75 160 136',ink,9)+at(-76,-12,-19,piece,1.03)+at(52,-8,64,plug,1.35)+rays(-153,-13,-74)+star(151,-42,20,paper))
 const download=path('M-16-44H16V2H39L0 41-39 2H-16Z',blue)
+cover('packagist-9-5-million','jade',5,at(0,22,-7,box,1.35)+at(-114,-18,-12,download,1.05)+at(114,-18,12,download,1.05)+star(-49,-78,18,gold)+star(62,-55,13,paper))
 cover('package-downloads','violet',2,at(-97,31,-8,box,.8)+at(92,30,7,box,.8)+at(0,49,0,box,.77)+
   at(1,-46,0,download,1.24)+cloud(-130,-59,.82)+cloud(131,-55,.64))
 const helm=around(8,0,()=>line('M0 0v-92',ink,9)+circle(0,-90,7,gold))+

@@ -329,3 +329,15 @@ test('each project has a single plain stack section and no sticker assets',()=>{
     assert.equal(page.checks.some(c=>c.key==='stack-details'),sections[0][0].includes('data-stack="unconfirmed"'))
   }
 })
+
+test('package counts, download snapshot and local article archive stay consistent',()=>{
+  const packages=json('packages')
+  const count=Object.values(packages).flatMap(groups=>groups.flatMap(g=>g.entries)).length
+  assert.ok(read('dist/open-source/index.html').includes(count+' PHP and JavaScript packages'))
+  const snapshot=json('packagist-2026-12-27')
+  assert.equal(Object.keys(snapshot.downloads).length,26)
+  assert.equal(Object.values(snapshot.downloads).reduce((a,b)=>a+b,0),snapshot.total)
+  assert.ok(read('dist/achievements/packagist-9-5-million/index.html').includes(snapshot.total.toLocaleString('en-US')))
+  for(const post of json('articles'))assert.doesNotMatch(post.content,/Original Webman article|Editor’s note\. This retrospective edition/)
+  assert.match(read('dist/blog/gta-5-secrets/index.html'),/src="\/showcase\/gta-5-secrets.png"/)
+})

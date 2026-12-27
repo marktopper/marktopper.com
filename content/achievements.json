@@ -1,5 +1,18 @@
 [
   {
+    "title": "Over 9.5 million downloads on Packagist",
+    "slug": "packagist-9-5-million",
+    "date": "27 December 2026",
+    "issuer": "Open source",
+    "description": "The 26 PHP packages I’ve published or helped maintain reached a combined 9,635,390 downloads by 27 December 2026.",
+    "story": "Three packages account for more than seven million of those downloads. Larapack DD helps developers debug PHP, Doctrine Support handles enum columns in Laravel, and Hooks lets developers extend applications through Composer.\n\nI added up the lifetime totals reported by Packagist. They include repeat installations and exclude npm packages. The date marks when I checked the count.",
+    "projects": [
+      "larapack-dd",
+      "larapack-hooks",
+      "voyager-hooks"
+    ]
+  },
+  {
     "title": "Cybersecurity certification",
     "slug": "cybersecurity",
     "date": "2025",

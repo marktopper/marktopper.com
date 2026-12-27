@@ -51,7 +51,7 @@
   "/project-icons/pricehunter.webp": "ebc2a174be3f",
   "/project-icons/takfordinindsats.webp": "5ceb8347837b",
   "/project-icons/eventcloud.svg": "6fa0b5c3e9b9",
-  "/project-icons/essencius.webp": "7bd61390ad0d",
+  "/project-icons/essencius.webp": "edc73028aded",
   "/project-icons/corescue.webp": "749a7d444af3",
   "/project-icons/solarpolaris.webp": "74e1dcb00c25",
   "/project-icons/bravefilemanager.webp": "5b9327f3e7ee",
@@ -92,5 +92,18 @@
   "/panoramas/web-integration.webp": "dd7fff423cdf",
   "/certificates/cybersecurity-2025.webp": "b0ee3c417cb5",
   "/certificates/laravel-2022.webp": "eaa9cc608331",
-  "/certificates/php-2022.webp": "769a4d9d4b16"
+  "/certificates/php-2022.webp": "769a4d9d4b16",
+  "/project-icons/autoagents.webp": "2e65ae9b715d",
+  "/project-icons/autoskills.webp": "f853436a0491",
+  "/project-icons/vulns-cc.svg": "2262be27f50d",
+  "/project-icons/virket.svg": "6ba2e00978de",
+  "/project-icons/solarpolaris.svg": "bb92de935733",
+  "/panoramas/getpatched.webp": "24a254e0fb8b",
+  "/panoramas/hackeros.webp": "ffe4788c5dd6",
+  "/panoramas/hackertxt.webp": "55397f30eeff",
+  "/panoramas/eupry-compliance-platform.webp": "0341cd9203f3",
+  "/panoramas/copenhagen-airport.webp": "45acac4a6667",
+  "/panoramas/rema-1000-med-vigo-online-shop.webp": "9296ff7f229d",
+  "/panoramas/scayle-commerce-engine.webp": "ad7c64ba20e8",
+  "/panoramas/outcall.webp": "184057a0051a"
 }

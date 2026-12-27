@@ -286,3 +286,28 @@ Use the project's verified `tech` list in `content/projects.json`. Add short exp
 Local wordmarks and icons in public/stack-logos/ come from [SVG Logos](https://github.com/gilbarbara/logos) (Iconify 1.2.21), [Devicon](https://github.com/devicons/devicon) (Iconify 1.2.94), [SVGL](https://svgl.app/) (React, GitHub, PayPal and PostgreSQL) [Laravel](https://laravel.com/img/logotype.min.svg), [Spark](https://spark.laravel.com/) and [Mobile Detect](https://demo.mobiledetect.net/logo-github.png). See [licenses](public/stack-logos/LICENSE.txt). Use a full wordmark when available, otherwise pair the symbol with a visible label. The folded underside mirrors the same paper shape as the front. Reduced motion keeps the note accessible without the peel.
 
 The Nova glyph uses [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (CC0). Concept symbols use [Lucide](https://lucide.dev/) 1.94.0 ([license](public/stack-icons-LICENSE.txt)). Both are inline SVG subsets. Brand marks belong to their owners.
+
+### Checking archive totals
+
+Run `node scripts/check-packages.mjs > /tmp/portfolio-packagist.json` monthly and when
+publishing or retiring packages. Check the exit status before using the report.
+The script fetches lifetime Packagist totals and flags each additional 500,000
+downloads since the stored snapshot. Review the package list against the public
+Packagist and npm profiles first. Edit `content/packages.json` for newly verified
+work. The Open source count comes from both lists at build time. Never combine
+npm time-window counts with lifetime Packagist downloads. Count installations,
+including repeats, not unique users. Reconcile list changes and decreases manually.
+
+When a threshold is confirmed, save a new dated snapshot in content, update the
+script's baseline, add a dated achievement with its own page and cover codes,
+artwork and source link, and update the latest link in the Open source index.
+Preserve past snapshots and achievement dates. Use the observation date, since
+a cumulative counter cannot establish the date a threshold was crossed.
+
+Before releases run `npm run build && npm run lint && npm test`. Compare the
+project, writing, achievement and package lists with the displayed counts and
+check the review queue for new assets. Keep article bodies and images local.
+The Webman export at marktopper/webman.io (src/content/posts.json) contained
+213 published posts on 2026-12-27. Match by slug, preserve local editorial
+changes and the nine older archive posts, and avoid reintroducing outbound
+original-article links or retrospective notes.

@@ -211,7 +211,7 @@ function achievementBody(m){
     ${m.story.split('\n\n').map(para).join('')}
     ${certificate(m)}
     ${m.slug==='toptal'?link('https://www.toptal.com/developers/resume/mark-topper-diderichsen','Toptal profile →'):''}
-    ${['open-source','package-downloads'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
+    ${['open-source','package-downloads','packagist-9-5-million'].includes(m.slug)?link('/open-source/','Browse packages →'):''}
     ${related(m.projects.map(slug=>'/projects/'+slug+'/'),'Related work')}`
 }
 const registry=(name,id,groups,url)=>`<h2 id="${id}">${name}</h2>`+groups.map(g=>`<h3>${esc(g.title)}</h3>`+g.entries.map(([pkg,info,slug])=>
@@ -221,7 +221,8 @@ function packagePage(){
     '<div class="prose"><p>As a '+link('/projects/laravel-voyager/','Laravel Voyager maintainer')+', I wanted developers to extend the admin panel without maintaining a private copy. That’s where the first two packages come in.</p>'+
     registry('Packagist','composer',composer,'https://packagist.org/packages/')+
     registry('npm','npm',javascript,'https://www.npmjs.com/package/')+
-    link('/achievements/package-downloads/','The 1.8 million download milestone →')+'</div>'
+    link('/achievements/package-downloads/','The 1.8 million download milestone →')+
+    '<h2>Latest download count</h2>'+link('/achievements/packagist-9-5-million/','Over 9.5 million Packagist downloads →')+'</div>'
 }
 const resumeActions='<div class="more"><a class="pill" href="/resume.pdf" download>Download résumé (PDF) ↓</a><a href="mailto:mark@diderichsen.com">mark@diderichsen.com</a><a href="https://github.com/marktopper">GitHub →</a></div>'
 const employment=jobs.map(j=>`

@@ -18,7 +18,11 @@ chromium.launch({channel:'chrome'}).then(async browser=>{
     await page.waitForSelector('details')
     const pending=await page.evaluate(async()=>{
       const pages=await (await fetch('/todo/index.json')).json()
-      return pages.every(p=>approvalState.decisions(p).every(item=>approvalState.read(p,item)===(item.approved?(item.url?'approve':'keep'):item.defaultChoice||'')))
+      return pages.every(p=>approvalState.decisions(p).every(item=>{
+        const blocked=item.media?.some(url=>!p.assets.find(asset=>asset.url===url)?.approved)
+        const expected=item.approved?(item.url?'approve':blocked?'':'keep'):item.defaultChoice||''
+        return approvalState.read(p,item)===expected
+      }))
     })
     assert.ok(pending)
     await page.waitForSelector('details')
