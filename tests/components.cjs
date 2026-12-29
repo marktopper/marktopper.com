@@ -154,6 +154,16 @@ async function check(browser){
   }
   assert.deepEqual(errors,[])
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}}))
+  await page.locator('nav a[href="#W01"]').click()
+  await ready('W01')
+  await studio.locator('#next').click()
+  await ready('W02')
+  await page.click('#link')
+  assert.equal(await page.evaluate(()=>window.copied),base+'/components/#W02')
+  assert.equal(new URL(await page.getAttribute('#open','href')).searchParams.get('study'),'02')
+  await page.click('#replay')
+  await ready('W02')
+  assert.match(await studio.locator('h2').innerText(),/Proof marks/)
   for(const [query,code] of [['P3 13B','P03 13B'],['09A','09A'],['P03 13B · App tour — Stage','P03 13B']]){
     await page.fill('#search',query)
     await page.press('#search','Enter')

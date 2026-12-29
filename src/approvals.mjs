@@ -95,7 +95,7 @@ const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value
 const has=(n,k)=>attr(n,'class')?.split(' ').includes(k)
 const text=n=>n.value??n.childNodes.map(text).join('')
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
-const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14A',writing:'05D',contact:'06D'}
+const homeKeys={intro:'01F',about:'02E',source:'12A',work:'03G',explore:'15A',experience:'04A',type:'14C',writing:'05D',contact:'06D'}
 const homeNames={intro:'Introduction',source:'Open source',work:'Selected work',explore:'All projects',type:'Writing introduction'}
 const sectionNames={vending:'Vending machine',providers:'Supported providers',companion:'Related project',stack:'Project stack',heading:'Introduction',role:'Overview',screens:'Fan','screens-b':'Stage','screens-c':'Strip',systems:'Breakdown',journey:'At a glance','reading-e':'Project notes',articles:'Related articles',terminal:'APT terminal',feed:'Recent releases',releases:'Release overview',distribution:'Distribution',coverage:'Coverage'}
 const labels={companion:'Related project',sequence:'Three steps','night-shift':'Night Shift',still:'Image study'}

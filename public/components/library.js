@@ -201,10 +201,21 @@ if(!portfolioReview.showLibrary){
     // A native fragment in an iframe also scrolls the parent document on mobile.
     // Wait for entry observers like a deep link, then scroll only the preview.
     url.hash=example==='airport-film'?'':'component-preview'
+    if(example==='writing-studies'){
+      frame.addEventListener('writing-study',event=>{
+        const entry=entries.find(item=>item.example===example&&item.params.study===event.detail)
+        if(entry&&frame.isConnected){
+          select(entry,true,frame)
+          frame.dataset.ready=entry.code
+          frame.title=entry.code+' · '+entry.name+' · '+entry.style
+          $('#open').href=frame.contentWindow.location.href.replace(/#.*$/,'#studies')
+        }
+      })
+    }
     frame.src=url.href
     stage.replaceChildren(frame)
   }
-  function select(entry,push=true){
+  function select(entry,push=true,activeFrame=null){
     if(current)rows.get(current).removeAttribute('aria-current')
     current=entry
     if(!visible.includes(entry)){search.value=group.value='';filter()}
@@ -220,7 +231,7 @@ if(!portfolioReview.showLibrary){
     rows.get(entry).setAttribute('aria-current','true')
     count()
     revealRow()
-    preview()
+    if(!activeFrame)preview()
   }
   function restore(){
     const entry=entries.find(item=>slug(item)===location.hash.slice(1).toUpperCase())||entries[0]

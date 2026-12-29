@@ -22,7 +22,7 @@ const shell=(await readFile('src/index.html','utf8'))
 .replace('@sliders',icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'))
 const parts=homeComponents({projectCount,articleCount})
 function frontPage(ids,components=parts){
-  let html=homePage(shell,components,ids,directoryFooter)
+  let html=homePage(shell,components,ids.map(id=>id==='type'?'blueprint':id),directoryFooter)
   for(const [id,dest] of [['work','/projects/'],['experience','/resume/'],['writing','/blog/']]){
     if(!ids.includes(id))html=html.replaceAll(`href="#${id}"`,`href="${dest}"`)
   }

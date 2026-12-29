@@ -115,3 +115,28 @@ test('only the original lettering preview enables the gradient mosaic',()=>{
   const previews=entries.filter(entry=>entry.example==='home-type')
   assert.deepEqual(Array.from(previews,entry=>entry.params.writingMosaic),[undefined,'1'])
 })
+
+test('ten temporary Writing concepts share one unlisted player and distinct links',()=>{
+  const {entries}=library('localhost')
+  const studies=entries.filter(entry=>entry.example==='writing-studies')
+  const html=read('dist/components/examples/writing-studies.html')
+  assert.equal(studies.length,10)
+  assert.equal(html.match(/<button><svg/g).length,studies.length)
+  studies.forEach(({code,params},i)=>{
+    assert.equal(params.study,String(i+1).padStart(2,'0'))
+    assert.equal(code,'W'+params.study)
+  })
+  assert.doesNotMatch(read('dist/sitemap.xml')+read('dist/index.html'),/writing-studies/)
+})
+
+test('the homepage uses Blueprint and the library preserves both lettering styles',()=>{
+  const {entries}=library('localhost')
+  const home=read('dist/index.html')
+  assert.match(home,/class="blueprint-screen"/)
+  assert.match(home,/src="\/blueprint.js"/)
+  assert.doesNotMatch(home,/class="tumbling/)
+  assert.match(read('dist/components/examples/home-type.html'),/class="tumbling/)
+  assert.equal(entries.find(e=>e.code==='P01 14C').example,'home-blueprint')
+  const art=home.match(/id="blueprint-title"[^>]*>\s*<svg[^>]*>(.*?)<\/svg>/s)[1]
+  assert.ok(read('dist/components/examples/writing-studies.html').includes(art))
+})

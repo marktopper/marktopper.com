@@ -10,6 +10,8 @@ const {defaults,defaultHeader,caseDefaults,airportBackground,projectStyles,heade
 const projectList=$('[data-project-list]')
 const projectDirectory=$('.project-directory')
 const sections=portfolioReview.sections.slice()
+const blueprint=!portfolioReview.inLibrary||$('#type .blueprint-screen')
+if(blueprint)sections[13]=['type','Lettering','Blueprint']
 if(projectList&&!projectDirectory)sections[7]=[...sections[7],...projectStyles]
 const mixPreference='mix.17b'
 const fixed=i=>sections[i].length===3
@@ -56,6 +58,7 @@ function readExtras(params){
 }
 readExtras(preferences)
 function picked(i){
+  if(i===13&&blueprint)return 'c'
   // Project-only styles travel in shared links but do not style other archives.
   if(i===7&&!projectList&&mix[i]>'e')return defaults[i]
   if(i===22)return projectMix[5]||'a'

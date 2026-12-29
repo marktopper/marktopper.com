@@ -1,3 +1,4 @@
+import {blueprintArtwork} from './writing-studies.mjs'
 import MarkdownIt from 'markdown-it'
 const escape=new MarkdownIt().utils.escapeHtml
 const controls=label=>`<div class="film-tools" hidden>
@@ -12,6 +13,17 @@ const controls=label=>`<div class="film-tools" hidden>
   </button>
 </div>`
 const letters=s=>[...s].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('')
+export function blueprintFilm(){
+  return `<section id="type" data-layout="c" aria-labelledby="blueprint-title">
+    <div class="blueprint-screen">
+      <h2 id="blueprint-title" aria-label="I write about software, from PHP to AI.">
+        <svg viewBox="0 0 1000 500" aria-hidden="true">${blueprintArtwork()}</svg>
+      </h2>
+      <a class="read-film" href="/blog/">Read all @articleCount posts @arrow</a>
+      ${controls('lettering')}
+    </div>
+  </section>`
+}
 export function typeFilm(){
   return `<section id="type" data-layout="a" aria-labelledby="type-title">
     <div class="type-mat">

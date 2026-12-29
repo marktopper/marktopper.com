@@ -15,8 +15,8 @@
     if(!section)return
     const box=section.querySelector(selector)
     const canvas=box.querySelector('canvas')
-    const ctx=canvas.getContext('2d')
-    if(!ctx||!window.IntersectionObserver||!window.ResizeObserver)return
+    const ctx=canvas?.getContext('2d')
+    if((canvas&&!ctx)||!window.IntersectionObserver||!window.ResizeObserver)return
     const tools=box.querySelector('.film-tools')
     const toggle=tools.querySelector('.film-toggle')
     const skip=tools.querySelector('.film-skip')
@@ -24,16 +24,18 @@
     const scene=makeScene(box,ctx)
     let w,h,frame=0,last=0,time=0,visible=false,paused=false
     function paint(){
-      ctx.clearRect(0,0,w,h)
+      ctx?.clearRect(0,0,w,h)
       scene.draw(time,w,h)
     }
     function measure(){
       w=box.clientWidth
       h=box.clientHeight
-      const dpr=Math.min(devicePixelRatio,1.5)
-      canvas.width=Math.round(w*dpr)
-      canvas.height=Math.round(h*dpr)
-      ctx.setTransform(dpr,0,0,dpr,0,0)
+      if(canvas){
+        const dpr=Math.min(devicePixelRatio,1.5)
+        canvas.width=Math.round(w*dpr)
+        canvas.height=Math.round(h*dpr)
+        ctx.setTransform(dpr,0,0,dpr,0,0)
+      }
       scene.measure?.(w,h)
       if(time>0)paint()
     }
@@ -277,6 +279,15 @@
       }
     }
   }
-  film(document.querySelector('#type'),'.type-screen','lettering',8.45,lettering)
+  const writing=document.querySelector('#type')
+  if(writing?.querySelector('.blueprint-screen')){
+    film(writing,'.blueprint-screen','lettering',3.35,box=>{
+      const tracks=[...box.querySelectorAll('[data-motion]')].map(blueprintTrack)
+      const draw=t=>{for(const paint of tracks)paint(t)}
+      // Prepare the opening frame before the observer starts playback.
+      if(!reduced.matches)draw(0)
+      return {draw}
+    })
+  }else film(writing,'.type-screen','lettering',8.45,lettering)
   film(document.querySelector('#explore'),'.project-field','projects',7.05,explorer)
 })()
