@@ -1,3 +1,4 @@
+const writingStudyNames=['Blueprint','Proof marks','Terminal','First light','Departures','Orbit','Swiss poster','Comic strip','Signal','Silver type']
 // An example is a standalone renderer key, never a published route. Targets are
 // for focus and framing within the example. They do not supply its contents.
 function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,flyers,orbitEffects,airportBackgrounds,headerPositions,number,sectionNumber}){
@@ -34,6 +35,13 @@ function componentCatalog({sections,projectStyles,defaults,caseDefaults,routes,f
   }
   add('Home','P01 14B','Lettering','Gradient mosaic','home-type','#type',
     'Replay the original animation with gradient tiles behind the tumbling PHP letters.',{writingMosaic:'1'})
+  add('Home','P01 14C','Lettering','Blueprint','home-blueprint','#type',
+    'Watch the headline and three layers assemble. Pause, skip or replay the animation.')
+  writingStudyNames.forEach((name,i)=>{
+    const study=String(i+1).padStart(2,'0')
+    add('Writing studies','W'+study,'Writing',name,'writing-studies','#studies',
+      'Replay the lettering, scrub the timeline or use the arrow keys to compare concepts.',{study})
+  })
 
   add('Home','P01 01G','Introduction','Portrait orbit','home-portrait-hero','#intro',
     'Hover over Diderichsen to lift the letters. Click, tap or press Enter to replay the wave. Pause the shapes beside the portrait.')

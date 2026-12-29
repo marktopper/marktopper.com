@@ -100,5 +100,7 @@ html.scroll-ready{scroll-behavior:smooth}
 @keyframes appear{from{transform:translateY(18px);opacity:var(--entry-opacity,.38)}}
 }
 @media(prefers-reduced-motion:reduce){
-*{transition:color .12s,background-color .12s!important;transform:none!important}
+*{transition:color .12s,background-color .12s!important}
+/* The SVG uses transforms for static layer positions as well as motion. */
+*:not(:where(#blueprint-title g)){transform:none!important}
 }

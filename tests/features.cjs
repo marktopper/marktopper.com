@@ -42,10 +42,18 @@ async function verify(browser){
       return draw.call(this,image,x,y,...rest)
     }
   })
+  await page.goto(base+'/')
+  const blueprint=page.locator('.blueprint-screen')
+  await blueprint.evaluate(el=>scrollBy({top:el.getBoundingClientRect().top-innerHeight+el.clientHeight*.28,behavior:'instant'}))
+  await page.waitForTimeout(150)
+  assert.equal(await blueprint.getAttribute('data-playback'),'ready')
+  assert.ok(await blueprint.locator('[data-motion]').evaluateAll(nodes=>nodes.length>0&&nodes.every(el=>el.style.opacity==='0')))
+  await blueprint.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  await page.waitForFunction(()=>Number(document.querySelector('.blueprint-screen [data-motion]').style.opacity)>0)
   for(const id of ['type','explore']){
     const section=page.locator('#'+id)
     const stage=section.locator('[data-playback]')
-    await page.goto(base+'/#'+id)
+    if(id!=='type')await page.goto(base+'/#'+id)
     await section.locator('[data-playback=playing]').waitFor()
     await page.waitForTimeout(720)
     await section.locator('.film-toggle').click()
@@ -55,7 +63,12 @@ async function verify(browser){
     await page.waitForTimeout(280)
     assert.deepEqual(await state(),snapshot)
     await section.locator('.film-toggle').click()
-    await page.waitForFunction(selector=>{
+    if(id==='type'){
+      await page.waitForFunction(()=>{
+        const last=document.querySelector('.blueprint-screen [data-motion^="drop 1.85"]')
+        return Number(last.style.opacity)>0&&Number(last.style.opacity)<1
+      })
+    }else await page.waitForFunction(selector=>{
       const c=document.querySelector(selector+' canvas')
       return c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)
     },'#'+id,{polling:250,timeout:14000})
@@ -120,6 +133,10 @@ async function verify(browser){
         const bad=await phone.locator('#'+id).evaluate(el=>{
           const frame=el.querySelector('[data-playback]').getBoundingClientRect()
           const fail=[]
+          for(const label of el.querySelectorAll('#blueprint-title .mono')){
+            const r=label.getBoundingClientRect()
+            if(r.left<frame.left+frame.width/2||r.right>frame.right||r.top<frame.top||r.bottom>frame.bottom)fail.push('misplaced layer '+label.textContent)
+          }
           if(document.documentElement.scrollWidth>innerWidth)fail.push('overflow')
           for(const node of el.querySelectorAll('a,.type-line')){
             const r=node.getBoundingClientRect()

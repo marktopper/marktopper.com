@@ -132,16 +132,41 @@
   @keyframes project-orbit{to{--orbit-angle:1turn}}
 }
 
-/* Let the article sheet meet the lake when Lettering introduces Writing. */
-#type:has(+ #writing){margin-bottom:calc(-1 * clamp(18px,3vw,36px))}
-#type:has(+ #writing) .type-mat{padding-bottom:clamp(64px,12cqw,150px);border-radius:clamp(16px,2.1cqw,30px) clamp(16px,2.1cqw,30px) 0 0}
-#type + #writing{position:relative;border:0;padding-top:0}
-#type + #writing > h2{
+/* Join the article sheet to its introduction unless review controls separate them. */
+#type:has(+ #writing,+ .plan-tag[hidden] + #writing){margin-bottom:calc(-1 * clamp(18px,3vw,36px))}
+#type:has(+ #writing,+ .plan-tag[hidden] + #writing) .type-mat{padding-bottom:clamp(64px,12cqw,150px);border-radius:clamp(16px,2.1cqw,30px) clamp(16px,2.1cqw,30px) 0 0}
+:is(#type,#type + .plan-tag[hidden]) + #writing{position:relative;border:0;padding-top:0}
+:is(#type,#type + .plan-tag[hidden]) + #writing > h2{
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0
 }
-#type + #writing .stories{
+:is(#type,#type + .plan-tag[hidden]) + #writing .stories{
   border-radius:clamp(16px,3vw,36px);padding:4px clamp(12px,3vw,40px);
   background:linear-gradient(color-mix(in srgb,var(--blue) 6%,var(--paper)),var(--paper) 85%);
   box-shadow:inset 0 1px color-mix(in srgb,var(--blue) 15%,transparent)
 }
-#type + #writing .story:first-child{border-top:0}
+:is(#type,#type + .plan-tag[hidden]) + #writing .story:first-child{border-top:0}
+
+/* Blueprint — leave the illustration clear even at narrow widths. */
+.blueprint-screen{
+  --base:#123bb3;--letter:white;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  overflow:hidden;background:var(--base);color:white;
+  border-radius:clamp(16px,2.1cqw,30px)
+}
+#type:has(+ #writing,+ .plan-tag[hidden] + #writing) .blueprint-screen{
+  padding-bottom:clamp(18px,3vw,36px);border-bottom-left-radius:0;border-bottom-right-radius:0
+}
+#blueprint-title{width:100%;margin:0;padding:0}
+#blueprint-title svg{display:block;width:100%;height:auto}
+#blueprint-title text{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.04em;word-spacing:.04em}
+#blueprint-title .mono{font:700 42px Menlo,Consolas,monospace;letter-spacing:0;word-spacing:0}
+.blueprint-screen .read-film,.blueprint-screen .film-tools{
+  position:static;margin:clamp(8px,1.6cqw,20px) 3.4%;padding:0
+}
+.blueprint-screen .film-tools button{border-color:#ffffff75;color:white}
+.blueprint-screen .film-tools button:hover{background:white;color:var(--base)}
+@container(max-width:370px){
+  .blueprint-screen .read-film,.blueprint-screen .film-tools{margin-inline:2.3%}
+  .blueprint-screen .read-film{font-size:13px}
+  .blueprint-screen .film-tools{gap:2px}
+}

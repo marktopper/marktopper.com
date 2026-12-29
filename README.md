@@ -82,7 +82,7 @@ P01 keeps Mark's selections in both static HTML and shared previews. These secti
 | 03G | Projects | Grid |
 | 15A | Explorer | Orbit |
 | 04A | Experience | Rows |
-| 14A | Lettering | Alpine |
+| 14C | Lettering | Blueprint |
 | 05D | Writing | Sketch |
 | 11A | Journey | Orbit |
 | 06D | Contact | Postcard |
@@ -107,7 +107,10 @@ The homepage flight (16) and flying object picker (19) are retired. Old links ca
 
 ## Lettering and Explorer
 
-Use `/?edit=1#type` for the [kinetic lettering study](https://x.com/javiiarchive/status/2129575896399196289) before Writing. The poster links to the full writing archive. Use `/?edit=1#explore` for the [project explorer](https://x.com/bogdan_qclay/status/2133890758469939503) after Selected Work. Its cover tiles link to seven projects. The final ring links to the project index in the center.
+The homepage uses [P01 14C · Blueprint](/components/#P01-14C) before Writing. The three layers assemble alongside the headline. The poster links to the full writing archive.
+
+Compare all ten [Writing studies](/components/examples/writing-studies.html) in the component library, W01 through W10. W01 shares its artwork and animation with the homepage. The original [kinetic lettering study](https://x.com/javiiarchive/status/2129575896399196289) remains available as P01 14A and P01 14B with the gradient mosaic.
+Use `/?edit=1#explore` for the [project explorer](https://x.com/bogdan_qclay/status/2133890758469939503) after Selected Work. Its cover tiles link to seven projects. The final ring links to the project index in the center.
 
 The intros play once when visible. The final project ring orbits continuously while visible. Hover, focus or pause to hold it still. Pause, skip or replay from the controls. Reduced motion and keyboard navigation expose the settled layouts. The links are ordinary HTML and the canvases are decorative. Project slugs and inline icons are in src/features.mjs. The thumbnails reuse the archive panoramas. No footage from either reference is served.
 

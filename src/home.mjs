@@ -1,5 +1,5 @@
 import {previews} from './previews.mjs'
-import {typeFilm,explorer} from './features.mjs'
+import {typeFilm,blueprintFilm,explorer} from './features.mjs'
 import {apps} from './apps.mjs'
 import {source} from './source.mjs'
 import {journey,portraitHero} from './journey.mjs'
@@ -61,6 +61,7 @@ ${bio}
     apps:apps(),
     explore:explorer(),
     journey:journey(),
+    blueprint:blueprintFilm(),
     type:typeFilm()
   }
   for(const id of Object.keys(parts)){
@@ -77,8 +78,9 @@ export function homePage(shell,parts,ids,directory=''){
     return parts[id].replace('@contactBase',contactBase)
   })
   if(ids.includes('portrait-hero'))shell=shell.replace('/journey.css','/portrait-hero.css')
-  const scripts={'stack-hero':'journey','profile-hero':'journey','open-hero':'journey','motion-hero':'journey','portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',explore:'features'}
-  const files=new Set(ids.map(id=>scripts[id]).filter(Boolean))
+  const scripts={'stack-hero':'journey','profile-hero':'journey','open-hero':'journey','motion-hero':'journey','portrait-hero':'journey',work:'previews',journey:'journey',source:'source',apps:'apps',type:'features',blueprint:'features',explore:'features'}
+  const files=new Set(ids.includes('blueprint')?['blueprint']:[])
+  for(const id of ids)if(scripts[id])files.add(scripts[id])
   if(!files.has('journey'))shell=shell.replace('<link rel="stylesheet" href="/journey.css">','')
   return shell.replace('@sections',()=>main.join('\n'))
     .replace('@directory',()=>directory)

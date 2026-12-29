@@ -2,13 +2,15 @@ import {highlightBlocks} from './highlight.mjs'
 import {readFileSync} from 'node:fs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {homePage} from './home.mjs'
-import {archiveExamples} from './archive.mjs'
+import {writingStudies} from './writing-studies.mjs'
+import {archiveExamples, articleCount} from './archive.mjs'
 import {flightPage} from './flight.mjs'
 
 // A library document owns its layout. Only the shared component definitions and
 // assets are common to these examples and the compositions in placements.mjs.
 export function exampleDocuments(shell,parts){
   const docs=archiveExamples(shell)
+  docs['writing-studies']=writingStudies(articleCount)
   docs.swipe=readFileSync('src/todo/index.html','utf8')
     .replace('<head>','<head>@metadata')
     .replace('<title>Review queue · Mark Topper</title>','')
